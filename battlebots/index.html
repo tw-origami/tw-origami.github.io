@@ -107,7 +107,7 @@ const PARTS={
     nitro:{n:'Nitro',d:'Stronger boost',w:8},
     repair:{n:'Repair bot',d:'Slowly heals',w:12},
     spikes:{n:'Spikes',d:'Ramming hurts',w:10}}},
-  mini:{label:'Sidekick (top tier)',opts:{none:{n:'None',d:'Fight solo',w:0,count:0},mini1:{n:'Mini bot',d:'A small saw bot fights beside you',w:12,count:1},duo:{n:'Mini duo',d:'Two mini bots on your side',w:22,count:2}}}
+  mini:{label:'Sidekick (top tier)',opts:{none:{n:'None',d:'Fight solo',w:0,count:0},mini1:{n:'Mini bot',d:'A small bot that shoves foes. Your hits keep it powered',w:12,count:1},duo:{n:'Mini duo',d:'Two mini bots that shove foes. Your hits keep them powered',w:22,count:2}}}
 };
 const PRICE={'weapon:vdisc':260,'mini:mini1':600,'mini:duo':1000,'chassis:disc':200,'chassis:stinger':160,'chassis:fortress':350,'weapon:axe':180,'weapon:lance':220,'weapon:rocket':300,'weapon:tesla':320,'drive:tracks':120,'drive:mecha':180,'weapon:hammer':150,'weapon:saw':200,'weapon:flame':250,
   'armor:steel':100,'armor:titan':300,'extra:nitro':90,'extra:spikes':110,'extra:repair':220,
@@ -390,7 +390,7 @@ function buildUI(){
     const key=k+':'+id, have=owns(key), cost=PRICE[key];
     if(!have&&k!=='color')html=html.replace('<small>',`<small style="color:#ffcc33">🔒 ${cost} coins</small><small>`);
     if(k!=='color'){const base={chassis:'box',drive:'wheels',weapon:'none',armor:'none',extra:'none',color:b.color},sc=k==='weapon'?.38:k==='chassis'?.55:.5;
-      html=`<img alt="" src="${iconFor(k==='mini'?{...base,chassis:'wedge',weapon:id==='none'?'none':'saw'}:{...base,[k]:id},k==='mini'?.8:sc,k==='weapon'?-(id==='lance'?16:7):0)}"><span>${html}</span>`;cls=cls||'pic'}
+      html=`<img alt="" src="${iconFor(k==='mini'?{...base,chassis:'wedge',weapon:id==='none'?'none':'axe'}:{...base,[k]:id},k==='mini'?.8:sc,k==='weapon'?-(id==='lance'?16:7):0)}"><span>${html}</span>`;cls=cls||'pic'}
     const e=btn(row,html,b[k]===id,()=>{
       if(!have){if(save.coins<cost){blip(110,.25,'sawtooth',.1);return}save.coins-=cost;save.owned.push(key);blip(880,.3,'triangle',.1,2)}
       b[k]=id},cls);
@@ -502,7 +502,7 @@ function hazards(id){
   return pair('saw',54,150);
 }
 const spikePhase=h=>(time+h.off)%3.2;
-let minis=[],proj=[],levelUp=false,koAt,overAt=0,earned=0,koT=0,haz=[],arena='foundry',floor,bots,fx,scorch,shake,time,phase,timer,msg,clock;
+let kitPower=1,atk=null,minis=[],proj=[],levelUp=false,koAt,overAt=0,earned=0,koT=0,haz=[],arena='foundry',floor,bots,fx,scorch,shake,time,phase,timer,msg,clock;
 
 // spectators ring the arena and jump up when `excite` spikes after big hits
 const crowdPeople=[];
@@ -594,7 +594,7 @@ function makeFloor(){
 function makeMini(weapon,color,i,team,skill){
   const east=team===1,pos=[[150,-150],[150,150],[330,-210],[330,210]][i%4];
   const m=makeBot({name:'Mini',chassis:'wedge',drive:'wheels',weapon,armor:'none',extra:'none',color},east?W-pos[0]:pos[0],east?Math.PI:0,skill);
-  m.y=H/2+pos[1];Object.assign(m,{scale:.55,r:20,hp:team?26:22,max:team?26:22,dmgMul:team?.28:.17,mass:22,mini:true,team,spd:m.spd*1.1});
+  m.y=H/2+pos[1];Object.assign(m,{scale:.55,r:20,hp:team?26:22,max:team?26:22,dmgMul:team?.28:.05,mass:22,mini:true,team,spd:m.spd*1.1});
   return m;
 }
 function makeBot(b,x,ang,ai){
@@ -611,11 +611,11 @@ function startMatch(){
   floor=makeFloor();
   scorch=document.createElement('canvas');scorch.width=W;scorch.height=H;
   const lvl=two()?0:save.hard||0, f2={...f,name:f.name+(lvl?' ★'+lvl:'')+(f.minis&&!two()?` +${f.minis.length} mini${f.minis.length>1?'s':''}`:''),skill:Math.min(1,f.skill+.05+.06*lvl),hp:(f.hp||1)+.08*lvl,pow:(f.pow||1)+.1+.06*lvl};
-  proj=[];levelUp=false;
+  proj=[];levelUp=false;kitPower=1;atk=null;
   // 2-player: arrows player starts on the right, WASD on the left, matching where they sit
   bots=two()?[makeBot({...save.build},W-240,Math.PI,null),makeBot({...save.build2,name:save.build2.name||'Player 2'},240,0,null)]
     :[makeBot({...save.build},240,0,null),makeBot(f2,W-240,Math.PI,f2.skill)];
-  bots[1].team=1;minis=two()?[]:[...(f.minis||[]).map((w,i)=>makeMini(w,f.color,i,1,Math.min(.8,f.skill*.8))),...Array.from({length:part(save.build,'mini').count||0},(_,i)=>makeMini('saw',save.build.color,i,0,.6))];
+  bots[1].team=1;minis=two()?[]:[...(f.minis||[]).map((w,i)=>makeMini(w,f.color,i,1,Math.min(.8,f.skill*.8))),...Array.from({length:part(save.build,'mini').count||0},(_,i)=>makeMini('axe',save.build.color,i,0,.6))];
   $('hint').innerHTML=two()
     ?`P1: ${kb('Arrows')} ${kb('Enter')} weapon ${kb('R-Shift')} boost &nbsp;|&nbsp; P2: ${kb('WASD')} ${kb('Space')} weapon ${kb('L-Shift')} boost`
     :`${kb('Arrows')} drive · ${kb('Space')} weapon · ${kb('Shift')} boost`;
@@ -634,6 +634,10 @@ function text(x,y,s,color){fx.push({t:'text',x,y,vx:0,vy:-60,life:.8,s,color})}
 function damage(t,amt,quiet,pierce=0){
   if(phase!=='fight'||t.hp<=0)return;
   if(!two()&&t===bots[0])amt*=bots[1].b.pow||1;
+  if(atk&&t.team===1){
+    if(atk.mini&&atk.team===0){const dd=Math.hypot(t.x-atk.x,t.y-atk.y)||1;knock(t,(t.x-atk.x)/dd,(t.y-atk.y)/dd,quiet?30:520)}
+    else if(atk.team===0&&!atk.mini&&amt>1)kitPower=Math.min(1,kitPower+amt*.012);
+  }
   amt*=1-part(t.b,'armor').def*(.5+.25*t.plates)*(1-pierce);
   t.hp=Math.max(0,t.hp-amt);t.flash=.1;
   if(!quiet){text(t.x+rand(-20,20),t.y-t.r,Math.round(amt),amt>18?'#ff6b3d':'#fff');debris(t,Math.min(8,amt/3|0));shake=Math.min(22,shake+amt*.6);crunch(.25,.3,1800);blip(140,.18,'sawtooth',.1,.3)}
@@ -728,7 +732,7 @@ function weapons(m,o,dt,fire){
         if(near){
           damage(o,def.dmg);spark(o.x-nx*o.r,o.y-ny*o.r,24);
           if(w==='flipper'){o.vz=520;knock(o,nx,ny,900);o.stun=.9;text(o.x,o.y-60,'FLIP!','#6ff')}
-          else {knock(o,nx,ny,350);o.stun=.35}
+          else {knock(o,nx,ny,350);o.stun=m.mini&&m.team===0?.12:.35}
         } else if(w==='hammer'){shake=Math.max(shake,6);spark(tipX+Math.cos(m.a)*20,tipY+Math.sin(m.a)*20,8);crunch(.15,.15,600)}
       }
       if(m.swing>=1){m.swinging=false;m.swing=0}
@@ -767,7 +771,8 @@ function control(m,o,dt){
 }
 
 function step(m,o,dt){
-  const c=phase==='fight'&&m.hp>0?control(m,o,dt):{th:0,tu:0,fire:false,boost:false};
+  const off=m.mini&&m.team===0&&kitPower<=0;
+  const c=phase==='fight'&&m.hp>0&&!off?control(m,o,dt):{th:0,tu:0,fire:false,boost:false};
   m.stun=Math.max(0,m.stun-dt);m.contact=Math.max(0,m.contact-dt);m.flash=Math.max(0,m.flash-dt);m.hazard=Math.max(0,m.hazard-dt);
   const air=m.z>0, free=m.stun<=0&&!air;
   const nitro=m.b.extra==='nitro';
@@ -815,7 +820,7 @@ function step(m,o,dt){
   m.slick=inOil;
   if(m.burn>0){m.burn-=dt;damage(m,5*dt,true,.5);if(Math.random()<dt*20)fx.push({t:'fire',x:m.x+rand(-20,20),y:m.y+rand(-20,20),vx:0,vy:-50,life:.3})}
   if(m.b.extra==='repair'&&phase==='fight'&&m.hp>0)m.hp=Math.min(m.max,m.hp+1.3*dt);
-  if(m.hp>0)weapons(m,o,dt,c.fire&&m.stun<=0&&!air);
+  if(m.hp>0){atk=m;weapons(m,o,dt,c.fire&&m.stun<=0&&!air);atk=null}
   if(m.hp<m.max*.4&&Math.random()<dt*(m.hp?12:25))fx.push({t:'smoke',x:m.x+rand(-15,15),y:m.y+rand(-15,15),vx:rand(-20,20),vy:rand(-60,-30),life:1.1});
 }
 
@@ -857,12 +862,13 @@ function update(dt){
   }
   minis=minis.filter(m=>m.hp>0);
   excite*=Math.exp(-1.1*dt);
+  if(phase==='fight')kitPower=Math.max(0,kitPower-dt/20);
   for(const p of proj){
     p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
     fx.push({t:'fire',x:p.x,y:p.y,vx:rand(-20,20),vy:rand(-20,20),life:.18});
     let boom=p.life<=0||p.x<M||p.x>W-M||p.y<M||p.y>H-M;
     for(const b of [...bots,...minis])if(b.team!==p.from.team&&b.hp>0&&b.z<30&&Math.hypot(b.x-p.x,b.y-p.y)<b.r+7){
-      const sp=Math.hypot(p.vx,p.vy);damage(b,p.dmg);knock(b,p.vx/sp,p.vy/sp,700);b.stun=.25;boom=true}
+      const sp=Math.hypot(p.vx,p.vy);atk=p.from;damage(b,p.dmg);atk=null;knock(b,p.vx/sp,p.vy/sp,700);b.stun=.25;boom=true}
     if(boom){p.dead=true;spark(p.x,p.y,24,'#ffb347',500);crunch(.25,.25,900);shake=Math.max(shake,8)}
   }
   proj=proj.filter(p=>!p.dead);
@@ -923,6 +929,7 @@ function render(){
   for(const m of [...bots,...minis].sort((a,b)=>a.z-b.z)){
     if(m.flash>0)ctx.filter='brightness(1.9)';
     if(m.hp<=0)ctx.filter='brightness(.35)';
+    else if(m.mini&&m.team===0&&kitPower<=0)ctx.filter='brightness(.5) saturate(.3)';
     drawBot(ctx,m.b,m.x,m.y,m.a,m.scale||1,{spin:m.rot,tread:m.tread,swing:m.swing,firing:m.firing,boost:m.boosting,dmg:1-m.hp/m.max,plates:m.plates},m.z);
     ctx.filter='none';
   }
@@ -966,6 +973,11 @@ function render(){
   ctx.save();ctx.translate(PAD,PAD);
 
   const [lb,rb]=two()?[bots[1],bots[0]]:bots;hpBar(lb,20,false);hpBar(rb,W-460,true);
+  if(!two()&&minis.some(m=>m.team===0)){
+    ctx.fillStyle='#0b0d13dd';ctx.fillRect(16,62,248,38);ctx.textBaseline='middle';ctx.textAlign='left';ctx.font='700 13px system-ui';ctx.fillStyle=kitPower>0?'#fff':'#ff8a7a';
+    ctx.fillText(kitPower>0?'Sidekick power: keep landing hits!':'Sidekick OFF: land hits to wake it',22,74);
+    ctx.fillStyle='#232a3d';ctx.fillRect(22,84,236,9);ctx.fillStyle=kitPower>.25?'#4cd964':'#ff6b4a';ctx.fillRect(22,84,236*kitPower,9);
+  }
   banner(`${Math.floor(clock/60)}:${String(Math.floor(clock%60)).padStart(2,'0')}`,44,clock<15?'#ff6b5e':'#fff',36);
   if(phase==='count'){banner(Math.ceil(timer),180,'#ffcc33');banner(`${lb.b.name||'Robot'}  VS  ${rb.b.name||'Robot'}`,46,'#fff',H/2-170)}
   else if(phase==='fight'&&timer>0)banner('FIGHT!',150,'#ff7a2f');
