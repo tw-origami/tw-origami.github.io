@@ -93,6 +93,7 @@ const PARTS={
     flipper:{n:'Flipper',d:'Launches enemies',w:18,dmg:12,cd:1.4,reach:34},
     saw:{n:'Buzz saw',d:'Hold to grind',w:20,dmg:62,cd:0,reach:34},
     flame:{n:'Flamethrower',d:'Ranged burn, uses fuel',w:22,dmg:32,cd:0,reach:130},
+    vdisc:{n:'Vertical disc',d:'Spins up, scoops and launches foes',w:28,dmg:34,cd:0,reach:36},
     axe:{n:'Battle axe',d:'Fast wide chop',w:24,dmg:22,cd:.65,reach:56},
     lance:{n:'Lance',d:'Charge in: faster = more damage. Fire to dash',w:22,dmg:42,cd:1.3,reach:56},
     rocket:{n:'Rocket pod',d:'Fires a missile across the arena',w:26,dmg:34,cd:1.4,reach:520},
@@ -108,7 +109,7 @@ const PARTS={
     spikes:{n:'Spikes',d:'Ramming hurts',w:10}}},
   mini:{label:'Sidekick (top tier)',opts:{none:{n:'None',d:'Fight solo',w:0,count:0},mini1:{n:'Mini bot',d:'A small saw bot fights beside you',w:12,count:1},duo:{n:'Mini duo',d:'Two mini bots on your side',w:22,count:2}}}
 };
-const PRICE={'mini:mini1':600,'mini:duo':1000,'chassis:disc':200,'chassis:stinger':160,'chassis:fortress':350,'weapon:axe':180,'weapon:lance':220,'weapon:rocket':300,'weapon:tesla':320,'drive:tracks':120,'drive:mecha':180,'weapon:hammer':150,'weapon:saw':200,'weapon:flame':250,
+const PRICE={'weapon:vdisc':260,'mini:mini1':600,'mini:duo':1000,'chassis:disc':200,'chassis:stinger':160,'chassis:fortress':350,'weapon:axe':180,'weapon:lance':220,'weapon:rocket':300,'weapon:tesla':320,'drive:tracks':120,'drive:mecha':180,'weapon:hammer':150,'weapon:saw':200,'weapon:flame':250,
   'armor:steel':100,'armor:titan':300,'extra:nitro':90,'extra:spikes':110,'extra:repair':220,
   'color:#ffd700':250,'color:#e9f1ff':200,'color:#1b1f2b':150};
 const ARENAS={foundry:['Saw Foundry','Spinning floor saws'],lava:['Lava Works','Shove them into the pit'],
@@ -132,7 +133,19 @@ const FOES=[
   {name:'Lancelot',chassis:'box',drive:'mecha',weapon:'lance',armor:'titan',extra:'none',color:'#e9f1ff',skill:.8,hp:1,pow:.85},
   {name:'Rocket Rhonda',chassis:'box',drive:'tracks',weapon:'rocket',armor:'steel',extra:'repair',color:'#e84a9a',skill:.85,hp:1.05,pow:.9,minis:['saw','axe']},
   {name:'Axe-imus Prime',chassis:'fortress',drive:'tracks',weapon:'axe',armor:'titan',extra:'spikes',color:'#ff9d1c',skill:.9,hp:1.1,pow:.95},
-  {name:'MEGATRON',chassis:'fortress',drive:'tracks',weapon:'spinner',armor:'titan',extra:'repair',color:'#9b51e0',skill:1,hp:1.2,pow:1.1,minis:['saw','saw','axe']}
+  {name:'MEGATRON',chassis:'fortress',drive:'tracks',weapon:'spinner',armor:'titan',extra:'repair',color:'#9b51e0',skill:1,hp:1.2,pow:1.1,minis:['saw','saw','axe']},
+  // real BattleBots (all 250 lb heavyweights in the show)
+  {real:1,name:'Bronco',chassis:'box',drive:'wheels',weapon:'flipper',armor:'steel',extra:'none',color:'#d9a441',skill:.8,hp:1,pow:.9},
+  {real:1,name:'Minotaur',chassis:'box',drive:'tracks',weapon:'spinner',armor:'steel',extra:'none',color:'#8a5a2b',skill:.85,hp:1.05,pow:.95},
+  {real:1,name:'Whiplash',chassis:'wedge',drive:'mecha',weapon:'vdisc',armor:'steel',extra:'none',color:'#35c759',skill:.85,hp:1,pow:.95},
+  {real:1,name:'Hydra',chassis:'box',drive:'wheels',weapon:'flipper',armor:'titan',extra:'none',color:'#3c8dd0',skill:.88,hp:1.15,pow:1},
+  {real:1,name:'SawBlaze',chassis:'wedge',drive:'wheels',weapon:'saw',armor:'titan',extra:'none',color:'#e8442e',skill:.9,hp:1.15,pow:1},
+  {real:1,name:'Lock-Jaw',chassis:'box',drive:'wheels',weapon:'vdisc',armor:'steel',extra:'spikes',color:'#9aa5b5',skill:.92,hp:1.15,pow:1.05},
+  {real:1,name:'Witch Doctor',chassis:'box',drive:'wheels',weapon:'vdisc',armor:'titan',extra:'none',color:'#7a3fb0',skill:.94,hp:1.2,pow:1.05},
+  {real:1,name:'HUGE',chassis:'fortress',drive:'wheels',weapon:'vdisc',armor:'titan',extra:'none',color:'#e8c11c',skill:.95,hp:1.2,pow:1.1},
+  {real:1,name:'Bite Force',chassis:'box',drive:'wheels',weapon:'vdisc',armor:'titan',extra:'none',color:'#ff8a1c',skill:.97,hp:1.25,pow:1.1},
+  {real:1,name:'End Game',chassis:'box',drive:'wheels',weapon:'vdisc',armor:'titan',extra:'repair',color:'#2fb3a3',skill:.98,hp:1.3,pow:1.2},
+  {real:1,name:'Tombstone',chassis:'box',drive:'wheels',weapon:'spinner',armor:'titan',extra:'none',color:'#2b2d33',skill:1,hp:1.4,pow:1.3}
 ];
 
 const GLOBAL=['mode','arena','music'],PKEYS=['build','build2','coins','owned','rank','wins','losses','streak','hard'];
@@ -288,6 +301,12 @@ function drawBot(g,b,x,y,ang,s,st,z=0){
     g.beginPath();for(let i=0;i<28;i++){const a=i/28*TAU,q=i%2?r*.42:r*.56;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}
     g.closePath();g.fillStyle=metal(g,-r*.5,r*.5);g.fill();
     circle(g,0,0,r*.2,'#e8442e');g.fillStyle='#fff';g.fillRect(-2,-r*.17,4,r*.34);g.restore();
+  } else if(w==='vdisc'){
+    g.fillStyle='#2a2f3a';g.fillRect(r*.3,-r*.5,r*.5,r*1.0);
+    g.save();g.translate(r*1.0,0);
+    g.fillStyle=metal(g,-r*.7,r*.7);rr(g,-5,-r*.72,10,r*1.44,3);g.fill();g.strokeStyle='#222';g.lineWidth=2;g.stroke();
+    g.fillStyle='#e8442e';for(let i=0;i<5;i++){const yy=-r*.7+((st.spin*18+i*r*.3)%(r*1.4));g.fillRect(-6,yy,12,4)}
+    g.restore();
   } else if(w==='axe'){
     const sw=st.swing,ang=sw>0?-1.3+sw*2.6:0;
     g.save();g.translate(r*.15,0);g.rotate(ang);
@@ -388,8 +407,8 @@ function buildUI(){
   row=section('Arena');
   for(const [id,[n,d]] of Object.entries(ARENAS)) btn(row,`<img alt="" src="${arenaIcon(id)}"><span>${n}<small>${d}</small></span>`,save.arena===id,()=>save.arena=id,'pic');
   if(!two()){
-  row=section('Opponent (beat each to unlock the next)');
-  FOES.forEach((f,i)=>{const e=btn(row,`<img alt="" src="${iconFor(f,.5,-4)}"><span>${i<=save.rank?'':'🔒 '}${f.name}<small>${PARTS.weapon.opts[f.weapon].n}${f.minis?` · +${f.minis.length} minis`:''}${i<save.rank?' ✓':''}</small></span>`,foeIdx===i,()=>foeIdx=i,'pic');e.disabled=i>save.rank;if(e.disabled)e.style.opacity=.4});
+  const r1=section('Opponents (beat each to unlock the next)'),r2=section('🏆 BattleBots legends: real robots from the TV show');
+  FOES.forEach((f,i)=>{const e=btn(f.real?r2:r1,`<img alt="" src="${iconFor(f,.5,-4)}"><span>${i<=save.rank?'':'🔒 '}${f.name}<small>${f.real?'Real bot · ':''}${PARTS.weapon.opts[f.weapon].n}${f.minis?` · +${f.minis.length} minis`:''}${i<save.rank?' ✓':''}</small></span>`,foeIdx===i,()=>foeIdx=i,'pic');e.disabled=i>save.rank;if(e.disabled)e.style.opacity=.4});
   }
   section('How to play').innerHTML=keyGuide();
 
@@ -575,7 +594,7 @@ function makeFloor(){
 function makeMini(weapon,color,i,team,skill){
   const east=team===1,pos=[[150,-150],[150,150],[330,-210],[330,210]][i%4];
   const m=makeBot({name:'Mini',chassis:'wedge',drive:'wheels',weapon,armor:'none',extra:'none',color},east?W-pos[0]:pos[0],east?Math.PI:0,skill);
-  m.y=H/2+pos[1];Object.assign(m,{scale:.55,r:20,hp:26,max:26,mass:22,mini:true,team,spd:m.spd*1.1});
+  m.y=H/2+pos[1];Object.assign(m,{scale:.55,r:20,hp:team?26:22,max:team?26:22,dmgMul:team?.28:.17,mass:22,mini:true,team,spd:m.spd*1.1});
   return m;
 }
 function makeBot(b,x,ang,ai){
@@ -644,7 +663,7 @@ function finish(won){
     return;
   }
   msg=won?'VICTORY!':'DEFEATED';
-  earned=won?80+foeIdx*45:25;save.coins+=earned;
+  earned=won?Math.min(600,80+foeIdx*45):25;save.coins+=earned;
   if(won){save.wins++;save.streak=(save.streak||0)+1;if(save.streak%3===0&&(save.hard||0)<6){save.hard=(save.hard||0)+1;levelUp=true}if(foeIdx===save.rank)save.rank++;if(foeIdx===FOES.length-1)msg='🏆 CHAMPION! 🏆';[523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,.25,'square',.08),400+i*140))}
   else{save.losses++;save.streak=0;save.hard=Math.max(0,(save.hard||0)-1)}
   persist();
@@ -653,18 +672,18 @@ function finish(won){
 function knock(t,nx,ny,force){t.vx+=nx*force*90/t.mass;t.vy+=ny*force*90/t.mass}
 
 function weapons(m,o,dt,fire){
-  const w=m.b.weapon, def0=part(m.b,'weapon'), def=m.scale?{...def0,dmg:def0.dmg*.28,reach:def0.reach*m.scale}:def0;
+  const w=m.b.weapon, def0=part(m.b,'weapon'), def=m.scale?{...def0,dmg:def0.dmg*(m.dmgMul||.28),reach:def0.reach*m.scale}:def0;
   const dx=o.x-m.x,dy=o.y-m.y,d=Math.hypot(dx,dy)||1,nx=dx/d,ny=dy/d;
   const off=Math.abs(wrap(Math.atan2(dy,dx)-m.a));
   const near=d<m.r+o.r+def.reach*.7 && off<(w==='axe'?1.05:.75) && o.z<30;
   m.cd=Math.max(0,m.cd-dt);m.firing=false;m.dash=Math.max(0,m.dash-dt);
   if(!['hammer','flipper','axe'].includes(w)&&m.swing>0)m.swing=Math.max(0,m.swing-dt*4);
   const tipX=m.x+Math.cos(m.a)*(m.r+20),tipY=m.y+Math.sin(m.a)*(m.r+20);
-  if(w==='spinner'){
+  if(w==='spinner'||w==='vdisc'){
     m.spin=clamp(m.spin+(fire?dt/1.6:-dt/3),0,1);m.rot+=m.spin*38*dt;
     if(m.spin>.25 && m.contact<=0 && d<m.r+o.r+14 && off<1.1 && o.z<30){
       damage(o,def.dmg*m.spin*m.spin+3);knock(o,nx,ny,900*m.spin);knock(m,-nx,-ny,300*m.spin);
-      o.stun=.2*m.spin;spark(tipX,tipY,30*m.spin|0);m.spin*=.25;m.contact=.4;
+      o.stun=.2*m.spin;if(w==='vdisc'&&m.spin>.5)o.vz=Math.max(o.vz,330*m.spin);spark(tipX,tipY,30*m.spin|0);m.spin*=.25;m.contact=.4;
     }
   } else if(w==='saw'){
     m.spin=clamp(m.spin+(fire?dt*4:-dt*2),0,1);m.rot+=m.spin*30*dt;
@@ -736,14 +755,14 @@ function control(m,o,dt){
   const diff=wrap(Math.atan2(ty-m.y,tx-m.x)-m.a);
   let th=Math.abs(diff)<1.2?.55+.45*s:.15, tu=clamp(diff*3,-1,1)*(.6+.4*s);
   if(w==='flame'&&d<m.r+o.r+60)th=-.5;
-  if(w==='spinner'&&m.spin<.5&&d<230)th=-.6;
+  if((w==='spinner'||w==='vdisc')&&m.spin<.5&&d<230)th=-.6;
   m.stuck=th>0&&Math.hypot(m.vx,m.vy)<30?m.stuck+dt:0;
   if(m.stuck>.9){m.back=.6;m.stuck=0;m.strafe=Math.random()<.5?-1:1}
   if(m.back>0){m.back-=dt;th=-1;tu=m.strafe}
   m.think-=dt;
   if(m.think<=0){m.think=rand(.2,.5)+(1-s)*.5;m.wantFire=Math.random()<.35+.65*s}
   const range=m.r+o.r+part(m.b,'weapon').reach;
-  const fire=w==='spinner'?true:(m.wantFire&&d<range+(w==='lance'?150:0)&&Math.abs(diff)<.6);
+  const fire=(w==='spinner'||w==='vdisc')?true:(m.wantFire&&d<range+(w==='lance'?150:0)&&Math.abs(diff)<.6);
   return {th,tu,fire,boost:s>.6&&d>260&&Math.abs(diff)<.25};
 }
 
@@ -866,7 +885,7 @@ function hpBar(m,x,right){
   const w=440,h=24,y=12,f=m.hp/m.max;
   rr(ctx,x-4,y-4,w+8,56,8);ctx.fillStyle='#0b0d13dd';ctx.fill();
   const fw=w*f;ctx.fillStyle=f>.5?'#35c759':f>.25?'#f4b013':'#e8442e';ctx.fillRect(right?x+w-fw:x,y,fw,h);
-  const wd=part(m.b,'weapon'),sub=m.b.weapon==='flame'?m.fuel:m.b.weapon==='spinner'?m.spin:m.b.weapon==='lance'?1-m.dash/1.3:wd.cd&&m.cd>0?1-m.cd/wd.cd:1;
+  const wd=part(m.b,'weapon'),sub=m.b.weapon==='flame'?m.fuel:(m.b.weapon==='spinner'||m.b.weapon==='vdisc')?m.spin:m.b.weapon==='lance'?1-m.dash/1.3:wd.cd&&m.cd>0?1-m.cd/wd.cd:1;
   ctx.fillStyle='#ff8a2f';ctx.fillRect(x,y+30,w/2-4,7);ctx.fillStyle='#232a3d';ctx.fillRect(x+(w/2-4)*sub,y+30,(w/2-4)*(1-sub),7);
   ctx.fillStyle='#39c6ff';ctx.fillRect(x+w/2+4,y+30,(w/2-4)*m.boost,7);
   ctx.font='700 17px system-ui';ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.textAlign=right?'right':'left';
