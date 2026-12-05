@@ -1073,12 +1073,12 @@
   "ageRange": "8+",
   "heroImage": {
    "src": "img/milky-way-eye.jpg",
-   "alt": "Fresh water collecting in the valleys between sand dunes in the Lençóis Maranhenses National Park in Brazil. A layer of rock beneath the sand prevents the rain ",
-   "caption": "Fresh water collecting in the valleys between sand dunes in the Lençóis Maranhenses National Park in Brazil. A layer of rock beneath the sand prevents the rain ",
-   "credit": "Julius Dadalti",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Len%C3%A7%C3%B3is_Maranhenses_2018.jpg"
+   "alt": "The Milky Way arching across a starry night sky over a rocky mountain path",
+   "caption": "The Milky Way arching across a dark night sky. (This is not the 'eye' photo from Brazil — that picture belongs to its photographer, so we can't show it here.)",
+   "credit": "Sebastian Knoll on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/milky-way-arching-over-a-rocky-mountain-path-IPCh5x1whiQ?utm_source=daily_acorn&utm_medium=referral"
   },
   "dek": "A photographer in Brazil lined up our galaxy with a lagoon to create an amazing illusion.",
   "quickVersion": [
@@ -1152,8 +1152,8 @@
   "ageRange": "8+",
   "heroImage": {
    "src": "img/mars-north-pole-ice.jpg",
-   "alt": "The North Polar layered deposits are a 3-kilometer thick stack of dusty water ice layers that are about 1000 kilometers across. The layers record information ab",
-   "caption": "The North Polar layered deposits are a 3-kilometer thick stack of dusty water ice layers that are about 1000 kilometers across. The layers record information ab",
+   "alt": "Stripes of ice and dust layers at the north pole of Mars",
+   "caption": "Layers of dusty ice at Mars' north pole, photographed by NASA's Mars Reconnaissance Orbiter.",
    "credit": "NASA/JPL-Caltech/Univ. of Arizona",
    "license": "Public domain",
    "licenseUrl": "",
@@ -2182,8 +2182,8 @@
   "ageRange": "8+",
   "heroImage": {
    "src": "img/chef-cooks-for-food-bank.jpg",
-   "alt": "A candid photograph of several unidentified people in the kitchen at Maynard Avenue United Methodist Church possibly preparing food for the Bryant's farewell pa",
-   "caption": "A candid photograph of several unidentified people in the kitchen at Maynard Avenue United Methodist Church possibly preparing food for the Bryant's farewell pa",
+   "alt": "Several people working together in a kitchen preparing food",
+   "caption": "Volunteers preparing food together in a church kitchen in Seattle (a historic photo, not Chef Goldberg).",
    "credit": "Unknown",
    "license": "No restrictions",
    "licenseUrl": "",
