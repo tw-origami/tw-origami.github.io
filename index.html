@@ -55,6 +55,16 @@
   .fcard .fic{ font-size:34px; line-height:1; }
   .fcard .fnm{ font-weight:800; font-size:14.5px; line-height:1.2; }
   .fcard .fsub{ color:var(--muted); font-size:11.5px; font-weight:600; line-height:1.3; }
+  .acorn-banner{ width:100%; max-width:900px; box-sizing:border-box; flex-direction:row; text-align:left; gap:16px; padding:16px 20px; margin:0 0 26px;
+    border-color:#d6cdb8;
+    /* old newspaper photo, washed lighter so the words stay easy to read */
+    background: linear-gradient(90deg, rgba(251,248,240,.7), rgba(251,248,240,.25) 55%, rgba(251,248,240,.55)), url("img/newspaper.jpg") center/cover; }
+  .acorn-banner .fic{ font-size:40px; }
+  .acorn-banner .ab-text{ display:flex; flex-direction:column; gap:4px; flex:1; min-width:0; }
+  .acorn-banner .fnm{ font:800 24px/1.1 Georgia,'Times New Roman',serif; color:#1b1c1f; }
+  .acorn-banner .fsub{ font-size:12.5px; color:#5a5446; }
+  .acorn-banner .ab-go{ font-weight:800; font-size:13.5px; color:var(--accent); white-space:nowrap; }
+  @media (max-width:600px){ .acorn-banner .ab-go{ display:none; } }
   .fcard .fstar{ position:absolute; top:-9px; right:-6px; background:#f59e0b; color:#fff; font-size:11px; font-weight:900; border-radius:999px; padding:3px 8px; box-shadow:0 4px 10px rgba(245,158,11,.4); }
 
   /* placeholder card for future apps */
@@ -74,11 +84,12 @@
     <p class="tagline" id="quote">A little collection of things I've built.</p>
   </header>
 
-  <!-- THE DAILY ACORN banner (styled like the paper's masthead) -->
-  <a class="acorn-banner" href="acorn/index.html" style="width:100%;max-width:900px;box-sizing:border-box;display:block;margin:0 0 26px;padding:10px 18px 0;background:#F9F7F2;color:#1B1C1F;text-decoration:none;text-align:center;border-top:1.5px solid #1B1C1F">
-    <span style="display:block;font:800 clamp(34px,6vw,60px)/1.05 'Fraunces',Georgia,'Times New Roman',serif;letter-spacing:-1px;margin-top:6px">The Daily Acorn</span>
-    <span style="display:block;font:italic 16px/1.4 Georgia,'Times New Roman',serif;color:#4A4D55;margin:6px 0 12px">Good news and big ideas for curious families · <b style="font-style:normal">Read today’s paper →</b></span>
-    <span style="display:block;border-top:1.5px solid #1B1C1F;border-bottom:1.5px solid #1B1C1F;height:3px;margin:0 -18px"></span>
+  <!-- THE DAILY ACORN banner: same card style as the buttons below, wide, on newsprint -->
+  <a class="fcard acorn-banner" href="acorn/index.html">
+    <span class="fic">🌰</span>
+    <span class="ab-text"><span class="fnm">The Daily Acorn</span>
+      <span class="fsub">Today’s good news for families: real stories, video news &amp; big ideas</span></span>
+    <span class="ab-go">Read today’s paper →</span>
   </a>
 
   <div class="sec-h"><span class="st">📋 Study Checklist</span><span class="line"></span></div>
