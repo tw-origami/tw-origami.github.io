@@ -86,8 +86,8 @@
     background:linear-gradient(to left, #000, rgba(0,0,0,.9) 50%, transparent); pointer-events:none; }
   .sp-fs{ pointer-events:auto; background:none; border:0; color:#fff; font-size:22px; cursor:pointer; padding:4px 8px; border-radius:999px; }
   .sp-fs:hover{ background:rgba(255,255,255,.2); }
-  /* an ad is playing: hand the whole surface to YouTube so "Skip ad" can be pressed */
-  .sp.ad .sp-g, .sp.ad .sp-logo{ display:none; }
+  /* an ad may be playing (our video's clock isn't moving): open the bottom so "Skip ad" can be pressed */
+  .sp.ad .sp-bot, .sp.ad .sp-mid, .sp.ad .sp-logo{ display:none !important; }   /* top guard stays */
   .sp-end{ position:absolute; inset:0; background:#000; color:#fff; display:none; align-items:center; justify-content:center; padding:16px; text-align:center; }
   .sp[data-state="ended"] .sp-end{ display:flex; } .sp[data-state="ended"] .sp-g, .sp[data-state="ended"] .sp-logo{ display:none; }
   .sp-btn{ background:rgba(255,255,255,.15); color:#fff; border:0; border-radius:999px; padding:9px 16px; font:inherit; font-weight:600; cursor:pointer; }
@@ -388,16 +388,19 @@ function mountSafePlayer(stage, ytId, onEndNext){
   const toggle = () => { const p = spPlayer; if(!p || !p.getPlayerState) return; stage.dataset.started = "1"; p.getPlayerState() === 1 ? p.pauseVideo() : p.playVideo(); };
   /* Ad watch: while an ad plays, the guards step aside so YouTube's "Skip ad" button can be pressed; they return when it ends.
      Signs of an ad: the player reports a different video id, or play was pressed but our video's clock hasn't started moving. */
-  let stuckSince = 0;
+  let lastT = -1, frozenSince = 0;
+  stage.classList.add("ad");
   spAdTimer = setInterval(() => {
-    const p = spPlayer; if(!p || !p.getPlayerState || !stage.isConnected){ if(!stage.isConnected) clearInterval(spAdTimer); return; }
+    const p = spPlayer; if(!stage.isConnected){ clearInterval(spAdTimer); return; } if(!p || !p.getPlayerState) return;
     let ad = false;
     try{
       const vd = p.getVideoData && p.getVideoData();
       if(vd && vd.video_id && vd.video_id !== ytId) ad = true;
       const st = p.getPlayerState(), t = p.getCurrentTime ? p.getCurrentTime() : 0;
-      if(stage.dataset.started && t < 0.3 && (st === 1 || st === 3 || st === -1)){ stuckSince = stuckSince || Date.now(); if(Date.now() - stuckSince > 1500) ad = true; }
-      else stuckSince = 0;
+      if(t < 15 && st !== 2) ad = true;                                   // first 15 s of our video: leave room for "Skip ad"
+      if(st === 1 || st === 3){ if(Math.abs(t - lastT) < 0.05){ frozenSince = frozenSince || Date.now(); if(Date.now() - frozenSince > 1200) ad = true; } else frozenSince = 0; }
+      else frozenSince = 0;
+      lastT = t;
     }catch(e){}
     stage.classList.toggle("ad", ad);
   }, 400);
