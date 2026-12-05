@@ -180,6 +180,9 @@
 .cw-cell input.cw-bad{background:linear-gradient(to top right,#fff 46%,#222 47%,#222 53%,#fff 54%);border-style:dashed}
 .cw-clues ul{list-style:none;padding:0;margin:4px 0 12px;font-size:15px;line-height:1.6}
 .cw-msg{font-weight:700;font-size:14px;margin:12px 0 0;min-height:1.4em}
+.cw-row{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;margin-top:56px}
+.cw-col{flex:1 1 340px;max-width:440px}
+.cw-row>section{flex:2 1 420px;min-width:0;margin-top:0!important}
 </style>
 </head>
 <body>
@@ -362,8 +365,8 @@ function today(){
     ${more.length ? `<section style="margin-top:56px;display:flex;flex-direction:column;gap:20px"><h3 class="section">More good news</h3>
       <div class="cards">${more.map(cardHtml).join("")}</div></section>` : ""}
     ${SECTIONS.slice(0, 2).map(sectionHtmlOne).join("")}
-    <div style="margin-top:56px;max-width:560px">${crosswordHtml(ed.date)}</div>
-    ${SECTIONS.slice(2).map(sectionHtmlOne).join("")}
+    <div class="cw-row"><div class="cw-col">${crosswordHtml(ed.date)}</div>${sectionHtmlOne(SECTIONS[2])}</div>
+    ${SECTIONS.slice(3).map(sectionHtmlOne).join("")}
     ${videosFor(null).length ? `<section style="margin-top:56px;display:flex;flex-direction:column;gap:20px"><h3 class="section">Watch together</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px">${videosFor(null).slice(-6).reverse().map(v => videoHtml(v, false)).join("")}</div></section>` : ""}
     <section class="box sand" id="comic" style="margin-top:56px"><h3 class="section" style="margin-top:0">Today’s comic</h3>
