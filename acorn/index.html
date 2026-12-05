@@ -86,6 +86,8 @@
     background:linear-gradient(to left, #000, rgba(0,0,0,.9) 50%, transparent); pointer-events:none; }
   .sp-fs{ pointer-events:auto; background:none; border:0; color:#fff; font-size:22px; cursor:pointer; padding:4px 8px; border-radius:999px; }
   .sp-fs:hover{ background:rgba(255,255,255,.2); }
+  /* an ad is playing: hand the whole surface to YouTube so "Skip ad" can be pressed */
+  .sp.ad .sp-g, .sp.ad .sp-logo{ display:none; }
   .sp-end{ position:absolute; inset:0; background:#000; color:#fff; display:none; align-items:center; justify-content:center; padding:16px; text-align:center; }
   .sp[data-state="ended"] .sp-end{ display:flex; } .sp[data-state="ended"] .sp-g, .sp[data-state="ended"] .sp-logo{ display:none; }
   .sp-btn{ background:rgba(255,255,255,.15); color:#fff; border:0; border-radius:999px; padding:9px 16px; font:inherit; font-weight:600; cursor:pointer; }
@@ -372,10 +374,10 @@ function loadYT(){
     const t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(t);
   });
 }
-let spPlayer = null;
+let spPlayer = null, spAdTimer = null;
 function mountSafePlayer(stage, ytId, onEndNext){
   try{ spPlayer && spPlayer.destroy(); }catch(e){}
-  spPlayer = null;
+  spPlayer = null; clearInterval(spAdTimer);
   stage.innerHTML = `<div class="sp-mount"></div>
     <div class="sp-g sp-top"></div><div class="sp-g sp-mid"></div><div class="sp-g sp-bot"></div>
     <div class="sp-logo"><button type="button" class="sp-fs" aria-label="Full screen">⛶</button></div>
@@ -383,7 +385,22 @@ function mountSafePlayer(stage, ytId, onEndNext){
   const mount = stage.querySelector(".sp-mount"), el = document.createElement("div"); mount.appendChild(el);
   const setState = st => { stage.dataset.state = st; };
   setState("loading");
-  const toggle = () => { const p = spPlayer; if(!p || !p.getPlayerState) return; p.getPlayerState() === 1 ? p.pauseVideo() : p.playVideo(); };
+  const toggle = () => { const p = spPlayer; if(!p || !p.getPlayerState) return; stage.dataset.started = "1"; p.getPlayerState() === 1 ? p.pauseVideo() : p.playVideo(); };
+  /* Ad watch: while an ad plays, the guards step aside so YouTube's "Skip ad" button can be pressed; they return when it ends.
+     Signs of an ad: the player reports a different video id, or play was pressed but our video's clock hasn't started moving. */
+  let stuckSince = 0;
+  spAdTimer = setInterval(() => {
+    const p = spPlayer; if(!p || !p.getPlayerState || !stage.isConnected){ if(!stage.isConnected) clearInterval(spAdTimer); return; }
+    let ad = false;
+    try{
+      const vd = p.getVideoData && p.getVideoData();
+      if(vd && vd.video_id && vd.video_id !== ytId) ad = true;
+      const st = p.getPlayerState(), t = p.getCurrentTime ? p.getCurrentTime() : 0;
+      if(stage.dataset.started && t < 0.3 && (st === 1 || st === 3 || st === -1)){ stuckSince = stuckSince || Date.now(); if(Date.now() - stuckSince > 1500) ad = true; }
+      else stuckSince = 0;
+    }catch(e){}
+    stage.classList.toggle("ad", ad);
+  }, 400);
   stage.querySelectorAll(".sp-g").forEach(g => g.onclick = toggle);
   stage.querySelector(".sp-fs").onclick = () => {
     if(document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
@@ -399,6 +416,7 @@ function mountSafePlayer(stage, ytId, onEndNext){
         onReady: () => setState("ready"),
         onStateChange: e => {
           const S = YT.PlayerState;
+          if(e.data === S.PLAYING || e.data === S.BUFFERING) stage.dataset.started = "1";
           if(e.data === S.PLAYING) setState("playing");
           else if(e.data === S.PAUSED) setState("paused");
           else if(e.data === S.ENDED){
