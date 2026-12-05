@@ -170,6 +170,16 @@
   .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
   .empty{ padding:40px 0; color:var(--muted); font-size:17px; }
   .speaking{ background:var(--acorn) !important; }
+
+.cw{--cw:32px}.cw-wrap{display:flex;flex-direction:column;gap:16px}
+.cw-grid{display:grid;gap:3px}
+.cw-cell{position:relative;width:var(--cw);height:var(--cw)}
+.cw-cell input{width:100%;height:100%;box-sizing:border-box;border:2px solid var(--ink,#222);border-radius:4px;background:#fff;text-align:center;font:700 18px/1 inherit;text-transform:uppercase;padding:0;color:var(--ink,#222)}
+.cw-cell input:focus{outline:3px solid var(--navy,#1d3557);outline-offset:1px}
+.cw-n{position:absolute;top:0;left:2px;font-size:9px;font-weight:700;pointer-events:none}
+.cw-cell input.cw-bad{background:linear-gradient(to top right,#fff 46%,#222 47%,#222 53%,#fff 54%);border-style:dashed}
+.cw-clues ul{list-style:none;padding:0;margin:4px 0 12px;font-size:15px;line-height:1.6}
+.cw-msg{font-weight:700;font-size:14px;margin:12px 0 0;min-height:1.4em}
 </style>
 </head>
 <body>
@@ -291,7 +301,7 @@ function today(){
   if(!picks.length) return `<p class="empty">You've hidden every story. <a href="#/explore">Show hidden stories</a></p>`;
   const top = picks[0];
   /* Featured grid (2 × 2): 1–2 job stories (at least one hands-on/outdoors/arts or scientist/inventor job), the rest a mix.
-     If a stand-alone video was added in Admin, the newest one takes a tile and autoplays (muted). */
+     If a stand-alone video was added in Admin, the newest one takes a tile (never autoplays). */
   const featVideo = videosFor(null).slice(-1)[0] || null;
   const slots = featVideo ? 3 : 4;
   const isJob = x => x.topic === "careers" || x.handsOnCareer || x.scienceCareer;
@@ -320,8 +330,8 @@ function today(){
     ["Basketball news", "Celtics, the NBA, college and high school hoops", x => x.basketball],
     ["Fun news", "Funny, cute and wonderfully weird", x => x.fun],
   ].map(([h, sub, f]) => [h, sub, pool.filter(f).slice(0, 6)]);
-  const sectionHtml = SECTIONS.map(([h, sub, list]) => `<section style="margin-top:56px;display:flex;flex-direction:column;gap:12px"><h3 class="section">${h}</h3>
-      <p class="muted" style="margin:0 0 8px">${sub}</p>${list.length ? `<div class="cards">${list.map(cardHtml).join("")}</div>` : `<p class="muted">More ${h.toLowerCase()} coming soon.</p>`}</section>`).join("");
+  const sectionHtmlOne = ([h, sub, list]) => `<section style="margin-top:56px;display:flex;flex-direction:column;gap:12px"><h3 class="section">${h}</h3>
+      <p class="muted" style="margin:0 0 8px">${sub}</p>${list.length ? `<div class="cards">${list.map(cardHtml).join("")}</div>` : `<p class="muted">More ${h.toLowerCase()} coming soon.</p>`}</section>`;
   const otd = onThisDay(ed.date);
   const mins = [...shown].reduce((a, s) => a + s.readMinutes, 0);
   return `<section class="masthead">
@@ -351,12 +361,79 @@ function today(){
       <div class="feat4">${feat.map(featCard).join("")}${featVideo ? featVideoHtml(featVideo) : ""}</div></section>
     ${more.length ? `<section style="margin-top:56px;display:flex;flex-direction:column;gap:20px"><h3 class="section">More good news</h3>
       <div class="cards">${more.map(cardHtml).join("")}</div></section>` : ""}
-    ${sectionHtml}
+    ${SECTIONS.slice(0, 2).map(sectionHtmlOne).join("")}
+    <div style="margin-top:56px;max-width:560px">${crosswordHtml(ed.date)}</div>
+    ${SECTIONS.slice(2).map(sectionHtmlOne).join("")}
     ${videosFor(null).length ? `<section style="margin-top:56px;display:flex;flex-direction:column;gap:20px"><h3 class="section">Watch together</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px">${videosFor(null).slice(-6).reverse().map(v => videoHtml(v, false)).join("")}</div></section>` : ""}
+    <section class="box sand" id="comic" style="margin-top:56px"><h3 class="section" style="margin-top:0">Today’s comic</h3>
+      <p class="muted">Peanuts by Charles Schulz — <a href="https://www.gocomics.com/peanuts" target="_blank" rel="noopener">read today’s strip on GoComics ↗</a></p></section>
     <section class="cta"><div style="display:flex;flex-direction:column;gap:4px"><span class="serif" style="font-size:24px;font-weight:700">Want more about what you love?</span>
       <span style="font-size:15px;color:var(--ink2)">Science, Planet, Community, Creativity, Health, Mindset, Big Wins and Around the World.</span></div>
       <a class="btn" href="#/explore">Explore topics</a></section>`;
+}
+/* ---------------- Mini crossword: one across word crossed by two down words; a new puzzle each day. */
+const PUZZLES = [
+  [["GIRAFFE", "The tallest land animal"], ["GOAL", "What hockey players try to score"], ["TALL", "A newborn giraffe is nearly 6 feet ___"]],
+  [["TORTOISE", "Jonathan, age 194, is a giant one"], ["STAR", "Our Sun is one; Welopōʻai has three"], ["ICE", "Mars' north pole is covered in it"]],
+  [["BASKET", "Score one for 2 points"], ["BALL", "You dribble it"], ["TEAM", "Five players on the court make a ___"]],
+  [["POTATO", "Scientists grew this in pretend Moon dirt"], ["MOON", "Where astronauts might farm someday"], ["WORM", "It makes compost from food scraps"]],
+  [["LIBRARY", "A building full of books to borrow"], ["BOOK", "Something you check out and read"], ["READ", "What you do with a story"]],
+  [["NARWHAL", "The 'unicorn of the sea'"], ["ARCTIC", "The cold region around the North Pole"], ["WHALE", "A narwhal is a kind of ___"]],
+  [["BALLET", "The Nutcracker is a famous one"], ["DANCE", "Move to music"], ["STAGE", "Where performers stand for a show"]],
+];
+function cwLayout(p) {
+  const [[A], ...downs] = p, used = [];
+  const ds = downs.map(([w]) => { for (let i = 0; i < A.length; i++) for (let j = 0; j < w.length; j++)
+    if (A[i] === w[j] && used.every(u => Math.abs(u - i) >= 2)) { used.push(i); return { w, i, j }; } });
+  const R = Math.max(...ds.map(d => d.j)), rows = Math.max(R + 1, ...ds.map(d => R - d.j + d.w.length));
+  const cells = {};
+  [...A].forEach((ch, c) => cells[R + "," + c] = ch);
+  ds.forEach(d => [...d.w].forEach((ch, k) => cells[(R - d.j + k) + "," + d.i] = ch));
+  return { R, rows, cols: A.length, cells, ds };
+}
+function crosswordHtml(date) {
+  const doy = Math.floor((new Date(date + "T12:00") - new Date(date.slice(0, 4) + "-01-01T12:00")) / 864e5);
+  const p = PUZZLES[doy % PUZZLES.length], L = cwLayout(p);
+  // Numbers go on starting cells, top-to-bottom then left-to-right.
+  const starts = [{ r: L.R, c: 0, k: "a" }, ...L.ds.map((d, n) => ({ r: L.R - d.j, c: d.i, k: "d" + n }))]
+    .sort((x, y) => x.r - y.r || x.c - y.c);
+  const num = {}; let next = 1;
+  starts.forEach(s => { const k = s.r + "," + s.c; num[k] = num[k] || next++; num[s.k] = num[k]; });
+  let grid = "";
+  for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
+    const k = r + "," + c, ch = L.cells[k];
+    grid += ch ? `<label class="cw-cell">${num[k] ? `<span class="cw-n">${num[k]}</span>` : ""}<input maxlength="1" data-a="${ch}" aria-label="Row ${r + 1}, column ${c + 1}" autocomplete="off" autocapitalize="characters"></label>` : `<span></span>`;
+  }
+  const clue = (n, t, w) => `<li><b>${n}.</b> ${esc(t)} <span class="muted">(${w.length})</span></li>`;
+  return `<section class="box sand cw"><div class="lab kicker" style="color:var(--navy)"><span>✏️ Mini crossword</span></div>
+    <p class="muted" style="margin:0 0 12px;font-size:14px">Three words from today’s news. A new puzzle every day!</p>
+    <div class="cw-wrap"><div class="cw-grid" style="grid-template-columns:repeat(${L.cols},var(--cw))">${grid}</div>
+      <div class="cw-clues"><p class="kicker">Across</p><ul>${clue(num.a, p[0][1], p[0][0])}</ul>
+        <p class="kicker">Down</p><ul>${L.ds.map((d, n) => [num["d" + n], clue(num["d" + n], p[n + 1][1], d.w)]).sort((x, y) => x[0] - y[0]).map(x => x[1]).join("")}</ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-cw="check">Check</button>
+        <button class="btn ghost" type="button" data-cw="reveal">Show answers</button></div>
+        <p class="cw-msg" aria-live="polite"></p></div></div></section>`;
+}
+function cwCheck(b) {
+  const box = b.closest(".cw"), ins = [...box.querySelectorAll(".cw-grid input")];
+  let right = 0;
+  ins.forEach(i => { const ok = i.value.toUpperCase() === i.dataset.a; i.classList.toggle("cw-bad", !!i.value && !ok); if (ok) right++; });
+  box.querySelector(".cw-msg").textContent = right === ins.length ? "🎉 You solved it! Great job!" : `${right} of ${ins.length} letters right. Letters with a slash are wrong — keep trying!`;
+}
+function cwReveal(b) { const box = b.closest(".cw"); box.querySelectorAll(".cw-grid input").forEach(i => { i.value = i.dataset.a; i.classList.remove("cw-bad"); }); box.querySelector(".cw-msg").textContent = "Here are the answers."; }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-cw]"); if (b) (b.dataset.cw === "check" ? cwCheck : cwReveal)(b); });
+document.addEventListener("input", e => { const i = e.target; if (!i.matches || !i.matches(".cw-grid input")) return;
+  i.value = i.value.toUpperCase(); i.classList.remove("cw-bad");
+  if (i.value) { const all = [...i.closest(".cw-grid").querySelectorAll("input")], n = all[all.indexOf(i) + 1]; if (n) n.focus(); } });
+/* Daily comic: a random strip from the local, git-ignored comics-local/ folder (copyrighted, never pushed).
+   On the live site that folder doesn't exist, so the box keeps its GoComics link. */
+function loadComic(date) {
+  fetch("comics-local/manifest.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(list => {
+    const box = document.getElementById("comic"); if (!list || !list.length || !box) return;
+    let h = 0; for (const ch of date) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    box.querySelector("p").insertAdjacentHTML("beforebegin", `<img src="comics-local/${list[h % list.length]}" alt="Today's Peanuts comic strip" style="width:100%;height:auto;border-radius:6px;background:#fff;margin-bottom:8px">`);
+  }).catch(() => {});
 }
 /* Video news under the lead story: one big player + a row of others; tapping one swaps it into the player. */
 /* ---------------- Safe player: a port of KidsTube's SafePlayer ("locked" mode).
@@ -471,7 +548,7 @@ function featCard(s){
 }
 function featVideoHtml(v){
   return `<figure class="card big" style="margin:0"><div style="position:relative;padding-top:56.25%;border-radius:6px;overflow:hidden;background:#000">
-    <iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.title)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(v.title)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <span class="k" style="color:var(--acorn)">🎬 Watch</span><span class="t">${esc(v.title)}</span>${v.note ? `<span class="d">${esc(v.note)}</span>` : ""}</figure>`;
 }
 function cardHtml(s){
@@ -707,6 +784,7 @@ function route(){
   document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === nav ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   drawMap();
   if(document.getElementById("vnStage")) playVideoNews(0, false);
+  if(document.getElementById("comic")) loadComic(isoToday());
   const af = document.querySelector("[autofocus]"); if(af) af.focus();
   return parts;
 }
@@ -739,7 +817,7 @@ $("#grownups").onclick = () => dlg.showModal ? dlg.showModal() : dlg.setAttribut
 $("#dlgClose").onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
 
 /* ---------- load content */
-Promise.all([fetch("content/stories.json?v=12").then(r => r.json()), fetch("content/editions.json?v=9").then(r => r.json())]).then(([stories, eds]) => {
+Promise.all([fetch("content/stories.json?v=13").then(r => r.json()), fetch("content/editions.json?v=9").then(r => r.json())]).then(([stories, eds]) => {
   STORIES = stories; mergeCustom();
   SCOREBOARD = eds.scoreboard || null; VIDEO_NEWS = eds.videoNews || [];
   // Daily Celtics pick (written each morning by the GitHub Action "Daily Acorn – Celtics video") goes first.

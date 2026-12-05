@@ -4,6 +4,18 @@
 window.CURRICULUM = {
  "ryland": [
   {
+   "subject": "Read Three News Articles",
+   "book": "",
+   "goal": 5,
+   "options": [
+    "The Daily Acorn"
+   ],
+   "kind": "ongoing",
+   "pick": "daily",
+   "lessons": [],
+   "note": "Read three stories in The Daily Acorn — try the Real article on at least one."
+  },
+  {
    "subject": "Math",
    "book": "",
    "goal": 4,
@@ -2002,6 +2014,18 @@ window.CURRICULUM = {
   }
  ],
  "reid": [
+  {
+   "subject": "Read Three News Articles",
+   "book": "",
+   "goal": 5,
+   "options": [
+    "The Daily Acorn"
+   ],
+   "kind": "ongoing",
+   "pick": "daily",
+   "lessons": [],
+   "note": "Read three stories in The Daily Acorn — try the Real article on at least one."
+  },
   {
    "subject": "Math",
    "book": "",
