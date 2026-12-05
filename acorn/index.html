@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>The Daily Acorn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap">
+<style>
+  :root{ --paper:#FAF8F3; --ink:#1A1D21; --ink2:#3D4148; --muted:#5A5F66; --rule:#DEDAD0; --border:#C9C4B8;
+    --navy:#1E3A5F; --navy-d:#142842; --acorn:#8A4B14; --sand:#F1EDE3; --serif:'Newsreader', Georgia, serif; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:'Atkinson Hyperlegible', system-ui, sans-serif; }
+  a{ color:var(--navy); } a:hover{ color:var(--navy-d); }
+  :focus-visible{ outline:3px solid var(--acorn); outline-offset:2px; }
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 16px; } }
+  .serif{ font-family:var(--serif); }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; }
+  .muted{ color:var(--muted); }
+  button{ font-family:inherit; }
+
+  /* header */
+  header.site{ border-bottom:1px solid var(--rule); background:var(--paper); }
+  header.site .wrap{ padding-top:12px; padding-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 32px; }
+  .brand{ display:flex; align-items:center; gap:10px; min-height:44px; text-decoration:none; color:var(--ink); font-family:var(--serif); font-size:24px; font-weight:700; }
+  nav.main{ display:flex; flex-wrap:wrap; gap:4px; }
+  nav.main a{ min-height:44px; padding:0 16px; display:flex; align-items:center; text-decoration:none; color:var(--ink2); font-size:16px; border-bottom:3px solid transparent; }
+  nav.main a[aria-current="page"]{ color:var(--navy); font-weight:700; border-bottom-color:var(--navy); }
+  .hdr-actions{ display:flex; gap:8px; }
+  .icon-btn{ width:44px; height:44px; border-radius:22px; border:1px solid var(--border); background:#fff; color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .pill-btn{ min-height:44px; padding:0 18px; border-radius:22px; border:1px solid var(--ink); background:transparent; color:var(--ink); font-size:15px; font-weight:700; cursor:pointer; }
+  .back{ margin-top:20px; display:inline-flex; align-items:center; gap:4px; min-height:44px; text-decoration:none; color:var(--navy); font-size:15px; font-weight:700; }
+
+  /* image placeholders (no photos yet): topic-coloured panel with the topic icon */
+  .hero{ border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+  .hero span{ font-size:13px; letter-spacing:.5px; }
+  .photo img{ width:100%; object-fit:cover; border-radius:6px; display:block; background:#ECEAE4; }
+  .photo figcaption{ margin-top:8px; font-size:14px; line-height:1.45; color:var(--muted); }
+  .photo .credit{ display:block; font-size:12.5px; margin-top:2px; }
+  .photo .credit a{ color:var(--muted); }
+  @media (max-width:640px){ .photo img{ max-height:260px; } }
+  .learn{ margin:12px 0 4px; padding:24px 26px 6px; background:#fff; border:1px solid var(--rule); border-left:5px solid var(--acorn); border-radius:6px; }
+  .learn h2{ margin:4px 0 14px; font-family:var(--serif); font-size:28px; line-height:1.2; }
+  .learn p{ font-size:20px !important; }
+  .guide{ background:#FBF0D5; border-radius:6px; padding:16px 20px; margin-bottom:24px; }
+  .guide ol{ margin:6px 0 0; padding-left:20px; font-size:15.5px; line-height:1.55; color:var(--ink2); font-family:'Atkinson Hyperlegible', system-ui, sans-serif; }
+  .real{ background:#fff; border:1px solid var(--rule); border-radius:6px; padding:24px 26px; }
+  .real h2{ font-family:var(--serif); font-size:28px; line-height:1.2; margin:6px 0 16px; }
+  .real p{ font-size:19px !important; }
+  .real-link{ background:#fff; border:1px solid var(--rule); border-radius:6px; padding:22px 24px; }
+  .sources{ margin:0; padding-left:20px; font-size:15px; line-height:1.6; }
+  @media (max-width:640px){ .hero[style*='height:4']{ height:240px !important; } }
+
+  /* today */
+  .masthead{ padding:36px 0 28px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; }
+  .masthead .meta{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; width:100%; font-size:14px; color:var(--muted); }
+  .masthead h1{ margin:14px 0 0; font-family:var(--serif); font-size:clamp(44px,8vw,68px); line-height:1; font-weight:700; letter-spacing:-1px; }
+  .masthead .tag{ margin:0; font-family:var(--serif); font-style:italic; font-size:20px; color:var(--muted); }
+  .rule1{ height:1px; background:var(--ink); width:100%; margin-top:4px; }
+  .rule2{ width:100%; height:3px; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); margin-top:14px; }
+  .split{ display:flex; flex-wrap:wrap; gap:40px; align-items:flex-start; }
+  .leadcol{ flex:999 1 560px; min-width:0; }
+  .lead{ display:flex; flex-direction:column; gap:14px; text-decoration:none; color:var(--ink); }
+  .lead h2{ margin:0; font-family:var(--serif); font-size:clamp(30px,5vw,44px); line-height:1.1; font-weight:700; letter-spacing:-.5px; }
+  .lead p{ margin:0; font-size:19px; line-height:1.55; color:var(--ink2); max-width:680px; }
+  .side{ flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:20px; }
+  .box{ padding:24px; border-radius:6px; display:flex; flex-direction:column; gap:8px; }
+  .box.outline{ border:1.5px solid var(--ink); gap:12px; }
+  .box.sand{ background:var(--sand); }
+  .box.navy{ background:var(--navy); color:#fff; }
+  .box .lab{ display:flex; align-items:center; gap:8px; }
+  .box .big{ margin:0; font-family:var(--serif); font-size:22px; line-height:1.25; font-weight:600; }
+  .box p{ margin:0; font-size:15px; line-height:1.5; }
+  h3.section{ margin:0; padding-bottom:10px; border-bottom:2px solid var(--ink); font-family:var(--serif); font-size:28px; font-weight:700; }
+  .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:24px; }
+  .sp{ position:relative; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden; }
+  .sp:fullscreen{ border-radius:0; } .sp-mount, .sp-mount iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .sp-g{ position:absolute; cursor:pointer; }
+  .sp-top{ left:0; top:0; right:160px; height:64px; }
+  .sp-mid{ left:0; right:0; top:64px; bottom:84px; display:none; }
+  .sp[data-state="paused"] .sp-mid, .sp[data-state="ready"] .sp-mid{ display:block; }
+  .sp-bot{ left:0; right:0; bottom:0; height:60px; }
+  .sp-logo{ position:absolute; right:0; bottom:0; width:190px; height:60px; display:flex; align-items:center; justify-content:flex-end; padding-right:12px;
+    background:linear-gradient(to left, #000, rgba(0,0,0,.9) 50%, transparent); pointer-events:none; }
+  .sp-fs{ pointer-events:auto; background:none; border:0; color:#fff; font-size:22px; cursor:pointer; padding:4px 8px; border-radius:999px; }
+  .sp-fs:hover{ background:rgba(255,255,255,.2); }
+  .sp-end{ position:absolute; inset:0; background:#000; color:#fff; display:none; align-items:center; justify-content:center; padding:16px; text-align:center; }
+  .sp[data-state="ended"] .sp-end{ display:flex; } .sp[data-state="ended"] .sp-g, .sp[data-state="ended"] .sp-logo{ display:none; }
+  .sp-btn{ background:rgba(255,255,255,.15); color:#fff; border:0; border-radius:999px; padding:9px 16px; font:inherit; font-weight:600; cursor:pointer; }
+  .sp-btn:hover{ background:rgba(255,255,255,.25); }
+  .vthumbs{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px; }
+  @media (max-width:700px){ .vthumbs{ grid-template-columns:repeat(2,1fr); } }
+  .vthumb{ all:unset; cursor:pointer; display:flex; flex-direction:column; gap:6px; font-size:13px; line-height:1.3; color:var(--ink); border-radius:6px; padding:4px; border:2px solid transparent; }
+  .vthumb img{ width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:4px; }
+  .vthumb.on{ border-color:var(--ink); } .vthumb:focus-visible{ outline:3px solid var(--ink); }
+  .feat4{ display:grid; grid-template-columns:repeat(2,1fr); gap:36px 32px; } @media (max-width:700px){ .feat4{ grid-template-columns:1fr; } }
+  .card.big .t{ font-size:26px; } .card.big .d{ font-size:16px; color:var(--ink2); line-height:1.45; }
+  .card{ display:flex; flex-direction:column; gap:10px; text-decoration:none; color:var(--ink); }
+  .card .t{ font-family:var(--serif); font-size:19px; line-height:1.25; font-weight:600; }
+  .card .k{ font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .card .m{ font-size:13px; color:var(--muted); }
+  .cta{ margin-top:56px; padding:28px; background:var(--sand); border-radius:6px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; }
+  .btn{ min-height:48px; padding:0 24px; border-radius:24px; background:var(--navy); color:#fff; display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:16px; font-weight:700; border:none; cursor:pointer; }
+  .btn:hover{ color:#fff; background:var(--navy-d); }
+  .btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--ink); }
+
+  /* story */
+  .story-head{ padding:12px 0 28px; display:flex; flex-direction:column; gap:14px; max-width:860px; }
+  .story-head h1{ margin:0; font-family:var(--serif); font-size:clamp(34px,6vw,52px); line-height:1.08; font-weight:700; letter-spacing:-.5px; }
+  .seg{ display:flex; padding:4px; background:#EEEAE0; border-radius:10px; gap:4px; max-width:360px; }
+  .seg button{ flex:1; min-height:44px; border:none; border-radius:8px; background:transparent; color:var(--ink2); font-size:15px; cursor:pointer; }
+  .seg button[aria-pressed="true"]{ background:#fff; color:var(--ink); font-weight:700; box-shadow:0 1px 2px rgba(0,0,0,.12); }
+  .prose p{ margin:0 0 20px; font-family:var(--serif); font-size:22px; line-height:1.55; }
+  @media (max-width:640px){ .prose p{ font-size:19px; } }
+  .quick ul{ margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.45; }
+  dl.words{ margin:0; } dl.words div{ padding:12px 0; border-bottom:1px solid var(--rule); } dl.words div:last-child{ border-bottom:none; }
+  dl.words dt{ font-weight:700; font-size:16px; } dl.words dd{ margin:4px 0 0; font-size:15px; line-height:1.45; color:var(--ink2); }
+  .grid3{ margin-top:56px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+  ol.talk{ margin:0; padding-left:22px; display:flex; flex-direction:column; gap:10px; font-family:var(--serif); font-size:18px; line-height:1.35; }
+  ol.steps{ margin:4px 0 0; padding-left:20px; font-size:15px; line-height:1.5; color:var(--ink2); display:flex; flex-direction:column; gap:6px; }
+  .upnext{ margin-top:48px; padding:20px 0; border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); display:flex; align-items:center; gap:16px; text-decoration:none; color:var(--ink); }
+  .src{ font-size:14px; color:var(--muted); margin-top:4px; }
+  .map{ border-radius:6px; background:#E3ECF5; overflow:hidden; position:relative; }
+  .map svg{ display:block; width:100%; height:auto; }
+  .map .land{ fill:#ECEAE4; stroke:#C9C4B8; stroke-width:.5; }
+  .pin{ cursor:pointer; }
+  .pin circle{ fill:var(--acorn); stroke:#fff; stroke-width:2; }
+  .pin:hover circle, .pin:focus circle{ fill:var(--navy); }
+
+  /* week */
+  .page-head{ padding:40px 0 24px; display:flex; flex-direction:column; gap:8px; }
+  .page-head h1{ margin:0; font-family:var(--serif); font-size:clamp(40px,7vw,60px); line-height:1; font-weight:700; letter-spacing:-1px; }
+  .page-head p{ margin:0; font-family:var(--serif); font-style:italic; font-size:20px; color:var(--muted); }
+  .day-row{ display:flex; gap:20px; padding:16px 0; border-bottom:1px solid var(--rule); text-decoration:none; color:var(--ink); align-items:baseline; flex-wrap:wrap; }
+  .day-row .d{ width:44px; flex:none; font-size:13px; font-weight:700; color:var(--muted); }
+  .day-row .k{ width:120px; flex:none; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .day-row .t{ font-family:var(--serif); font-size:20px; line-height:1.3; flex:1; min-width:200px; }
+  .opt{ min-height:48px; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; background:#fff; color:var(--ink); font-size:16px; text-align:left; display:flex; align-items:center; gap:12px; cursor:pointer; width:100%; }
+  .opt .L{ width:26px; height:26px; flex:none; border-radius:13px; background:#EEEAE0; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .opt.right{ border:2px solid #2F5D3A; background:#E4EFE4; } .opt.right .L{ background:#2F5D3A; color:#fff; }
+  .opt.wrong{ border:2px solid #8C2F39; background:#F7E4E4; } .opt.wrong .L{ background:#8C2F39; color:#fff; }
+  .opt .note{ margin-left:auto; font-size:13px; font-weight:700; }
+  .challenge label{ display:flex; align-items:flex-start; gap:12px; padding:10px 0; border-top:1px solid #E6D3BE; font-size:15px; line-height:1.4; cursor:pointer; min-height:44px; }
+  .challenge input{ width:20px; height:20px; margin:1px 0 0; flex:none; accent-color:var(--acorn); }
+  .cal{ width:64px; height:64px; flex:none; border-radius:6px; background:#E3ECF5; color:var(--navy); display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:700; text-align:center; line-height:1.1; }
+
+  /* explore */
+  .topics{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; }
+  .topic{ padding:20px; border:none; border-radius:8px; color:var(--ink); text-align:left; display:flex; flex-direction:column; gap:10px; cursor:pointer; text-decoration:none; }
+  .topic .ic{ width:48px; height:48px; border-radius:24px; background:#fff; display:flex; align-items:center; justify-content:center; }
+  .topic .n{ font-family:var(--serif); font-size:22px; font-weight:700; }
+  .topic .d{ font-size:15px; line-height:1.4; color:var(--ink2); }
+  .search{ display:flex; align-items:center; gap:10px; min-height:52px; padding:0 16px; border:1.5px solid var(--border); border-radius:26px; background:#fff; color:var(--muted); }
+  .search input{ flex:1; min-width:0; border:none; outline:none; background:transparent; font-family:inherit; font-size:16px; color:var(--ink); }
+  .rank{ display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--rule); text-decoration:none; color:var(--ink); align-items:flex-start; }
+  .rank .num{ font-family:var(--serif); font-size:34px; line-height:1; font-weight:700; color:var(--acorn); width:28px; flex:none; }
+
+  /* grown-ups dialog */
+  dialog{ border:none; border-radius:10px; padding:0; max-width:560px; width:calc(100% - 32px); box-shadow:0 20px 60px rgba(0,0,0,.25); color:var(--ink); }
+  dialog::backdrop{ background:rgba(26,29,33,.45); }
+  dialog .in{ padding:28px; }
+  dialog h2{ margin:0 0 10px; font-family:var(--serif); font-size:28px; }
+  dialog p, dialog li{ font-size:16px; line-height:1.55; color:var(--ink2); }
+  footer.site{ margin-top:64px; border-top:1px solid var(--rule); }
+  footer.site .wrap{ padding-top:28px; padding-bottom:28px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:14px; color:var(--muted); }
+  .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .empty{ padding:40px 0; color:var(--muted); font-size:17px; }
+  .speaking{ background:var(--acorn) !important; }
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to the stories</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#/"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A4B14" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M5 10a7 4 0 0 1 14 0z"/><path d="M6 10c0 5 3 9 6 10 3-1 6-5 6-10"/></svg><span>The Daily Acorn</span></a>
+  <nav class="main" aria-label="Main"><a href="#/" data-nav="today">Today</a><a href="#/explore" data-nav="explore">Explore</a><a href="#/week" data-nav="week">This Week</a></nav>
+  <div class="hdr-actions">
+    <a class="icon-btn" href="#/explore?focus=search" aria-label="Search stories"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></a>
+    <button type="button" class="pill-btn" id="grownups">For grown-ups</button>
+  </div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1"><p class="empty">Loading today’s edition…</p></main>
+<footer class="site"><div class="wrap"><span id="footnote">A new edition arrives every morning — and a roundup every Friday.</span><span><a href="../index.html">← Learn Zone</a> · The Daily Acorn · <a href="admin.html">Admin</a></span></div></footer>
+
+<dialog id="dlg"><div class="in">
+  <h2>For grown-ups</h2>
+  <p><b>The Daily Acorn</b> is good news for kids about 8–12 and the people who read with them: science and discovery, the planet, community, creativity, health, mindset, big wins, and calm, neutral news from around the world.</p>
+  <ul>
+    <li>Every story is a <b>real, reported event</b>, rewritten in kid-friendly language. Each one links to the original report at the bottom of the story.</li>
+    <li>Facts and numbers are checked against the source before a story is added.</li>
+    <li><b>Talk about it</b> questions are made for the dinner table or the car; <b>Try this at home</b> activities use everyday things.</li>
+    <li>Nothing is collected: “Save” and the weekly challenge checkboxes are remembered only on this device.</li>
+  </ul>
+  <button type="button" class="btn" id="dlgClose">Got it</button>
+</div></dialog>
+
+<script src="../plan/lz-sync.js?v=18"></script>
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
+const ICONS = {
+  science:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/>',
+  planet:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/>',
+  community:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.9 6 5.5"/>',
+  creativity:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+  health:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  mindset:'<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6z"/>',
+  bigwins:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6"/>',
+  careers:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  world:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  bubble:'<path d="M4 5h16v11H9l-5 4z"/>', bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  speaker:'<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6"/>', stop:'<rect x="6" y="6" width="12" height="12" rx="1"/>',
+  bookmark:'<path d="M7 4h10v16l-5-4-5 4z"/>', back:'<path d="M15 5l-7 7 7 7"/>', next:'<path d="M9 6l6 6-6 6"/>', search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>'
+};
+const icon = (k, size = 24, sw = 1.75) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+const TOPICS = {
+  science:    { label:"Science & Discovery", short:"Science", bg:"#E3ECF5", c:"#1B3A6B", d:"Space, inventions and amazing animals" },
+  planet:     { label:"Planet",              short:"Planet",  bg:"#E4EFE4", c:"#1E5631", d:"Nature, oceans and taking care of Earth" },
+  community:  { label:"Community",           short:"Community", bg:"#F5E9DC", c:"#6E2E0E", d:"Neighbors helping neighbors" },
+  creativity: { label:"Creativity",          short:"Creativity", bg:"#EFE6F3", c:"#8E2C8A", d:"Art, music, makers and stories" },
+  health:     { label:"Health",              short:"Health",  bg:"#F7E4E4", c:"#B3261E", d:"Bodies, brains, food and sleep" },
+  mindset:    { label:"Mindset",             short:"Mindset", bg:"#FBF0D5", c:"#6B4F00", d:"Growing, trying and bouncing back" },
+  bigwins:    { label:"Big Wins",            short:"Big Wins", bg:"#E6EEF0", c:"#0F6A73", d:"Records, firsts and people who did it" },
+  careers:    { label:"People at Work",      short:"Jobs",    bg:"#E8F0E0", c:"#333333", d:"Real people and the jobs that keep the world running" },
+  world:      { label:"Around the World",    short:"World",   bg:"#ECEAE4", c:"#5E5A4E", d:"What’s happening in other countries" },
+};
+const longDate = d => !/^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? String(d || "") : new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric", year:"numeric" });
+// A story's photo when it has one (with its credit on story pages); otherwise the topic panel.
+const hero = (s, h, caption, withCredit) => { const t = TOPICS[s.topic], im = s.heroImage;
+  if(im && im.src){
+    const lic = im.licenseUrl ? `<a href="${esc(im.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(im.license)}</a>` : esc(im.license);
+    return `<figure class="photo" style="margin:0"><img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy" style="height:${h}px">
+      ${withCredit ? `<figcaption>${esc(im.caption)} <span class="credit">Photo: <a href="${esc(im.page)}" target="_blank" rel="noopener noreferrer">${esc(im.credit)}</a> · ${lic}</span></figcaption>` : ""}</figure>`;
+  }
+  return `<div class="hero" style="height:${h}px;background:${t.bg};color:${t.c}">${icon(s.topic, h > 300 ? 64 : h > 150 ? 44 : 36, 1.3)}${caption ? `<span>${esc(caption)}</span>` : ""}</div>`; };
+
+/* ---------- local-only memory: saved stories, quiz answers, challenge ticks */
+const store = { get(k, d){ try { return JSON.parse(localStorage.getItem("acorn:" + k)) ?? d; } catch(e){ return d; } },
+                set(k, v){ try { localStorage.setItem("acorn:" + k, JSON.stringify(v)); } catch(e){} } };
+
+let STORIES = [], BY = {}, EDITIONS = [], WEEKS = [], SCOREBOARD = null, VIDEO_NEWS = [];
+const latestEdition = () => EDITIONS[0];
+function lsJSON(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } }
+const hiddenList = () => store.get("hidden", []);
+// Stories flagged for a grown-up's approval stay off the site until they're approved on the Admin page.
+const approved = s => !s.needsApproval || (lsJSON("lzAcornDecisions", {})[s.slug] === "approve");
+const visible = s => s && approved(s) && !hiddenList().includes(s.slug);
+const storiesWhere = f => STORIES.filter(s => visible(s) && f(s)).sort((a, b) => b.date.localeCompare(a.date));
+/** "On this day": the moment for today's date, or the next one coming up. */
+let ON_THIS_DAY = {};
+function onThisDay(dateISO){
+  const keys = Object.keys(ON_THIS_DAY).sort(); if(!keys.length) return null;
+  const md = dateISO.slice(5);
+  const k = keys.find(x => x === md) || keys.find(x => x > md) || keys[0];
+  return Object.assign({ md:k, exact:k === md }, ON_THIS_DAY[k]);
+}
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+/* ---------- grown-up additions from the Admin page (synced lz… keys) */
+const videosFor = slug => lsJSON("lzAcornVideos", []).filter(v => (v.slug || null) === slug && /^[\w-]{11}$/.test(v.yt));
+function videoHtml(v, inStory){
+  return `<figure class="video" style="margin:${inStory ? "8px 0 4px" : "0"}">
+    <div style="position:relative;padding-top:56.25%;border-radius:6px;overflow:hidden;background:#000">
+      <iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&modestbranding=1" title="${esc(v.title)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <figcaption style="margin-top:8px;font-size:15px"><b>🎬 ${esc(v.title)}</b>${v.note ? ` — ${esc(v.note)}` : ""}</figcaption></figure>`;
+}
+function mergeCustom(){
+  const mine = lsJSON("lzAcornCustom", []).filter(s => s && s.slug && s.title && Array.isArray(s.body));
+  STORIES = STORIES.filter(s => !s.byFamily).concat(mine.map(s => Object.assign({ readMinutes:2, ageRange:"8+", quickVersion:[], sources:[], topic:"community", dek:"" }, s)));
+  BY = {}; STORIES.forEach(s => BY[s.slug] = s);
+}
+window.addEventListener("storage", e => { if(e.key && e.key.indexOf("lzAcorn") === 0 && STORIES.length){ mergeCustom(); const y = scrollY; route(); scrollTo(0, y); } });
+
+/* ================================================================ Today */
+function isoToday(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function today(){
+  const ed = latestEdition();
+  /* Front-page lifetime: a story stays 7 days after it's added (14 if nobody has opened it yet).
+     It's featured (lead or Featured grid) only once; afterwards it sits at the end of its section. Older ones live in Explore. */
+  const NOW = isoToday(), OPENED = lsJSON("acornOpened", {}), FEAT = lsJSON("acornFeatured", {});
+  const age = x => Math.round((new Date(NOW + "T12:00:00") - new Date((x.added || x.date) + "T12:00:00")) / 864e5);
+  const fresh = x => age(x) <= 7 || (age(x) <= 14 && !OPENED[x.slug]);
+  const wasFeatured = x => FEAT[x.slug] && FEAT[x.slug] < NOW;
+  const featurable = s => visible(s) && !s.noFeature && fresh(s) && !wasFeatured(s);   // death/mortality stories stay in Explore only
+  let picks = [ed.top, ...ed.more].map(x => BY[x]).filter(Boolean).filter(featurable);
+  if(picks.length < 4) picks = picks.concat(storiesWhere(s => featurable(s) && !picks.includes(s)).sort((a, b) => b.date.localeCompare(a.date))).slice(0, 8);
+  if(!picks.length) return `<p class="empty">You've hidden every story. <a href="#/explore">Show hidden stories</a></p>`;
+  const top = picks[0];
+  /* Featured grid (2 × 2): 1–2 job stories (at least one hands-on/outdoors/arts or scientist/inventor job), the rest a mix.
+     If a stand-alone video was added in Admin, the newest one takes a tile and autoplays (muted). */
+  const featVideo = videosFor(null).slice(-1)[0] || null;
+  const slots = featVideo ? 3 : 4;
+  const isJob = x => x.topic === "careers" || x.handsOnCareer || x.scienceCareer;
+  const special = x => x.handsOnCareer || x.scienceCareer;
+  const cand = [...new Set([...picks.slice(1), ...storiesWhere(featurable).sort((a, b) => b.date.localeCompare(a.date))])].filter(x => x !== top);
+  let feat = [];
+  const job1 = cand.find(special) || cand.find(isJob);
+  if(job1) feat.push(job1);
+  for(const x of cand){ if(feat.length >= slots) break;
+    if(feat.includes(x)) continue;
+    if(isJob(x) && feat.filter(isJob).length >= 2) continue;
+    if(isJob(x) && feat.filter(f => !isJob(f)).length < slots - 2) continue;   // leave room for non-job stories first
+    feat.push(x); }
+  for(const x of cand){ if(feat.length >= slots) break; if(!feat.includes(x) && !(isJob(x) && feat.filter(isJob).length >= 2)) feat.push(x); }
+  if(!isJob(top) && feat.length > 1){ /* keep the job story in the grid but not always first */ feat.push(feat.shift()); }
+  const shown = new Set([top, ...feat]);
+  const more = picks.slice(1).filter(x => !shown.has(x)).slice(0, 4); more.forEach(x => shown.add(x));
+  [top, ...feat].forEach(x => { if(!FEAT[x.slug]) FEAT[x.slug] = NOW; }); localStorage.setItem("acornFeatured", JSON.stringify(FEAT));
+  const pool = storiesWhere(x => !x.noFeature && !shown.has(x) && fresh(x))
+    .sort((a, b) => (wasFeatured(a) - wasFeatured(b)) || b.date.localeCompare(a.date));   // current at top, already-featured at the end
+  const NE = /connecticut|massachusetts|maine|new hampshire|vermont|rhode island|boston|\b(CT|MA|ME|NH|VT|RI)\b/i;
+  const SECTIONS = [
+    ["Local news", "Good news from around New England", x => NE.test((x.location && x.location.name) || "") || x.newEngland],
+    ["Science news", "Space, nature, animals and discoveries", x => ["science", "planet"].includes(x.topic) || /space|nasa|esa/i.test(x.title + " " + ((x.location && x.location.name) || ""))],
+    ["Art & culture news", "Making, inventing, history and the world", x => ["creativity", "world"].includes(x.topic)],
+    ["Basketball news", "Celtics, the NBA, college and high school hoops", x => x.basketball],
+    ["Fun news", "Funny, cute and wonderfully weird", x => x.fun],
+  ].map(([h, sub, f]) => [h, sub, pool.filter(f).slice(0, 6)]);
+  const sectionHtml = SECTIONS.map(([h, sub, list]) => `<section style="margin-top:56px;display:flex;flex-direction:column;gap:12px"><h3 class="section">${h}</h3>
+      <p class="muted" style="margin:0 0 8px">${sub}</p>${list.length ? `<div class="cards">${list.map(cardHtml).join("")}</div>` : `<p class="muted">More ${h.toLowerCase()} coming soon.</p>`}</section>`).join("");
+  const otd = onThisDay(ed.date);
+  const mins = [...shown].reduce((a, s) => a + s.readMinutes, 0);
+  return `<section class="masthead">
+      <div class="meta"><span>${esc(longDate(ed.date))}</span><span>${shown.size} stories · about ${mins} minutes · Ages 8+</span></div>
+      <div class="rule1"></div><h1>The Daily Acorn</h1><p class="tag">Good news and big ideas for curious families</p><div class="rule2"></div>
+    </section>
+    <div class="split"><div class="leadcol">
+      <a class="lead" href="#/story/${top.slug}">
+        ${hero(top, 420, TOPICS[top.topic].label)}
+        <span class="kicker" style="color:${TOPICS[top.topic].c}">Top story · ${esc(TOPICS[top.topic].label)}</span>
+        <h2>${esc(top.title)}</h2><p>${esc(top.dek)}</p>
+        <span class="muted" style="font-size:14px">${top.readMinutes} min read · Read-aloud available</span>
+      </a>${videoNewsHtml()}</div>
+      <aside class="side" aria-label="Today’s extras">
+        <section class="box outline"><div class="lab kicker" style="color:var(--acorn)">${icon("bubble", 18)}<span>Today’s Big Question</span></div>
+          <p class="serif" style="font-size:24px;line-height:1.25">${esc(ed.bigQuestion)}</p><p class="muted" style="font-size:14px">Talk it over at dinner tonight.</p></section>
+        <section class="box sand"><div class="lab kicker" style="color:var(--navy)">${icon("bulb", 18)}<span>Did you know?</span></div>
+          <p class="big">${esc(ed.didYouKnow.fact)}</p><p style="color:var(--ink2)">${esc(ed.didYouKnow.detail)}</p></section>
+        ${otd ? `<section class="box" style="background:#E6EEF0"><div class="lab kicker" style="color:#24545E">${icon("world", 18)}<span>${otd.exact ? "On this day" : "Coming up · " + MONTHS[+otd.md.slice(0, 2) - 1] + " " + (+otd.md.slice(3))} · ${esc(otd.kind)}</span></div>
+          <p class="big">${esc(otd.year)}: ${esc(otd.title)}</p><p style="color:var(--ink2)">${esc(otd.text)}</p></section>` : ""}
+        ${scoreboardHtml()}
+        <section class="box navy"><div class="lab kicker" style="color:#F2D59A">${icon("mindset", 18)}<span>Mindset moment</span></div>
+          <p class="big">${esc(ed.mindsetMoment.headline)}</p><p style="color:#DCE4EE">${esc(ed.mindsetMoment.line)}</p></section>
+      </aside>
+    </div>
+    <section style="margin-top:48px;display:flex;flex-direction:column;gap:20px"><h3 class="section">Featured stories</h3>
+      <div class="feat4">${feat.map(featCard).join("")}${featVideo ? featVideoHtml(featVideo) : ""}</div></section>
+    ${more.length ? `<section style="margin-top:56px;display:flex;flex-direction:column;gap:20px"><h3 class="section">More good news</h3>
+      <div class="cards">${more.map(cardHtml).join("")}</div></section>` : ""}
+    ${sectionHtml}
+    ${videosFor(null).length ? `<section style="margin-top:56px;display:flex;flex-direction:column;gap:20px"><h3 class="section">Watch together</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px">${videosFor(null).slice(-6).reverse().map(v => videoHtml(v, false)).join("")}</div></section>` : ""}
+    <section class="cta"><div style="display:flex;flex-direction:column;gap:4px"><span class="serif" style="font-size:24px;font-weight:700">Want more about what you love?</span>
+      <span style="font-size:15px;color:var(--ink2)">Science, Planet, Community, Creativity, Health, Mindset, Big Wins and Around the World.</span></div>
+      <a class="btn" href="#/explore">Explore topics</a></section>`;
+}
+/* Video news under the lead story: one big player + a row of others; tapping one swaps it into the player. */
+/* ---------------- Safe player: a port of KidsTube's SafePlayer ("locked" mode).
+   YouTube's own player and controls (youtube.com host, so a Premium sign-in removes ads), with invisible
+   guards over everything that leads off to youtube.com: the title bar (top), the "More videos" panel when
+   paused, and the bottom row (Share, More videos, YouTube logo). YouTube's fullscreen is off — ours takes the
+   logo's place and fullscreens the whole player, guards included. Our own end screen replaces suggestions. */
+let ytApiP;
+function loadYT(){
+  if(ytApiP) return ytApiP;
+  return ytApiP = new Promise(res => {
+    if(window.YT && window.YT.Player) return res(window.YT);
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prev && prev(); res(window.YT); };
+    const t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(t);
+  });
+}
+let spPlayer = null;
+function mountSafePlayer(stage, ytId, onEndNext){
+  try{ spPlayer && spPlayer.destroy(); }catch(e){}
+  spPlayer = null;
+  stage.innerHTML = `<div class="sp-mount"></div>
+    <div class="sp-g sp-top"></div><div class="sp-g sp-mid"></div><div class="sp-g sp-bot"></div>
+    <div class="sp-logo"><button type="button" class="sp-fs" aria-label="Full screen">⛶</button></div>
+    <div class="sp-end"></div>`;
+  const mount = stage.querySelector(".sp-mount"), el = document.createElement("div"); mount.appendChild(el);
+  const setState = st => { stage.dataset.state = st; };
+  setState("loading");
+  const toggle = () => { const p = spPlayer; if(!p || !p.getPlayerState) return; p.getPlayerState() === 1 ? p.pauseVideo() : p.playVideo(); };
+  stage.querySelectorAll(".sp-g").forEach(g => g.onclick = toggle);
+  stage.querySelector(".sp-fs").onclick = () => {
+    if(document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage);
+  };
+  if(!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) stage.querySelector(".sp-fs").remove();
+  const end = stage.querySelector(".sp-end");
+  loadYT().then(YT => {
+    if(!stage.isConnected) return;
+    spPlayer = new YT.Player(el, { videoId: ytId, host: "https://www.youtube.com", width: "100%", height: "100%",
+      playerVars: { autoplay: 0, controls: 1, fs: 0, rel: 0, modestbranding: 1, iv_load_policy: 3, playsinline: 1, origin: location.origin },
+      events: {
+        onReady: () => setState("ready"),
+        onStateChange: e => {
+          const S = YT.PlayerState;
+          if(e.data === S.PLAYING) setState("playing");
+          else if(e.data === S.PAUSED) setState("paused");
+          else if(e.data === S.ENDED){
+            setState("ended");
+            const nx = onEndNext && onEndNext();
+            end.innerHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+              <button type="button" class="sp-btn" data-sp="again">↻ Watch again</button>
+              ${nx ? `<button type="button" class="sp-btn" data-sp="next">Next: ${esc(nx.title)}</button>` : ""}</div>`;
+            end.querySelector('[data-sp="again"]').onclick = () => { spPlayer.seekTo(0, true); spPlayer.playVideo(); };
+            const nb = end.querySelector('[data-sp="next"]'); if(nb) nb.onclick = () => nx.go();
+          }
+        },
+        onError: () => { setState("ended"); end.innerHTML = `<p style="font-weight:600">This video can’t play here.</p>`; },
+      } });
+  });
+}
+function videoNewsHtml(){
+  if(!VIDEO_NEWS.length) return "";
+  const v = VIDEO_NEWS[0];
+  return `<section class="vnews" aria-label="Video news"><h3 class="section" style="margin-top:40px">Video news</h3>
+    <div id="vnStage" class="sp" style="margin-top:16px"></div>
+    <p id="vnCap" style="margin:10px 0 0"><span class="kicker" style="color:var(--acorn)">${esc(v.tag || "Video")}</span> <b class="serif" style="font-size:20px">${esc(v.title)}</b> <span class="muted" style="font-size:13px">· ${esc(v.source)}</span></p>
+    <div class="vthumbs">${VIDEO_NEWS.map((x, i) => `<button type="button" class="vthumb${i ? "" : " on"}" data-vn="${i}" aria-label="Play: ${esc(x.title)}">
+      <img src="https://i.ytimg.com/vi/${x.yt}/mqdefault.jpg" alt="" loading="lazy"><span>${esc(x.title)}</span></button>`).join("")}</div></section>`;
+}
+function playVideoNews(i, autoplay){
+  const v = VIDEO_NEWS[i], stage = document.getElementById("vnStage"); if(!stage || !v) return;
+  mountSafePlayer(stage, v.yt, () => { const j = (i + 1) % VIDEO_NEWS.length; return j === i ? null : { title: VIDEO_NEWS[j].title, go: () => document.querySelector(`[data-vn="${j}"]`).click() }; });
+  if(autoplay) loadYT().then(() => { const t = setInterval(() => { if(spPlayer && spPlayer.playVideo){ clearInterval(t); spPlayer.playVideo(); } }, 200); setTimeout(() => clearInterval(t), 8000); });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-vn]"); if(!b) return;
+  const v = VIDEO_NEWS[+b.dataset.vn];
+  playVideoNews(+b.dataset.vn, true);
+  document.getElementById("vnCap").innerHTML = `<span class="kicker" style="color:var(--acorn)">${esc(v.tag || "Video")}</span> <b class="serif" style="font-size:20px">${esc(v.title)}</b> <span class="muted" style="font-size:13px">· ${esc(v.source)}</span>`;
+  document.querySelectorAll(".vthumb").forEach(x => x.classList.toggle("on", x === b));
+});
+function scoreboardHtml(){
+  const sb = SCOREBOARD; if(!sb || !sb.teams) return "";
+  const rows = sb.teams.map(t => `<div style="padding:8px 0;border-top:1px solid rgba(0,0,0,.08)"><b>${t.sport} ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(t.team)} news ↗</a>` : esc(t.team)}</b>${t.record ? ` <span class="muted">(${esc(t.record)})</span>` : ""}
+    <div style="font-size:14px;color:var(--ink2)">${t.last ? "Last: " + esc(t.last) : "Score coming soon"}${t.next ? "<br>Next: " + esc(t.next) : ""}</div></div>`).join("");
+  return `<section class="box outline"><div class="lab kicker" style="color:#2E6B3A">${icon("world", 18)}<span>Boston sports scoreboard</span></div>${rows}
+    <p class="muted" style="font-size:12px;margin-top:6px">Updated ${esc(longDate(sb.updated))}</p></section>`;
+}
+function featCard(s){
+  const t = TOPICS[s.topic];
+  return `<a class="card big" href="#/story/${s.slug}">${hero(s, 280)}<span class="k" style="color:${t.c}">${esc(t.label)}</span>
+    <span class="t">${esc(s.title)}</span><span class="d">${esc(s.dek || "")}</span><span class="m">${s.readMinutes} min read</span></a>`;
+}
+function featVideoHtml(v){
+  return `<figure class="card big" style="margin:0"><div style="position:relative;padding-top:56.25%;border-radius:6px;overflow:hidden;background:#000">
+    <iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.title)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <span class="k" style="color:var(--acorn)">🎬 Watch</span><span class="t">${esc(v.title)}</span>${v.note ? `<span class="d">${esc(v.note)}</span>` : ""}</figure>`;
+}
+function cardHtml(s){
+  const t = TOPICS[s.topic];
+  return `<a class="card" href="#/story/${s.slug}">${hero(s, 130)}<span class="k" style="color:${t.c}">${esc(t.short === "Science" ? "Science" : t.label)}</span>
+    <span class="t">${esc(s.title)}</span><span class="m">${s.readMinutes} min read</span></a>`;
+}
+
+/* ================================================================ Story */
+let storyMode = store.get("mode2", "kid");
+/** How to read a real news article — shown above every "Real article" view. */
+const READ_GUIDE = `<section class="guide"><span class="kicker" style="color:var(--acorn)">Reading a real news article</span>
+  <ol><li><b>Headline</b> — the big title. What do you think the story will be about?</li>
+  <li><b>Dateline &amp; byline</b> — when it was published and who wrote it.</li>
+  <li><b>The lede</b> — the first paragraph usually answers <i>who, what, when, where</i>.</li>
+  <li><b>Quotes</b> — words in quotation marks are what real people said. Who are they, and why were they asked?</li>
+  <li><b>Hard words?</b> Check the “Words to know” list, or ask a grown-up.</li></ol></section>`;
+/** A plain, text-only version of an article when the site offers one (NPR does: text.npr.org). */
+function textVersion(url){
+  const m = String(url).match(/npr\.org\/(?:\d{4}\/\d{2}\/\d{2}\/)?((?:nx-s\d-)?\d+)/);
+  return m ? "https://text.npr.org/" + m[1] : null;
+}
+function realArticleHtml(s){
+  const pasted = lsJSON("lzAcornArticle|" + s.slug, null);
+  const r = (pasted && Array.isArray(pasted.paragraphs) && pasted.paragraphs.length)
+    ? Object.assign({ note:"Added by a grown-up." }, pasted, { date: pasted.date || s.date, headline: pasted.headline || s.title }) : s.realArticle;
+  if(r) return READ_GUIDE + `<article class="real" aria-label="The original article">
+      <div class="kicker muted">${esc(r.publisher)} · ${esc(longDate(r.date))}</div><h2>${esc(r.headline)}</h2>
+      ${r.paragraphs.map(p => { const m = p.match(/^(https?:\/\/\S+\.(?:jpe?g|png|webp|gif)(?:\?\S*)?)\s*(?:\|\s*(.*))?$/i);
+        return m ? `<figure style="margin:18px 0"><img src="${esc(m[1])}" alt="${esc(m[2] || "")}" loading="lazy" referrerpolicy="no-referrer" style="width:100%;border-radius:10px">${m[2] ? `<figcaption style="font-size:.85em;color:var(--muted);margin-top:6px">${esc(m[2])}</figcaption>` : ""}</figure>` : `<p>${esc(p)}</p>`; }).join("")}
+      <p class="src">The full original article from ${esc(r.publisher)}. ${esc(r.note || "")} ${r.url ? `<a href="${esc(textVersion(r.url) || r.url)}" target="_blank" rel="noopener noreferrer">See it on ${esc(r.publisher)}’s site</a>.` : ""}</p></article>`;
+  return READ_GUIDE + `<div class="real-link"><p class="serif" style="font-size:22px;line-height:1.4;margin:0 0 10px">This story was first reported by ${(s.sources || []).map(x => esc(x.name)).join(" and ")}. Their articles are written for grown-ups — try reading one together!</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">${(s.sources || []).map(x => { const tv = textVersion(x.url);
+      return tv ? `<a class="btn" href="${esc(tv)}" target="_blank" rel="noopener noreferrer">Read it on ${esc(x.name)} — text version ↗</a><a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Full ${esc(x.name)} page ↗</a>`
+        : `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Read it on ${esc(x.name)} ↗</a>`; }).join("")}</div>
+    <p class="src" style="margin-top:12px">News websites own their articles, so we link to them instead of copying them here. Tip: read the kid version first, then see how the grown-up article tells the same story.</p></div>`;
+}
+function story(slug){
+  const s = BY[slug];
+  if(s){ const o = lsJSON("acornOpened", {}); if(!o[slug]){ o[slug] = isoToday(); localStorage.setItem("acornOpened", JSON.stringify(o)); } } if(!s || !approved(s)) return `<p class="empty">${s ? "This story is waiting for a grown-up to approve it." : "We couldn’t find that story."} <a href="#/">Back to Today</a></p>`;
+  const t = TOPICS[s.topic], saved = store.get("saved", []).includes(s.slug);
+  const order = storiesWhere(() => true), next = order[(order.indexOf(s) + 1) % order.length];
+  return `<a class="back" href="#/">${icon("back", 20, 2)}<span>Back to Today</span></a>
+    <div class="story-head"><span class="kicker" style="font-size:13px;color:${t.c}">${esc(t.label)} · ${esc(longDate(s.date))}</span>
+      <h1>${esc(s.title)}</h1><span class="muted" style="font-size:15px">${s.byFamily ? "Added by a grown-up" : "By The Daily Acorn team"} · ${s.readMinutes} min read · Ages ${esc(s.ageRange)}</span></div>
+    ${hero(s, 460, t.label, true)}
+    <div class="split" style="margin-top:40px;gap:56px">
+      <article style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px;max-width:760px">
+        <div class="seg" role="group" aria-label="Which version">
+          <button type="button" data-mode="kid" aria-pressed="${storyMode !== "real"}">Kid version</button>
+          <button type="button" data-mode="real" aria-pressed="${storyMode === "real"}">Real article${s.realArticle || lsJSON("lzAcornArticle|" + s.slug, null) ? "" : " ↗"}</button></div>
+        <div class="prose" id="prose">${storyMode === "real" ? realArticleHtml(s)
+          : `<section class="box quick" style="background:${t.bg};gap:10px;margin-bottom:24px"><h2 class="kicker" style="margin:0;font-size:13px;color:${t.c}">The quick read</h2>
+              <ul>${(s.quickVersion || []).map(q => `<li>${esc(q)}</li>`).join("")}</ul></section>`
+            + s.body.map(p => `<p>${esc(p)}</p>`).join("") + (s.learn ? `<section class="learn" aria-labelledby="learnH"><span class="kicker" style="color:${t.c}">Learn more</span>
+            <h2 id="learnH">${esc(s.learn.title)}</h2>${s.learn.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}</section>` : "")}</div>
+        <section aria-labelledby="srcH"><h2 id="srcH" class="kicker" style="margin:0 0 6px;color:var(--muted)">Where this story comes from</h2>
+          <ul class="sources">${(s.sources || []).map(x => { const tv = textVersion(x.url);
+            return `<li><a href="${esc(tv || x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}${tv ? " (text version)" : ""}</a>${tv ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">full page</a>` : ""}</li>`; }).join("")}</ul>
+          <p class="src">Rewritten for kids by The Daily Acorn from the reports above. <a href="admin.html#article=${esc(s.slug)}" style="color:var(--muted)">Grown-ups: paste the real article</a></p></section>
+        ${videosFor(s.slug).map(v => videoHtml(v, true)).join("")}
+        ${s.location ? `<section style="margin-top:16px;display:flex;flex-direction:column;gap:12px"><h2 class="serif" style="margin:0;padding-bottom:8px;border-bottom:2px solid var(--ink);font-size:24px">Where in the world?</h2>
+          <div class="map" id="map" data-pins='${esc(JSON.stringify([s.location]))}' style="min-height:120px"></div>
+          <p class="muted" style="margin:0;font-size:15px">📍 ${esc(s.location.name)}</p></section>` : ""}
+      </article>
+      <aside class="side" style="gap:24px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn" id="readAloud" style="flex:1;justify-content:center">${icon("speaker", 20)}<span>Read it to me</span></button>
+          <button type="button" class="btn ghost" id="saveBtn" aria-pressed="${saved}" style="flex:1;justify-content:center">${icon("bookmark", 20)}<span>${saved ? "Saved" : "Save"}</span></button></div>
+        <button type="button" class="pill-btn" id="hideBtn" style="align-self:flex-start">${hiddenList().includes(s.slug) ? "↩︎ Unhide this story" : "🙈 Hide this story"}</button>
+        ${s.career ? `<section class="box" style="background:#E8F0E0;gap:10px"><div class="lab kicker" style="color:#3F6212">${icon("careers", 18)}<span>Job spotlight</span></div>
+          <p class="big" style="margin:0">${esc(s.career.job)}</p><p style="color:var(--ink2)">${esc(s.career.does)}</p>
+          <p style="margin:4px 0 0;font-weight:700;font-size:14px">Skills that help</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">${s.career.skills.map(k => `<span style="background:#fff;border-radius:99px;padding:4px 10px;font-size:13.5px">${esc(k)}</span>`).join("")}</div>
+          <p style="margin:6px 0 0;font-weight:700;font-size:14px">How to get started</p><p style="color:var(--ink2)">${esc(s.career.path)}</p></section>` : ""}
+        ${(s.wordsToKnow || []).length ? `<section><h2 class="serif" style="margin:0;padding-bottom:8px;border-bottom:2px solid var(--ink);font-size:22px">Words to know</h2>
+          <dl class="words">${s.wordsToKnow.map(w => `<div><dt>${esc(w.term)}</dt><dd>${esc(w.definition)}</dd></div>`).join("")}</dl></section>` : ""}
+      </aside>
+    </div>
+    <div class="grid3">
+      <section class="box outline"><div class="lab kicker" style="color:var(--acorn)">${icon("bubble", 18)}<span>Talk about it</span></div>
+        <ol class="talk">${(s.talkAboutIt || []).map(q => `<li>${esc(q)}</li>`).join("")}</ol></section>
+      ${s.tryThisAtHome ? `<section class="box sand"><span class="kicker" style="color:var(--navy)">Try this at home</span><p class="big">${esc(s.tryThisAtHome.title)}</p>
+        <ol class="steps">${s.tryThisAtHome.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></section>` : ""}
+      ${s.whyGoodNews ? `<section class="box navy"><span class="kicker" style="color:#F2D59A">Why this is good news</span><p class="serif" style="font-size:22px;line-height:1.35">${esc(s.whyGoodNews)}</p></section>` : ""}
+    </div>
+    <a class="upnext" href="#/story/${next.slug}"><div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:0">
+      <span class="kicker" style="color:${TOPICS[next.topic].c}">Up next · ${esc(TOPICS[next.topic].label)}</span>
+      <span class="serif" style="font-size:26px;line-height:1.2;font-weight:600">${esc(next.title)}</span></div>${icon("next", 28, 2)}</a>`;
+}
+
+/* ================================================================ This Week */
+function week(){
+  const w = WEEKS[0];
+  const sow = [BY[w.storyOfWeek], ...storiesWhere(s => !s.noFeature)].find(s => s && visible(s) && !s.noFeature);
+  const ans = store.get("quiz:" + w.start, {});
+  const answered = Object.keys(ans).length, score = w.quiz.filter((q, i) => ans[i] === q.correct).length;
+  const ticks = store.get("challenge:" + w.start, []);
+  return `<section class="page-head"><span class="kicker" style="font-size:13px;color:var(--acorn)">Weekly roundup</span><h1>This Week</h1>
+      <p>${esc(w.weekRange)} · Catch up together in about 10 minutes</p><div class="rule2"></div></section>
+    <div class="split" style="gap:48px">
+      <section style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column"><h2 class="serif" style="margin:0 0 4px;font-size:28px">The week in one minute</h2>
+        ${w.dailyHighlights.filter(h => visible(BY[h.slug]) && !BY[h.slug].noFeature).map(h => { const s = BY[h.slug], t = TOPICS[s.topic];
+          return `<a class="day-row" href="#/story/${s.slug}"><span class="d">${h.day}</span><span class="k" style="color:${t.c}">${esc(t.short)}</span><span class="t">${esc(s.title)}</span></a>`; }).join("")}
+      </section>
+      <a href="#/story/${sow.slug}" style="flex:1 1 340px;min-width:0;padding:20px;border:1.5px solid var(--ink);border-radius:6px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink)">
+        <span class="kicker" style="color:var(--acorn)">Story of the week</span>${hero(sow, 180, TOPICS[sow.topic].label)}
+        <span class="kicker" style="font-size:11px;color:${TOPICS[sow.topic].c}">${esc(TOPICS[sow.topic].label)}</span>
+        <span class="serif" style="font-size:26px;line-height:1.2;font-weight:700">${esc(sow.title)}</span>
+        <span class="muted" style="font-size:14px">${esc(sow.dek)} · ${sow.readMinutes} min read</span></a>
+    </div>
+    <div class="split" style="margin-top:56px;gap:48px">
+      <section style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:2px solid var(--ink)">
+          <h2 class="serif" style="margin:0;font-size:28px">Weekly quiz</h2><span class="muted" style="font-size:14px">${w.quiz.length} questions · How closely did you read?</span></div>
+        ${w.quiz.map((q, qi) => `<fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+          <legend style="font-size:18px;line-height:1.35;font-weight:700;margin-bottom:10px">${qi + 1}. ${esc(q.q)}</legend>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">${q.options.map((o, oi) => {
+            const has = ans[qi] !== undefined, right = has && oi === q.correct, wrong = has && ans[qi] === oi && oi !== q.correct;
+            return `<button type="button" class="opt ${right ? "right" : wrong ? "wrong" : ""}" data-quiz="${qi}" data-opt="${oi}" ${has ? 'aria-disabled="true"' : ""}>
+              <span class="L">${"ABC"[oi]}</span><span>${esc(o)}</span>${right ? '<span class="note" style="color:#2F5D3A">Correct</span>' : wrong ? '<span class="note" style="color:#8C2F39">Not quite</span>' : ""}</button>`; }).join("")}</div></fieldset>`).join("")}
+        <div aria-live="polite">${answered === w.quiz.length
+          ? `<div style="padding:14px 18px;border-radius:8px;background:var(--navy);color:#fff;font-size:17px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">You got ${score} of ${w.quiz.length}. Nice reading this week!<button type="button" class="pill-btn" data-reset-quiz="1" style="color:#fff;border-color:#fff">Try again</button></div>`
+          : `<p class="muted" style="margin:0;font-size:14px">Answer all ${w.quiz.length} to see your score.</p>`}</div>
+      </section>
+      <section class="box challenge" style="flex:1 1 340px;min-width:0;background:#F5E9DC">
+        <span class="kicker" style="color:var(--acorn)">Family challenge</span><p class="serif" style="font-size:26px;line-height:1.2;font-weight:700">${esc(w.familyChallenge.title)}</p>
+        <p style="margin:0 0 4px;font-size:15px;color:var(--ink2)">Can your family do all ${w.familyChallenge.items.length} before next Friday? <span aria-live="polite">(${ticks.length} done)</span></p>
+        ${w.familyChallenge.items.map((it, i) => `<label><input type="checkbox" data-tick="${i}" ${ticks.includes(i) ? "checked" : ""}><span>${esc(it)}</span></label>`).join("")}
+      </section>
+    </div>
+    <section style="margin-top:56px;display:flex;flex-direction:column;gap:16px"><h2 class="section" style="font-size:28px">On the horizon</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">${w.onTheHorizon.map(h => { const [m, d] = h.date.split(" ");
+        return `<div style="display:flex;gap:16px;align-items:flex-start"><div class="cal"><span style="font-size:12px">${esc(m)}</span><span style="font-size:${d.length > 3 ? 15 : 18}px">${esc(d)}</span></div><p style="margin:0;font-size:16px;line-height:1.5">${h.text}</p></div>`; }).join("")}</div></section>`;
+}
+
+/* ================================================================ Explore + topic */
+function explore(q, focus){
+  const list = q ? storiesWhere(s => (s.title + " " + s.dek + " " + s.body.join(" ") + " " + (s.location?.name || "")).toLowerCase().includes(q.toLowerCase())) : null;
+  const pins = STORIES.filter(s => s.location && visible(s)).map(s => Object.assign({ slug:s.slug, title:s.title }, s.location));
+  const popular = storiesWhere(s => s.isTopStory || s.slug === (WEEKS[0] && WEEKS[0].storyOfWeek)).concat(storiesWhere(() => true)).filter((s, i, a) => a.indexOf(s) === i).slice(0, 3);
+  return `<section style="padding:40px 0 32px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--rule)">
+      <div class="page-head" style="padding:0"><h1>Explore</h1><p>Find good news about the things you love.</p></div>
+      <form id="searchForm" role="search" style="flex:0 1 420px;min-width:260px;display:flex;flex-direction:column;gap:6px">
+        <label for="q" style="font-size:13px;font-weight:700;color:var(--ink2)">Search stories</label>
+        <div class="search">${icon("search", 20)}<input id="q" type="search" value="${esc(q || "")}" placeholder="Try “space” or “animals”" ${focus ? "autofocus" : ""}></div></form>
+    </section>
+    ${list ? `<section style="margin-top:36px;display:flex;flex-direction:column;gap:20px"><h2 class="serif" style="margin:0;font-size:28px">${list.length} ${list.length === 1 ? "story" : "stories"} about “${esc(q)}”</h2>
+      ${list.length ? `<div class="cards">${list.map(cardHtml).join("")}</div>` : `<p class="empty" style="padding:0">Nothing yet — try another word, or pick a topic below.</p>`}</section>` : ""}
+    <section style="margin-top:36px;display:flex;flex-direction:column;gap:20px"><h2 class="serif" style="margin:0;font-size:28px">Pick a topic</h2>
+      <div class="topics">${Object.entries(TOPICS).map(([k, t]) => { const n = STORIES.filter(s => s.topic === k).length;
+        return `<a class="topic" href="#/topic/${k}" style="background:${t.bg}"><span class="ic" style="color:${t.c}">${icon(k, 26)}</span><span class="n">${esc(t.label)}</span><span class="d">${esc(t.d)}</span><span class="muted" style="font-size:13px">${n} ${n === 1 ? "story" : "stories"}</span></a>`; }).join("")}</div></section>
+    ${hiddenList().length ? `<section style="margin-top:36px;padding:18px 20px;background:var(--sand);border-radius:6px">
+      <h2 class="kicker" style="margin:0 0 8px;color:var(--ink2)">Stories you’ve hidden (${hiddenList().length})</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${hiddenList().map(h => BY[h]).filter(Boolean).map(h => `<button type="button" class="pill-btn" data-unhide="${h.slug}">↩︎ ${esc(h.title)}</button>`).join("")}
+      <button type="button" class="pill-btn" data-unhide="all">Show all</button></div></section>` : ""}
+    <div class="split" style="margin-top:56px;gap:48px">
+      <section style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px"><h2 class="section" style="font-size:28px">Good news around the world</h2>
+        <div class="map" id="map" data-pins='${esc(JSON.stringify(pins))}' style="min-height:160px"></div>
+        <p class="muted" style="margin:0;font-size:15px">Tap a pin to read good news from there.</p></section>
+      <section style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column"><h2 class="section" style="font-size:28px">Popular with families</h2>
+        ${popular.map((s, i) => `<a class="rank" href="#/story/${s.slug}"><span class="num">${i + 1}</span><span style="display:flex;flex-direction:column;gap:4px">
+          <span class="kicker" style="font-size:11px;color:${TOPICS[s.topic].c}">${esc(TOPICS[s.topic].label)}</span><span class="serif" style="font-size:19px;line-height:1.25;font-weight:600">${esc(s.title)}</span></span></a>`).join("")}</section>
+    </div>`;
+}
+function topicPage(k){
+  const t = TOPICS[k]; if(!t) return explore();
+  const list = storiesWhere(s => s.topic === k);
+  return `<a class="back" href="#/explore">${icon("back", 20, 2)}<span>All topics</span></a>
+    <section class="page-head" style="padding-top:12px"><span class="ic" style="width:56px;height:56px;border-radius:28px;background:${t.bg};color:${t.c};display:flex;align-items:center;justify-content:center">${icon(k, 30)}</span>
+      <h1>${esc(t.label)}</h1><p>${esc(t.d)}</p><div class="rule2"></div></section>
+    ${list.length ? `<div class="cards">${list.map(cardHtml).join("")}</div>` : `<p class="empty">No ${esc(t.label.toLowerCase())} stories yet this week — check back soon!</p>`}`;
+}
+
+/* ================================================================ map (loaded on demand) */
+let landPromise = null;
+function loadScript(src){ return new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
+function drawMap(){
+  const el = document.getElementById("map"); if(!el) return;
+  const pins = JSON.parse(el.dataset.pins || "[]");
+  landPromise = landPromise || Promise.all([
+    loadScript("https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js").then(() => loadScript("https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js")),
+    loadScript("https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"),
+    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json").then(r => r.json())
+  ]).then(([, , topo]) => topojson.feature(topo, topo.objects.land));
+  landPromise.then(land => {
+    if(!document.body.contains(el)) return;
+    const W = 960, H = 480, proj = d3.geoEquirectangular().fitSize([W, H], { type:"Sphere" }), path = d3.geoPath(proj);
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="World map with ${pins.length} story ${pins.length === 1 ? "location" : "locations"}">
+      <path class="land" d="${path(land)}"/>
+      ${pins.map(p => { const [x, y] = proj([p.lng, p.lat]); const tag = p.slug ? "a" : "g";
+        return `<${tag} class="pin" ${p.slug ? `href="#/story/${p.slug}"` : ""}>${p.slug ? `<title>${esc(p.title)} — ${esc(p.name)}</title>` : ""}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.slug ? 9 : 11}"/></${tag}>`; }).join("")}</svg>`;
+  }).catch(() => { el.innerHTML = `<p class="empty" style="padding:20px">The map couldn’t load. ${pins.map(p => esc(p.name)).join(" · ")}</p>`; });
+}
+
+/* ================================================================ read aloud */
+function readAloud(slug){
+  const btn = $("#readAloud"), synth = window.speechSynthesis;
+  if(!synth){ btn.querySelector("span").textContent = "Not available here"; return; }
+  if(synth.speaking){ synth.cancel(); return; }
+  const s = BY[slug];
+  const pastedArt = lsJSON("lzAcornArticle|" + s.slug, null), realParas = ((pastedArt && pastedArt.paragraphs) || (s.realArticle && s.realArticle.paragraphs) || null)?.filter(p => !/^https?:\/\//.test(p));
+  const text = [s.title, ...(storyMode === "real" && realParas ? realParas : [...s.quickVersion, ...s.body, ...(s.learn ? ["Learn more. " + s.learn.title, ...s.learn.paragraphs] : [])])].join(" ");
+  const u = new SpeechSynthesisUtterance(text); u.rate = .95;
+  const v = synth.getVoices().find(v => /en(-|_)US/i.test(v.lang) && /Samantha|Google US|Natural|Aria|Jenny/i.test(v.name)) || synth.getVoices().find(v => /^en/i.test(v.lang));
+  if(v) u.voice = v;
+  const set = on => { btn.classList.toggle("speaking", on); btn.innerHTML = on ? `${icon("stop", 20)}<span>Stop reading</span>` : `${icon("speaker", 20)}<span>Read it to me</span>`; };
+  u.onend = u.onerror = () => set(false);
+  set(true); synth.speak(u);
+}
+
+/* ================================================================ router */
+function route(){
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  const h = location.hash.replace(/^#/, "") || "/";
+  const [path, qs] = h.split("?"); const params = new URLSearchParams(qs || "");
+  const parts = path.split("/").filter(Boolean);
+  let html, nav = "today", title = "The Daily Acorn";
+  if(parts[0] === "story"){ html = story(parts[1]); nav = ""; title = (BY[parts[1]]?.title || "Story") + " – The Daily Acorn"; }
+  else if(parts[0] === "week"){ html = week(); nav = "week"; title = "This Week – The Daily Acorn"; }
+  else if(parts[0] === "explore"){ html = explore(params.get("q"), params.get("focus") === "search"); nav = "explore"; title = "Explore – The Daily Acorn"; }
+  else if(parts[0] === "topic"){ html = topicPage(parts[1]); nav = "explore"; title = (TOPICS[parts[1]]?.label || "Topic") + " – The Daily Acorn"; }
+  else html = today();
+  $("#main").innerHTML = html; document.title = title;
+  document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === nav ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  drawMap();
+  if(document.getElementById("vnStage")) playVideoNews(0, false);
+  const af = document.querySelector("[autofocus]"); if(af) af.focus();
+  return parts;
+}
+let lastPath = null;
+window.addEventListener("hashchange", () => { const p = route(); const key = p.join("/"); if(key !== lastPath){ window.scrollTo(0, 0); $("#main").focus({ preventScroll:true }); } lastPath = key; });
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-mode],[data-quiz],[data-reset-quiz],#readAloud,#saveBtn,#hideBtn,[data-unhide]"); if(!t) return;
+  const slug = location.hash.split("/")[2];
+  if(t.id === "hideBtn"){ const h = hiddenList(), i = h.indexOf(slug);
+    if(i >= 0){ h.splice(i, 1); store.set("hidden", h); route(); return; }
+    h.push(slug); store.set("hidden", h); location.hash = "#/"; return; }
+  if(t.dataset.unhide){ const h = hiddenList().filter(x => t.dataset.unhide !== "all" && x !== t.dataset.unhide); store.set("hidden", h); const y = scrollY; route(); scrollTo(0, y); return; }
+  if(t.dataset.mode){ storyMode = t.dataset.mode; store.set("mode2", storyMode); const y = scrollY; route(); scrollTo(0, y); return; }
+  if(t.id === "readAloud"){ readAloud(slug); return; }
+  if(t.id === "saveBtn"){ const s = store.get("saved", []); const i = s.indexOf(slug); i >= 0 ? s.splice(i, 1) : s.push(slug); store.set("saved", s); const y = scrollY; route(); scrollTo(0, y); return; }
+  const w = WEEKS[0], key = "quiz:" + w.start;
+  if(t.dataset.resetQuiz){ store.set(key, {}); const y = scrollY; route(); scrollTo(0, y); return; }
+  if(t.dataset.quiz !== undefined){ const a = store.get(key, {}); if(a[t.dataset.quiz] !== undefined) return; a[t.dataset.quiz] = +t.dataset.opt; store.set(key, a); const y = scrollY; route(); scrollTo(0, y); }
+});
+document.addEventListener("change", e => {
+  const t = e.target.closest("[data-tick]"); if(!t) return;
+  const key = "challenge:" + WEEKS[0].start, ticks = store.get(key, []), i = +t.dataset.tick;
+  t.checked ? ticks.includes(i) || ticks.push(i) : ticks.splice(ticks.indexOf(i), 1);
+  store.set(key, ticks); const y = scrollY; route(); scrollTo(0, y);
+});
+document.addEventListener("submit", e => { if(e.target.id !== "searchForm") return; e.preventDefault(); const q = $("#q").value.trim(); location.hash = "#/explore" + (q ? "?q=" + encodeURIComponent(q) : ""); });
+const dlg = $("#dlg");
+$("#grownups").onclick = () => dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+$("#dlgClose").onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
+
+/* ---------- load content */
+Promise.all([fetch("content/stories.json?v=12").then(r => r.json()), fetch("content/editions.json?v=9").then(r => r.json())]).then(([stories, eds]) => {
+  STORIES = stories; mergeCustom();
+  SCOREBOARD = eds.scoreboard || null; VIDEO_NEWS = eds.videoNews || [];
+  // Daily Celtics pick (written each morning by the GitHub Action "Daily Acorn – Celtics video") goes first.
+  fetch("content/celtics-video.json?d=" + new Date().toISOString().slice(0, 10)).then(r => r.ok ? r.json() : null).then(c => {
+    if(!c || !c.yt || VIDEO_NEWS.some(v => v.yt === c.yt)) return;
+    VIDEO_NEWS.unshift(c);
+    if(document.getElementById("vnStage")) route();
+  }).catch(() => {});
+  EDITIONS = eds.editions.slice().sort((a, b) => b.date.localeCompare(a.date));
+  WEEKS = eds.weeks.slice().sort((a, b) => b.start.localeCompare(a.start));
+  ON_THIS_DAY = eds.onThisDay || {};
+  lastPath = route().join("/");
+}).catch(() => { $("#main").innerHTML = `<p class="empty">Today’s edition couldn’t load. Please try again in a moment.</p>`; });
+window.__acorn = { get STORIES(){ return STORIES; }, get EDITIONS(){ return EDITIONS; }, get WEEKS(){ return WEEKS; } };
+})();
+</script>
+</body>
+</html>

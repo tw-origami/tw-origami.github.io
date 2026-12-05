@@ -1,0 +1,21 @@
+name: Daily Acorn – Celtics video
+on:
+  schedule:
+    - cron: "0 12 * * *"   # every day, 7–8 am Eastern
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/acorn-celtics.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "acorn-bot"
+          git config user.email "acorn-bot@users.noreply.github.com"
+          git add acorn/content/celtics-video.json
+          git diff --cached --quiet || (git commit -m "Daily Acorn: today's Celtics video" && git push)

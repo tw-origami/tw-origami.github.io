@@ -86,6 +86,16 @@
     wrap.appendChild(grid);
     return wrap;
   }
+  // The right answer plus up to three DIFFERENT wrong ones from `cands` (topped up with nearby
+  // amounts if some collide). Two choices that look the same — one right, one wrong — is exactly
+  // the bug this prevents: at 50% off the discount equals the sale price, at 20% off "the 10%
+  // amount" equals "the discount minus 10%", and so on.
+  function distinctChoices(correctCents, cands, step){
+    const out=[correctCents];
+    for(const v of cands){ if(v>0 && !out.includes(v)) out.push(v); if(out.length===4) break; }
+    for(let k=1; out.length<4; k++){ for(const v of [correctCents+k*step, correctCents-k*step]){ if(v>0 && !out.includes(v) && out.length<4) out.push(v); } }
+    return shuffle(out).map(money);
+  }
   // distractors near a cents value
   function nearChoices(correctCents, spreads){
     const set=new Set([correctCents]); const out=[correctCents];
@@ -270,7 +280,7 @@
         step1();
         function step1(){
           qslot.innerHTML='';
-          const opts=shuffle([tenth, tenth*2, tenth/2>=1?tenth/2:tenth+100, tenth+500]).map(money);
+          const opts=distinctChoices(tenth, [tenth*2, tenth/2, tenth+500], 100);
           const q=mcq('What is 10% of '+money(price)+'?', opts, opts.indexOf(money(tenth)), ok=>{
             score(ok); if(!ok) fb.className='feedback bad', fb.textContent='10% of '+money(price)+' is '+money(tenth)+' — decimal moves one left.';
             else { fb.className='feedback good'; fb.textContent='Yes! 10% = '+money(tenth)+'.'; }
@@ -282,7 +292,7 @@
         function step2(){
           fb.textContent=''; qslot.innerHTML='';
           if(pct===10){ stage.querySelector('#s3').classList.add('on'); return step3(); }
-          const opts=shuffle([save, tenth, save+tenth, save-tenth>0?save-tenth:save+500]).map(money);
+          const opts=distinctChoices(save, [tenth, save+tenth, save-tenth, save*2], tenth);
           const q=mcq(pct+'% is '+k+' × '+money(tenth)+'. So the discount is…', opts, opts.indexOf(money(save)), ok=>{
             score(ok); fb.className='feedback '+(ok?'good':'bad');
             fb.textContent= ok? 'Right — you save '+money(save)+'.' : k+' × '+money(tenth)+' = '+money(save)+'.';
@@ -292,7 +302,7 @@
         }
         function step3(){
           fb.textContent=''; qslot.innerHTML='';
-          const opts=shuffle([sale, price, save, sale-tenth>0?sale-tenth:sale+tenth]).map(money);
+          const opts=distinctChoices(sale, [price, save, sale-tenth, sale+tenth], tenth);
           const q=mcq('So what’s the sale price? '+money(price)+' − '+money(save)+' =', opts, opts.indexOf(money(sale)), ok=>{
             score(ok); if(ok) celebrate();
             fb.className='feedback '+(ok?'good':'bad');

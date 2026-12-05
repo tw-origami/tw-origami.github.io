@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Admin – The Daily Acorn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap">
+<style>
+  :root{ --paper:#FAF8F3; --ink:#1A1D21; --ink2:#3D4148; --muted:#5A5F66; --rule:#DEDAD0; --border:#C9C4B8; --navy:#1E3A5F; --acorn:#8A4B14; --sand:#F1EDE3; --good:#2F5D3A; --bad:#8C2F39; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:'Atkinson Hyperlegible', system-ui, sans-serif; }
+  .wrap{ max-width:960px; margin:0 auto; padding:0 24px 60px; }
+  header{ border-bottom:1px solid var(--rule); padding:14px 0; margin-bottom:24px; }
+  header .wrap{ display:flex; justify-content:space-between; align-items:center; padding-bottom:0; flex-wrap:wrap; gap:10px; }
+  h1{ font-family:'Newsreader', Georgia, serif; font-size:40px; margin:0 0 4px; }
+  h2{ font-family:'Newsreader', Georgia, serif; font-size:26px; margin:0 0 6px; }
+  a{ color:var(--navy); }
+  .muted{ color:var(--muted); }
+  .tabs{ display:flex; gap:4px; flex-wrap:wrap; border-bottom:2px solid var(--ink); margin:18px 0 22px; }
+  .tabs button{ min-height:44px; padding:0 16px; border:none; background:none; font:inherit; font-size:15px; cursor:pointer; color:var(--ink2); border-bottom:3px solid transparent; margin-bottom:-2px; }
+  .tabs button[aria-selected="true"]{ color:var(--navy); font-weight:700; border-bottom-color:var(--navy); }
+  .tabs .count{ background:var(--acorn); color:#fff; border-radius:99px; padding:1px 7px; font-size:12px; margin-left:4px; }
+  .card{ background:#fff; border:1px solid var(--rule); border-radius:8px; padding:18px 20px; margin-bottom:14px; }
+  .card h3{ margin:0 0 6px; font-family:'Newsreader', Georgia, serif; font-size:21px; }
+  .why{ background:#FBF0D5; border-radius:6px; padding:8px 12px; font-size:14.5px; margin:8px 0; }
+  label{ display:block; font-weight:700; font-size:14px; margin:12px 0 4px; }
+  input[type=text], input[type=url], input[type=password], textarea, select{ width:100%; font:inherit; font-size:15px; padding:10px 12px; border:1.5px solid var(--border); border-radius:8px; background:#fff; }
+  textarea{ min-height:120px; line-height:1.5; }
+  .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  .btn{ min-height:44px; padding:0 18px; border-radius:22px; border:none; background:var(--navy); color:#fff; font:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+  .btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--ink); }
+  .btn.good{ background:var(--good); } .btn.bad{ background:var(--bad); }
+  .status{ display:inline-block; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:3px 9px; border-radius:99px; }
+  .status.approve,.status.pick,.status.done{ background:#E4EFE4; color:var(--good); }
+  .status.reject,.status.skip{ background:#F7E4E4; color:var(--bad); }
+  .status.waiting{ background:var(--sand); color:var(--ink2); }
+  .help{ font-size:14px; color:var(--muted); line-height:1.5; }
+  .list .item{ display:flex; gap:12px; align-items:flex-start; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--rule); flex-wrap:wrap; }
+  .gate{ max-width:420px; margin:60px auto; }
+  .ok{ color:var(--good); font-weight:700; }
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html" style="text-decoration:none;color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:22px;font-weight:700">🌰 The Daily Acorn</a><a href="index.html">← Back to the site</a></div></header>
+<div class="wrap">
+
+<section id="gate" class="gate card hidden">
+  <h2>Grown-ups only</h2>
+  <p class="help" id="gateHelp"></p>
+  <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off">
+  <div class="row"><button class="btn" id="pinBtn">Continue</button><span id="pinMsg" class="muted"></span></div>
+</section>
+
+<main id="admin" class="hidden">
+  <h1>Admin</h1>
+  <p class="muted">Changes here sync to every device. Things marked <b>for Claude</b> are picked up the next time you ask Claude to “check the Acorn admin page.”</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="review" aria-selected="true">Review <span class="count" id="cReview"></span></button>
+    <button role="tab" data-tab="suggest">Suggested articles <span class="count" id="cSuggest"></span></button>
+    <button role="tab" data-tab="write">Write your own</button>
+    <button role="tab" data-tab="request">Ask Claude to find</button>
+    <button role="tab" data-tab="videos">Videos</button>
+    <button role="tab" data-tab="article">Real article text</button>
+  </div>
+
+  <section data-panel="review">
+    <h2>Stories to approve</h2>
+    <p class="help">Stories Claude wasn’t sure about, or that touch big, serious events. <b>Approve</b> and Claude will write it up; <b>skip</b> and it won’t be used.</p>
+    <div id="reviewList"></div>
+  </section>
+
+  <section data-panel="suggest" class="hidden">
+    <h2>Articles we could use</h2>
+    <p class="help">Real articles Claude found. Pick the ones you like and they’ll be written up next time.</p>
+    <div id="suggestList"></div>
+  </section>
+
+  <section data-panel="write" class="hidden">
+    <h2>Write your own story</h2>
+    <p class="help">Goes live on the site right away, marked “Added by a grown-up.” Use a blank line between paragraphs.</p>
+    <div class="card">
+      <label for="wTitle">Headline</label><input id="wTitle" type="text" maxlength="140">
+      <label for="wDek">One-sentence summary</label><input id="wDek" type="text" maxlength="220">
+      <label for="wTopic">Topic</label><select id="wTopic"></select>
+      <label for="wBody">Story</label><textarea id="wBody"></textarea>
+      <label for="wQuick">Quick read — up to 3 short points, one per line</label><textarea id="wQuick" style="min-height:80px"></textarea>
+      <label for="wTalk">Talk-about-it questions — one per line (optional)</label><textarea id="wTalk" style="min-height:80px"></textarea>
+      <label for="wImg">Photo link (optional, a direct image URL)</label><input id="wImg" type="url">
+      <label for="wSrc">Source link (optional)</label><input id="wSrc" type="url" placeholder="https://…">
+      <label for="wVid">YouTube video (optional)</label><input id="wVid" type="url" placeholder="https://www.youtube.com/watch?v=…">
+      <div class="row"><button class="btn" id="wSave">Publish story</button><span id="wMsg"></span></div>
+    </div>
+    <h2 style="margin-top:24px">Your stories</h2>
+    <div class="list" id="myStories"></div>
+  </section>
+
+  <section data-panel="request" class="hidden">
+    <h2>Ask Claude to find a story</h2>
+    <p class="help">Paste a link you saw, or describe a topic (“something about librarians” or “space news for this week”). Claude will search for real articles to support it, check the facts, and write it up — or send back ideas to choose from.</p>
+    <div class="card">
+      <label for="rText">Link or idea</label><textarea id="rText" style="min-height:90px"></textarea>
+      <div class="row"><button class="btn" id="rSave">Send to Claude</button><span id="rMsg"></span></div>
+    </div>
+    <h2 style="margin-top:24px">Requests</h2>
+    <div class="list" id="reqList"></div>
+  </section>
+
+  <section data-panel="videos" class="hidden">
+    <h2>Add a video</h2>
+    <p class="help">Attach a YouTube video to a story, or add it on its own — it shows in “Watch together” on Today. Videos play without YouTube’s suggestions and comments.</p>
+    <div class="card">
+      <label for="vUrl">YouTube link</label><input id="vUrl" type="url" placeholder="https://www.youtube.com/watch?v=…">
+      <label for="vTitle">Title</label><input id="vTitle" type="text" maxlength="120">
+      <label for="vStory">Goes with</label><select id="vStory"></select>
+      <label for="vNote">Note for kids (optional)</label><input id="vNote" type="text" maxlength="200">
+      <div class="row"><button class="btn" id="vSave">Add video</button><span id="vMsg"></span></div>
+    </div>
+    <h2 style="margin-top:24px">Videos</h2>
+    <div class="list" id="vidList"></div>
+  </section>
+  <section data-panel="article" class="hidden">
+    <h2>Paste the real article</h2>
+    <p class="help">Pick a story, then paste the full text of the original article. It shows when kids tap <b>Real article</b> on that story. Each line becomes a paragraph; ads, “sign up” prompts and related-story links are removed automatically. To add a picture, put its web address on its own line, optionally followed by <code>| caption</code>.</p>
+    <div class="card">
+      <label for="aStory">Story</label><select id="aStory"></select>
+      <label for="aHead">Article headline</label><input id="aHead" type="text" maxlength="200">
+      <div class="row" style="margin:0;gap:10px">
+        <div style="flex:1;min-width:200px"><label for="aPub">Publisher (e.g. NPR)</label><input id="aPub" type="text" maxlength="80"></div>
+        <div style="flex:1;min-width:160px"><label for="aDate">Date</label><input id="aDate" type="text" placeholder="2026-11-17" maxlength="20"></div></div>
+      <label for="aUrl">Link to the article</label><input id="aUrl" type="url">
+      <label for="aText">Article text</label><textarea id="aText" style="min-height:260px"></textarea>
+      <div class="row"><button class="btn" id="aSave">Save article text</button><button class="btn ghost" id="aClear">Remove pasted text</button><span id="aMsg"></span></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script src="../plan/lz-sync.js?v=18"></script>
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
+// Everything here lives under lz… keys so the site's sync shares it between devices.
+const K = { custom:"lzAcornCustom", videos:"lzAcornVideos", requests:"lzAcornRequests", decisions:"lzAcornDecisions", pin:"lzAcornAdminPin" };
+const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } };
+const put = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const TOPICS = { science:"Science & Discovery", planet:"Planet", community:"Community", creativity:"Creativity", health:"Health", mindset:"Mindset", bigwins:"Big Wins", careers:"People at Work", world:"Around the World" };
+const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
+async function sha(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("acorn:" + t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+
+/* ---------- PIN gate: keeps kids out of approvals (not real security) */
+function setupGate(){
+  const has = !!localStorage.getItem(K.pin);
+  $("#gateHelp").textContent = has ? "Enter your Admin PIN." : "Choose a PIN (4 or more digits). You'll use it on every device.";
+  $("#pinBtn").onclick = async () => {
+    const v = $("#pin").value.trim();
+    if(v.length < 4){ $("#pinMsg").textContent = "Use at least 4 digits."; return; }
+    const h = await sha(v), saved = get(K.pin, null);
+    if(!saved){ put(K.pin, h); open(); return; }
+    if(saved === h){ sessionStorage.setItem("acornAdmin", "1"); open(); }
+    else $("#pinMsg").textContent = "That PIN doesn't match.";
+  };
+  $("#pin").onkeydown = e => { if(e.key === "Enter") $("#pinBtn").click(); };
+  if(sessionStorage.getItem("acornAdmin") === "1" && has) open();
+}
+function open(){ sessionStorage.setItem("acornAdmin", "1"); $("#gate").classList.add("hidden"); $("#admin").classList.remove("hidden"); render(); setupArticle(); }
+
+/* ---------- content from the site */
+let STORIES = [], REVIEW = { needsReview:[], suggestions:[] };
+Promise.all([fetch("content/stories.json?v=" + Date.now()).then(r => r.json()), fetch("content/review.json?v=" + Date.now()).then(r => r.json()).catch(() => REVIEW)])
+  .then(([s, r]) => { STORIES = s; REVIEW = r; open(); });   // no PIN for now (setupGate() turns it back on)
+
+/* ---------- tabs */
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("[data-panel]").forEach(p => p.classList.toggle("hidden", p.dataset.panel !== b.dataset.tab));
+});
+
+function decisionCard(item, kind){
+  const d = get(K.decisions, {})[item.id];
+  const yes = kind === "review" ? "approve" : "pick", no = kind === "review" ? "reject" : "skip";
+  return `<div class="card"><div class="row" style="margin:0 0 6px;justify-content:space-between">
+      <span class="muted" style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px">${esc(TOPICS[item.topic] || item.topic)}</span>
+      ${d ? `<span class="status ${d}">${{ approve: item.preview ? "Approved — live in Explore" : "Approved — for Claude", reject:"Skipped", pick:"Picked — for Claude", skip:"Not now" }[d]}</span>` : `<span class="status waiting">Waiting for you</span>`}</div>
+    <h3>${esc(item.title)}</h3><p style="margin:0">${esc(item.summary)}</p>
+    ${item.why ? `<div class="why">${esc(item.why)}</div>` : ""}
+    ${item.preview ? `<p class="help" style="margin:6px 0 0">Written and ready — approving puts it on the site right away.</p>` : ""}
+    <p class="help" style="margin:6px 0 0">Source: ${(item.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`).join(", ")}</p>
+    <div class="row"><button class="btn good" data-dec="${yes}" data-id="${item.id}">${kind === "review" ? "Approve" : "Use this one"}</button>
+      <button class="btn ${kind === "review" ? "bad" : "ghost"}" data-dec="${no}" data-id="${item.id}">${kind === "review" ? "Skip" : "Not now"}</button>
+      ${d ? `<button class="btn ghost" data-dec="" data-id="${item.id}">Undo</button>` : ""}</div></div>`;
+}
+function render(){
+  const dec = get(K.decisions, {});
+  // stories already written but held back until approved (e.g. anything about death or loss)
+  const held = STORIES.filter(s => s.needsApproval).map(s => ({ id:s.slug, title:s.title, summary:s.dek, why:"Held for approval: " + (s.approvalWhy || "sensitive topic") + " If approved it appears in Explore, never on Today.", topic:s.topic, sources:s.sources, preview:s.slug }));
+  const rv = held.concat(REVIEW.needsReview || []), sg = REVIEW.suggestions || [];
+  $("#cReview").textContent = rv.filter(x => !dec[x.id]).length || "";
+  $("#cSuggest").textContent = sg.filter(x => !dec[x.id]).length || "";
+  $("#reviewList").innerHTML = rv.length ? rv.map(x => decisionCard(x, "review")).join("") : `<p class="muted">Nothing to review right now.</p>`;
+  $("#suggestList").innerHTML = sg.length ? sg.map(x => decisionCard(x, "suggest")).join("") : `<p class="muted">No suggestions right now — ask Claude for some.</p>`;
+  // own stories
+  $("#wTopic").innerHTML = Object.entries(TOPICS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  const mine = get(K.custom, []);
+  $("#myStories").innerHTML = mine.length ? mine.map(s => `<div class="item"><div><b>${esc(s.title)}</b><div class="muted" style="font-size:13px">${esc(TOPICS[s.topic])} · ${esc(s.date)}</div></div>
+      <div class="row" style="margin:0"><a class="btn ghost" href="index.html#/story/${esc(s.slug)}" style="display:inline-flex;align-items:center;text-decoration:none">View</a><button class="btn bad" data-delstory="${esc(s.slug)}">Delete</button></div></div>`).join("") : `<p class="muted">None yet.</p>`;
+  // requests
+  const req = get(K.requests, []);
+  $("#reqList").innerHTML = req.length ? req.slice().reverse().map(r => `<div class="item"><div style="flex:1;min-width:240px"><div>${esc(r.text)}</div><div class="muted" style="font-size:13px">${esc(r.date)}${r.reply ? " · Claude: " + esc(r.reply) : ""}</div></div>
+      <div class="row" style="margin:0"><span class="status ${r.status === "done" ? "done" : "waiting"}">${r.status === "done" ? "Done" : "For Claude"}</span><button class="btn ghost" data-delreq="${esc(r.id)}">Remove</button></div></div>`).join("") : `<p class="muted">No requests yet.</p>`;
+  // videos
+  const all = STORIES.concat(mine);
+  $("#vStory").innerHTML = `<option value="">On its own (Watch together on Today)</option>` + all.slice().sort((a, b) => b.date.localeCompare(a.date)).map(s => `<option value="${esc(s.slug)}">${esc(s.title)}</option>`).join("");
+  const vids = get(K.videos, []);
+  $("#vidList").innerHTML = vids.length ? vids.slice().reverse().map(v => { const s = all.find(x => x.slug === v.slug);
+    return `<div class="item"><div style="display:flex;gap:12px;align-items:center"><img src="https://i.ytimg.com/vi/${esc(v.yt)}/mqdefault.jpg" alt="" width="120" height="68" style="border-radius:6px;object-fit:cover">
+      <div><b>${esc(v.title)}</b><div class="muted" style="font-size:13px">${s ? "With: " + esc(s.title) : "On its own"}</div></div></div>
+      <button class="btn bad" data-delvid="${esc(v.id)}">Remove</button></div>`; }).join("") : `<p class="muted">No videos yet.</p>`;
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-dec],[data-delstory],[data-delreq],[data-delvid]"); if(!t) return;
+  if(t.dataset.dec !== undefined){ const d = get(K.decisions, {}); if(t.dataset.dec) d[t.dataset.id] = t.dataset.dec; else delete d[t.dataset.id]; put(K.decisions, d); render(); return; }
+  if(t.dataset.delstory && confirm("Delete this story from the site?")){ put(K.custom, get(K.custom, []).filter(s => s.slug !== t.dataset.delstory)); render(); return; }
+  if(t.dataset.delreq){ put(K.requests, get(K.requests, []).filter(r => r.id !== t.dataset.delreq)); render(); return; }
+  if(t.dataset.delvid){ put(K.videos, get(K.videos, []).filter(v => v.id !== t.dataset.delvid)); render(); }
+});
+
+$("#wSave").onclick = () => {
+  const title = $("#wTitle").value.trim(), body = $("#wBody").value.trim().split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  if(!title || !body.length){ $("#wMsg").textContent = "Add a headline and the story."; return; }
+  const lines = id => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
+  const src = $("#wSrc").value.trim(), img = $("#wImg").value.trim(), yt = ytId($("#wVid").value);
+  const slug = "family-" + uid();
+  const story = { slug, title, topic: $("#wTopic").value, date: today(), readMinutes: Math.max(1, Math.round(body.join(" ").split(/\s+/).length / 120)), ageRange: "8+",
+    dek: $("#wDek").value.trim() || body[0].slice(0, 160), quickVersion: lines("#wQuick").slice(0, 3), body, talkAboutIt: lines("#wTalk").slice(0, 3),
+    heroImage: img ? { src: img, alt: title, caption: "", credit: "", license: "", licenseUrl: "", page: img } : null,
+    sources: src ? [{ name: new URL(src).hostname.replace(/^www\./, ""), url: src }] : [], byFamily: true };
+  put(K.custom, get(K.custom, []).concat(story));
+  if(yt) put(K.videos, get(K.videos, []).concat({ id: uid(), yt, title, slug, note: "", date: today() }));
+  ["#wTitle", "#wDek", "#wBody", "#wQuick", "#wTalk", "#wImg", "#wSrc", "#wVid"].forEach(i => $(i).value = "");
+  $("#wMsg").innerHTML = `<span class="ok">Published!</span> <a href="index.html#/story/${slug}">See it</a>`; render();
+};
+$("#rSave").onclick = () => {
+  const text = $("#rText").value.trim(); if(!text){ $("#rMsg").textContent = "Add a link or an idea."; return; }
+  put(K.requests, get(K.requests, []).concat({ id: uid(), text, date: today(), status: "waiting" }));
+  $("#rText").value = ""; $("#rMsg").innerHTML = `<span class="ok">Sent.</span> Ask Claude to “check the Acorn admin page.”`; render();
+};
+$("#vSave").onclick = () => {
+  const yt = ytId($("#vUrl").value), title = $("#vTitle").value.trim();
+  if(!yt){ $("#vMsg").textContent = "That doesn't look like a YouTube link."; return; }
+  put(K.videos, get(K.videos, []).concat({ id: uid(), yt, title: title || "Video", slug: $("#vStory").value || null, note: $("#vNote").value.trim(), date: today() }));
+  ["#vUrl", "#vTitle", "#vNote"].forEach(i => $(i).value = ""); $("#vMsg").innerHTML = `<span class="ok">Added!</span>`; render();
+};
+/* ---------- pasted article text, one synced key per story (keeps each well under the sync size limit) */
+const artKey = slug => "lzAcornArticle|" + slug;
+function fillArticle(){
+  const slug = $("#aStory").value, saved = get(artKey(slug), null), st = STORIES.concat(get(K.custom, [])).find(x => x.slug === slug);
+  const src = st && (st.sources || [])[0];
+  $("#aHead").value = saved ? saved.headline : (st ? st.title : "");
+  $("#aPub").value = saved ? saved.publisher : (src ? src.name : "");
+  $("#aDate").value = saved ? saved.date : (st ? st.date : "");
+  $("#aUrl").value = saved ? saved.url : (src ? src.url : "");
+  $("#aText").value = saved ? saved.paragraphs.join("\n\n") : "";
+  $("#aMsg").textContent = saved ? "This story already has pasted text." : "";
+}
+function setupArticle(){
+  const all = STORIES.concat(get(K.custom, [])).slice().sort((a, b) => b.date.localeCompare(a.date));
+  $("#aStory").innerHTML = all.map(x => `<option value="${esc(x.slug)}">${get(artKey(x.slug), null) ? "✓ " : ""}${esc(x.title)}</option>`).join("");
+  const want = new URLSearchParams(location.hash.slice(1)).get("article");
+  if(want && all.some(x => x.slug === want)){ $("#aStory").value = want; document.querySelector('[data-tab="article"]').click(); }
+  fillArticle();
+}
+$("#aStory").onchange = fillArticle;
+/* Tidy text pasted from a news site: one paragraph per line; drop ads, sign-up prompts and "related story" link blocks;
+   keep link text; keep image lines written as  https://…jpg | caption  */
+function cleanArticle(raw){
+  const IMG = /^https?:\/\/\S+\.(jpe?g|png|webp|gif)(\?\S*)?(\s*\|.*)?$/i;
+  return raw.split(/\n/).map(l => l.replace(/\s+/g, " ").trim()).filter(l => {
+    if(!l) return false;
+    if(IMG.test(l)) return true;
+    if(/^(sponsor message|advertisement|ad)$/i.test(l)) return false;
+    if(/^\[(sign up|subscribe|listen|watch|read more|related)/i.test(l)) return false;
+    if(/^(\[[^\]]*\]\([^)]*\)\s*)+$/.test(l)) return false;   // a line that is only links = "related story" box
+    return true;
+  }).map(l => IMG.test(l) ? l : l.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1"));
+}
+$("#aSave").onclick = () => {
+  const paragraphs = cleanArticle($("#aText").value);
+  if(!paragraphs.length){ $("#aMsg").textContent = "Paste the article text first."; return; }
+  const v = { headline: $("#aHead").value.trim(), publisher: $("#aPub").value.trim() || "Original article", date: $("#aDate").value.trim(), url: $("#aUrl").value.trim(), paragraphs };
+  if(JSON.stringify(v).length > 40000){ $("#aMsg").textContent = "That's very long — try trimming it a little."; return; }
+  const keep = $("#aStory").value; put(artKey(keep), v);
+  setupArticle(); $("#aStory").value = keep; fillArticle();
+  $("#aMsg").innerHTML = `<span class="ok">Saved!</span> <a href="index.html#/story/${esc(keep)}">See it</a>`;
+};
+$("#aClear").onclick = () => { if(!confirm("Remove the pasted text for this story?")) return; localStorage.removeItem(artKey($("#aStory").value)); const keep = $("#aStory").value; setupArticle(); $("#aStory").value = keep; fillArticle(); };
+
+window.addEventListener("storage", () => { if(!$("#admin").classList.contains("hidden")) render(); });
+})();
+</script>
+</body>
+</html>

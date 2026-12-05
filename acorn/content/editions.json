@@ -1,0 +1,297 @@
+{
+ "editions": [
+  {
+   "date": "2026-12-05",
+   "top": "students-build-houses",
+   "more": [
+    "fdny-paramedics-rescue",
+    "lineworkers-help-new-jersey",
+    "electrician-apprentices",
+    "farmer-grows-for-food-bank",
+    "shop-with-a-cop",
+    "europa-clipper-flyby",
+    "james-bay-protected-area"
+   ],
+   "bigQuestion": "If you could try any job for one day, which would you pick — and what do you think the hardest part would be?",
+   "didYouKnow": {
+    "fact": "It takes dozens of different jobs to build one house.",
+    "detail": "Surveyors, concrete workers, carpenters, electricians, plumbers, roofers, painters and inspectors all play a part."
+   },
+   "mindsetMoment": {
+    "headline": "Every job helps someone.",
+    "line": "Today, notice one person doing their job — a bus driver, cashier or teacher — and thank them."
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "top": "giant-weta-return",
+   "more": [
+    "blue-suckers-130-years",
+    "wildlife-crossing-opens",
+    "gorilla-living-ladder",
+    "bepicolombo-reaches-mercury",
+    "hera-visits-dimorphos"
+   ],
+   "bigQuestion": "If you could bring back one animal or plant to the place where you live, what would it be — and how would you help it?",
+   "didYouKnow": {
+    "fact": "An octopus has three hearts.",
+    "detail": "Two hearts pump blood to its gills, and the third pumps it to the rest of its body."
+   },
+   "mindsetMoment": {
+    "headline": "“Not yet” is powerful.",
+    "line": "BepiColombo needed nine flybys to reach Mercury. When something doesn’t work, try saying “I can’t do it — yet.”"
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "top": "gorilla-living-ladder",
+   "more": [
+    "bepicolombo-reaches-mercury",
+    "wildlife-crossing-opens",
+    "hera-visits-dimorphos"
+   ],
+   "bigQuestion": "What's a problem you'd only be able to solve with a friend's help?",
+   "didYouKnow": {
+    "fact": "Gorillas share about 98% of their DNA with people.",
+    "detail": "That's one reason scientists study how they think and work together."
+   },
+   "mindsetMoment": {
+    "headline": "Two heads are better than one.",
+    "line": "Today, ask someone to help you with something tricky — or offer your help."
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "top": "wildlife-crossing-opens",
+   "more": [
+    "gaia-galaxy-map",
+    "hera-visits-dimorphos",
+    "cygnus-jim-lovell"
+   ],
+   "bigQuestion": "If you could build something to help animals near your home, what would you build?",
+   "didYouKnow": {
+    "fact": "Mountain lions go by many names.",
+    "detail": "The same animal is also called a cougar, puma, panther or catamount, depending on where you live."
+   },
+   "mindsetMoment": {
+    "headline": "Small steps add up.",
+    "line": "That giant bridge started with people donating a little at a time. What small step can you take today?"
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "top": "cygnus-jim-lovell",
+   "more": [],
+   "bigQuestion": "If you lived on the space station, what would you miss most about Earth?",
+   "didYouKnow": {
+    "fact": "The space station circles Earth about every 90 minutes.",
+    "detail": "That means astronauts on board can see around 16 sunrises and sunsets every day."
+   },
+   "mindsetMoment": {
+    "headline": "Helpers make everything possible.",
+    "line": "Thank someone today who helps behind the scenes."
+   }
+  }
+ ],
+ "weeks": [
+  {
+   "weekRange": "November 30 – December 4, 2026",
+   "start": "2026-11-30",
+   "end": "2026-12-04",
+   "dailyHighlights": [
+    {
+     "day": "TUE",
+     "slug": "cygnus-jim-lovell"
+    },
+    {
+     "day": "WED",
+     "slug": "james-bay-protected-area"
+    },
+    {
+     "day": "THU",
+     "slug": "europa-clipper-flyby"
+    },
+    {
+     "day": "FRI",
+     "slug": "shop-with-a-cop"
+    }
+   ],
+   "storyOfWeek": "wildlife-crossing-opens",
+   "quiz": [
+    {
+     "q": "What is the giant new bridge near Los Angeles built for?",
+     "options": [
+      "Bicycles",
+      "Wild animals",
+      "Trains"
+     ],
+     "correct": 1
+    },
+    {
+     "q": "How did BepiColombo slow down enough to reach Mercury?",
+     "options": [
+      "It flew past planets nine times",
+      "It used a parachute",
+      "It turned off its engines and drifted"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Where do giant wētā live?",
+     "options": [
+      "Brazil",
+      "Canada",
+      "New Zealand"
+     ],
+     "correct": 2
+    }
+   ],
+   "familyChallenge": {
+    "title": "The helping-nature hunt",
+    "items": [
+     "Spot three different animals (or signs of them) on a family walk",
+     "Plant something — a seed in a cup counts",
+     "Pick up litter in a park or along your street",
+     "Learn one fact about an animal that lives near you",
+     "Draw a bridge or home for a backyard creature"
+    ]
+   },
+   "onTheHorizon": [
+    {
+     "date": "DEC 13–14",
+     "text": "<b>Geminid meteor shower.</b> One of the best shooting-star nights of the year. Bundle up and look up!"
+    },
+    {
+     "date": "DEC 21",
+     "text": "<b>Winter solstice.</b> The shortest day and longest night of the year north of the equator."
+    }
+   ]
+  }
+ ],
+ "onThisDay": {
+  "12-01": {
+   "year": 1955,
+   "kind": "History",
+   "title": "Rosa Parks stays seated",
+   "text": "In Montgomery, Alabama, Rosa Parks refused to give up her bus seat to a white passenger. Her quiet courage helped spark the Montgomery Bus Boycott and the civil rights movement."
+  },
+  "12-02": {
+   "year": 1942,
+   "kind": "Science",
+   "title": "The first nuclear reactor",
+   "text": "Scientists led by Enrico Fermi started the first controlled nuclear chain reaction, under a football stadium at the University of Chicago. It led to nuclear power plants that make electricity today."
+  },
+  "12-03": {
+   "year": 1967,
+   "kind": "Science",
+   "title": "The first human heart transplant",
+   "text": "In Cape Town, South Africa, surgeon Christiaan Barnard and his team transplanted a human heart for the first time. Today thousands of heart transplants save lives every year."
+  },
+  "12-04": {
+   "year": 1996,
+   "kind": "Science",
+   "title": "Mars Pathfinder launches",
+   "text": "NASA launched Mars Pathfinder. The next year it landed on Mars and released Sojourner, the first wheeled rover to explore another planet."
+  },
+  "12-05": {
+   "year": 1901,
+   "kind": "History",
+   "title": "Walt Disney is born",
+   "text": "Walt Disney was born in Chicago. He became a pioneer of animated movies and helped create Mickey Mouse — showing how one person's creativity can delight the world."
+  },
+  "12-06": {
+   "year": 1877,
+   "kind": "Science",
+   "title": "The first recorded voice",
+   "text": "Thomas Edison tested his new phonograph by reciting \"Mary Had a Little Lamb\" — and the machine played his voice back. It was the start of recorded sound."
+  },
+  "12-07": {
+   "year": 1972,
+   "kind": "Science",
+   "title": "The Blue Marble photo",
+   "text": "On their way to the Moon, the Apollo 17 crew photographed the whole Earth lit by the Sun. The \"Blue Marble\" became one of the most famous photos ever taken."
+  },
+  "12-10": {
+   "year": 1901,
+   "kind": "History",
+   "title": "The first Nobel Prizes",
+   "text": "The first Nobel Prizes were awarded, honoring discoveries in physics, chemistry, medicine, literature and peace. Wilhelm Röntgen, who discovered X-rays, won the first physics prize."
+  },
+  "12-14": {
+   "year": 1911,
+   "kind": "History",
+   "title": "Reaching the South Pole",
+   "text": "Norwegian explorer Roald Amundsen and his team became the first people to reach the South Pole, after a long journey across Antarctica with dog sleds."
+  },
+  "12-17": {
+   "year": 1903,
+   "kind": "Science",
+   "title": "The first airplane flight",
+   "text": "At Kitty Hawk, North Carolina, Orville Wright flew the Wright brothers' airplane for 12 seconds — the first powered, controlled flight of an airplane."
+  },
+  "12-21": {
+   "year": 1968,
+   "kind": "Science",
+   "title": "Apollo 8 heads for the Moon",
+   "text": "Apollo 8 launched, carrying the first astronauts to leave Earth's orbit and fly around the Moon."
+  },
+  "12-24": {
+   "year": 1968,
+   "kind": "Science",
+   "title": "Earthrise",
+   "text": "Apollo 8 astronaut Bill Anders photographed Earth rising over the Moon's horizon. The \"Earthrise\" photo helped people see our planet as one fragile home."
+  }
+ },
+ "scoreboard": {
+  "updated": "2026-12-05",
+  "teams": [
+   {
+    "team": "Celtics",
+    "sport": "🏀",
+    "last": "Won 105–99 vs. Charlotte (Wed., Dec. 2)",
+    "next": "Sat., Dec. 5 · at Detroit, NBA Cup quarterfinal, 7:30 pm",
+    "record": "14–8",
+    "url": "https://www.nba.com/celtics/news"
+   },
+   {
+    "team": "Bruins",
+    "sport": "🏒",
+    "last": "",
+    "next": "",
+    "record": "",
+    "url": "https://www.nhl.com/bruins/news"
+   },
+   {
+    "team": "Patriots",
+    "sport": "🏈",
+    "last": "",
+    "next": "",
+    "record": "",
+    "url": "https://www.patriots.com/news"
+   }
+  ]
+ },
+ "videoNews": [
+  {
+   "yt": "ybgJHJf8ceo",
+   "title": "What counts as ultraprocessed food? The government proposes a first-ever definition",
+   "source": "Boston 25 News",
+   "date": "2026-12-05",
+   "tag": "Health"
+  },
+  {
+   "yt": "DLaPxWV3Rx8",
+   "title": "Haverhill could run out of water in about 4 months, officials warn",
+   "source": "Boston 25 News",
+   "date": "2026-12-05",
+   "tag": "Local"
+  },
+  {
+   "yt": "ErjLLoLxpCM",
+   "title": "Boston teachers and students rally against a plan to close 3 public schools",
+   "source": "Boston 25 News",
+   "date": "2026-12-05",
+   "tag": "Local"
+  }
+ ]
+}

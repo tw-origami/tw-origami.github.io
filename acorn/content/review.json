@@ -1,0 +1,52 @@
+{
+  "note": "Written by Claude. 'needsReview' = stories I'm unsure about or that touch big, serious events — approve or skip. 'suggestions' = candidate articles; pick the ones you'd like written up.",
+  "needsReview": [
+    {
+      "id": "rv-arizona-teacher",
+      "title": "Kofa High School science teacher named Arizona Teacher of the Year",
+      "summary": "Jason Flora, who teaches genetics and lab science at Kofa High School in Yuma, was honored at the Governor's Celebration of Innovation on November 12, 2026, for bringing new ideas to STEM classes.",
+      "why": "Unsure: the only report I could read was a small site quoting the Yuma Sun, and it used an AI-made picture. I'd confirm it with an official source before running it.",
+      "topic": "careers",
+      "sources": [{ "name": "Wisevoter (citing the Yuma Sun)", "url": "https://wisevoter.com/world/us/az/yuma/2026/12/05/kofa-teacher-jason-flora-arizona-award" }]
+    },
+    {
+      "id": "rv-nyc-trucks-of-art",
+      "title": "New York City's garbage trucks become rolling works of art",
+      "summary": "Five local artists painted New York City sanitation trucks — about 400 square feet of 'canvas' each — chosen from more than 400 entries, to celebrate the city's 7,500 sanitation workers.",
+      "why": "Unsure: it's a lovely 'people at work' story, but it's from May 2026, so it isn't recent news.",
+      "topic": "careers",
+      "sources": [{ "name": "NYC Department of Sanitation", "url": "https://www.nyc.gov/site/dsny/news/26-021/nyc-sanitation-sanitation-foundation-five-new-trucks-art-featuring-local-artists" }]
+    },
+    {
+      "id": "rv-el-nino-forecast",
+      "title": "Ocean scientists issue a new forecast as a record El Niño grows",
+      "summary": "NOAA scientists released an experimental forecast predicting warmer ocean water along North America's West Coast into spring 2027, linked to an El Niño that NOAA calls the strongest on record.",
+      "why": "Significant: it's real science and a great look at forecasting jobs, but it touches on worrying climate effects like coral bleaching and flooding. Your call whether it fits.",
+      "topic": "science",
+      "sources": [{ "name": "Ecoticias", "url": "https://www.ecoticias.com/en/noaa-experimental-ocean-forecast-northeast-pacific-el-nino-west-coast/54810/" }]
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "sg-shen-modular-house",
+      "title": "Students design and build a modular house all year",
+      "summary": "About 40 students at Shenendehowa High School in New York are building a 1,200-square-foot modular house, with the architecture class designing it.",
+      "topic": "careers",
+      "sources": [{ "name": "Times Union", "url": "https://www.timesunion.com/education/article/shenendehowa-high-school-students-building-house-22556106.php" }]
+    },
+    {
+      "id": "sg-wichita-mail-carrier",
+      "title": "A mail carrier turns her truck around to help a neighbor who collapsed",
+      "summary": "In Wichita, Kansas, a carrier named Kendra saw a woman collapse while mowing her lawn and rushed to help; a nearby nurse joined in.",
+      "topic": "careers",
+      "sources": [{ "name": "KWCH", "url": "https://www.kwch.com/2026/10/16/wichita-woman-thankful-after-usps-mail-carrier-saves-her-life/" }]
+    },
+    {
+      "id": "sg-kids-inventors-california",
+      "title": "California kids' invention convention crowns its winners",
+      "summary": "Young inventors in Northern and Central California showed creations like 'Drip 'n' Sip,' which stops ice cream dripping off the cone, and a solder pen by a 12th grader.",
+      "topic": "creativity",
+      "sources": [{ "name": "California Invention Convention", "url": "https://www.cainventionconvention.org/results" }]
+    }
+  ]
+}
