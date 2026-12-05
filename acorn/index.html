@@ -561,7 +561,7 @@ function cardHtml(s){
 }
 
 /* ================================================================ Story */
-let storyMode = store.get("mode2", "kid");
+let storyMode = "kid", modeSlug = null; // every story opens on the Kid version
 /** How to read a real news article — shown above every "Real article" view. */
 const READ_GUIDE = `<section class="guide"><span class="kicker" style="color:var(--acorn)">Reading a real news article</span>
   <ol><li><b>Headline</b> — the big title. What do you think the story will be about?</li>
@@ -599,6 +599,7 @@ function realArticleHtml(s){
 }
 function story(slug){
   const s = BY[slug];
+  if(slug !== modeSlug){ storyMode = "kid"; modeSlug = slug; }
   if(s){ const o = lsJSON("acornOpened", {}); if(!o[slug]){ o[slug] = isoToday(); localStorage.setItem("acornOpened", JSON.stringify(o)); } } if(!s || !approved(s)) return `<p class="empty">${s ? "This story is waiting for a grown-up to approve it." : "We couldn’t find that story."} <a href="#/">Back to Today</a></p>`;
   const t = TOPICS[s.topic], saved = store.get("saved", []).includes(s.slug);
   const order = storiesWhere(() => true), next = order[(order.indexOf(s) + 1) % order.length];
@@ -801,7 +802,7 @@ document.addEventListener("click", e => {
     if(i >= 0){ h.splice(i, 1); store.set("hidden", h); route(); return; }
     h.push(slug); store.set("hidden", h); location.hash = "#/"; return; }
   if(t.dataset.unhide){ const h = hiddenList().filter(x => t.dataset.unhide !== "all" && x !== t.dataset.unhide); store.set("hidden", h); const y = scrollY; route(); scrollTo(0, y); return; }
-  if(t.dataset.mode){ storyMode = t.dataset.mode; store.set("mode2", storyMode); const y = scrollY; route(); scrollTo(0, y); return; }
+  if(t.dataset.mode){ storyMode = t.dataset.mode; const y = scrollY; route(); scrollTo(0, y); return; }
   if(t.id === "readAloud"){ readAloud(slug); return; }
   if(t.id === "saveBtn"){ const s = store.get("saved", []); const i = s.indexOf(slug); i >= 0 ? s.splice(i, 1) : s.push(slug); store.set("saved", s); const y = scrollY; route(); scrollTo(0, y); return; }
   const w = WEEKS[0], key = "quiz:" + w.start;
