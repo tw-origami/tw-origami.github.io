@@ -1152,12 +1152,12 @@
   "ageRange": "8+",
   "heroImage": {
    "src": "img/mars-north-pole-ice.jpg",
-   "alt": "Stripes of ice and dust layers at the north pole of Mars",
-   "caption": "Layers of dusty ice at Mars' north pole, photographed by NASA's Mars Reconnaissance Orbiter.",
-   "credit": "NASA/JPL-Caltech/Univ. of Arizona",
-   "license": "Public domain",
-   "licenseUrl": "",
-   "page": "https://commons.wikimedia.org/wiki/File:PIA21465_-_North_Polar_Layers.jpg"
+   "alt": "The planet Mars, a reddish-orange globe against black space",
+   "caption": "The planet Mars, seen from a spacecraft.",
+   "credit": "ESA / MPS for OSIRIS Team",
+   "license": "CC BY-SA 3.0 IGO",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+   "page": "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg"
   },
   "dek": "Less dust means the ice reflects more sunlight and lasts longer.",
   "quickVersion": [
@@ -2182,12 +2182,12 @@
   "ageRange": "8+",
   "heroImage": {
    "src": "img/chef-cooks-for-food-bank.jpg",
-   "alt": "Several people working together in a kitchen preparing food",
-   "caption": "Volunteers preparing food together in a church kitchen in Seattle (a historic photo, not Chef Goldberg).",
-   "credit": "Unknown",
-   "license": "No restrictions",
-   "licenseUrl": "",
-   "page": "https://commons.wikimedia.org/wiki/File:Farewell_party_for_Bryants_-_DPLA_-_c3645f5121caafad95c4b171c9d2ee7c_(page_1).jpg"
+   "alt": "A chef in a white coat chopping vegetables on a green board in a kitchen",
+   "caption": "A chef cooking in a busy kitchen.",
+   "credit": "Pylyp Sukhenko on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/chef-chopping-vegetables-in-restaurant-kitchen-y-XZf_TNRms?utm_source=daily_acorn&utm_medium=referral"
   },
   "dek": "Every Tuesday, Toronto chef Maddy Goldberg cooks for families using whatever ingredients are donated.",
   "quickVersion": [
@@ -2272,12 +2272,12 @@
   "ageRange": "8+",
   "heroImage": {
    "src": "img/happiness-experts-secret.jpg",
-   "alt": "Family Picnic SAAM-1971.447.63 1.jpg",
-   "caption": "",
-   "credit": "Howard Taft Lorenz",
-   "license": "Public domain",
-   "licenseUrl": "",
-   "page": "https://commons.wikimedia.org/wiki/File:Family_Picnic_SAAM-1971.447.63_1.jpg"
+   "alt": "Three friends laughing together outdoors on a sunny day",
+   "caption": "Friends sharing a laugh together.",
+   "credit": "Apartment Life on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/three-friends-laughing-together-outdoors-on-a-sunny-day-vwYI2NPdlzU?utm_source=daily_acorn&utm_medium=referral"
   },
   "dek": "Thirteen researchers with 600 years of experience say relationships matter most.",
   "quickVersion": [
