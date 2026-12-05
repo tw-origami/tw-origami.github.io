@@ -488,8 +488,16 @@ const READ_GUIDE = `<section class="guide"><span class="kicker" style="color:var
   <li><b>Hard words?</b> Check the “Words to know” list, or ask a grown-up.</li></ol></section>`;
 /** A plain, text-only version of an article when the site offers one (NPR does: text.npr.org). */
 function textVersion(url){
-  const m = String(url).match(/npr\.org\/(?:\d{4}\/\d{2}\/\d{2}\/)?((?:nx-s\d-)?\d+)/);
-  return m ? "https://text.npr.org/" + m[1] : null;
+  url = String(url);
+  let m = url.match(/npr\.org\/(?:\d{4}\/\d{2}\/\d{2}\/)?((?:nx-s\d-)?\d+)/);
+  if(m) return "https://text.npr.org/" + m[1];                                     // NPR → text.npr.org
+  m = url.match(/^https?:\/\/(?:www|edition)\.cnn\.com(\/\d{4}\/\d{2}\/\d{2}\/[^?#]+)/);
+  if(m) return "https://lite.cnn.com" + m[1].replace(/\/index\.html$/, "");          // CNN → lite.cnn.com
+  m = url.match(/^https?:\/\/(?:www\.)?csmonitor\.com\/(?!layout\/set\/text\/)([^?#]+)/);
+  if(m) return "https://www.csmonitor.com/layout/set/text/" + m[1];                // Christian Science Monitor text edition
+  m = url.match(/^https?:\/\/(?:www\.)?cbc\.ca\/(?!lite\/)[^?#]*?-(\d\.\d{6,})(?:[?#]|$)/);
+  if(m) return "https://www.cbc.ca/lite/story/" + m[1];                              // CBC → cbc.ca/lite
+  return null;
 }
 function realArticleHtml(s){
   const pasted = lsJSON("lzAcornArticle|" + s.slug, null);
