@@ -1,6 +1,27 @@
 {
  "editions": [
   {
+   "date": "2026-12-06",
+   "top": "mussels-guard-water",
+   "more": [
+    "hidden-pulsar-found",
+    "fdny-paramedics-rescue",
+    "lineworkers-help-new-jersey",
+    "electrician-apprentices",
+    "farmer-grows-for-food-bank",
+    "shop-with-a-cop"
+   ],
+   "bigQuestion": "If you could train any animal to do a job for people, which animal and which job would you pick?",
+   "didYouKnow": {
+    "fact": "Freshwater mussels are living water filters.",
+    "detail": "They suck in water, catch tiny bits of food, and push cleaner water back out."
+   },
+   "mindsetMoment": {
+    "headline": "Small helpers can make a big difference.",
+    "line": "Fifteen mussels help protect a whole city's water. What small thing could you do today to help?"
+   }
+  },
+  {
    "date": "2026-12-05",
    "top": "students-build-houses",
    "more": [

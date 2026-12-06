@@ -2565,7 +2565,7 @@
    ]
   },
   "whyGoodNews": "Thousands of rare insects got a second chance because people decided they were worth saving.",
-  "isTopStory": true,
+  "isTopStory": false,
   "sources": [
    {
     "name": "NZ Department of Conservation",
@@ -5461,5 +5461,175 @@
    "path": "Postal jobs are open to adults 18 and up; a good driving record and a passed exam help."
   },
   "added": "2026-12-05"
+ },
+ {
+  "slug": "mussels-guard-water",
+  "title": "Fifteen mussels help keep a city's drinking water safe",
+  "topic": "careers",
+  "date": "2026-12-03",
+  "readMinutes": 4,
+  "ageRange": "8+",
+  "heroImage": {
+   "src": "img/mussels-guard-water.jpg",
+   "alt": "A group of striped freshwater mussels resting on pebbles under clear water",
+   "caption": "Freshwater mussels like these can sense pollution in the water around them. These are not the Minneapolis mussels.",
+   "credit": "Ryan Hagerty / U.S. Fish and Wildlife Service",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Freshwater_mussels_1_October_2015.png"
+  },
+  "dek": "In Minneapolis, a tank of mussels sends a text message when something might be wrong with the river water.",
+  "quickVersion": [
+   "Minneapolis gets its drinking water from the Mississippi River.",
+   "At the water plant, 15 mussels live in a tank of river water.",
+   "If more than half of them close their shells, sensors text and email the water quality manager."
+  ],
+  "body": [
+   "The city of Minneapolis, Minnesota, gets its drinking water from the Mississippi River. Before that water reaches anyone's faucet, it gets cleaned at a water treatment plant. But first, it passes some very unusual guards: 15 freshwater mussels.",
+   "The mussels live in a tank near the spot where river water comes into the plant. Mussels feed by opening their shells and filtering the water. When they sense something harmful, they snap their shells shut.",
+   "Each mussel has a small magnet attached to its shell, connected to a sensor. When more than half of the mussels close up at the same time, the system sends a text and an email to the plant's water quality manager.",
+   "Mussels react to things like lead and other metals, iron, manganese and gasoline spills. That means they can warn people about a problem early, so workers can check the water and fix it before it reaches homes.",
+   "Reports say Minneapolis is the only place in the United States using mussels this way. The story was reported by Claire Carlson for MinnPost and shared on the radio show Science Friday on December 4, 2026.",
+   "There are about 150,000 water systems across the country, according to a Penn State engineering professor interviewed for the story. Keeping all that water safe takes a lot of careful people — and, in one city, a few hardworking shellfish."
+  ],
+  "learn": {
+   "title": "How do mussels clean water?",
+   "paragraphs": [
+    "A freshwater mussel is a soft animal that lives inside two hinged shells. It sucks in water through one opening, catches tiny bits of food, and pushes the cleaner water back out.",
+    "One mussel can filter many liters of water every day. A big bed of mussels can help keep a whole stretch of river clearer.",
+    "North America has more kinds of freshwater mussels than anywhere else on Earth, but many are endangered because of pollution and dams.",
+    "Because mussels stay in one place and react quickly to changes, scientists use them as living alarm systems, called biomonitors."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Water treatment plant",
+    "definition": "A place where water is cleaned so it is safe to drink."
+   },
+   {
+    "term": "Pollutant",
+    "definition": "Something harmful that gets into air, water or soil."
+   },
+   {
+    "term": "Biomonitor",
+    "definition": "A living thing used to check if the environment is healthy."
+   }
+  ],
+  "location": {
+   "name": "Minneapolis Water Works, Fridley, Minnesota, USA",
+   "lat": 45.09,
+   "lng": -93.27
+  },
+  "talkAboutIt": [
+   "Where do you think the water from your faucet comes from?",
+   "Why might an animal notice pollution faster than a person?",
+   "What other animals could be good \"alarms\" for nature?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make a mini water filter",
+   "steps": [
+    "With a grown-up, cut the bottom off a plastic bottle and turn it upside down in a cup.",
+    "Layer cotton balls, then sand, then small pebbles inside.",
+    "Pour in muddy water and watch it come out clearer. (Don't drink it — real water plants do much more cleaning!)"
+   ]
+  },
+  "whyGoodNews": "People and animals team up to catch water problems early and keep a whole city's water safe.",
+  "isTopStory": true,
+  "career": {
+   "job": "Water quality manager",
+   "does": "Tests and watches a city's water every day to make sure it is safe to drink.",
+   "skills": [
+    "Science and chemistry",
+    "Paying close attention",
+    "Problem solving",
+    "Staying calm in an emergency"
+   ],
+   "path": "Many study chemistry, biology or environmental engineering, then get special water-operator licenses."
+  },
+  "scienceCareer": true,
+  "sources": [
+   {
+    "name": "Science Friday",
+    "url": "https://www.sciencefriday.com/segments/mussels-keep-mpls-water-safe/"
+   }
+  ],
+  "added": "2026-12-06"
+ },
+ {
+  "slug": "hidden-pulsar-found",
+  "title": "A clever math trick finds a hidden star spinning 261 times a second",
+  "topic": "science",
+  "date": "2026-11-19",
+  "readMinutes": 4,
+  "ageRange": "8+",
+  "heroImage": {
+   "src": "img/hidden-pulsar-found.jpg",
+   "alt": "An artist's drawing of a tiny bright star glowing inside a purple and red cloud in space",
+   "caption": "An artist's drawing of a pulsar, a tiny spinning star, in space. It is not a picture of the newly found pulsar.",
+   "credit": "NASA, ESA, and N. Tr'Ehnl (Pennsylvania State University)",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Artist%27s_Impression_of_Pulsar_Wind_from_a_Neutron_Star_(2018-43-4232).png"
+  },
+  "dek": "Scientists dug through 15 years of free NASA data and found a pulsar that older methods had missed.",
+  "quickVersion": [
+   "A pulsar is a tiny, super-heavy star that spins and sends out beams of energy.",
+   "Scientists used a new math method on 15 years of NASA data and found one spinning 261 times a second.",
+   "The search took about 10 hours on a regular computer."
+  ],
+  "body": [
+   "Some stars end their lives in a giant explosion. What's left can be a pulsar: a ball only about as wide as a city, but heavier than our Sun. It spins incredibly fast and sends out beams of energy, like a lighthouse.",
+   "NASA's Fermi Gamma-ray Space Telescope has been watching the sky for many years. Some pulsars show up in its data, but they are hard to spot. Finding one means checking a huge number of possible spin speeds and positions.",
+   "A team of scientists from Germany, Israel and other countries came up with a smarter way to search, using a math idea called a lattice. Dotan Gazith and Barak Zackay of the Weizmann Institute of Science in Israel created the method. Daniel Pook-Kolb of the Max Planck Institute for Gravitational Physics in Germany led the study.",
+   "Using 15 years of Fermi data, the team found a pulsar named PSR J1622-7204. It spins 261 times every second! An older method would have needed an estimated 600 years on a regular computer. The new way took about 10 hours.",
+   "NASA announced the find on November 19, 2026, and the study was published in the science journal Physical Review Letters.",
+   "One scientist on the team, Colin Clark, pointed out that NASA's data is open, which means anyone can use it. That lets scientists anywhere in the world make new discoveries from old data."
+  ],
+  "learn": {
+   "title": "What is a pulsar?",
+   "paragraphs": [
+    "When a very big star runs out of fuel, it explodes in a supernova. Sometimes the center gets squeezed into a neutron star, one of the densest objects in the universe. A teaspoon of it would weigh billions of tons on Earth.",
+    "Some neutron stars spin and shoot out beams of radio waves, X-rays or gamma rays. If a beam sweeps past Earth, we see a regular blink. That kind of neutron star is called a pulsar.",
+    "Pulsars keep time so well that scientists compare them to the best clocks on Earth.",
+    "The first pulsar was discovered in 1967 by Jocelyn Bell Burnell, who was a graduate student at the time."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Pulsar",
+    "definition": "A tiny, spinning dead star that sends out beams of energy."
+   },
+   {
+    "term": "Gamma rays",
+    "definition": "The most powerful kind of light, invisible to our eyes."
+   },
+   {
+    "term": "Open data",
+    "definition": "Information that anyone is allowed to use for free."
+   }
+  ],
+  "location": null,
+  "talkAboutIt": [
+   "Can you spin around 261 times? How long would it take you?",
+   "Why might sharing data for free help science?",
+   "If you discovered a star, what would you name it?"
+  ],
+  "tryThisAtHome": {
+   "title": "Lighthouse star",
+   "steps": [
+    "In a dark room, hold a flashlight and slowly turn in a circle.",
+    "Have a friend stand across the room and say \"blink\" each time the light hits them.",
+    "That's how a pulsar's beam looks from Earth — now imagine 261 blinks a second!"
+   ]
+  },
+  "whyGoodNews": "A clever new idea turned a 600-year job into a 10-hour one, and anyone can use the same free data to explore space.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "NASA Science",
+    "url": "https://science.nasa.gov/open-science/fermi-data-pulsar-discovery/"
+   }
+  ],
+  "added": "2026-12-06"
  }
 ]
