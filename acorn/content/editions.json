@@ -1,6 +1,28 @@
 {
  "editions": [
   {
+   "date": "2026-12-09",
+   "top": "celtics-reach-cup-final",
+   "more": [
+    "maine-lobstermen-robots",
+    "humpbacks-return-rio",
+    "new-snake-from-1965",
+    "italy-moon-home",
+    "bali-myna-hatches",
+    "forever-chemicals-broken",
+    "enceladus-ice-clues"
+   ],
+   "bigQuestion": "If you found a brand-new species, what would you name it — and why?",
+   "didYouKnow": {
+    "fact": "Every humpback whale's tail is one of a kind.",
+    "detail": "The black-and-white pattern under the tail works like a fingerprint, so scientists can recognize whales from photos."
+   },
+   "mindsetMoment": {
+    "headline": "Look closer.",
+    "line": "A snake sat in a jar for 60 years before someone noticed it was special. What could you notice today if you looked a little closer?"
+   }
+  },
+  {
    "date": "2026-12-06",
    "top": "mussels-guard-water",
    "more": [
@@ -264,14 +286,14 @@
   }
  },
  "scoreboard": {
-  "updated": "2026-12-05",
+  "updated": "2026-12-09",
   "teams": [
    {
     "team": "Celtics",
     "sport": "🏀",
-    "last": "Won 105–99 vs. Charlotte (Wed., Dec. 2)",
-    "next": "Sat., Dec. 5 · at Detroit, NBA Cup quarterfinal, 7:30 pm",
-    "record": "14–8",
+    "last": "Won 111–97 at Atlanta, NBA Cup semifinal (Tue., Dec. 8)",
+    "next": "Fri., Dec. 11 · NBA Cup final in Indianapolis",
+    "record": "16–8",
     "url": "https://www.nba.com/celtics/news"
    },
    {

@@ -1,5 +1,684 @@
 [
  {
+  "slug": "celtics-reach-cup-final",
+  "title": "The Celtics reach their first NBA Cup final!",
+  "topic": "bigwins",
+  "date": "2026-12-08",
+  "added": "2026-12-09",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "heroImage": {
+   "src": "img/celtics-reach-cup-final.jpg",
+   "alt": "Fans watch the Celtics play at TD Garden in Boston",
+   "caption": "The Celtics playing at home in TD Garden, Boston.",
+   "credit": "EgorovaSvetlana",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Boston_Celtics_NBA_Eastern_Conference_Finals_at_TD_Garden_Boston_Massachusetts.jpg"
+  },
+  "dek": "Two road wins in four days put Boston in Friday's championship game.",
+  "quickVersion": [
+   "The Celtics beat Detroit 117–103 in the quarterfinal.",
+   "Then they beat Atlanta 111–97 in the semifinal.",
+   "Friday, they play for the NBA Cup in Indianapolis."
+  ],
+  "body": [
+   "The Boston Celtics are going to their first NBA Cup final.",
+   "On Saturday in Detroit, Boston was behind at halftime, then outscored the Pistons 66–44 in the second half to win 117–103. Jayson Tatum scored 27 points and Payton Pritchard added 23.",
+   "On Tuesday in Atlanta, the Celtics got revenge on the Hawks, who had beaten them by a single point in November. Boston won 111–97. Tatum scored 33 points with 10 rebounds and made seven three-pointers, his most this season.",
+   "The championship game is Friday at historic Hinkle Fieldhouse in Indianapolis, against either the Memphis Grizzlies or the San Antonio Spurs."
+  ],
+  "learn": {
+   "title": "What is the NBA Cup?",
+   "paragraphs": [
+    "The NBA Cup is a tournament played during the regular season. It started in 2023.",
+    "Teams play group games in November. The best teams move on to knockout games, where one loss ends your run.",
+    "This year, for the first time, the semifinals were played in team arenas instead of Las Vegas. The winning team's players get a trophy and prize money."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Semifinal",
+    "definition": "The round with four teams left; winners go to the final."
+   },
+   {
+    "term": "Halftime",
+    "definition": "The break in the middle of a game."
+   },
+   {
+    "term": "Comeback",
+    "definition": "Winning after being behind."
+   }
+  ],
+  "location": {
+   "name": "TD Garden, Boston, Massachusetts, USA",
+   "lat": 42.37,
+   "lng": -71.06
+  },
+  "talkAboutIt": [
+   "Why do you think the Celtics played better in the second half in Detroit?",
+   "How does it feel to beat a team that beat you before?",
+   "Who do you think will win Friday?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make a tournament bracket",
+   "steps": [
+    "Pick 8 teams, animals or snacks.",
+    "Draw a bracket and pair them up.",
+    "Choose winners each round until one champion is left!"
+   ]
+  },
+  "whyGoodNews": "Hard work in the second half turned into a shot at a trophy.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "ESPN",
+    "url": "https://www.espn.com/nba/game/_/gameId/401937079/celtics-hawks"
+   },
+   {
+    "name": "WHDH",
+    "url": "https://whdh.com/sports/tatum-and-pritchard-lead-celtics-past-pistons-in-nba-cup-quarterfinal-117-103/"
+   }
+  ],
+  "basketball": true
+ },
+ {
+  "slug": "maine-lobstermen-robots",
+  "title": "Maine lobstermen test ocean robots",
+  "topic": "careers",
+  "date": "2026-12-07",
+  "added": "2026-12-09",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "heroImage": {
+   "src": "img/maine-lobstermen-robots.jpg",
+   "alt": "A group of boats floating on top of a body of water",
+   "caption": "A lobster boat in a Maine harbor.",
+   "credit": "Gary Runn on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/a-group-of-boats-floating-on-top-of-a-body-of-water-0npnIe620qw?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "dek": "Little robot boats could help fishermen learn where the lobsters are.",
+  "quickVersion": [
+   "Maine fishermen gathered in Rockland to see new ocean robots.",
+   "One looks like a small kayak with a solar panel; another looks like a torpedo.",
+   "The robots measure seawater so fishermen can fish smarter."
+  ],
+  "body": [
+   "On a chilly December morning, about a dozen Maine fishermen met on the pier in Rockland to check out a new kind of helper: ocean robots.",
+   "One robot, called the Warden, looks like a little kayak covered by a solar panel. It can drop sensors into the water and send the measurements back to shore. Another, called a JaiaBot, looks like a small torpedo.",
+   "The Maine Coast Fishermen's Association is working with the National Science Foundation and the Woods Hole Oceanographic Institution to show the robots to working fishermen.",
+   "The idea is that fishermen could send out the robots to measure things like water temperature and saltiness — clues to where lobsters and fish will be. \"Fish smarter, not harder,\" as the organizers put it."
+  ],
+  "learn": {
+   "title": "Why does water temperature matter to lobsters?",
+   "paragraphs": [
+    "Lobsters are cold-blooded, so the water temperature controls how they grow, move and when they shed their shells.",
+    "The Gulf of Maine has been warming faster than most of the world's oceans, so lobsters are moving to new places.",
+    "Ocean scientists called oceanographers measure temperature, saltiness (salinity) and currents to understand these changes."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Sensor",
+    "definition": "A device that measures something, like temperature."
+   },
+   {
+    "term": "Salinity",
+    "definition": "How salty water is."
+   },
+   {
+    "term": "Oceanographer",
+    "definition": "A scientist who studies the ocean."
+   }
+  ],
+  "location": {
+   "name": "Rockland, Maine, USA",
+   "lat": 44.1,
+   "lng": -69.11
+  },
+  "talkAboutIt": [
+   "Would you rather be a lobsterman or an ocean scientist?",
+   "What would you want an ocean robot to measure?",
+   "How can new tools help old jobs?"
+  ],
+  "tryThisAtHome": {
+   "title": "Hot and cold water test",
+   "steps": [
+    "Fill one cup with warm water and one with cold.",
+    "Add a drop of food coloring to each.",
+    "Which spreads faster? Temperature changes how water behaves!"
+   ]
+  },
+  "whyGoodNews": "Fishermen and scientists are teaming up to keep a New England tradition going strong.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "WBUR / Maine Public",
+    "url": "https://www.wbur.org/news/2026/12/07/maine-lobstermen-help-researchers-pilot-data-gathering-robots"
+   }
+  ],
+  "career": {
+   "job": "Lobster fisherman",
+   "does": "Sets and hauls traps from a boat to catch lobsters.",
+   "skills": [
+    "Boat handling",
+    "Reading weather",
+    "Hard work",
+    "Knowing the sea"
+   ],
+   "path": "Many start young as helpers on family boats; Maine has a student lobster license."
+  },
+  "handsOnCareer": true
+ },
+ {
+  "slug": "bali-myna-hatches",
+  "title": "A rare Bali myna hatches at Chester Zoo",
+  "topic": "planet",
+  "date": "2026-12-04",
+  "added": "2026-12-09",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "heroImage": {
+   "src": "img/bali-myna-hatches.jpg",
+   "alt": "A white bird with blue markings sits on a branch",
+   "caption": "A Bali myna, with snowy feathers and blue skin around its eye.",
+   "credit": "Jing Bo Wang on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/a-white-bird-with-blue-markings-sits-on-a-branch-7TbKQTKkZsM?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "dek": "Ten years ago, fewer than 50 of these snowy-white songbirds lived in the wild.",
+  "quickVersion": [
+   "Chester Zoo in England hatched a critically endangered Bali myna.",
+   "The first-time parents raised the chick almost all by themselves.",
+   "The birds are famous singers — which is why people trapped so many."
+  ],
+  "body": [
+   "Chester Zoo in England announced on Dec. 4 that a Bali myna chick had hatched — a once-in-a-decade event for the zoo.",
+   "Bali mynas are snowy-white birds with bright blue skin around their eyes. About ten years ago, researchers estimated fewer than 50 were left in the wild on the island of Bali, Indonesia.",
+   "The birds are wonderful singers that can copy other species. Sadly, that made people trap them for songbird competitions, which nearly wiped them out.",
+   "The new chick's first-time parents did a great job. \"Our input was minimal,\" said Andrew Owen, the zoo's head of birds. \"We just provided the right nesting area… and then the parents got on with rearing her.\""
+  ],
+  "learn": {
+   "title": "What does 'critically endangered' mean?",
+   "paragraphs": [
+    "Scientists rank how close species are to disappearing. 'Critically endangered' is the most serious level before 'extinct in the wild.'",
+    "Zoos around the world work together in breeding programs so rare animals stay healthy and varied.",
+    "Protecting wild homes and stopping illegal trapping are just as important as breeding."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Critically endangered",
+    "definition": "At very high risk of disappearing from the wild."
+   },
+   {
+    "term": "Poaching",
+    "definition": "Illegally catching or killing wild animals."
+   },
+   {
+    "term": "Mimic",
+    "definition": "To copy sounds or actions."
+   }
+  ],
+  "location": {
+   "name": "Chester Zoo, Cheshire, England",
+   "lat": 53.23,
+   "lng": -2.88
+  },
+  "talkAboutIt": [
+   "Why do you think people wanted these birds for singing contests?",
+   "What could stop people from trapping wild birds?",
+   "What name would you give the chick?"
+  ],
+  "tryThisAtHome": {
+   "title": "Bird song detective",
+   "steps": [
+    "Go outside or open a window for 5 minutes.",
+    "Count how many different bird songs you hear.",
+    "Try to copy one!"
+   ]
+  },
+  "whyGoodNews": "A healthy new chick is hope for a bird that almost disappeared.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good Good Good",
+    "url": "https://www.goodgoodgood.co/articles/endangered-species-bali-myna"
+   }
+  ],
+  "fun": true
+ },
+ {
+  "slug": "humpbacks-return-rio",
+  "title": "Humpback whales make a huge comeback off Brazil",
+  "topic": "planet",
+  "date": "2026-12-07",
+  "added": "2026-12-09",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "heroImage": {
+   "src": "img/humpbacks-return-rio.jpg",
+   "alt": "Black bird flying over the sea during daytime",
+   "caption": "A humpback whale lifts its tail out of the water.",
+   "credit": "Phoebe Dill on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/black-bird-flying-over-the-sea-during-daytime-mCdrludFbpQ?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "dek": "Their numbers grew from about 3,400 to about 30,000 in 24 years — and photos of their tails help count them.",
+  "quickVersion": [
+   "Humpback whales off Brazil grew from about 3,400 to about 30,000 in 24 years.",
+   "Scientists photograph whale tails, which are like fingerprints.",
+   "Computers help match the photos to recognize each whale."
+  ],
+  "body": [
+   "Off the coast of Rio de Janeiro, Brazil, researcher Liliane Lodi rides a sailboat, waiting for a whale to lift its tail out of the water.",
+   "Each humpback's tail has a unique pattern of black and white marks, like a fingerprint. A good photo of a tail lets scientists tell one whale from another.",
+   "Lodi uploads her photos to an international website where computer programs help match them to whales seen before, anywhere in the world.",
+   "The work shows great news: humpbacks along Brazil's coast grew from about 3,400 to about 30,000 in 24 years, and many swim right past Rio on their migration."
+  ],
+  "learn": {
+   "title": "Why did humpbacks need a comeback?",
+   "paragraphs": [
+    "For centuries, people hunted whales for oil and meat, and humpbacks were nearly wiped out.",
+    "In 1986, most countries agreed to stop commercial whaling. Since then, many humpback populations have grown back.",
+    "Humpbacks migrate thousands of miles each year between cold feeding waters and warm waters where they have babies."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Migration",
+    "definition": "A long trip animals make each year."
+   },
+   {
+    "term": "Fluke",
+    "definition": "A whale's tail — or when it lifts its tail up."
+   },
+   {
+    "term": "Population",
+    "definition": "The number of animals of one kind in a place."
+   }
+  ],
+  "location": {
+   "name": "Rio de Janeiro, Brazil",
+   "lat": -22.99,
+   "lng": -43.2
+  },
+  "talkAboutIt": [
+   "Why might a tail photo be better than tagging a whale?",
+   "How could you help scientists as a 'citizen scientist'?",
+   "What other animals have unique markings?"
+  ],
+  "tryThisAtHome": {
+   "title": "Fingerprint match",
+   "steps": [
+    "Press your thumb on an ink pad or rub pencil on paper and press.",
+    "Have family members do the same.",
+    "Can you match each print to its owner?"
+   ]
+  },
+  "whyGoodNews": "When people stop hurting a species, nature can bounce back in a big way.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good Good Good / Mongabay",
+    "url": "https://www.goodgoodgood.co/articles/ai-photography-humpback-whales-rio-brazil"
+   }
+  ],
+  "career": {
+   "job": "Marine biologist",
+   "does": "Studies ocean animals, like counting and tracking whales.",
+   "skills": [
+    "Photography",
+    "Patience",
+    "Boat safety",
+    "Data skills"
+   ],
+   "path": "Study biology; volunteer with whale-watch or citizen-science projects."
+  },
+  "scienceCareer": true
+ },
+ {
+  "slug": "forever-chemicals-broken",
+  "title": "Scientists find a way to break apart 'forever chemicals'",
+  "topic": "science",
+  "date": "2026-12-07",
+  "added": "2026-12-09",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "heroImage": {
+   "src": "img/forever-chemicals-broken.jpg",
+   "alt": "Macro-lens photography of water drop causing ripple on a water surface",
+   "caption": "A drop of clean water splashing.",
+   "credit": "Justin Owens on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/macro-lens-photography-of-water-drop-causing-ripple-on-a-water-surface-vh2mgjZ_tXw?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "dek": "A new system destroys pollution that almost never breaks down on its own.",
+  "quickVersion": [
+   "'Forever chemicals' (PFAS) are in many products and almost never break down.",
+   "Most water filters just trap them, leaving dirty filters behind.",
+   "A new system uses hydrogen and a metal called palladium to break them apart."
+  ],
+  "body": [
+   "PFAS — nicknamed 'forever chemicals' — are used to make things like nonstick pans, waterproof jackets and stain-proof carpets. They're so tough they barely break down, so they've ended up in water and soil.",
+   "Usual water treatment can trap PFAS in filters, but that leaves behind dirty filters and waste that still has to go somewhere.",
+   "Scientists led by Bruce Rittmann at Arizona State University built a system that breaks the chemicals apart instead. It uses a very reactive form of hydrogen along with tiny particles of a metal called palladium.",
+   "\"PFAS are hard to break down, and normal processes that we use don't work,\" Rittmann said. The research was published in the Proceedings of the National Academy of Sciences."
+  ],
+  "learn": {
+   "title": "What makes PFAS so tough?",
+   "paragraphs": [
+    "PFAS are made of chains of carbon atoms wrapped in fluorine atoms. The bond between carbon and fluorine is one of the strongest in chemistry.",
+    "That fluorine 'shield' makes PFAS great at repelling water and grease — and very hard for nature to break down.",
+    "A catalyst, like palladium here, is a substance that speeds up a chemical reaction without getting used up."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "PFAS",
+    "definition": "A group of very tough man-made chemicals."
+   },
+   {
+    "term": "Catalyst",
+    "definition": "Something that speeds up a chemical reaction."
+   },
+   {
+    "term": "Bond",
+    "definition": "The link that holds atoms together."
+   }
+  ],
+  "location": {
+   "name": "Arizona State University, Tempe, Arizona, USA",
+   "lat": 33.42,
+   "lng": -111.93
+  },
+  "talkAboutIt": [
+   "Why might a chemical that never breaks down be a problem?",
+   "Can you find nonstick or waterproof things at home?",
+   "Why is destroying pollution better than just moving it?"
+  ],
+  "tryThisAtHome": {
+   "title": "Water-repelling test",
+   "steps": [
+    "Drip water on a paper towel, a waxed paper and a raincoat.",
+    "Which soaks it up and which makes beads?",
+    "Beading means a coating repels water!"
+   ]
+  },
+  "whyGoodNews": "Cleaning up pollution for good means safer water for everyone.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "ScienceDaily (Arizona State University)",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261207182504.htm"
+   }
+  ]
+ },
+ {
+  "slug": "new-snake-from-1965",
+  "title": "A snake stored since 1965 turns out to be a new species",
+  "topic": "science",
+  "date": "2026-12-09",
+  "added": "2026-12-09",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "heroImage": {
+   "src": "img/new-snake-from-1965.jpg",
+   "alt": "A black and yellow snake on the ground",
+   "caption": "A garter snake, a cousin of the newly named species.",
+   "credit": "cecile mousist on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/a-black-and-yellow-snake-on-the-ground-K55uyrcTCk4?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "dek": "A young scientist noticed something different about an old museum snake.",
+  "quickVersion": [
+   "A garter snake collected in Mexico in 1965 sat in a museum for decades.",
+   "Nathan Kutok noticed it looked different from other snakes.",
+   "Scientists confirmed it's a brand-new species."
+  ],
+  "body": [
+   "A garter snake collected in Mexico in 1965 sat in a jar in the Illinois Natural History Survey's collection for decades. Then Nathan Kutok took a closer look.",
+   "Kutok has loved reptiles and amphibians since age 12, when he started searching for them in Cary, Illinois. He has donated about 850 specimens to museum collections.",
+   "He noticed the snake had a very clear stripe down its back and a slimmer body than the garter snakes known from that area. Kutok traveled to Mexico with Mexican scientists to search for more.",
+   "Using modern tools, the team confirmed it's a new species. They named it Thamnophis citlaltepetl, after Citlaltépetl — the Indigenous name for Pico de Orizaba, the tallest mountain in the region."
+  ],
+  "learn": {
+   "title": "Why do museums keep jars of animals?",
+   "paragraphs": [
+    "Natural history museums keep millions of specimens. They're like a library of life that scientists can study for hundreds of years.",
+    "New tools, like DNA tests, let scientists learn things the original collectors never could.",
+    "Many 'new' species are discovered in museum drawers, not in the wild!"
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Species",
+    "definition": "A group of living things that can have babies together."
+   },
+   {
+    "term": "Specimen",
+    "definition": "An example of an animal or plant kept for study."
+   },
+   {
+    "term": "Herpetology",
+    "definition": "The study of reptiles and amphibians."
+   }
+  ],
+  "location": {
+   "name": "Pico de Orizaba, Veracruz, Mexico",
+   "lat": 19.03,
+   "lng": -97.27
+  },
+  "talkAboutIt": [
+   "What would you name a new species?",
+   "Why do you think no one noticed the snake for so long?",
+   "What do you collect?"
+  ],
+  "tryThisAtHome": {
+   "title": "Start a nature collection",
+   "steps": [
+    "Collect leaves, rocks or shells (never living animals!).",
+    "Label each with where and when you found it.",
+    "Sort them into groups that look alike."
+   ]
+  },
+  "whyGoodNews": "A curious young scientist found something new hiding in plain sight.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "ScienceDaily (Illinois Natural History Survey)",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261207182458.htm"
+   }
+  ],
+  "career": {
+   "job": "Herpetologist",
+   "does": "Studies reptiles and amphibians, like snakes, frogs and turtles.",
+   "skills": [
+    "Careful observation",
+    "Patience",
+    "Fieldwork",
+    "Record keeping"
+   ],
+   "path": "Start by learning local species; later study biology. Museums welcome volunteers."
+  },
+  "scienceCareer": true,
+  "fun": true
+ },
+ {
+  "slug": "enceladus-ice-clues",
+  "title": "Saturn's icy moon may make signs of life easier to find",
+  "topic": "science",
+  "date": "2026-12-08",
+  "added": "2026-12-09",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "heroImage": {
+   "src": "img/enceladus-ice-clues.jpg",
+   "alt": "Saturn and its rings",
+   "caption": "The planet Saturn, home of the icy moon Enceladus.",
+   "credit": "NASA on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/saturn-and-its-rings-2W-QWAC0mzI?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "dek": "Tiny ice grains shot into space from Enceladus could hold concentrated clues.",
+  "quickVersion": [
+   "Saturn's moon Enceladus has an ocean under its icy shell.",
+   "Jets spray ice grains from that ocean into space.",
+   "Scientists found freezing can pack chemicals together in the grains — handy for finding signs of life."
+  ],
+  "body": [
+   "Enceladus, a small moon of Saturn, hides an ocean under its icy crust. Near its south pole, jets blast water vapor and ice grains hundreds of miles into space.",
+   "NASA's Cassini spacecraft flew through those jets and studied nearly 1,000 salty ice grains. Scientists noticed the grains had very different chemicals in them.",
+   "In the lab, researchers froze drops of salty water and found that slowly freezing drops separate their salts into different areas. When the grains break apart, each piece holds a concentrated mix.",
+   "\"Each grain is not necessarily a tiny scoop of the ocean,\" said Fabian Klenner of UC Riverside. The same process might concentrate molecules made by life, making them easier for future spacecraft to spot."
+  ],
+  "learn": {
+   "title": "Why do scientists look for life on icy moons?",
+   "paragraphs": [
+    "Life as we know it needs liquid water, energy and certain chemicals.",
+    "Enceladus seems to have all three: an ocean, heat from inside the moon and chemicals like salts and organic compounds.",
+    "Future missions could fly through the jets again with better tools to search for signs of life."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Moon",
+    "definition": "A natural object that orbits a planet."
+   },
+   {
+    "term": "Plume",
+    "definition": "A column of gas or particles shooting upward."
+   },
+   {
+    "term": "Organic compound",
+    "definition": "A chemical containing carbon, like those found in living things."
+   }
+  ],
+  "location": {
+   "name": "UC Riverside, Riverside, California, USA",
+   "lat": 33.97,
+   "lng": -117.33
+  },
+  "talkAboutIt": [
+   "What would it mean if we found life on another moon?",
+   "Why is it easier to study the jets than drill through the ice?",
+   "What would you name a mission to Enceladus?"
+  ],
+  "tryThisAtHome": {
+   "title": "Freeze and see",
+   "steps": [
+    "Mix food coloring and salt into water in an ice cube tray.",
+    "Freeze it slowly overnight.",
+    "Look closely — are the colors spread evenly in the cubes?"
+   ]
+  },
+  "whyGoodNews": "Every clue brings us closer to answering whether we're alone in the universe.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "ScienceDaily (UC Riverside)",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261207182459.htm"
+   }
+  ]
+ },
+ {
+  "slug": "italy-moon-home",
+  "title": "Italy will design a home for astronauts on the Moon",
+  "topic": "science",
+  "date": "2026-12-08",
+  "added": "2026-12-09",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "heroImage": {
+   "src": "img/italy-moon-home.jpg",
+   "alt": "Buzz aldrin on the moon in front of the us flag",
+   "caption": "An Apollo astronaut on the Moon in 1969. Soon astronauts may live there.",
+   "credit": "NASA on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/buzz-aldrin-on-the-moon-in-front-of-the-us-flag-UeSpvB0Qo88?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "dek": "NASA and the Italian Space Agency signed a deal to build a living module for NASA's Moon Base.",
+  "quickVersion": [
+   "NASA and Italy's space agency signed an agreement on Dec. 8.",
+   "Italy will design and build a habitation module — a place for astronauts to live.",
+   "It will be part of NASA's planned Moon Base."
+  ],
+  "body": [
+   "NASA and the Italian Space Agency (ASI) signed an agreement on Tuesday, Dec. 8, for Italy to design and develop a habitation module — a place where astronauts can live and work — for NASA's Moon Base.",
+   "It's the first major partnership since NASA announced the Moon Base earlier this year. The agreement was signed during Italian Space Day at the Embassy of Italy in Washington.",
+   "Artemis III astronauts, including Italian astronaut Luca Parmitano of the European Space Agency, were there for the ceremony.",
+   "\"America is returning to the Moon to stay,\" said NASA Administrator Jared Isaacman. Italy's ambassador called it \"humanity's first home on the Moon.\""
+  ],
+  "learn": {
+   "title": "How do you build a house on the Moon?",
+   "paragraphs": [
+    "The Moon has no air, extreme temperatures and dangerous radiation, so a Moon home must be sealed, heated, cooled and shielded.",
+    "Habitation modules are built on Earth and launched on rockets. Italy has built many modules for the International Space Station.",
+    "Engineers, architects, scientists and astronauts all work together to design spaces that keep people safe and comfortable."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Habitat",
+    "definition": "A place where people or animals live."
+   },
+   {
+    "term": "Module",
+    "definition": "One section of a spacecraft or station."
+   },
+   {
+    "term": "Artemis",
+    "definition": "NASA's program to return people to the Moon."
+   }
+  ],
+  "location": {
+   "name": "Embassy of Italy, Washington, D.C., USA",
+   "lat": 38.92,
+   "lng": -77.06
+  },
+  "talkAboutIt": [
+   "What would you need in a Moon home?",
+   "Why do countries work together in space?",
+   "Would you want to live on the Moon?"
+  ],
+  "tryThisAtHome": {
+   "title": "Design a Moon base",
+   "steps": [
+    "Draw a Moon home with rooms for sleeping, eating, science and exercise.",
+    "Add a way to make air and water.",
+    "Label how it protects astronauts."
+   ]
+  },
+  "whyGoodNews": "Countries working together are building the next step for people in space.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/"
+   }
+  ],
+  "career": {
+   "job": "Aerospace engineer",
+   "does": "Designs spacecraft, rockets and space homes.",
+   "skills": [
+    "Math",
+    "Problem solving",
+    "Teamwork",
+    "Building things"
+   ],
+   "path": "Build models and robots; study engineering or physics."
+  },
+  "scienceCareer": true
+ },
+ {
   "slug": "fields-corner-library",
   "title": "A new wooden library opens in Dorchester",
   "topic": "community",
