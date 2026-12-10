@@ -241,6 +241,7 @@ const TOPICS = {
   careers:    { label:"People at Work",      short:"Jobs",    bg:"#E8F0E0", c:"#333333", d:"Real people and the jobs that keep the world running" },
   world:      { label:"Around the World",    short:"World",   bg:"#ECEAE4", c:"#5E5A4E", d:"What’s happening in other countries" },
 };
+const shortDate = d => !/^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? "" : new Date(d + "T12:00:00").toLocaleDateString("en-US", { month:"short", day:"numeric" });
 const longDate = d => !/^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? String(d || "") : new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric", year:"numeric" });
 // A story's photo when it has one (with its credit on story pages); otherwise the topic panel.
 const hero = (s, h, caption, withCredit) => { const t = TOPICS[s.topic], im = s.heroImage;
@@ -296,7 +297,7 @@ function today(){
      It's featured (lead or Featured grid) only once; afterwards it sits at the end of its section. Older ones live in Explore. */
   const NOW = isoToday(), OPENED = lsJSON("acornOpened", {}), FEAT = lsJSON("acornFeatured", {});
   const age = x => Math.round((new Date(NOW + "T12:00:00") - new Date((x.added || x.date) + "T12:00:00")) / 864e5);
-  const fresh = x => age(x) <= 7 || (age(x) <= 14 && !OPENED[x.slug]);
+  const fresh = x => (!ed.freshSince || (x.added || x.date) >= ed.freshSince) && (age(x) <= 7 || (age(x) <= 14 && !OPENED[x.slug]));   // edition.freshSince = "reset": only stories added since then
   const wasFeatured = x => FEAT[x.slug] && FEAT[x.slug] < NOW;
   const featurable = s => visible(s) && !s.noFeature && fresh(s) && !wasFeatured(s);   // death/mortality stories stay in Explore only
   let picks = [ed.top, ...ed.more].map(x => BY[x]).filter(Boolean).filter(featurable);
@@ -332,7 +333,7 @@ function today(){
     ["Art & culture news", "Making, inventing, history and the world", x => ["creativity", "world"].includes(x.topic)],
     ["Basketball news", "Celtics, the NBA, college and high school hoops", x => x.basketball],
     ["Fun news", "Funny, cute and wonderfully weird", x => x.fun],
-  ].map(([h, sub, f]) => [h, sub, pool.filter(f).slice(0, 6)]);
+  ].map(([h, sub, f]) => { const l = pool.filter(f); return [h, sub, (l.length ? l : [...shown].filter(f)).slice(0, 6)]; });   // an empty section repeats today's matching top stories
   const sectionHtmlOne = ([h, sub, list]) => `<section style="margin-top:56px;display:flex;flex-direction:column;gap:12px"><h3 class="section">${h}</h3>
       <p class="muted" style="margin:0 0 8px">${sub}</p>${list.length ? `<div class="cards">${list.map(cardHtml).join("")}</div>` : `<p class="muted">More ${h.toLowerCase()} coming soon.</p>`}</section>`;
   const otd = onThisDay(ed.date);
@@ -346,7 +347,7 @@ function today(){
         ${hero(top, 420, TOPICS[top.topic].label)}
         <span class="kicker" style="color:${TOPICS[top.topic].c}">Top story · ${esc(TOPICS[top.topic].label)}</span>
         <h2>${esc(top.title)}</h2><p>${esc(top.dek)}</p>
-        <span class="muted" style="font-size:14px">${top.readMinutes} min read · Read-aloud available</span>
+        <span class="muted" style="font-size:14px">${esc(shortDate(top.date))} · ${top.readMinutes} min read · Read-aloud available</span>
       </a>${videoNewsHtml()}</div>
       <aside class="side" aria-label="Today’s extras">
         <section class="box outline"><div class="lab kicker" style="color:var(--acorn)">${icon("bubble", 18)}<span>Today’s Big Question</span></div>
@@ -547,7 +548,7 @@ function scoreboardHtml(){
 function featCard(s){
   const t = TOPICS[s.topic];
   return `<a class="card big" href="#/story/${s.slug}">${hero(s, 280)}<span class="k" style="color:${t.c}">${esc(t.label)}</span>
-    <span class="t">${esc(s.title)}</span><span class="d">${esc(s.dek || "")}</span><span class="m">${s.readMinutes} min read</span></a>`;
+    <span class="t">${esc(s.title)}</span><span class="d">${esc(s.dek || "")}</span><span class="m">${esc(shortDate(s.date))} · ${s.readMinutes} min read</span></a>`;
 }
 function featVideoHtml(v){
   return `<figure class="card big" style="margin:0"><div style="position:relative;padding-top:56.25%;border-radius:6px;overflow:hidden;background:#000">
@@ -557,7 +558,7 @@ function featVideoHtml(v){
 function cardHtml(s){
   const t = TOPICS[s.topic];
   return `<a class="card" href="#/story/${s.slug}">${hero(s, 130)}<span class="k" style="color:${t.c}">${esc(t.short === "Science" ? "Science" : t.label)}</span>
-    <span class="t">${esc(s.title)}</span><span class="m">${s.readMinutes} min read</span></a>`;
+    <span class="t">${esc(s.title)}</span><span class="m">${esc(shortDate(s.date))} · ${s.readMinutes} min read</span></a>`;
 }
 
 /* ================================================================ Story */
@@ -604,8 +605,8 @@ function story(slug){
   const t = TOPICS[s.topic], saved = store.get("saved", []).includes(s.slug);
   const order = storiesWhere(() => true), next = order[(order.indexOf(s) + 1) % order.length];
   return `<a class="back" href="#/">${icon("back", 20, 2)}<span>Back to Today</span></a>
-    <div class="story-head"><span class="kicker" style="font-size:13px;color:${t.c}">${esc(t.label)} · ${esc(longDate(s.date))}</span>
-      <h1>${esc(s.title)}</h1><span class="muted" style="font-size:15px">${s.byFamily ? "Added by a grown-up" : "By The Daily Acorn team"} · ${s.readMinutes} min read · Ages ${esc(s.ageRange)}</span></div>
+    <div class="story-head"><span class="kicker" style="font-size:13px;color:${t.c}">${esc(t.label)}</span>
+      <h1>${esc(s.title)}</h1><span class="muted" style="font-size:15px">${s.byFamily ? "Added by a grown-up" : "By The Daily Acorn team"} · Published ${esc(longDate(s.date))} · ${s.readMinutes} min read · Ages ${esc(s.ageRange)}</span></div>
     ${hero(s, 460, t.label, true)}
     <div class="split" style="margin-top:40px;gap:56px">
       <article style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px;max-width:760px">
@@ -821,7 +822,7 @@ $("#grownups").onclick = () => dlg.showModal ? dlg.showModal() : dlg.setAttribut
 $("#dlgClose").onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
 
 /* ---------- load content */
-Promise.all([fetch("content/stories.json?v=17").then(r => r.json()), fetch("content/editions.json?v=11").then(r => r.json())]).then(([stories, eds]) => {
+Promise.all([fetch("content/stories.json?v=18").then(r => r.json()), fetch("content/editions.json?v=12").then(r => r.json())]).then(([stories, eds]) => {
   STORIES = stories; mergeCustom();
   SCOREBOARD = eds.scoreboard || null; VIDEO_NEWS = eds.videoNews || [];
   // Daily Celtics pick (written each morning by the GitHub Action "Daily Acorn – Celtics video") goes first.

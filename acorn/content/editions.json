@@ -1,6 +1,30 @@
 {
  "editions": [
   {
+   "date": "2026-12-10",
+   "freshSince": "2026-12-10",
+   "top": "acorns-regrow-appalachia",
+   "more": [
+    "geminid-meteor-shower",
+    "dino-steak-knife-teeth",
+    "brookline-owl-caught",
+    "grace-lin-circle-round",
+    "teen-egg-business",
+    "tightest-black-hole-pair",
+    "becky-bonner-fever-gm",
+    "napoleon-sword-auction"
+   ],
+   "bigQuestion": "If you could ask an older person one big question about life, what would you ask?",
+   "didYouKnow": {
+    "fact": "A big oak can drop thousands of acorns in one year.",
+    "detail": "Squirrels and blue jays bury lots of them — and the ones they forget can grow into new oak trees!"
+   },
+   "mindsetMoment": {
+    "headline": "Small things add up.",
+    "line": "One acorn is tiny, but 200,000 of them can help grow a forest. What small thing could you start today?"
+   }
+  },
+  {
    "date": "2026-12-09",
    "top": "celtics-reach-cup-final",
    "more": [
