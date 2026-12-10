@@ -803,6 +803,10 @@ document.addEventListener("click", e => {
     if(i >= 0){ h.splice(i, 1); store.set("hidden", h); route(); return; }
     h.push(slug); store.set("hidden", h); location.hash = "#/"; return; }
   if(t.dataset.unhide){ const h = hiddenList().filter(x => t.dataset.unhide !== "all" && x !== t.dataset.unhide); store.set("hidden", h); const y = scrollY; route(); scrollTo(0, y); return; }
+  if(t.dataset.mode === "real"){   // no article text here → the ↗ button opens the source article (text version when there is one)
+    const st = BY[modeSlug], src = st && (st.sources || [])[0];
+    if(st && src && !st.realArticle && !lsJSON("lzAcornArticle|" + st.slug, null)) window.open(textVersion(src.url) || src.url, "_blank", "noopener");
+  }
   if(t.dataset.mode){ storyMode = t.dataset.mode; const y = scrollY; route(); scrollTo(0, y); return; }
   if(t.id === "readAloud"){ readAloud(slug); return; }
   if(t.id === "saveBtn"){ const s = store.get("saved", []); const i = s.indexOf(slug); i >= 0 ? s.splice(i, 1) : s.push(slug); store.set("saved", s); const y = scrollY; route(); scrollTo(0, y); return; }
