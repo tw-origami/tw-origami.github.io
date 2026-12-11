@@ -1,5 +1,828 @@
 [
  {
+  "slug": "elephant-calf-rescue",
+  "title": "Rangers rescue a baby elephant stuck in a rock crack",
+  "topic": "planet",
+  "date": "2026-12-10",
+  "added": "2026-12-11",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Forest rangers in Thailand stayed up all night to find a trapped elephant calf and bring her back to her mom.",
+  "quickVersion": [
+   "A baby elephant got stuck in a crack in the rocks in Thailand.",
+   "Rangers heard the herd calling and watched all night, with help from a drone.",
+   "At 6 a.m. they found her and freed her in about 30 minutes."
+  ],
+  "body": [
+   "Sometimes the best clue is a sound. That's how forest rangers in Thailand found a baby elephant in trouble.",
+   "It started around 11 p.m., when about 15 to 18 wild elephants wandered out of the Phu Wua Wildlife Sanctuary to munch on a farm's cassava plants. Rangers went to guide the herd back into the protected forest.",
+   "But some of the elephants kept calling and calling, and they didn't want to leave one spot. The rangers decided something was wrong. They stayed all night, and another team helped by flying a drone over the area.",
+   "At 6 a.m., the rangers walked in and found a young female elephant stuck in a rocky crack about 1.2 meters (4 feet) deep. Getting her out took about 30 minutes.",
+   "Then they brought the calf to where her mother and the herd had been waiting. Thailand's environment minister praised the rangers for watching over the herd all night."
+  ],
+  "learn": {
+   "title": "How elephants talk",
+   "paragraphs": [
+    "Elephants make many sounds, from loud trumpets to deep rumbles that are too low for people to hear.",
+    "Those low rumbles can travel a long way through the air and even through the ground, so elephants can keep in touch when they're far apart.",
+    "An elephant herd is a family, usually led by an older female. The whole family helps look after the babies."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Calf",
+    "definition": "A baby elephant (also a baby cow, whale or giraffe)."
+   },
+   {
+    "term": "Herd",
+    "definition": "A big group of animals that live and travel together."
+   },
+   {
+    "term": "Sanctuary",
+    "definition": "A protected place where wild animals can live safely."
+   }
+  ],
+  "location": {
+   "name": "Phu Wua Wildlife Sanctuary, Thailand",
+   "lat": 18.2,
+   "lng": 104.0
+  },
+  "talkAboutIt": [
+   "Why do you think the rangers trusted the elephants' calls?",
+   "How do you think the mother felt when her baby came back?",
+   "What sounds does your family use to find each other?"
+  ],
+  "tryThisAtHome": {
+   "title": "Play the herd-call game",
+   "steps": [
+    "One person hides somewhere in the house or yard.",
+    "The others call out a special sound and the hider answers.",
+    "Follow the answers to find them. Was it easy or hard?"
+   ]
+  },
+  "whyGoodNews": "Patient rangers listened to the animals and brought a baby elephant safely home to her family.",
+  "isTopStory": true,
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/"
+   }
+  ],
+  "fun": true,
+  "heroImage": {
+   "src": "img/elephant-calf-rescue.jpg",
+   "alt": "A baby elephant standing close beside its mother's legs",
+   "caption": "A young elephant sticks close to its mom. In Thailand, the herd's calls led rangers to a trapped calf.",
+   "credit": "Hu Chen on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/gray-elephant-with-calf-standing-on-ground-at-daytime--9JAqVxg3vs?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "roman-telescope-first-pictures",
+  "title": "NASA's new space telescope sends its first giant pictures",
+  "topic": "science",
+  "date": "2026-12-10",
+  "added": "2026-12-11",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "The Roman Space Telescope can see a huge patch of sky at once, and its first pictures are packed with stars.",
+  "quickVersion": [
+   "NASA's Nancy Grace Roman Space Telescope sent back its first pictures.",
+   "One picture of the middle of our galaxy holds about 300 million stars.",
+   "Roman could map the whole Milky Way in about a month."
+  ],
+  "body": [
+   "NASA has a brand-new eye in space, and it just opened wide.",
+   "The Nancy Grace Roman Space Telescope launched on August 30, 2026. After a three-month trip to its spot about a million miles from Earth, it has sent back its first pictures: star clusters, glowing clouds of gas called nebulas, and faraway galaxies.",
+   "Roman's big trick is seeing a huge piece of sky at once. One of its first pictures shows the crowded center of our Milky Way galaxy, with about 300 million stars in it.",
+   "Its images can be about 100 times bigger than the Hubble Space Telescope's, and it works much faster. Good News Network reports Roman could survey the whole Milky Way in about a month — a job that would take Hubble about a century.",
+   "Scientists plan to use Roman to hunt for mysterious dark matter and dark energy, and to look for new planets around other stars. One plan to keep watching the galaxy's center might find about 100,000 new worlds."
+  ],
+  "learn": {
+   "title": "Who was Nancy Grace Roman?",
+   "paragraphs": [
+    "Nancy Grace Roman was an astronomer who became NASA's first chief of astronomy.",
+    "She worked hard to get telescopes into space, above the blurry air around Earth. People called her the \"mother of Hubble.\"",
+    "Now a telescope that will see even wider than Hubble carries her name."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Telescope",
+    "definition": "A tool that makes faraway things look bigger and clearer."
+   },
+   {
+    "term": "Nebula",
+    "definition": "A giant cloud of gas and dust in space where stars can be born."
+   },
+   {
+    "term": "Galaxy",
+    "definition": "A huge family of stars, gas and dust. We live in the Milky Way."
+   }
+  ],
+  "location": {
+   "name": "Space, about a million miles from Earth",
+   "lat": 28.5,
+   "lng": -80.6
+  },
+  "talkAboutIt": [
+   "What would you most like Roman to find?",
+   "Why is it helpful to see a big piece of sky all at once?",
+   "How do you think scientists count 300 million stars?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make a star-counting square",
+   "steps": [
+    "Cut a small square hole in a piece of cardboard.",
+    "On a clear night, hold it up to the sky and count the stars inside.",
+    "Multiply by how many squares fit across the sky. That's a scientist's trick for guessing big numbers!"
+   ]
+  },
+  "whyGoodNews": "A powerful new telescope is opening up the universe, and it's named for a woman who helped put telescopes in space.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "NASA Science — Astronomy Picture of the Day",
+    "url": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/"
+   },
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/nasas-newest-space-telescope-debuts-its-incredible-wide-angle-views-of-the-universe/"
+   }
+  ],
+  "career": {
+   "job": "Astronomer",
+   "does": "Astronomers study stars, planets and galaxies, often using telescopes in space to collect pictures and measurements.",
+   "skills": [
+    "Math",
+    "Curiosity",
+    "Computers"
+   ],
+   "path": "Astronomers usually study physics or astronomy in college, and many start by stargazing and joining astronomy clubs."
+  },
+  "heroImage": {
+   "src": "img/roman-telescope-first-pictures.jpg",
+   "alt": "The glowing band of the Milky Way across a starry sky",
+   "caption": "The Milky Way from Earth. Roman can photograph hundreds of millions of its stars in one picture.",
+   "credit": "Andy Holmes on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/milky-way-galaxy-in-night-sky-rCbdp8VCYhQ?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "boston-white-christmas-odds",
+  "title": "Will Boston get a white Christmas? Not likely this year",
+  "topic": "science",
+  "date": "2026-12-11",
+  "added": "2026-12-11",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "A warm winter pattern called El Niño means rain is more likely than snow for now, and Monday could hit the 60s.",
+  "quickVersion": [
+   "Boston has had an official white Christmas only three times since 2000.",
+   "A strong El Niño is keeping New England warmer than usual.",
+   "Monday may reach the 60s, then a big rainstorm comes Monday night."
+  ],
+  "body": [
+   "Hoping to build a snowman on Christmas? You might need a little luck in Boston this year.",
+   "To count as an official white Christmas, there must be at least 1 inch of snow on the ground at 7 a.m. on Christmas morning. At Boston's Logan Airport, that's happened only three times since 2000: in 2008, 2009 and 2024.",
+   "This winter there's a strong El Niño, a pattern that starts with warm water in the Pacific Ocean but changes weather around the world. WBUR meteorologist Danielle Noyes says every strong El Niño winter in recent decades has ended with less snow than usual in Boston.",
+   "Boston usually gets its first inch of snow around December 13. But the National Weather Service expects dry, sunny weather this weekend and highs in the 60s for most places on Monday — very warm for December.",
+   "Then a big storm is expected Monday night into Tuesday, with heavy rain and strong winds along the coast. Forecasters say storms in the next couple of weeks would mostly bring rain, not snow, to eastern Massachusetts."
+  ],
+  "learn": {
+   "title": "What is El Niño?",
+   "paragraphs": [
+    "Every few years, the water near the equator in the Pacific Ocean gets warmer than normal. That's called El Niño, which means \"the little boy\" in Spanish.",
+    "Warm water heats the air above it and shifts the paths storms take across the planet.",
+    "In New England, a strong El Niño often means a milder winter with less snow."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Meteorologist",
+    "definition": "A scientist who studies and predicts the weather."
+   },
+   {
+    "term": "El Niño",
+    "definition": "Warmer-than-normal ocean water in the Pacific that changes weather around the world."
+   },
+   {
+    "term": "Forecast",
+    "definition": "A prediction of what the weather will be."
+   }
+  ],
+  "location": {
+   "name": "Boston, Massachusetts",
+   "lat": 42.36,
+   "lng": -71.06
+  },
+  "talkAboutIt": [
+   "Would you rather have a snowy winter or a warm one? Why?",
+   "Why do you think the official snow check is at 7 a.m.?",
+   "How could warm ocean water far away change our weather?"
+  ],
+  "tryThisAtHome": {
+   "title": "Be a weather watcher",
+   "steps": [
+    "Each morning this week, check the temperature and look at the sky.",
+    "Write down what you see: sunny, cloudy, rainy or snowy.",
+    "At the end of the week, compare your notes with the forecast. Did it come true?"
+   ]
+  },
+  "whyGoodNews": "Forecasters can warn us days ahead about warm spells and storms, so families can plan and stay safe.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "WBUR",
+    "url": "https://www.wbur.org/news/2026/12/11/boston-white-christmas-winter-el-nino"
+   },
+   {
+    "name": "National Weather Service Boston",
+    "url": "https://forecast.weather.gov/product.php?site=BOX&issuedby=BOX&product=AFD"
+   }
+  ],
+  "newEngland": true,
+  "weather": true,
+  "career": {
+   "job": "Meteorologist",
+   "does": "Meteorologists study the air and oceans to predict the weather and warn people about storms.",
+   "skills": [
+    "Science",
+    "Math",
+    "Explaining clearly"
+   ],
+   "path": "Most study meteorology or atmospheric science in college. Many kids start by keeping a weather journal."
+  },
+  "heroImage": {
+   "src": "img/boston-white-christmas-odds.jpg",
+   "alt": "Faneuil Hall and Boston buildings on a gray, rainy day",
+   "caption": "Downtown Boston on a damp day. Forecasters say rain is more likely than snow for the next couple of weeks.",
+   "credit": "Rohan Gangopadhyay on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/a-city-street-with-traffic-lights-and-buildings-h5ie8bv412o?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "twin-cyclones-equator",
+  "title": "Twin storms spin in opposite directions across the equator",
+  "topic": "world",
+  "date": "2026-12-11",
+  "added": "2026-12-11",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "A satellite caught two cyclones in the Indian Ocean that look like mirror images of each other.",
+  "quickVersion": [
+   "Two cyclones, Kaani and Bertrand, formed on either side of the equator.",
+   "They spin in opposite directions, like mirror images.",
+   "A NASA satellite photographed them on December 10."
+  ],
+  "body": [
+   "From space, it looked like the ocean was making a pair of matching pinwheels.",
+   "On December 10, a weather satellite photographed two cyclones over the Indian Ocean. Cyclone Kaani was just north of the equator, and Cyclone Bertrand was just south of it. Their centers were about 750 miles apart.",
+   "The two storms spun in opposite directions. That's because storms north of the equator spin counterclockwise, while storms south of it spin clockwise.",
+   "Bertrand had winds of about 90 mph and was expected to stay over open ocean. Kaani, with winds near 70 mph, was expected to pass over the Maldives, an island country, on December 11, so forecasters there warned about strong winds and high water.",
+   "NASA says the last time a pair like this happened was in May 2022."
+  ],
+  "learn": {
+   "title": "Why do storms spin?",
+   "paragraphs": [
+    "Earth is always turning. That turning nudges moving air sideways — a push called the Coriolis effect.",
+    "North of the equator, the push makes big storms spin counterclockwise. South of it, they spin clockwise.",
+    "Right at the equator the push is almost zero, which is why storms rarely form exactly on it."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Cyclone",
+    "definition": "A huge spinning storm. In some places it's called a hurricane or typhoon."
+   },
+   {
+    "term": "Equator",
+    "definition": "The imaginary line around the middle of Earth."
+   },
+   {
+    "term": "Satellite",
+    "definition": "A machine that circles Earth and can take pictures from space."
+   }
+  ],
+  "location": {
+   "name": "Indian Ocean, near the Maldives",
+   "lat": 2.0,
+   "lng": 73.0
+  },
+  "talkAboutIt": [
+   "Why is it useful to watch storms from space?",
+   "What do you think it's like to live on a small island during a storm?",
+   "Can you spin your hands to show both storms?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make a storm in a jar",
+   "steps": [
+    "Fill a clear jar with water and stir it fast in a circle.",
+    "Add a drop of food coloring in the middle.",
+    "Watch the swirl. Now stir the other way. That's how the twin storms spun!"
+   ]
+  },
+  "whyGoodNews": "Satellites help forecasters spot storms early and warn people in time to get ready.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/twin-cyclones-opposite-spin/"
+   }
+  ],
+  "weather": true,
+  "heroImage": {
+   "src": "img/twin-cyclones-equator.jpg",
+   "alt": "Satellite view of swirling white storm clouds over a dark blue ocean",
+   "caption": "Cyclone clouds swirling over the Indian Ocean, seen by the NOAA-20 satellite on December 10.",
+   "credit": "NASA Earth Observatory",
+   "license": "Public domain (NASA)",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "page": "https://science.nasa.gov/earth/earth-observatory/twin-cyclones-opposite-spin/"
+  }
+ },
+ {
+  "slug": "lithuania-old-oak-forest",
+  "title": "People chip in to save an old oak forest",
+  "topic": "planet",
+  "date": "2026-12-10",
+  "added": "2026-12-11",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "About 1,400 people and businesses in Lithuania raised money in one month to protect oaks up to 140 years old.",
+  "quickVersion": [
+   "A Lithuanian group bought a small old forest so it won't be cut down.",
+   "1,398 people and businesses raised €150,000 in one month.",
+   "Its oaks are 130 to 140 years old, and rare owls and woodpeckers live there."
+  ],
+  "body": [
+   "Some trees are worth protecting, and in Lithuania, lots of people agreed.",
+   "A nonprofit called the Primeval Forests Fund bought the Balbieriškis forest, a small woods of less than 40 acres, so it will be protected from logging. Its oak trees are about 130 to 140 years old.",
+   "The money came fast: €150,000 raised in a single month from 1,398 people and businesses, according to Lithuania's public broadcaster LRT.",
+   "The forest is home to birds like the Ural owl, the capercaillie (a big forest grouse) and the grey-headed woodpecker. Spruces, alders, lindens and birches grow there too.",
+   "About a third of Lithuania is forest, but very little of it has really old trees. Since 2020, the fund has saved 49 pieces of old forest, about 1,174 acres in all."
+  ],
+  "learn": {
+   "title": "Why old forests matter",
+   "paragraphs": [
+    "Old forests have big trees, fallen logs and dead snags that make homes for many animals, fungi and insects.",
+    "Those things take a very long time to grow. You can plant a new tree, but you can't plant a 140-year-old one.",
+    "That's why saving old forests and planting new ones both help."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Old-growth forest",
+    "definition": "A forest that has grown for a very long time without being cut down."
+   },
+   {
+    "term": "Nonprofit",
+    "definition": "A group that works for a good cause instead of to make money."
+   },
+   {
+    "term": "Logging",
+    "definition": "Cutting down trees to use or sell the wood."
+   }
+  ],
+  "location": {
+   "name": "Balbieriškis, Lithuania",
+   "lat": 54.53,
+   "lng": 23.88
+  },
+  "talkAboutIt": [
+   "Why do you think so many people gave money?",
+   "How old is the oldest tree you know?",
+   "What would you want to protect in your town?"
+  ],
+  "tryThisAtHome": {
+   "title": "Guess a tree's age",
+   "steps": [
+    "Find a big tree and wrap a string around its trunk about 4 feet up.",
+    "Measure the string in inches.",
+    "For many trees, every inch around is roughly one year of growth. What's your guess?"
+   ]
+  },
+  "whyGoodNews": "Lots of people giving a little added up to protecting a whole old forest for good.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/countrys-few-remaining-old-growth-oak-forests-protected-from-logging-after-rapid-fundraiser/"
+   },
+   {
+    "name": "LRT",
+    "url": "https://www.lrt.lt/en/news-in-english/19/3137358/lithuanian-activists-buy-up-forests-to-save-trees"
+   }
+  ],
+  "heroImage": {
+   "src": "img/lithuania-old-oak-forest.jpg",
+   "alt": "Huge old oak trees with twisting branches in a green forest",
+   "caption": "Big, old oaks like these take more than a hundred years to grow.",
+   "credit": "Peter Herrmann on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/a-large-tree-in-the-middle-of-a-forest-vK0t4xzK9ig?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "scotland-oysters-return",
+  "title": "Baby oysters are born in a Scottish bay for the first time in 100 years",
+  "topic": "planet",
+  "date": "2026-12-07",
+  "added": "2026-12-11",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Scientists put 140,000 oysters back in the sea, and now they're making babies on their own.",
+  "quickVersion": [
+   "Oysters disappeared from Scotland's Dornoch Firth more than 100 years ago.",
+   "A team returned them starting in 2017.",
+   "Now the oyster reefs are having babies on their own."
+  ],
+  "body": [
+   "After more than a century, oysters are back to stay in a corner of Scotland.",
+   "Long ago, people harvested so many oysters from the Dornoch Firth, a bay in the Scottish Highlands, that they disappeared. In 2017, a project called DEEP started putting native oysters back. In all, it has added about 140,000.",
+   "Last summer, scientists spotted tiny baby oysters called spat. This year they came back and found some had grown to about the size of a quarter. That means the two oyster reefs are reproducing on their own.",
+   "About 3,000 grown-up oysters now live on the reefs. Professor Bill Sanderson of Heriot-Watt University says the team hopes to reach about four million oysters by 2031. Another 5,000 were added in November."
+  ],
+  "learn": {
+   "title": "Oysters are ocean cleaners",
+   "paragraphs": [
+    "An oyster eats by pulling in water and filtering out tiny bits of food. A single adult can filter lots of water every day.",
+    "Oyster reefs are like underwater apartment buildings. Crabs, small fish and other creatures hide and live in them.",
+    "So bringing back oysters helps the whole bay."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Spat",
+    "definition": "Baby oysters that have settled down to grow."
+   },
+   {
+    "term": "Reef",
+    "definition": "A ridge in the sea built by living things like oysters or coral."
+   },
+   {
+    "term": "Native",
+    "definition": "Living naturally in a place, not brought from somewhere else."
+   }
+  ],
+  "location": {
+   "name": "Dornoch Firth, Scotland",
+   "lat": 57.87,
+   "lng": -4.1
+  },
+  "talkAboutIt": [
+   "Why do you think oysters disappeared in the first place?",
+   "Why does it take so long to bring an animal back?",
+   "What other animals would you like to see return?"
+  ],
+  "tryThisAtHome": {
+   "title": "Watch a water filter",
+   "steps": [
+    "Fill two cups with water and stir a spoon of dirt into each.",
+    "Pour one through a coffee filter or paper towel into a clean cup.",
+    "Compare. Oysters do this filtering all day long!"
+   ]
+  },
+  "whyGoodNews": "Patient scientists brought a lost animal home, and now nature is taking it from here.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/oysters-are-making-a-comeack-after-extinction-from-scottish-highlands-over-100-years-ago/"
+   },
+   {
+    "name": "Heriot-Watt University",
+    "url": "https://www.hw.ac.uk/news/2026/first-oysters-born-in-dornoch-firth-for-over-100-years"
+   }
+  ],
+  "heroImage": {
+   "src": "img/scotland-oysters-return.jpg",
+   "alt": "A pile of rough, gray oyster shells",
+   "caption": "Oysters like these build reefs that give crabs and fish places to live.",
+   "credit": "Ben Stern on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/selective-focus-photography-of-piled-shells-4n96lyJd2Xs?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "cnn-hero-cat-rescuer",
+  "title": "A woman who helped 2,000 cats is CNN's Hero of the Year",
+  "topic": "community",
+  "date": "2026-12-07",
+  "added": "2026-12-11",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Jaina Spagis started by caring for one stray cat. Now her group has found homes for more than 2,000.",
+  "quickVersion": [
+   "Jaina Spagis was named the 2026 CNN Hero of the Year.",
+   "Her group, Cats of San Bernardino, has placed over 2,000 cats in homes.",
+   "About 2.7 million people voted for her."
+  ],
+  "body": [
+   "It all began with one stray cat and her kittens in a backyard.",
+   "In 2013, Jaina Spagis and her wife, Ivy, cared for a mother cat and her litter in Los Angeles. After they moved to San Bernardino, California, they found neighborhoods full of stray cats and no free help to care for them. So they started helping themselves.",
+   "In 2019 they founded a nonprofit called Cats of San Bernardino. It looks after 14 groups of outdoor cats, gives medical care to hurt cats from Spagis's garage, and finds homes for friendly ones. Since 2019, it has placed more than 2,000 cats and kittens.",
+   "About 2.7 million people voted, and Spagis was named CNN's Hero of the Year. She'll get $100,000 for her work. Her dream is to build a \"cat ranch\" with more room for the cats."
+  ],
+  "wordsToKnow": [
+   {
+    "term": "Stray",
+    "definition": "A pet animal that has no home."
+   },
+   {
+    "term": "Adopt",
+    "definition": "To give an animal or child a permanent home and family."
+   },
+   {
+    "term": "Volunteer",
+    "definition": "Someone who helps without being paid."
+   }
+  ],
+  "location": {
+   "name": "San Bernardino, California",
+   "lat": 34.11,
+   "lng": -117.29
+  },
+  "talkAboutIt": [
+   "How did one small act grow into something big?",
+   "What does a pet need to be happy and healthy?",
+   "Is there an animal shelter near you? How could kids help?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make a shelter wish list",
+   "steps": [
+    "Ask a grown-up to look up a local animal shelter's wish list.",
+    "Pick one thing you could collect, like old towels or toys.",
+    "Gather them with friends and drop them off together."
+   ]
+  },
+  "whyGoodNews": "One person's kindness to a single cat grew into help for thousands of animals.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/shes-helped-rehab-and-adopt-out-more-than-2000-stray-cats-now-shes-cnns-hero-of-the-year/"
+   },
+   {
+    "name": "CNN",
+    "url": "https://www.cnn.com/2026/12/05/world/cnn-hero-of-the-year-jaina-spagis-cats-of-san-bernardino-cnnheroes"
+   }
+  ],
+  "heroImage": {
+   "src": "img/cnn-hero-cat-rescuer.jpg",
+   "alt": "A fluffy gray kitten resting on a white blanket",
+   "caption": "A kitten safe and cozy indoors. Cats of San Bernardino has found homes for more than 2,000 cats and kittens.",
+   "credit": "freddie marriage on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/close-up-photo-of-kitten-lying-on-white-textile-iYQC9xWMvw4?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "idaho-ancient-crocodiles",
+  "title": "Giant crocodile cousins lived in Idaho with the dinosaurs",
+  "topic": "science",
+  "date": "2026-12-10",
+  "added": "2026-12-11",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "A professor spent 20 years digging up two crocodile relatives, including one 23 feet long.",
+  "quickVersion": [
+   "These are the first crocodile fossils ever found in Idaho.",
+   "One animal was about 23 feet long. The other was a long-legged land hunter.",
+   "They lived about 100 million years ago."
+  ],
+  "body": [
+   "Idaho had some surprising neighbors for the dinosaurs.",
+   "L.J. Krumenacker, a professor at the College of Eastern Idaho, has dug for fossils in eastern Idaho's rocks for about 20 years. Now he and other scientists have described two crocodile relatives that lived there about 100 million years ago — the first crocodile fossils found in Idaho.",
+   "The bigger one is known from a skull found in 2004. Its skull was about four feet long, and the whole animal was about 23 feet long.",
+   "The smaller one was a long-legged hunter that ran around on land. It's a brand-new species named Florencechampsa bobsimoni. Its family had only been found in China, Mongolia and Spain before — never in North America.",
+   "Part of the name honors the band Florence and the Machine. The other part honors Bob Simon, who paid for the digging for two decades."
+  ],
+  "learn": {
+   "title": "Crocodiles are ancient survivors",
+   "paragraphs": [
+    "Crocodiles and their relatives have been around since before many dinosaurs.",
+    "Long ago, their family came in many shapes, including fast runners on land, sea swimmers and giants.",
+    "Today's crocodiles and alligators are the survivors of that big family."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Fossil",
+    "definition": "Remains or traces of a living thing from long ago, saved in rock."
+   },
+   {
+    "term": "Species",
+    "definition": "One kind of living thing."
+   },
+   {
+    "term": "Paleontologist",
+    "definition": "A scientist who studies fossils."
+   }
+  ],
+  "location": {
+   "name": "Wayan Formation, eastern Idaho",
+   "lat": 43.0,
+   "lng": -111.5
+  },
+  "talkAboutIt": [
+   "What would you name a new species?",
+   "Why do you think it took 20 years to figure out these fossils?",
+   "Would you rather meet the giant or the fast runner?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make a fossil print",
+   "steps": [
+    "Flatten a ball of play dough or clay.",
+    "Press a shell, leaf or toy dinosaur foot into it and lift it out.",
+    "Swap with a friend and guess what made each print."
+   ]
+  },
+  "whyGoodNews": "Patient digging turned up a brand-new animal and a new chapter in Idaho's history.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Local News 8 (KIFI)",
+    "url": "https://localnews8.com/news/local-news/2026/12/10/two-ancient-crocodile-species-discovered-in-idahos-wayan-formation/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/idaho-ancient-crocodiles.jpg",
+   "alt": "A fossil crocodile skeleton set in rock",
+   "caption": "An ancient crocodile relative's fossil skeleton. Idaho's new fossils are about 100 million years old.",
+   "credit": "David Clode on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/a-skeleton-of-a-dinosaur-is-shown-in-a-museum-JIXdS-1QI4M?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "sahel-rains-return",
+  "title": "Rain is turning a dry part of Africa green again",
+  "topic": "world",
+  "date": "2026-12-08",
+  "added": "2026-12-11",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Stronger rains in Africa's Sahel have filled lakes and helped farmers and wild animals.",
+  "quickVersion": [
+   "The Sahel, just south of the Sahara Desert, is getting stronger rains than in the past.",
+   "Lake Chad grew to about 10 times its size from the 1980s.",
+   "Farmers in Niger have helped about 200 million trees regrow."
+  ],
+  "body": [
+   "Not long ago, people worried a dry part of Africa would keep drying up. Now it's getting greener.",
+   "The Sahel is a long strip of land just south of the Sahara Desert. Bad droughts hit it in the late 1900s. But since the 1990s, the rainy seasons have gotten stronger, filling rivers, lakes and underground water.",
+   "Lake Chad, which touches four countries, had shrunk a lot. In 2024 researchers measured it at more than 9,000 square miles — about 10 times its size in the mid-1980s.",
+   "In southern Niger, farmers have helped about 200 million trees grow back on their land. A farmer named Achta told the World Bank she can now farm four times as much land.",
+   "Wildlife is benefiting too. In a reserve in Chad, more water helps animals like aardvarks, scimitar-horned oryx and West African giraffes."
+  ],
+  "learn": {
+   "title": "How farmers regrow trees",
+   "paragraphs": [
+    "In Niger, many old tree roots were still alive underground even after the trees were cut.",
+    "Farmers protect the new sprouts and trim them so they grow tall. It's called farmer-managed natural regeneration.",
+    "The trees shade crops, hold soil in place and help the ground keep water."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Drought",
+    "definition": "A long time with much less rain than normal."
+   },
+   {
+    "term": "Sahel",
+    "definition": "A dry strip of land across Africa just south of the Sahara."
+   },
+   {
+    "term": "Groundwater",
+    "definition": "Water stored underground in soil and rocks."
+   }
+  ],
+  "location": {
+   "name": "Lake Chad, Africa",
+   "lat": 13.0,
+   "lng": 14.5
+  },
+  "talkAboutIt": [
+   "Why does a lake matter to people and animals nearby?",
+   "How can trees help a farm?",
+   "What changes have you seen in nature where you live?"
+  ],
+  "tryThisAtHome": {
+   "title": "Test soil and water",
+   "steps": [
+    "Fill one pot with bare soil and another with soil covered in leaves.",
+    "Pour the same cup of water on each.",
+    "Which one holds the water better? That's how trees and plants help dry land."
+   ]
+  },
+  "whyGoodNews": "More water and lots of hard work by farmers are bringing life back to a dry land.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/farmers-and-wildlife-alike-flourishing-with-drought-busting-weather-trends-in-north-africa/"
+   },
+   {
+    "name": "World Bank",
+    "url": "https://www.worldbank.org/en/news/feature/2025/10/24/harvesting-hope-how-communities-are-reviving-the-lake-chad-region"
+   }
+  ],
+  "heroImage": {
+   "src": "img/sahel-rains-return.jpg",
+   "alt": "Flat-topped acacia trees on golden grassland in Africa",
+   "caption": "Trees on dry African grassland. In the Sahel, stronger rains and farmers' care are helping trees grow back.",
+   "credit": "David Clode on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/acacia-trees-on-golden-savanna-92MgFhlWD-8?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "police-buy-groceries",
+  "title": "Police officers chip in to buy groceries for a family",
+  "topic": "community",
+  "date": "2026-12-08",
+  "added": "2026-12-11",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "After a young girl called 911 because she was hungry, Oklahoma City officers brought food to her home.",
+  "quickVersion": [
+   "A girl in Oklahoma City called 911 because her family had no food.",
+   "About four officers used their own money to buy groceries.",
+   "They also helped her mom find more support."
+  ],
+  "body": [
+   "Sometimes help shows up with grocery bags.",
+   "In Oklahoma City, a young girl called 911 to say she was hungry. She hadn't eaten since the day before. Her mom, who is raising five kids on her own, had just lost her job.",
+   "Nobody asked the officers to do more than check in. But about four officers from the Southwest Division put their own money together, went shopping, and carried bags of food into the house.",
+   "They also connected the mom with programs that can help her family. The police department shared photos and said moments like this happen more often than people realize."
+  ],
+  "wordsToKnow": [
+   {
+    "term": "Kindness",
+    "definition": "Being friendly, generous and caring."
+   },
+   {
+    "term": "Community",
+    "definition": "The people who live in a place and look out for one another."
+   },
+   {
+    "term": "Food pantry",
+    "definition": "A place that gives free food to people who need it."
+   }
+  ],
+  "location": {
+   "name": "Oklahoma City, Oklahoma",
+   "lat": 35.47,
+   "lng": -97.52
+  },
+  "talkAboutIt": [
+   "Why was it brave for the girl to ask for help?",
+   "Who are helpers in your neighborhood?",
+   "How can kids help families who need food?"
+  ],
+  "tryThisAtHome": {
+   "title": "Help a food pantry",
+   "steps": [
+    "Ask a grown-up to find a food pantry near you.",
+    "Pick a few healthy foods that don't spoil, like canned beans or peanut butter.",
+    "Drop them off together, or join a food drive at school."
+   ]
+  },
+  "whyGoodNews": "Officers went beyond their job to make sure kids had dinner, and asking for help made it happen.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/244522-2/"
+   },
+   {
+    "name": "Fox 25 (KOKH)",
+    "url": "https://okcfox.com/news/local/oklahoma-city-officers-buy-groceries-and-meal-for-family-of-five-after-911-call"
+   }
+  ],
+  "heroImage": {
+   "src": "img/police-buy-groceries.jpg",
+   "alt": "Paper grocery bags full of apples, bananas, bread and cabbage",
+   "caption": "Bags of fresh groceries, like the ones officers carried into a family's home.",
+   "credit": "Maria Lin Kim on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/apples-and-bananas-in-brown-cardboard-box-8RaUEd8zD-U?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
   "slug": "acorns-regrow-appalachia",
   "title": "Volunteers gather 200,000 acorns to regrow a forest",
   "topic": "planet",
@@ -7449,7 +8272,7 @@
    ]
   },
   "whyGoodNews": "People and animals team up to catch water problems early and keep a whole city's water safe.",
-  "isTopStory": true,
+  "isTopStory": false,
   "career": {
    "job": "Water quality manager",
    "does": "Tests and watches a city's water every day to make sure it is safe to drink.",

@@ -826,7 +826,7 @@ $("#grownups").onclick = () => dlg.showModal ? dlg.showModal() : dlg.setAttribut
 $("#dlgClose").onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
 
 /* ---------- load content */
-Promise.all([fetch("content/stories.json?v=19").then(r => r.json()), fetch("content/editions.json?v=12").then(r => r.json())]).then(([stories, eds]) => {
+Promise.all([fetch("content/stories.json?v=20").then(r => r.json()), fetch("content/editions.json?v=13").then(r => r.json())]).then(([stories, eds]) => {
   STORIES = stories; mergeCustom();
   SCOREBOARD = eds.scoreboard || null; VIDEO_NEWS = eds.videoNews || [];
   // Daily Celtics pick (written each morning by the GitHub Action "Daily Acorn – Celtics video") goes first.

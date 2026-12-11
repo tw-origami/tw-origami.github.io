@@ -1,6 +1,30 @@
 {
  "editions": [
   {
+   "date": "2026-12-11",
+   "freshSince": "2026-12-11",
+   "top": "elephant-calf-rescue",
+   "more": [
+    "roman-telescope-first-pictures",
+    "boston-white-christmas-odds",
+    "twin-cyclones-equator",
+    "idaho-ancient-crocodiles",
+    "scotland-oysters-return",
+    "cnn-hero-cat-rescuer",
+    "lithuania-old-oak-forest",
+    "sahel-rains-return"
+   ],
+   "bigQuestion": "If you could save one animal or place in nature forever, what would you choose?",
+   "didYouKnow": {
+    "fact": "Elephants can 'hear' with their feet.",
+    "detail": "Their deep rumbles travel through the ground, and elephants can feel them through their feet and trunks."
+   },
+   "mindsetMoment": {
+    "headline": "Listen closely.",
+    "line": "The rangers solved the mystery because they paid attention to the elephants' calls. What could you notice today if you really listened?"
+   }
+  },
+  {
    "date": "2026-12-10",
    "freshSince": "2026-12-10",
    "top": "acorns-regrow-appalachia",
