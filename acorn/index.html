@@ -711,9 +711,22 @@ function explore(q, focus){
     </section>
     ${list ? `<section style="margin-top:36px;display:flex;flex-direction:column;gap:20px"><h2 class="serif" style="margin:0;font-size:28px">${list.length} ${list.length === 1 ? "story" : "stories"} about “${esc(q)}”</h2>
       ${list.length ? `<div class="cards">${list.map(cardHtml).join("")}</div>` : `<p class="empty" style="padding:0">Nothing yet — try another word, or pick a topic below.</p>`}</section>` : ""}
-    <section style="margin-top:36px;display:flex;flex-direction:column;gap:20px"><h2 class="serif" style="margin:0;font-size:28px">Pick a topic</h2>
-      <div class="topics">${Object.entries(TOPICS).map(([k, t]) => { const n = STORIES.filter(s => s.topic === k).length;
-        return `<a class="topic" href="#/topic/${k}" style="background:${t.bg}"><span class="ic" style="color:${t.c}">${icon(k, 26)}</span><span class="n">${esc(t.label)}</span><span class="d">${esc(t.d)}</span><span class="muted" style="font-size:13px">${n} ${n === 1 ? "story" : "stories"}</span></a>`; }).join("")}</div></section>
+    ${(() => {   // every topic and section on one page, with jump buttons at the top
+      const NE = /connecticut|massachusetts|maine|new hampshire|vermont|rhode island|boston|\b(CT|MA|ME|NH|VT|RI)\b/i;
+      const groups = [
+        ...Object.entries(TOPICS).map(([k, t]) => ({ id:"t-" + k, label:t.label, d:t.d, c:t.c, bg:t.bg, k, list:storiesWhere(s => s.topic === k) })),
+        { id:"s-local", label:"Local news", d:"Good news from around New England", c:"#1B3A6B", bg:"#E3ECF5", list:storiesWhere(s => NE.test((s.location && s.location.name) || "") || s.newEngland) },
+        { id:"s-basketball", label:"Basketball", d:"Celtics, the NBA, college and high school hoops", c:"#0F6A73", bg:"#E6EEF0", list:storiesWhere(s => s.basketball) },
+        { id:"s-fun", label:"Fun news", d:"Funny, cute and wonderfully weird", c:"#8E2C8A", bg:"#EFE6F3", list:storiesWhere(s => s.fun) },
+      ].filter(g => g.list.length);
+      const jump = id => `onclick="document.getElementById('${id}').scrollIntoView({behavior:'smooth'});return false"`;
+      return `<nav aria-label="Jump to a topic" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px">${groups.map(g =>
+          `<a href="#/explore" ${jump(g.id)} class="pill-btn" style="background:${g.bg};color:${g.c};border-color:transparent;font-weight:700">${esc(g.label)} · ${g.list.length}</a>`).join("")}</nav>
+        ${groups.map(g => `<section id="${g.id}" style="margin-top:44px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:80px">
+          <div style="display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:2px solid var(--ink)">${g.k ? `<span style="width:40px;height:40px;border-radius:20px;background:${g.bg};color:${g.c};display:flex;align-items:center;justify-content:center;flex:none">${icon(g.k, 22)}</span>` : ""}
+            <div><h2 class="serif" style="margin:0;font-size:26px">${esc(g.label)}</h2><span class="muted" style="font-size:14px">${esc(g.d)} · ${g.list.length} ${g.list.length === 1 ? "story" : "stories"}</span></div></div>
+          <div class="cards">${g.list.map(cardHtml).join("")}</div></section>`).join("")}`;
+    })()}
     ${hiddenList().length ? `<section style="margin-top:36px;padding:18px 20px;background:var(--sand);border-radius:6px">
       <h2 class="kicker" style="margin:0 0 8px;color:var(--ink2)">Stories you’ve hidden (${hiddenList().length})</h2>
       <div style="display:flex;flex-wrap:wrap;gap:8px">${hiddenList().map(h => BY[h]).filter(Boolean).map(h => `<button type="button" class="pill-btn" data-unhide="${h.slug}">↩︎ ${esc(h.title)}</button>`).join("")}
