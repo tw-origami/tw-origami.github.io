@@ -78,8 +78,13 @@
    }
   ],
   "career": {
-   "title": "Forester",
-   "what": "Foresters take care of forests: they plant trees, check on their health and plan how forests can recover after storms and fires.",
+   "job": "Forester",
+   "does": "Foresters take care of forests: they plant trees, check on their health and plan how forests can recover after storms and fires.",
+   "skills": [
+    "Love of nature",
+    "Science",
+    "Planning ahead"
+   ],
    "path": "Foresters often study forestry or biology in college, and many start as volunteers or seasonal workers outdoors."
   },
   "handsOnCareer": true
@@ -322,8 +327,13 @@
    }
   ],
   "career": {
-   "title": "Paleobiologist",
-   "what": "Paleobiologists study how ancient animals lived — what they ate, how they moved and how they grew.",
+   "job": "Paleobiologist",
+   "does": "Paleobiologists study how ancient animals lived — what they ate, how they moved and how they grew.",
+   "skills": [
+    "Curiosity",
+    "Science",
+    "Careful observing"
+   ],
    "path": "They study biology or geology in college, then do research on fossils, often building models and experiments."
   },
   "scienceCareer": true,
@@ -408,8 +418,13 @@
    }
   ],
   "career": {
-   "title": "Author and illustrator",
-   "what": "Author-illustrators write stories and draw the pictures that go with them.",
+   "job": "Author and illustrator",
+   "does": "Author-illustrators write stories and draw the pictures that go with them.",
+   "skills": [
+    "Drawing",
+    "Writing",
+    "Imagination"
+   ],
    "path": "Many study art, practice drawing and writing every day, and keep sending their work to publishers."
   },
   "handsOnCareer": true,
@@ -494,8 +509,13 @@
    }
   ],
   "career": {
-   "title": "Sports general manager",
-   "what": "A general manager chooses and signs a team's players and plans how to make the team better.",
+   "job": "Sports general manager",
+   "does": "A general manager chooses and signs a team's players and plans how to make the team better.",
+   "skills": [
+    "Teamwork",
+    "Spotting talent",
+    "Planning"
+   ],
    "path": "Many played the sport, then worked in team offices learning about scouting, player development and planning."
   },
   "basketball": true,
