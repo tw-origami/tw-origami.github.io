@@ -1,6 +1,30 @@
 {
  "editions": [
   {
+   "date": "2026-12-12",
+   "freshSince": "2026-12-12",
+   "top": "celtics-win-nba-cup",
+   "more": [
+    "bepicolombo-mercury",
+    "bison-mud-rescue",
+    "maine-mystery-benches",
+    "disappearing-planet",
+    "nipmuck-tribe-farm",
+    "europa-clipper-earth-photos",
+    "new-england-wassailing",
+    "monday-storm-warm-windy"
+   ],
+   "bigQuestion": "If you could build something to help people in your town, like the mystery bench builder, what would you make?",
+   "didYouKnow": {
+    "fact": "A year on Mercury lasts only 88 Earth days.",
+    "detail": "Mercury is the closest planet to the Sun, so it zips around much faster than Earth does."
+   },
+   "mindsetMoment": {
+    "headline": "Defense wins.",
+    "line": "The Celtics won by stopping the other team, not just by scoring. Sometimes the quiet, hard work matters most."
+   }
+  },
+  {
    "date": "2026-12-11",
    "freshSince": "2026-12-11",
    "top": "elephant-calf-rescue",
@@ -334,13 +358,13 @@
   }
  },
  "scoreboard": {
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "teams": [
    {
     "team": "Celtics",
     "sport": "🏀",
-    "last": "Won 111–97 at Atlanta, NBA Cup semifinal (Tue., Dec. 8)",
-    "next": "Fri., Dec. 11 · NBA Cup final in Indianapolis",
+    "last": "Won 94–84 vs. San Antonio, NBA Cup final (Fri., Dec. 11)",
+    "next": "Sun., Dec. 13 · at Brooklyn",
     "record": "16–8",
     "url": "https://www.nba.com/celtics/news"
    },

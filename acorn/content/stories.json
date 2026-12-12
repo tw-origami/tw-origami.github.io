@@ -1,5 +1,812 @@
 [
  {
+  "slug": "celtics-win-nba-cup",
+  "title": "The Celtics win the NBA Cup!",
+  "topic": "bigwins",
+  "date": "2026-12-11",
+  "added": "2026-12-12",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Boston beat the San Antonio Spurs 94–84 in the NBA Cup final, played in a famous old Indiana gym.",
+  "quickVersion": [
+   "The Celtics beat the Spurs 94–84 on Friday night.",
+   "Paul George scored 22 points, and Jayson Tatum grabbed 18 rebounds.",
+   "The Celtics are the fourth team ever to win the NBA Cup."
+  ],
+  "body": [
+   "Banner night! The Boston Celtics are NBA Cup champions.",
+   "On Friday, December 11, the Celtics beat the San Antonio Spurs 94–84 in the NBA Cup final. The game was played at Hinkle Fieldhouse at Butler University in Indianapolis, a famous old gym that hadn't hosted an NBA game since 1953.",
+   "Paul George led Boston with 22 points. Derrick White added 19, and Baylor Scheierman scored 14. Jayson Tatum scored 14 points and grabbed 18 rebounds, plus 7 assists.",
+   "The Spurs' tall star, Victor Wembanyama, was tough to stop, with 30 points and 14 rebounds. But Boston's defense held San Antonio to just 84 points.",
+   "Only three teams had won the NBA Cup before: the Lakers, the Bucks and the Knicks. Now Boston joins them. The Celtics play next on Sunday at Brooklyn."
+  ],
+  "learn": {
+   "title": "What is the NBA Cup?",
+   "paragraphs": [
+    "The NBA Cup is a tournament played during the regular season, starting each fall.",
+    "Teams play special group games, then the best teams play knockout games until one champion is left.",
+    "The final doesn't count in the regular-season standings, but the winners get a trophy, and players earn extra prize money."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Rebound",
+    "definition": "Grabbing the ball after a missed shot."
+   },
+   {
+    "term": "Assist",
+    "definition": "A pass that sets up a teammate's basket."
+   },
+   {
+    "term": "Defense",
+    "definition": "Trying to stop the other team from scoring."
+   }
+  ],
+  "location": {
+   "name": "Hinkle Fieldhouse, Indianapolis, Indiana",
+   "lat": 39.84,
+   "lng": -86.17
+  },
+  "talkAboutIt": [
+   "Why do you think defense mattered so much in this game?",
+   "Which do you like better, scoring or passing? Why?",
+   "How would you celebrate a big team win?"
+  ],
+  "tryThisAtHome": {
+   "title": "Practice like a champion",
+   "steps": [
+    "Find a ball and a target, like a laundry basket.",
+    "Take 10 shots and count how many go in.",
+    "Then practice 10 passes with a friend. Teamwork wins cups!"
+   ]
+  },
+  "whyGoodNews": "Teamwork and great defense brought Boston a brand-new trophy.",
+  "isTopStory": true,
+  "sources": [
+   {
+    "name": "CBS Boston (AP)",
+    "url": "https://www.cbsnews.com/boston/news/boston-celtics-win-nba-cup-beat-san-antonio-spurs-94-84/"
+   }
+  ],
+  "basketball": true,
+  "newEngland": true,
+  "heroImage": {
+   "src": "img/celtics-win-nba-cup.jpg",
+   "alt": "Celtics players in black championship hats lift a gold trophy as confetti falls",
+   "caption": "The Celtics raise the NBA Cup trophy after beating the Spurs 94–84 in Indianapolis.",
+   "credit": "Photo supplied by the editor",
+   "license": "",
+   "licenseUrl": "",
+   "page": ""
+  }
+ },
+ {
+  "slug": "bepicolombo-mercury",
+  "title": "Two spacecraft arrive at Mercury after an eight-year trip",
+  "topic": "science",
+  "date": "2026-12-11",
+  "added": "2026-12-12",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "A European and Japanese mission split into two orbiters around the closest planet to the Sun.",
+  "quickVersion": [
+   "BepiColombo launched in 2018 and reached Mercury this month.",
+   "On December 9, it split into two spacecraft circling Mercury.",
+   "Their science work begins in April 2027."
+  ],
+  "body": [
+   "After eight years of traveling through space, a mission called BepiColombo has made history at Mercury.",
+   "BepiColombo was built by the European Space Agency (ESA) and Japan's space agency, JAXA. It launched on October 20, 2018. Late on December 9, it split apart into two orbiters: Europe's Mercury Planetary Orbiter and Japan's Mio.",
+   "Mission teams in Darmstadt, Germany, watched from 200 million kilometers away. Within a few hours, both spacecraft had called home.",
+   "The trip wasn't perfectly smooth. In November, a software glitch ended an engine burn early, so the team had to fix the orbit with another burn on December 7.",
+   "The two orbiters will start their science work in April 2027. ESA's science director, Carole Mundell, points out that Mercury and Earth are the only rocky planets in our solar system with magnetic fields made deep inside their cores."
+  ],
+  "learn": {
+   "title": "Mercury, the speedy planet",
+   "paragraphs": [
+    "Mercury is the smallest planet and the closest one to the Sun.",
+    "It zips around the Sun in just 88 Earth days, so a year there is short!",
+    "It's hard to reach because the Sun's strong pull makes spacecraft speed up. BepiColombo had to fly past Earth, Venus and Mercury many times to slow down."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Orbiter",
+    "definition": "A spacecraft that circles a planet or moon."
+   },
+   {
+    "term": "Orbit",
+    "definition": "The curved path one object takes around another."
+   },
+   {
+    "term": "Magnetic field",
+    "definition": "An invisible force around a planet, like a giant magnet's."
+   }
+  ],
+  "location": {
+   "name": "ESA mission control, Darmstadt, Germany",
+   "lat": 49.87,
+   "lng": 8.62
+  },
+  "talkAboutIt": [
+   "Why do you think two countries teamed up for this mission?",
+   "What would you want to learn about Mercury?",
+   "How would you feel waiting eight years for a trip to finish?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make a planet-distance line",
+   "steps": [
+    "Tape a long strip of paper on the floor.",
+    "Mark the Sun at one end, then Mercury 4 cm away, Venus 7, Earth 10 and Mars 15.",
+    "See how close Mercury is to the Sun compared with Earth!"
+   ]
+  },
+  "whyGoodNews": "Teams from different countries worked together for years, and now we get to explore a whole new planet up close.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "ScienceDaily (ESA)",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261210215136.htm"
+   },
+   {
+    "name": "European Space Agency",
+    "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
+   }
+  ],
+  "scienceCareer": true,
+  "career": {
+   "job": "Spacecraft operations engineer",
+   "does": "These engineers send commands to spacecraft, track where they are and fix problems from far away on Earth.",
+   "skills": [
+    "Math",
+    "Problem solving",
+    "Staying calm"
+   ],
+   "path": "Many study engineering, physics or computer science, then train at a space agency's mission control."
+  },
+  "heroImage": {
+   "src": "img/bepicolombo-mercury.jpg",
+   "alt": "The gray, cratered planet Mercury against black space",
+   "caption": "Mercury, photographed by NASA's MESSENGER spacecraft. BepiColombo's two orbiters will now map it in even more detail.",
+   "credit": "NASA / Johns Hopkins APL / Arizona State University / Carnegie Institution of Washington",
+   "license": "Public domain",
+   "licenseUrl": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"
+  }
+ },
+ {
+  "slug": "disappearing-planet",
+  "title": "Astronomers spot a planet that's slowly 'disappearing'",
+  "topic": "science",
+  "date": "2026-12-10",
+  "added": "2026-12-12",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "A giant planet far away has stopped passing in front of its star, because a hidden neighbor is tilting its path.",
+  "quickVersion": [
+   "A Jupiter-sized planet called TOI-2535 b used to pass in front of its star.",
+   "Its crossings got shorter and then stopped by 2026.",
+   "Scientists think a hidden planet is tilting its orbit."
+  ],
+  "body": [
+   "Now you see it, now you don't! Astronomers have found the first known \"disappearing planet.\"",
+   "The planet is called TOI-2535 b. It's a giant planet about the size of Jupiter, about 1,000 light-years away, and it circles its star every 8.25 days.",
+   "Astronomers find planets like this by watching for a tiny dip in a star's light when a planet crosses in front of it. NASA's TESS satellite watched this one from 2019 to 2026. The crossings came hours early or late, got shorter and shorter, and then stopped completely.",
+   "The planet didn't actually vanish. A team led by scientists at UCLA thinks an unseen neighbor planet, circling at a different tilt, is pulling on it and slowly changing the angle of its orbit. Now its path just misses the star from where we look.",
+   "Scientist Samuel Yee says the two planets are interacting very strongly. The team estimates the planet won't cross its star from our view again for 30 to 50 years."
+  ],
+  "learn": {
+   "title": "How do we find faraway planets?",
+   "paragraphs": [
+    "Most planets around other stars are too far and too dim to see directly.",
+    "So scientists watch stars very carefully. If a star's light dips the same way again and again, a planet may be passing in front of it. That's called a transit.",
+    "Telescopes like TESS have found thousands of planets this way."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Exoplanet",
+    "definition": "A planet that circles a star other than our Sun."
+   },
+   {
+    "term": "Transit",
+    "definition": "When a planet passes in front of its star and blocks a bit of light."
+   },
+   {
+    "term": "Light-year",
+    "definition": "How far light travels in a year: almost 6 trillion miles."
+   }
+  ],
+  "location": {
+   "name": "UCLA, Los Angeles, California",
+   "lat": 34.07,
+   "lng": -118.44
+  },
+  "talkAboutIt": [
+   "Why can't we just look at faraway planets with our eyes?",
+   "What other mysteries could a hidden planet cause?",
+   "How old will you be in 30 to 50 years, when it might come back?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make a transit",
+   "steps": [
+    "Shine a flashlight on a wall in a dark room.",
+    "Move a ball slowly between the light and the wall.",
+    "Watch the light dim as it passes. Now tilt your path so it misses the beam!"
+   ]
+  },
+  "whyGoodNews": "Careful watching over many years let scientists solve a planet mystery no one had seen before.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "ScienceDaily (UCLA)",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261209060225.htm"
+   },
+   {
+    "name": "UCLA Newsroom",
+    "url": "https://newsroom.ucla.edu/releases/first-known-disappearing-planet-neighbor-wobble-like-top"
+   }
+  ],
+  "fun": true,
+  "heroImage": {
+   "src": "img/disappearing-planet.jpg",
+   "alt": "Artwork of a giant striped planet with small moons in space",
+   "caption": "An artist's picture of a giant planet. TOI-2535 b is about the size of Jupiter.",
+   "credit": "Javier Miranda on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/an-artists-rendering-of-a-planet-with-two-planets-in-the-background-nUsBA0isRyY?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "europa-clipper-earth-photos",
+  "title": "A spacecraft headed to Jupiter snaps pictures of Earth",
+  "topic": "science",
+  "date": "2026-12-10",
+  "added": "2026-12-12",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "NASA's Europa Clipper flew past home on its way to an icy moon, and took a heat picture of our planet.",
+  "quickVersion": [
+   "Europa Clipper flew past Earth on December 3 to pick up speed.",
+   "It took an infrared picture showing warm and cold parts of Earth.",
+   "It will reach Jupiter in April 2030."
+  ],
+  "body": [
+   "Say cheese, Earth! A spacecraft on its way to Jupiter turned around and took our planet's picture.",
+   "NASA's Europa Clipper flew past Earth on December 3. It used Earth's gravity like a slingshot to speed up toward Jupiter. The flyby also let the team practice with its nine science instruments.",
+   "One camera, called E-THEMIS, sees heat instead of normal light. Its picture shows South America, the west coast of Africa and faint Antarctica. In one version, red marks the warmest places and blue the coldest.",
+   "The team also photographed a thin crescent Earth with a camera the spacecraft normally uses to steer by the stars.",
+   "Europa Clipper will reach Jupiter in April 2030. There, the heat camera will look for warm spots in the ice of Jupiter's moon Europa — places where water might be close to the surface."
+  ],
+  "learn": {
+   "title": "Why Europa?",
+   "paragraphs": [
+    "Europa is one of Jupiter's moons. It's covered in ice.",
+    "Scientists think a huge salty ocean may be hidden under that ice, with more water than all of Earth's oceans.",
+    "Europa Clipper will study whether that ocean could have what life needs."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Flyby",
+    "definition": "When a spacecraft zooms past a planet without stopping."
+   },
+   {
+    "term": "Infrared",
+    "definition": "A kind of light we can't see that shows heat."
+   },
+   {
+    "term": "Gravity assist",
+    "definition": "Using a planet's pull to speed up a spacecraft, like a slingshot."
+   }
+  ],
+  "location": {
+   "name": "NASA JPL, Pasadena, California",
+   "lat": 34.2,
+   "lng": -118.17
+  },
+  "talkAboutIt": [
+   "If you could send a postcard from space, what picture would you take?",
+   "Why do you think scientists practice before reaching Jupiter?",
+   "Would you like to explore an ocean under ice?"
+  ],
+  "tryThisAtHome": {
+   "title": "Feel the heat map",
+   "steps": [
+    "On a sunny day, touch a dark shirt and a light shirt that were in the sun.",
+    "Which is warmer? Touch a sunny window and a shady wall.",
+    "Draw a map of your room and color the warm spots red and cool spots blue."
+   ]
+  },
+  "whyGoodNews": "A spacecraft heading to explore an ocean world is working perfectly and gave us a new view of home.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "ScienceDaily (NASA JPL)",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261209235641.htm"
+   },
+   {
+    "name": "NASA",
+    "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/europa-clipper-earth-photos.jpg",
+   "alt": "Infrared views of Earth taken by the Europa Clipper spacecraft",
+   "caption": "Earth seen in heat by Europa Clipper's E-THEMIS camera during its December 3 flyby.",
+   "credit": "NASA/JPL-Caltech/ASU",
+   "license": "Public domain (NASA)",
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "page": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/"
+  }
+ },
+ {
+  "slug": "bison-mud-rescue",
+  "title": "Rescuers pull nine stuck bison out of a muddy swamp",
+  "topic": "planet",
+  "date": "2026-12-11",
+  "added": "2026-12-12",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "In Poland, firefighters, foresters and nature volunteers used winches to free a herd of European bison.",
+  "quickVersion": [
+   "Nine European bison got stuck in a swamp in western Poland.",
+   "Rescuers pulled them out one by one with winches.",
+   "The first bison freed charged at its rescuers!"
+  ],
+  "body": [
+   "Getting stuck in mud is no fun — especially if you weigh as much as a small car.",
+   "Nine European bison wandered into a swamp near Mirosławiec, in western Poland, and couldn't get out. A person walking by saw them and called the West Pomeranian Nature Society.",
+   "Volunteers from the group called for help, and firefighters and foresters came too. Together they used winches, machines that pull with strong ropes, to drag the bison out one at a time. Each animal weighs 1,000 to 1,800 pounds, and the only place to tie a rope was around their horns.",
+   "The very first bison they freed turned around and charged at them! Video of the rescue spread around the world.",
+   "Society member Miłosz Kowalewski said the animals' wellbeing is always the group's priority. He said the team isn't sure how much longer the bison would have survived without help."
+  ],
+  "learn": {
+   "title": "Europe's biggest land animal",
+   "paragraphs": [
+    "European bison, also called wisent, are the heaviest land animals in Europe.",
+    "About 100 years ago they disappeared from the wild. Only a few lived in zoos.",
+    "People bred them carefully and returned them to forests. Now thousands roam wild again, including in Poland."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Bison",
+    "definition": "A huge, shaggy animal with horns, related to cattle."
+   },
+   {
+    "term": "Winch",
+    "definition": "A machine that winds up a rope or cable to pull heavy things."
+   },
+   {
+    "term": "Herd",
+    "definition": "A big group of animals that live together."
+   }
+  ],
+  "location": {
+   "name": "Mirosławiec, Poland",
+   "lat": 53.34,
+   "lng": 16.08
+  },
+  "talkAboutIt": [
+   "Why do you think the first bison charged at its rescuers?",
+   "Why might lots of different helpers make a rescue work?",
+   "What would you do if you saw an animal in trouble?"
+  ],
+  "tryThisAtHome": {
+   "title": "Mud science",
+   "steps": [
+    "Fill a pan with wet mud or very wet sand.",
+    "Press a toy animal in, then try to pull it straight up.",
+    "Now wiggle it out slowly. Which way is easier? Why?"
+   ]
+  },
+  "whyGoodNews": "Volunteers, firefighters and foresters teamed up to save a rare animal that people once brought back from the edge.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/rescuers-spend-3-hours-pulling-bison-herd-out-of-sinking-mud-animal-wellbeing-is-always-priority/"
+   },
+   {
+    "name": "The Guardian (AP)",
+    "url": "https://www.theguardian.com/world/2026/dec/08/herd-nine-european-bison-freed-swamp-rescue-mission-poland"
+   }
+  ],
+  "fun": true,
+  "heroImage": {
+   "src": "img/bison-mud-rescue.jpg",
+   "alt": "A shaggy brown European bison grazing in a meadow",
+   "caption": "A European bison, the kind of animal rescued from the swamp in Poland. Adults can weigh as much as a small car.",
+   "credit": "Oskar Jabłoński on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/a-large-bison-grazes-on-green-grass-in-a-field-LyUZVHC5ceM?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "nipmuck-tribe-farm",
+  "title": "A Nipmuck tribe will own land for the first time in centuries",
+  "topic": "community",
+  "date": "2026-12-10",
+  "added": "2026-12-12",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "A family farm in Rutland, Massachusetts, is being sold to the Chaubunagungamaug Band of Nipmuck Indians.",
+  "quickVersion": [
+   "The Dolan family farmed in Rutland for more than 70 years.",
+   "They're selling 90 acres to a Nipmuck tribe, for less than it's worth.",
+   "The tribe plans to gather there and plant native foods like chestnuts and berries."
+  ],
+  "body": [
+   "Long ago, the Nipmuck people lived across what is now central Massachusetts. Soon, one Nipmuck tribe will own land there again.",
+   "For more than 70 years, the Dolan family grew squash, pumpkins and corn on their farm in Rutland. Now they are selling the 90-acre farm to the Chaubunagungamaug Band of Nipmuck Indians. It will be renamed Naquag Farm.",
+   "The tribe plans to hold meetings there and replant native foods like berries, chestnuts, hazelnuts and ramps. Tribe chair Ite Santana says members want a place to gather, hunt, fish, hold ceremonies and \"relearn our old ways.\"",
+   "David Dolan says his family wanted to keep the land from being built on. They're selling it for less than it's worth. A state grant of nearly $1 million and donations are helping pay for it, and the sale should be done by the end of June."
+  ],
+  "learn": {
+   "title": "The Nipmuck people",
+   "paragraphs": [
+    "The Nipmuck are Native American people whose homelands include central Massachusetts and parts of Connecticut and Rhode Island.",
+    "Over hundreds of years, they lost almost all of their land.",
+    "Today Nipmuck tribes are working to protect their history, language and traditions."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Tribe",
+    "definition": "A group of people who share ancestors, culture and traditions."
+   },
+   {
+    "term": "Native",
+    "definition": "Belonging to a place first, long before others arrived."
+   },
+   {
+    "term": "Acre",
+    "definition": "A measure of land, about the size of a football field."
+   }
+  ],
+  "location": {
+   "name": "Rutland, Massachusetts",
+   "lat": 42.37,
+   "lng": -71.95
+  },
+  "talkAboutIt": [
+   "Why might land be so important to a tribe?",
+   "What native foods grow where you live?",
+   "How can people make up for things that were unfair long ago?"
+  ],
+  "tryThisAtHome": {
+   "title": "Learn local history",
+   "steps": [
+    "Ask a grown-up to help you look up which Native people first lived where you live.",
+    "Find out what their name for your area was.",
+    "Share one thing you learned with your family at dinner."
+   ]
+  },
+  "whyGoodNews": "A family's generous choice is helping a tribe come home to land its people lived on for thousands of years.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "WBUR",
+    "url": "https://www.wbur.org/news/2026/12/10/chaubunagungamaug-nipmuck-rutland-farm"
+   }
+  ],
+  "newEngland": true,
+  "heroImage": {
+   "src": "img/nipmuck-tribe-farm.jpg",
+   "alt": "A pumpkin field with old wooden barns and fall trees",
+   "caption": "A New England farm in the fall. The Dolan family grew pumpkins, squash and corn on their Rutland land.",
+   "credit": "Matt Hatfield on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/a-field-full-of-pumpkins-with-a-barn-in-the-background-CAAb4I8a2Kg?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "new-england-wassailing",
+  "title": "What is wassailing? A merry New England winter tradition",
+  "topic": "creativity",
+  "date": "2026-12-10",
+  "added": "2026-12-12",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Towns like Woodstock, Vermont, and Salem, Massachusetts, celebrate an old tradition of singing to apple trees.",
+  "quickVersion": [
+   "Wassail comes from an Old English phrase meaning \"be in good health.\"",
+   "Long ago, people sang to apple trees to wish for a good harvest.",
+   "Woodstock, Vermont, has held a Wassail Weekend since 1982."
+  ],
+  "body": [
+   "Have you ever sung to a tree? Some New Englanders do every winter!",
+   "Wassailing is an old tradition from England. The word comes from an Old English phrase, \"waes hael,\" which means \"be in good health.\"",
+   "Hundreds of years ago, people gathered in apple orchards, sang songs and splashed spiced cider on the trees' roots, hoping for lots of apples next year. Some even hung cider-soaked bread in the branches for the birds.",
+   "Others went door to door singing with a big bowl of warm drink. That's where the carol \"Here We Come A-Wassailing\" comes from.",
+   "Today towns like Woodstock, Vermont; Salem, Massachusetts; and Woodbury, Connecticut, celebrate. Woodstock's Wassail Weekend, held since 1982, has a horse parade, a bonfire and a six-foot gingerbread house. A volunteer even rollerblades behind the parade in costume, cleaning up after the horses!"
+  ],
+  "wordsToKnow": [
+   {
+    "term": "Wassail",
+    "definition": "A warm, spiced drink, and the old custom of singing for good health."
+   },
+   {
+    "term": "Orchard",
+    "definition": "A field of fruit trees."
+   },
+   {
+    "term": "Tradition",
+    "definition": "Something people do the same way year after year."
+   }
+  ],
+  "location": {
+   "name": "Woodstock, Vermont",
+   "lat": 43.62,
+   "lng": -72.52
+  },
+  "talkAboutIt": [
+   "What winter traditions does your family have?",
+   "Why do you think people sang to trees?",
+   "If you invented a new tradition, what would it be?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make warm spiced cider",
+   "steps": [
+    "With a grown-up, warm apple cider in a pot.",
+    "Add a cinnamon stick and a few cloves or orange slices.",
+    "Pour it into mugs and sing your favorite winter song!"
+   ]
+  },
+  "whyGoodNews": "Old traditions bring neighbors together to sing, share and look forward to the year ahead.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Boston.com",
+    "url": "https://www.boston.com/community/wickedpedia/2026/12/10/what-is-wassailing-new-england-holiday-tradition/"
+   }
+  ],
+  "newEngland": true,
+  "holiday": true,
+  "fun": true,
+  "heroImage": {
+   "src": "img/new-england-wassailing.jpg",
+   "alt": "Apples hanging on a frosty branch above snowy ground",
+   "caption": "Apples hanging on in winter. Wassailers sang to apple trees to wish for a big harvest.",
+   "credit": "Fiona Dodd on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/frozen-apples-on-a-bare-branch-in-winter-4u3fIajIZZI?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "maine-mystery-benches",
+  "title": "A mystery builder puts benches at Maine bus stops",
+  "topic": "community",
+  "date": "2026-12-11",
+  "added": "2026-12-12",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Someone in Portland, Maine, quietly built wooden benches so people wouldn't have to stand while waiting for the bus.",
+  "quickVersion": [
+   "At least 10 wooden benches appeared at Portland bus stops.",
+   "Nobody knew who built them, and the builder wants to stay secret.",
+   "The city hopes to make them official in the spring."
+  ],
+  "body": [
+   "Waiting for the bus is easier when you can sit down. Someone in Portland, Maine, figured that out — and did something about it.",
+   "On Thanksgiving morning, a city councilor emailed city workers to thank them for new wooden benches at bus stops on Stevens and Brighton avenues. But city workers hadn't built them!",
+   "The city posted on Facebook: \"Shoutout to Portland's mystery bench builder!\" At least 10 benches had appeared. The builder later came forward but asked to stay anonymous. A city spokesperson, Jessica Grondin, said the builder \"saw a need, and they wanted to help their community.\"",
+   "Because snowplows need room this winter, the benches will be taken in for now. The city hopes to work with the builder and the bus service to get permission and put them back in the spring."
+  ],
+  "wordsToKnow": [
+   {
+    "term": "Anonymous",
+    "definition": "When nobody knows who did something."
+   },
+   {
+    "term": "Permit",
+    "definition": "Official permission to do or build something."
+   },
+   {
+    "term": "Community",
+    "definition": "The people who share a town and look out for one another."
+   }
+  ],
+  "location": {
+   "name": "Portland, Maine",
+   "lat": 43.66,
+   "lng": -70.26
+  },
+  "talkAboutIt": [
+   "Why do you think the builder wanted to stay secret?",
+   "What's something small that would make your neighborhood better?",
+   "Why does the city need to check that benches are safe?"
+  ],
+  "tryThisAtHome": {
+   "title": "Do a secret kindness",
+   "steps": [
+    "Think of something nice you could do without anyone knowing.",
+    "Maybe leave a kind note, tidy a shared space or help a neighbor.",
+    "Don't tell anyone. How does it feel?"
+   ]
+  },
+  "whyGoodNews": "One quiet helper noticed people standing in the cold and made their day a little easier.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Boston.com",
+    "url": "https://www.boston.com/news/off-beat/2026/12/11/at-least-10-new-benches-have-mysteriously-appeared-at-maine-bus-stops/"
+   }
+  ],
+  "newEngland": true,
+  "fun": true,
+  "heroImage": {
+   "src": "img/maine-mystery-benches.jpg",
+   "alt": "A person sitting on a bench in a city bus shelter",
+   "caption": "A bench at a bus stop. Portland's mystery builder made wooden ones so riders could rest.",
+   "credit": "Garvit Nama on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/woman-sitting-at-bus-stop-checking-phone-ao1P65O0A0Y?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "monday-storm-warm-windy",
+  "title": "A warm, windy rainstorm is coming Monday night",
+  "topic": "science",
+  "date": "2026-12-12",
+  "added": "2026-12-12",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Forecasters say southern New England will get rain, strong winds and very warm temperatures early next week.",
+  "quickVersion": [
+   "The weekend will be dry, with sun Saturday.",
+   "Rain arrives Monday afternoon, with the strongest wind and rain Monday night.",
+   "Tuesday could reach the mid to upper 60s — very warm for December."
+  ],
+  "body": [
+   "Enjoy the sunshine this weekend, because a big storm is on the way.",
+   "The National Weather Service in Boston says Saturday will be dry and sunny, with highs in the 40s. Sunday will be a bit warmer, in the upper 40s to low 50s.",
+   "On Monday afternoon, rain will move in from the west. The heaviest rain and strongest winds should come Monday night. Most places should get at least half an inch of rain, and some spots in western Massachusetts, Rhode Island and Connecticut could get an inch or more.",
+   "Winds could gust 50 to 60 mph along the south coast, including Cape Cod and the islands. There could even be a thunderstorm or two — in December!",
+   "Tuesday will be unusually warm, in the mid to upper 60s. Then cooler air returns, with highs back in the 40s by Wednesday. Forecasters say the next storm late in the week might even bring some wintry weather, but it's too early to know."
+  ],
+  "learn": {
+   "title": "Why is it so warm?",
+   "paragraphs": [
+    "This storm pulls warm, wet air up from the south as it passes to our west.",
+    "Warm air can hold more water, which means more rain instead of snow.",
+    "After the storm, a cold front pushes the warm air out and temperatures drop."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Gust",
+    "definition": "A sudden, strong burst of wind."
+   },
+   {
+    "term": "Cold front",
+    "definition": "The edge of a cooler air mass pushing in."
+   },
+   {
+    "term": "Forecast",
+    "definition": "A prediction of what the weather will be."
+   }
+  ],
+  "location": {
+   "name": "Southern New England",
+   "lat": 41.9,
+   "lng": -71.4
+  },
+  "talkAboutIt": [
+   "How do you get ready for a windy storm?",
+   "Why might thunderstorms in December be surprising?",
+   "What would you do on a 65-degree day in December?"
+  ],
+  "tryThisAtHome": {
+   "title": "Storm-ready check",
+   "steps": [
+    "With a grown-up, find flashlights and check that they work.",
+    "Bring in light things from outside that wind could blow away.",
+    "Make a cozy rainy-night plan: a book, a game or a puzzle!"
+   ]
+  },
+  "whyGoodNews": "Forecasters spot storms days ahead, so families have time to get ready and stay safe.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "National Weather Service Boston",
+    "url": "https://forecast.weather.gov/product.php?site=BOX&issuedby=BOX&product=AFD"
+   }
+  ],
+  "newEngland": true,
+  "weather": true,
+  "heroImage": {
+   "src": "img/monday-storm-warm-windy.jpg",
+   "alt": "Dark storm clouds rolling over the ocean",
+   "caption": "Storm clouds over the sea. Monday night's storm could bring 50 to 60 mph gusts to the south coast.",
+   "credit": "Daniel Lerman on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/a-large-storm-moving-across-the-sky-over-a-body-of-water-GBkssTODNT0?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "teachers-kidney-swap",
+  "title": "A Facebook post leads to two kidney transplants",
+  "topic": "health",
+  "date": "2026-12-11",
+  "added": "2026-12-12",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "A Florida coworker answered a teacher's call for help, setting off a kidney swap that will help two people.",
+  "quickVersion": [
+   "Teacher Kathy DeBellis needed a new kidney.",
+   "Caley Forbes, who works in the same school district, offered one of hers.",
+   "A kidney swap program turned it into two transplants."
+  ],
+  "body": [
+   "Sometimes one kind act helps more than one person.",
+   "Kathy DeBellis teaches history at Seminole High School in Florida. She has a kidney disease and knew she would someday need a new kidney. Earlier this year, she shared her story on Facebook.",
+   "Caley Forbes, who works for the same school district, saw the post and got tested to see if she could donate one of her kidneys. She could!",
+   "Through Tampa General Hospital's kidney swap program, Forbes's kidney will go to a person in South Carolina, and DeBellis will get a kidney from a donor in Chicago. Swaps like this can give everyone a better match.",
+   "DeBellis calls Forbes her \"guardian angel.\" Their surgeries are planned for Monday, December 14."
+  ],
+  "learn": {
+   "title": "How can someone give a kidney?",
+   "paragraphs": [
+    "Most people are born with two kidneys, which clean the blood.",
+    "A healthy person can live well with just one, so they can donate the other.",
+    "Doctors test carefully to make sure a kidney is a good match for the person getting it."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Kidney",
+    "definition": "A bean-shaped organ that cleans your blood and makes urine."
+   },
+   {
+    "term": "Transplant",
+    "definition": "When doctors move an organ from one person to another."
+   },
+   {
+    "term": "Donor",
+    "definition": "Someone who gives something to help others."
+   }
+  ],
+  "location": {
+   "name": "Pinellas County, Florida",
+   "lat": 27.9,
+   "lng": -82.73
+  },
+  "talkAboutIt": [
+   "Why do you think Caley decided to help?",
+   "How did one post end up helping two people?",
+   "What are other ways people help strangers?"
+  ],
+  "whyGoodNews": "A coworker's big-hearted choice set off a chain of kindness that is helping two people get healthy.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/facebook-post-kidney-transplants-pinellas-teachers/"
+   },
+   {
+    "name": "FOX 13",
+    "url": "https://www.fox13news.com/news/pinellas-county-kidney-transplant-facebook-educators"
+   }
+  ],
+  "heroImage": {
+   "src": "img/teachers-kidney-swap.jpg",
+   "alt": "Two people holding hands, one wearing a patterned hospital gown",
+   "caption": "Holding hands for support. Kathy DeBellis calls the coworker who offered her a kidney her guardian angel.",
+   "credit": "Nani Chavez on Unsplash",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
+   "page": "https://unsplash.com/photos/two-people-holding-hands-EKHB_4kEYzw?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
   "slug": "elephant-calf-rescue",
   "title": "Rangers rescue a baby elephant stuck in a rock crack",
   "topic": "planet",
@@ -61,7 +868,7 @@
    ]
   },
   "whyGoodNews": "Patient rangers listened to the animals and brought a baby elephant safely home to her family.",
-  "isTopStory": true,
+  "isTopStory": false,
   "sources": [
    {
     "name": "Good News Network",
