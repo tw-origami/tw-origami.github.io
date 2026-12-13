@@ -327,13 +327,21 @@ function today(){
   const pool = storiesWhere(x => !x.noFeature && !shown.has(x) && fresh(x))
     .sort((a, b) => (wasFeatured(a) - wasFeatured(b)) || b.date.localeCompare(a.date));   // current at top, already-featured at the end
   const NE = /connecticut|massachusetts|maine|new hampshire|vermont|rhode island|boston|\b(CT|MA|ME|NH|VT|RI)\b/i;
+  const recent = x => visible(x) && !x.noFeature && !shown.has(x) && age(x) <= 21;
   const SECTIONS = [
     ["Local news", "Good news from around New England", x => NE.test((x.location && x.location.name) || "") || x.newEngland],
-    ["Science news", "Space, nature, animals and discoveries", x => ["science", "planet"].includes(x.topic) || /space|nasa|esa/i.test(x.title + " " + ((x.location && x.location.name) || ""))],
-    ["Art & culture news", "Making, inventing, history and the world", x => ["creativity", "world"].includes(x.topic)],
+    ["People at work", "Real people and the jobs that keep the world running", x => x.topic === "careers"],
+    ["Community news", "Neighbors helping neighbors", x => x.topic === "community"],
+    ["Earth & nature", "Animals, oceans and taking care of our planet", x => x.topic === "planet"],
+    ["Health news", "Bodies, brains, food and sleep", x => x.topic === "health"],
+    ["Creativity news", "Art, music, makers and stories", x => x.topic === "creativity"],
+    ["Science news", "Inventions, discoveries and how things work", x => x.topic === "science" && !/space|nasa|planet|telescope|star|mercury|mars|moon|galaxy|asteroid|comet|orbit|europa/i.test(x.title + " " + x.dek)],
+    ["Around the world", "What’s happening in other countries", x => x.topic === "world"],
     ["Basketball news", "Celtics, the NBA, college and high school hoops", x => x.basketball],
     ["Fun news", "Funny, cute and wonderfully weird", x => x.fun],
-  ].map(([h, sub, f]) => { const l = pool.filter(f); return [h, sub, (l.length ? l : [...shown].filter(f)).slice(0, 6)]; });   // an empty section repeats today's matching top stories
+  ].map(([h, sub, f]) => { const l = pool.filter(f), used = new Set(l);
+    const extra = storiesWhere(x => recent(x) && !used.has(x) && f(x)).sort((a, b) => b.date.localeCompare(a.date));
+    return [h, sub, [...l, ...extra].slice(0, 6)]; });   // today's fresh stories first, then recent ones so every section has news
   const sectionHtmlOne = ([h, sub, list]) => `<section style="margin-top:56px;display:flex;flex-direction:column;gap:12px"><h3 class="section">${h}</h3>
       <p class="muted" style="margin:0 0 8px">${sub}</p>${list.length ? `<div class="cards">${list.map(cardHtml).join("")}</div>` : `<p class="muted">More ${h.toLowerCase()} coming soon.</p>`}</section>`;
   const otd = onThisDay(ed.date);
@@ -839,7 +847,7 @@ $("#grownups").onclick = () => dlg.showModal ? dlg.showModal() : dlg.setAttribut
 $("#dlgClose").onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
 
 /* ---------- load content */
-Promise.all([fetch("content/stories.json?v=22").then(r => r.json()), fetch("content/editions.json?v=15").then(r => r.json())]).then(([stories, eds]) => {
+Promise.all([fetch("content/stories.json?v=23").then(r => r.json()), fetch("content/editions.json?v=16").then(r => r.json())]).then(([stories, eds]) => {
   STORIES = stories; mergeCustom();
   SCOREBOARD = eds.scoreboard || null; VIDEO_NEWS = eds.videoNews || [];
   // Daily Celtics pick (written each morning by the GitHub Action "Daily Acorn – Celtics video") goes first.
