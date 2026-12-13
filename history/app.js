@@ -185,19 +185,30 @@
       return sample(cand, Math.min(3, cand.length));
     }
 
-    let queue = shuffle(allPassages.slice());
+    const isNew = p => !!(p.sections || (AUTH[p.slug] && AUTH[p.slug].sections));   // expanded stories come up first
+    const fresh = () => shuffle(allPassages.filter(isNew)).concat(shuffle(allPassages.filter(p=>!isNew(p))));
+    let queue = fresh();
     function next(){
-      if(!queue.length) queue=shuffle(allPassages.slice());
+      if(!queue.length) queue=fresh();
       const P0=queue.shift(); const a=AUTH[P0.slug];
-      const P = a ? Object.assign({}, P0, { text:a.text, facts:a.facts }) : P0;  // hand-written override
+      const P = a ? Object.assign({}, P0, a) : P0;  // hand-written override (text, sections, questions, facts)
       let qi=0;
-      const QS = P.questions ? P.questions.slice() : buildQuestions(P);  // 6 authored keep fixed Qs
+      // custom questions: correct answer written first, shuffled here
+      const QS = P.questions ? P.questions.map(q => { const c = shuffle(q.choices.slice()); return { q:q.q, choices:c, answer:c.indexOf(q.choices[q.answer||0]), explain:q.explain }; })
+                             : buildQuestions(P);
+      const storyHTML = (P.img?'<img class="pimg" src="img/'+P.img+'" alt="">':'')+'<h4>'+(P.emoji?P.emoji+' ':'')+esc(P.title)+'</h4>'+
+        (P.sections ? P.sections.map(x=>'<h5>'+esc(x.h)+'</h5><p>'+esc(x.p)+'</p>').join('') : '<div class="ptext">'+esc(P.text)+'</div>');
+      let reading = !!P.sections;   // long stories: read first, then quiz
       function render(){
         stage.innerHTML='';
         const card=el('div','card');
-        const head = (P.img?'<img class="pimg" src="img/'+P.img+'" alt="">':'')+
-          '<h4>'+(P.emoji?P.emoji+' ':'')+esc(P.title)+'</h4>';
-        card.appendChild(el('div','passage', head+'<div class="ptext">'+esc(P.text)+'</div>'));
+        if(reading){
+          card.appendChild(el('div','passage', storyHTML));
+          const c0=el('div','center'); c0.appendChild(mkBtn('Start the quiz ('+QS.length+' questions) ▶',()=>{ reading=false; render(); }));
+          c0.appendChild(backBtn()); card.appendChild(c0); stage.appendChild(card); window.scrollTo(0,0); return;
+        }
+        if(P.sections){ const d=el('details','passage lookback','<summary>📖 Look back at the story</summary>'+storyHTML); card.appendChild(d); }
+        else card.appendChild(el('div','passage', storyHTML));
         card.appendChild(el('div','qdots','Question '+(qi+1)+' of '+QS.length));
         const Q=QS[qi];
         card.appendChild(el('div','qtext', esc(Q.q)));
