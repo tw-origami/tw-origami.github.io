@@ -1,5 +1,654 @@
 [
  {
+  "slug": "whale-shark-cameras",
+  "title": "Cameras ride on whale sharks and catch them hunting deep",
+  "topic": "planet",
+  "date": "2026-12-12",
+  "added": "2026-12-13",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Scientists clipped tiny cameras to the fins of whale sharks in Australia and saw behaviors no one had filmed before.",
+  "quickVersion": [
+   "Scientists put small cameras on whale sharks at Ningaloo Reef, Australia.",
+   "The videos showed the sharks feeding all the way down to the sea floor.",
+   "The team listed 36 different whale shark behaviors."
+  ],
+  "body": [
+   "Whale sharks are the biggest fish in the world, but they mostly eat tiny food like krill.",
+   "Scientists snorkeled next to young whale sharks at Ningaloo Reef in Western Australia and clipped camera tags onto their back fins. Each tag fell off by itself after 24 hours, so nothing was left on the shark.",
+   "The cameras filmed from the shark’s point of view. They showed the sharks eating near the surface, in the middle of the water and all the way down to the sea floor, as deep as 230 feet. Scientists used to think they fed mostly at the surface.",
+   "Most of the time, the sharks did easy, slow feeding, like snacking while they waited. When they found a big swarm of krill, they switched to fast, hungry gulping at the surface.",
+   "By mixing the videos with more than 100 older studies, the team listed 36 different whale shark behaviors. Whale sharks are endangered, so learning how they live can help protect them."
+  ],
+  "learn": {
+   "title": "A gentle giant",
+   "paragraphs": [
+    "Whale sharks can grow longer than a school bus.",
+    "They are filter feeders: they swim with their mouths open and strain tiny animals out of the water.",
+    "Every whale shark has its own pattern of white spots, like a fingerprint."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Filter feeder",
+    "definition": "An animal that strains tiny food out of the water."
+   },
+   {
+    "term": "Krill",
+    "definition": "Tiny shrimp-like animals that many sea creatures eat."
+   },
+   {
+    "term": "Endangered",
+    "definition": "At risk of disappearing forever."
+   }
+  ],
+  "location": {
+   "name": "Ningaloo Reef, Australia",
+   "lat": -22.6,
+   "lng": 113.6
+  },
+  "talkAboutIt": [
+   "Why would scientists want to see what a shark sees?",
+   "Why do you think the tags were made to fall off after a day?",
+   "What animal would you like to put a camera on?"
+  ],
+  "tryThisAtHome": {
+   "title": "Point-of-view video",
+   "steps": [
+    "With a grown-up, tape a phone or toy camera to a pet’s collar or a toy car.",
+    "Record a short trip around the room.",
+    "Watch it back. What looks different from down low?"
+   ]
+  },
+  "whyGoodNews": "A new way of watching whale sharks is helping scientists protect an endangered ocean giant.",
+  "isTopStory": true,
+  "sources": [
+   {
+    "name": "ScienceDaily",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261210215202.htm"
+   },
+   {
+    "name": "The Conversation",
+    "url": "https://theconversation.com/we-attached-cameras-to-whale-sharks-and-captured-krill-chases-never-witnessed-before-286034"
+   }
+  ],
+  "fun": true,
+  "heroImage": {
+   "src": "img/whale-shark-cameras.jpg",
+   "alt": "A spotted whale shark swimming in blue water",
+   "caption": "Whale sharks are the biggest fish on Earth. Each one has its own pattern of spots.",
+   "credit": "NOAA on Unsplash",
+   "page": "https://unsplash.com/photos/gray-whale-underwater-a7T0PQol-6E?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "mira-star-storms",
+  "title": "Giant magnetic storms on a faraway star may have helped make Earth",
+  "topic": "science",
+  "date": "2026-12-11",
+  "added": "2026-12-13",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Astronomers watched huge flares on a red giant star called Mira that fling star stuff out into space.",
+  "quickVersion": [
+   "Astronomers in Sweden studied a red giant star called Mira.",
+   "They saw huge magnetic storms and a giant loop of gas.",
+   "Storms like these spread the ingredients for planets."
+  ],
+  "body": [
+   "Everything on Earth, even you, is made of stuff that was once inside stars.",
+   "Astronomers at Chalmers University of Technology in Sweden used the ALMA telescope in Chile to watch a star called Mira for almost 10 years. Mira is a red giant about 330 light-years away, in the constellation Cetus, the Whale.",
+   "They saw repeated magnetic storms on its surface. One flare in 2023 grew for two years into a loop of gas that stretched as far as Saturn is from our Sun.",
+   "The storms are strong enough to throw parts of the star’s outer layers into space. That material can later become part of new stars and planets.",
+   "\"Perhaps Earth wouldn’t be here if it wasn’t for magnetic storms on a red giant star,\" said astronomer Wouter Vlemmings. Mira also gives a peek at what our Sun may become billions of years from now."
+  ],
+  "learn": {
+   "title": "What is a red giant?",
+   "paragraphs": [
+    "A red giant is an old star that has puffed up to a huge size.",
+    "Its surface is cooler than our Sun, which makes it glow red.",
+    "Our Sun will become a red giant in about 5 billion years."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Red giant",
+    "definition": "A huge, old star that glows red."
+   },
+   {
+    "term": "Flare",
+    "definition": "A sudden burst of energy from a star."
+   },
+   {
+    "term": "Light-year",
+    "definition": "How far light travels in one year, almost 6 trillion miles."
+   }
+  ],
+  "location": {
+   "name": "ALMA telescope, Chile",
+   "lat": -23.03,
+   "lng": -67.75
+  },
+  "talkAboutIt": [
+   "What does it mean that we are made of star stuff?",
+   "Why might astronomers watch one star for 10 years?",
+   "What do you think our Sun will look like as a red giant?"
+  ],
+  "tryThisAtHome": {
+   "title": "Find the Whale",
+   "steps": [
+    "On a clear night, look south after dark.",
+    "With a grown-up, use a star app to find the constellation Cetus.",
+    "Mira is in Cetus. Sometimes it’s bright, and sometimes it fades from view!"
+   ]
+  },
+  "whyGoodNews": "Patient scientists watched one star for years and learned how stars share the ingredients for new worlds.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "ScienceDaily (Chalmers University of Technology)",
+    "url": "https://www.sciencedaily.com/releases/2026/12/261210215145.htm"
+   }
+  ],
+  "heroImage": {
+   "src": "img/mira-star-storms.jpg",
+   "alt": "A glowing orange blob, the surface of the star Mira seen by a radio telescope",
+   "caption": "This is the real surface of Mira, seen by the ALMA telescope. The bright, lumpy spots are where its storms happen.",
+   "credit": "ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al.",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Mira_lives_up_to_its_name_(potw2647a).jpg"
+  }
+ },
+ {
+  "slug": "scituate-seal-pup",
+  "title": "Hurt seal pup rescued from a Scituate beach",
+  "topic": "planet",
+  "date": "2026-12-12",
+  "added": "2026-12-13",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Police and ocean rescuers helped a baby harbor seal that couldn’t swim well, and took it to an aquarium for care.",
+  "quickVersion": [
+   "A baby harbor seal was found struggling on a Scituate beach.",
+   "Rescuers took it to Mystic Aquarium to heal.",
+   "Police reminded people to give seals space."
+  ],
+  "body": [
+   "A baby harbor seal had a hard week on the South Shore.",
+   "People found the pup on Sand Hills Beach in Scituate, struggling to get back to the ocean. It had small bite wounds on its back end. Scituate’s natural resources officers checked with experts from Whale and Dolphin Conservation, who said to let it rest overnight.",
+   "The next morning the pup couldn’t use one front flipper. It made it to the water but had trouble swimming.",
+   "So the team rescued it and drove it to Mystic Aquarium in Connecticut, which cares for hurt seals.",
+   "Police reminded everyone that seals are wild animals and shouldn’t be disturbed. \"We wish this little harbor seal a safe and speedy recovery,\" they said."
+  ],
+  "learn": {
+   "title": "Seals on our beaches",
+   "paragraphs": [
+    "Harbor seals live along the New England coast all year.",
+    "Seal pups often rest on beaches, and that’s usually normal.",
+    "If you see one, stay far back, keep dogs away and tell an adult, who can call local animal control or a rescue group."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Harbor seal",
+    "definition": "A small, spotted seal that lives along the coast."
+   },
+   {
+    "term": "Pup",
+    "definition": "A baby seal."
+   },
+   {
+    "term": "Rehabilitate",
+    "definition": "To help an animal heal so it can go back to the wild."
+   }
+  ],
+  "location": {
+   "name": "Scituate, Massachusetts",
+   "lat": 42.2,
+   "lng": -70.72
+  },
+  "talkAboutIt": [
+   "Why did rescuers wait a night before picking up the pup?",
+   "Why should people stay away from seals on the beach?",
+   "What would you do if you found a hurt animal?"
+  ],
+  "tryThisAtHome": {
+   "title": "Seal-safe poster",
+   "steps": [
+    "Draw a seal on the beach.",
+    "Add three rules for people, like \"Stay back 150 feet.\"",
+    "Hang it up to remind your family."
+   ]
+  },
+  "whyGoodNews": "Neighbors, police and animal experts worked together to give a hurt baby seal a second chance.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Boston.com",
+    "url": "https://www.boston.com/news/local-news/2026/12/12/seal-pup-with-apparent-bite-mark-rescued-from-scituate-beach/"
+   }
+  ],
+  "newEngland": true,
+  "heroImage": {
+   "src": "img/scituate-seal-pup.jpg",
+   "alt": "A spotted seal resting on a sandy beach",
+   "caption": "A seal resting on a beach. Pups often rest on the sand, so the best help is usually to give them space.",
+   "credit": "Sarah Dao on Unsplash",
+   "page": "https://unsplash.com/photos/spotted-seal-on-sandy-beach-MC-JLBzatKY?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "blind-boy-track-records",
+  "title": "Blind 8-year-old sets the first running records for kids his age",
+  "topic": "bigwins",
+  "date": "2026-12-12",
+  "added": "2026-12-13",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Balthazar Winter ran four races with volunteer guides so other blind kids would have records to chase.",
+  "quickVersion": [
+   "Balthazar Winter is 8, lives in England and is blind.",
+   "He ran four races with a guide to set the first records for blind kids his age.",
+   "About 10 neighbors volunteered to be his running guides."
+  ],
+  "body": [
+   "Balthazar Winter loves to run, and now he holds records.",
+   "Balthazar, 8, lives in Kent, England, and has only about 2% of his vision. Until now there were no official running records for blind or visually impaired kids his age.",
+   "His mom posted online asking for a guide runner. About 10 neighbors said yes. They run beside him, each holding one end of a short rope.",
+   "On December 5 and 6 he ran 400 meters, 800 meters, 1.5 kilometers and 2 kilometers. He finished the 2K in 10 minutes and 7 seconds. His times were sent to World Athletics to become official records.",
+   "\"I want to compete so I can get gold medals and encourage more blind kids to run,\" Balthazar said. He hopes to race in the 2032 Paralympics."
+  ],
+  "learn": {
+   "title": "How guide running works",
+   "paragraphs": [
+    "A guide runner runs right next to a blind athlete.",
+    "They hold a short tether, or rope, and the guide calls out turns and bumps.",
+    "The two have to move in step, like a team."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Visually impaired",
+    "definition": "Having eyesight that is very limited, even with glasses."
+   },
+   {
+    "term": "Guide runner",
+    "definition": "A person who runs beside a blind athlete to keep them safe on course."
+   },
+   {
+    "term": "Paralympics",
+    "definition": "The Olympic Games for athletes with disabilities."
+   }
+  ],
+  "location": {
+   "name": "Kent, England",
+   "lat": 51.0,
+   "lng": 0.9
+  },
+  "talkAboutIt": [
+   "Why did Balthazar want to set records for other kids?",
+   "What makes a good teammate, like his guides?",
+   "What goal would you like to set for yourself?"
+  ],
+  "tryThisAtHome": {
+   "title": "Trust walk",
+   "steps": [
+    "With a partner, hold the two ends of a scarf.",
+    "One person closes their eyes; the other guides them slowly across the room using words.",
+    "Switch places. What words helped most?"
+   ]
+  },
+  "whyGoodNews": "A boy and his volunteer guides turned his love of running into a goal for every blind kid who comes next.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/blind-boy-creates-first-track-records-for-8-yo-age-group/"
+   }
+  ],
+  "fun": false,
+  "heroImage": {
+   "src": "img/blind-boy-track-records.jpg",
+   "alt": "A red running track with numbered lanes",
+   "caption": "A running track. Balthazar races with a guide who holds one end of a short rope.",
+   "credit": "Sincerely Media on Unsplash",
+   "page": "https://unsplash.com/photos/red-running-track-with-numbered-lanes-and-grass-6_HadzC9SAU?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "marblehead-christmas-tree-boat",
+  "title": "A tiny boat carries a glowing Christmas tree in Marblehead harbor",
+  "topic": "community",
+  "date": "2026-12-12",
+  "added": "2026-12-13",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Every Dec. 1, a family launches a little boat with a lit-up tree, and people around the world watch it on a live camera.",
+  "quickVersion": [
+   "A Marblehead family floats a boat with a Christmas tree on it.",
+   "They launch it every Dec. 1, their daughter’s birthday.",
+   "People around the world watch it on a livestream."
+  ],
+  "body": [
+   "In Marblehead’s Little Harbor, there’s a Christmas tree floating on the water.",
+   "The Peach family puts a 6-foot tree on an 8-foot boat every year on December 1. That’s also the birthday of their daughter, Flora, who just turned 6.",
+   "Dad Tom Peach first had the idea more than 10 years ago, \"just for fun.\" The lights run on a solar panel and a car battery. The tree wears ornaments from the family’s handmade decoration business.",
+   "Storms can be tough on the little boat. It has been rescued twice this year, and Tom wades out to brush off snow.",
+   "A live camera lets people around the world watch the glowing tree. \"We’re just thrilled that it brings so much joy to people,\" said mom Samantha Peach."
+  ],
+  "learn": {
+   "title": "Holiday lights on the water",
+   "paragraphs": [
+    "Many New England harbors hold holiday boat parades with lights.",
+    "Lights reflect on calm water, so they look twice as bright.",
+    "Marblehead has a yearly Christmas boat parade too, and Flora rode along with Santa."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Harbor",
+    "definition": "A sheltered area of water where boats can stay safe."
+   },
+   {
+    "term": "Livestream",
+    "definition": "Live video you can watch on the internet as it happens."
+   },
+   {
+    "term": "Solar panel",
+    "definition": "A flat panel that turns sunlight into electricity."
+   }
+  ],
+  "location": {
+   "name": "Marblehead, Massachusetts",
+   "lat": 42.5,
+   "lng": -70.85
+  },
+  "talkAboutIt": [
+   "Why do you think people around the world like watching the tree?",
+   "What tradition does your family have this time of year?",
+   "How could you share joy with your neighbors?"
+  ],
+  "tryThisAtHome": {
+   "title": "Floating lights",
+   "steps": [
+    "Fill a sink or tub with water.",
+    "Float a plastic lid with a small battery tea light on it.",
+    "Turn off the lights. How does the water change the glow?"
+   ]
+  },
+  "whyGoodNews": "One family’s just-for-fun idea now brightens the holidays for people all over the world.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Boston.com",
+    "url": "https://www.boston.com/news/local-news/2026/12/12/marblehead-christmas-boat-floating-tree/"
+   }
+  ],
+  "newEngland": true,
+  "holiday": true,
+  "heroImage": {
+   "src": "img/marblehead-christmas-tree-boat.jpg",
+   "alt": "Boats with strings of holiday lights in a dark harbor",
+   "caption": "Boats glow with holiday lights in a harbor at night. In Marblehead, one little boat carries a whole tree.",
+   "credit": "Veronica Dudarev on Unsplash",
+   "page": "https://unsplash.com/photos/a-group-of-boats-that-are-sitting-in-the-water-e11wsh3AA5E?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "england-river-fish-return",
+  "title": "More fish are swimming in England’s rivers",
+  "topic": "planet",
+  "date": "2026-12-12",
+  "added": "2026-12-13",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "A study of 25,000 fish surveys found river fish in England have grown in number over the past 25 years.",
+  "quickVersion": [
+   "Scientists studied 25,000 fish surveys from English rivers.",
+   "Many kinds of fish grew in number since 2000.",
+   "Salmon and eels still need help."
+  ],
+  "body": [
+   "Here’s some good news from under the water.",
+   "Researchers at Queen Mary University of London looked at more than 25,000 fish surveys from 2,590 places in England’s rivers and estuaries, collected from 2000 to 2023.",
+   "They found that native freshwater fish grew in number overall, and more kinds of fish showed up too. Minnows, herring and common gobies rose the most. Invasive fish that crowd out local species went down.",
+   "Fish are a good sign of a healthy river, because they sit near the top of the underwater food web. Lead scientist Iwan Jones said rivers may be cleaner than in the past.",
+   "Not every fish is doing well. Salmon and eels, which swim between rivers and the sea, went down, so scientists say they still need protecting."
+  ],
+  "learn": {
+   "title": "Why count fish?",
+   "paragraphs": [
+    "Scientists count fish the same way over many years to spot changes.",
+    "If fish do well, the water, plants and bugs they need are probably healthy too.",
+    "Long-term counts help people see whether clean-up efforts are working."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Estuary",
+    "definition": "The place where a river meets the sea."
+   },
+   {
+    "term": "Native",
+    "definition": "Living naturally in a place, not brought from somewhere else."
+   },
+   {
+    "term": "Invasive",
+    "definition": "A living thing brought to a new place that causes harm there."
+   }
+  ],
+  "location": {
+   "name": "England",
+   "lat": 52.5,
+   "lng": -1.5
+  },
+  "talkAboutIt": [
+   "Why might fish be a good sign of a healthy river?",
+   "Why do you think salmon and eels are having a harder time?",
+   "How can people help keep rivers clean?"
+  ],
+  "tryThisAtHome": {
+   "title": "River critter count",
+   "steps": [
+    "With a grown-up, visit a stream or pond.",
+    "Look quietly for 10 minutes and tally every fish, frog or bug you see.",
+    "Go back in a month. Did your count change?"
+   ]
+  },
+  "whyGoodNews": "Years of careful counting show that English rivers are getting healthier for many fish.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/freshwater-fish-populations-increased-over-last-1-4-century-in-england/"
+   },
+   {
+    "name": "Journal of Applied Ecology",
+    "url": "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2664.70674"
+   }
+  ],
+  "heroImage": {
+   "src": "img/england-river-fish-return.jpg",
+   "alt": "A group of fish swimming in clear, shallow green water",
+   "caption": "Fish swimming in clear water. Scientists say healthy fish numbers mean a healthy river.",
+   "credit": "Deniz Fuchidzhiev on Unsplash",
+   "page": "https://unsplash.com/photos/school-of-black-fish-Km9q4SOvzDw?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "snowshoe-hares-turn-white",
+  "title": "How snowshoe hares change color for winter",
+  "topic": "planet",
+  "date": "2026-12-11",
+  "added": "2026-12-13",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "In New Hampshire’s mountains, snowshoe hares swap brown fur for white, and it’s the length of the day that tells them when.",
+  "quickVersion": [
+   "Snowshoe hares turn white in fall and brown in spring.",
+   "Shorter days, not snow, tell them when to change.",
+   "Their huge furry feet work like snowshoes."
+  ],
+  "body": [
+   "There’s a winter shape-shifter in the White Mountains.",
+   "Snowshoe hares live in thick spruce and fir forests in northern New Hampshire. In the fall they change from brown to white, and in spring they go back to brown. The change takes about 10 weeks.",
+   "What tells them to change? Not the snow and not the cold. It’s how long the days are. When days get shorter, their new fur grows in white.",
+   "Their back feet are huge and furry, and they spread out like snowshoes so the hares can bound over deep snow. Their big footprints are easy to spot.",
+   "White fur helps them hide from lynx, bobcats, foxes, owls and other hunters. But if the snow comes late, a white hare on brown ground sticks out, so hiding gets harder."
+  ],
+  "learn": {
+   "title": "Hare or rabbit?",
+   "paragraphs": [
+    "Snowshoe hares are different from the Eastern cottontail rabbits you see in yards.",
+    "Cottontails stay brown all winter.",
+    "Baby hares, called leverets, are born with fur and open eyes."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Camouflage",
+    "definition": "Colors or patterns that help an animal blend in."
+   },
+   {
+    "term": "Molt",
+    "definition": "To shed old fur or feathers and grow new ones."
+   },
+   {
+    "term": "Predator",
+    "definition": "An animal that hunts other animals for food."
+   }
+  ],
+  "location": {
+   "name": "White Mountains, New Hampshire",
+   "lat": 44.27,
+   "lng": -71.3
+  },
+  "talkAboutIt": [
+   "Why might day length be a better signal than snow?",
+   "What happens if a hare turns white before the snow comes?",
+   "What other animals change for winter?"
+  ],
+  "tryThisAtHome": {
+   "title": "Spot the hare",
+   "steps": [
+    "Cut a hare shape out of white paper and one out of brown paper.",
+    "Lay both on a white sheet, then on a brown paper bag.",
+    "Which hare is easier to see on each? That’s camouflage!"
+   ]
+  },
+  "whyGoodNews": "Nature has clever ways to help animals get through New England winters.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "NHPR – Something Wild",
+    "url": "https://www.nhpr.org/show/something-wild/2026-12-11/something-wild-the-real-bigfoot-in-nhs-white-mountains"
+   }
+  ],
+  "newEngland": true,
+  "fun": true,
+  "heroImage": {
+   "src": "img/snowshoe-hares-turn-white.jpg",
+   "alt": "A white hare sitting in a snowy field",
+   "caption": "A hare in its white winter coat. Snowshoe hares’ fur turns white as fall days get shorter.",
+   "credit": "Wildlife by Irina on Unsplash",
+   "page": "https://unsplash.com/photos/a-white-rabbit-sits-in-a-snowy-field-P-JxZh5D0Ew?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
+  "slug": "monday-sou-easter-watch",
+  "title": "A windy \"sou’easter\" heads for Massachusetts Monday night",
+  "topic": "science",
+  "date": "2026-12-13",
+  "added": "2026-12-13",
+  "readMinutes": 2,
+  "ageRange": "8+",
+  "dek": "Forecasters issued a High Wind Watch for Monday afternoon through Tuesday morning, with heavy rain and unusually warm air.",
+  "quickVersion": [
+   "A strong storm arrives Monday night.",
+   "Forecasters issued a High Wind Watch for Massachusetts.",
+   "It will feel warm, with temperatures in the 60s!"
+  ],
+  "body": [
+   "Sunday is calm and dry, but a big storm is on the way.",
+   "The National Weather Service in Norton says a strong storm will track up from the southeastern U.S. on Monday. Because winds will blow from the southeast, forecasters are calling it a \"sou’easter.\"",
+   "A High Wind Watch covers Massachusetts from Monday afternoon into Tuesday morning. Gusts could be strong enough to knock down branches and cause power outages.",
+   "Most places could get up to an inch of rain, and a few spots an inch and a half, so watch for puddles and flooded streets. The south coast, Buzzards Bay and the Cape Cod Canal area could see minor coastal flooding.",
+   "It will feel strangely warm for December, with highs in the 60s on Monday. Forecasters are also watching for a possible coastal storm on Friday that might bring something other than rain."
+  ],
+  "learn": {
+   "title": "Nor’easter vs. sou’easter",
+   "paragraphs": [
+    "Storms are often named for the direction their strongest winds come from.",
+    "A nor’easter blows in from the northeast and often brings New England snow.",
+    "A sou’easter blows from the southeast, carrying warm, wet air off the ocean."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "High Wind Watch",
+    "definition": "A warning that strong, possibly damaging winds may happen soon."
+   },
+   {
+    "term": "Gust",
+    "definition": "A sudden burst of strong wind."
+   },
+   {
+    "term": "Coastal flooding",
+    "definition": "When ocean water spills onto land near the shore."
+   }
+  ],
+  "location": {
+   "name": "Southern New England",
+   "lat": 41.9,
+   "lng": -71.4
+  },
+  "talkAboutIt": [
+   "Why would warm air come with a southeast wind?",
+   "How can your family get ready for a windy storm?",
+   "Why do forecasters send out a watch before a storm?"
+  ],
+  "tryThisAtHome": {
+   "title": "Storm kit check",
+   "steps": [
+    "With a grown-up, find two flashlights and test them.",
+    "Charge phones and gather a few snacks and water.",
+    "Bring in loose things from outside, like trash cans and toys."
+   ]
+  },
+  "whyGoodNews": "Forecasters can see storms coming days ahead, so families have time to get ready and stay safe.",
+  "isTopStory": false,
+  "sources": [
+   {
+    "name": "National Weather Service Boston",
+    "url": "https://forecast.weather.gov/product.php?site=BOX&issuedby=BOX&product=AFD"
+   }
+  ],
+  "newEngland": true,
+  "weather": true,
+  "heroImage": {
+   "src": "img/monday-sou-easter-watch.jpg",
+   "alt": "Big waves crashing against a stone pier with a lighthouse under gray skies",
+   "caption": "Storm waves crash on a pier. Monday night’s storm could push extra water onto parts of the south coast.",
+   "credit": "Marcus Woodbridge on Unsplash",
+   "page": "https://unsplash.com/photos/seawaves-eBjvWTTF0bE?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  }
+ },
+ {
   "slug": "celtics-win-nba-cup",
   "title": "The Celtics win the NBA Cup!",
   "topic": "bigwins",
@@ -61,7 +710,7 @@
    ]
   },
   "whyGoodNews": "Teamwork and great defense brought Boston a brand-new trophy.",
-  "isTopStory": true,
+  "isTopStory": false,
   "sources": [
    {
     "name": "CBS Boston (AP)",

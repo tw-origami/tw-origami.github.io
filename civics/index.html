@@ -205,8 +205,11 @@
     <div class="seg" id="modeSeg">
       <button data-mode="terms" class="on">🔑 Terms</button>
       <button data-mode="constitution">📜 Constitution</button>
+      <button data-mode="today">🏛️ Gov Today</button>
       <button data-mode="world">🌍 World Governments</button>
+      <button data-mode="countries">🗺️ How Countries Work</button>
       <button data-mode="rights">⚖️ Your Rights</button>
+      <button data-mode="rightsplus">🤝 Rights for Everyone</button>
       <button data-mode="sorter">🦅 Branch Sorter</button>
       <button data-mode="order">🔢 Order It!</button>
     </div>
@@ -244,6 +247,7 @@
   </div>
 
 <script src="data.js"></script>
+<script src="data2.js?v=1"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
@@ -296,6 +300,9 @@
   function buildRound(){
     if (mode === 'terms')        return roundTerms();
     if (mode === 'constitution') return roundConstitution();
+    if (mode === 'today')        return roundConstitution(C.GOV_TODAY, 'How U.S. & Massachusetts Government Works Today');
+    if (mode === 'countries')    return roundConstitution(C.COUNTRY_OPS, 'How Other Countries Work');
+    if (mode === 'rightsplus')   return roundConstitution(C.RIGHTS_PLUS, 'Rights for Everyone');
     if (mode === 'world')        return roundWorld();
     if (mode === 'sorter')       return roundSorter();
     return roundRights();
@@ -321,14 +328,14 @@
     };
   }
 
-  function roundConstitution(){
+  function roundConstitution(pool = C.CONSTITUTION, title = 'Constitution & Government'){
     let q, tries = 0;
-    do { q = pick(C.CONSTITUTION); tries++; } while (C.CONSTITUTION.length > 1 && q.q === lastKey && tries < 30);
+    do { q = pick(pool); tries++; } while (pool.length > 1 && q.q === lastKey && tries < 30);
     lastKey = q.q;
     const correctText = q.choices[q.answer];
     const options = shuffle(q.choices);
     return {
-      prompt: 'Constitution & Government',
+      prompt: title,
       subjectHTML: `<div class="subj-question">${esc(q.q)}</div>`,
       choices: options.map(o => ({ html: esc(o), val: o, correct: o === correctText })),
       revealHTML:

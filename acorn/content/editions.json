@@ -1,6 +1,29 @@
 {
  "editions": [
   {
+   "date": "2026-12-13",
+   "freshSince": "2026-12-13",
+   "top": "whale-shark-cameras",
+   "more": [
+    "mira-star-storms",
+    "scituate-seal-pup",
+    "blind-boy-track-records",
+    "marblehead-christmas-tree-boat",
+    "england-river-fish-return",
+    "snowshoe-hares-turn-white",
+    "monday-sou-easter-watch"
+   ],
+   "bigQuestion": "If you could clip a camera onto any animal for a day, which one would you pick, and what would you hope to see?",
+   "didYouKnow": {
+    "fact": "No two whale sharks have the same spots.",
+    "detail": "Scientists identify each whale shark by its spot pattern, just like a fingerprint."
+   },
+   "mindsetMoment": {
+    "headline": "Make a path for others.",
+    "line": "Balthazar ran so other blind kids would have records to chase. Your effort can open doors for someone else."
+   }
+  },
+  {
    "date": "2026-12-12",
    "freshSince": "2026-12-12",
    "top": "celtics-win-nba-cup",
@@ -358,7 +381,7 @@
   }
  },
  "scoreboard": {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "teams": [
    {
     "team": "Celtics",
@@ -371,17 +394,17 @@
    {
     "team": "Bruins",
     "sport": "🏒",
-    "last": "",
-    "next": "",
-    "record": "",
+    "last": "Lost 5–3 vs. New Jersey (Sat., Dec. 12)",
+    "next": "Sun., Dec. 13 · at Carolina, 1 p.m.",
+    "record": "18–12–1",
     "url": "https://www.nhl.com/bruins/news"
    },
    {
     "team": "Patriots",
     "sport": "🏈",
-    "last": "",
-    "next": "",
-    "record": "",
+    "last": "Lost 10–9 vs. Minnesota (Thu., Dec. 10)",
+    "next": "Mon., Dec. 21 · Kansas City, 8:15 p.m.",
+    "record": "7–6",
     "url": "https://www.patriots.com/news"
    }
   ]
