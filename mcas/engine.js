@@ -260,7 +260,7 @@ function learnPage(){
       const x = L[id] || {};
       h += `<article class="lesson" id="${id}"><div class="crumb">Learn › ${esc(S.name)} › <b>${esc(name)}</b></div><h3>${esc(name)}</h3>`;
       if (x.what) h += `<p class="what">${fmt(x.what)}</p>`;
-      if (x.keys) h += `<h4>Key ideas</h4><div class="ideas">${x.keys.map((k, n) => `<div class="idea"><span class="num-badge" style="background:${IC[n % IC.length]}">${n + 1}</span><div>${fmt(k)}</div></div>`).join('')}</div>`;
+      if (x.keys) h += `<h4>Key ideas</h4><div class="ideas">${x.keys.map((k, n) => `<button class="idea" data-skill="${id}" data-n="${n}" aria-haspopup="dialog"><span class="num-badge" style="background:${IC[n % IC.length]}">${n + 1}</span><span class="idea-t">${fmt(k)}<span class="idea-go">Open mini-lesson →</span></span></button>`).join('')}</div>`;
       if (x.ex) h += `<div class="ex"><div class="ex-h">Worked example</div><div class="ex-b"><p class="exq">${fmt(x.ex.q)}</p><ol>${x.ex.steps.map(k => `<li>${fmt(k)}</li>`).join('')}</ol></div></div>`;
       if (x.watch) h += `<div class="watch">${ICON.warn}<div><div class="h3">Watch out!</div><p>${fmt(x.watch)}</p></div></div>`;
       const nq = ALL.filter(q => q.s === id).length;
@@ -274,7 +274,49 @@ function learnPage(){
   h += `</main></div>`;
   app.innerHTML = h;
   if (resume) $('#resume').onclick = () => { location.href = 'index.html#resume'; };
+  app.querySelectorAll('button.idea').forEach(b => b.onclick = () => openMini(b.dataset.skill, +b.dataset.n));
   if (skill) { const el = document.getElementById(skill); if (el) { el.classList.add('focus'); setTimeout(() => el.scrollIntoView({ block:'start' }), 30); } }
+}
+
+// ---------- MINI-LESSON POP-UP ----------
+// window.MINI[skill][n] = { title, hook, steps:[{ h, p, try:{q,a}, cue:[type, text, query|url] }], wrap:[cue...] }
+// cue types: search (kid-safe search), khan, experiment, discuss, think, write, real, app (url), watch
+const CUE = { search:['Learn more','#DCE6FF'], khan:['Learn more','#DCE6FF'], experiment:['Try it at home','#8EE0B4'], discuss:['Talk about it','#FFC48A'], think:['Think about it','#D2BEFF'], write:['Write about it','#FF9FBF'], real:['In real life','#8FE3EA'], app:['Play','#FFD84D'], watch:['Watch for it','#FFE27A'] };
+function cueHtml(c){
+  const [type, text, q] = c, [label, bg] = CUE[type] || ['Note', '#fff'];
+  const url = !q ? '' : /^(https?:|\.\.\/|[a-z]+\/)/.test(q) ? q : type === 'khan' ? 'https://www.khanacademy.org/search?page_search_query=' + encodeURIComponent(q) : 'https://www.kiddle.co/s.php?q=' + encodeURIComponent(q);
+  return `<div class="cue"><span class="cue-l" style="background:${bg}">${label}</span><span class="cue-t">${fmt(text)}${url ? ` <a href="${url}" target="_blank" rel="noopener">${type === 'app' ? 'Open →' : 'Search “' + esc(q.length > 40 ? text : q) + '” ↗'}</a>` : ''}</span></div>`;
+}
+function autoMini(skill, n){
+  const x = L[skill] || {}, key = x.keys[n], name = skillName(skill);
+  const plain = key.replace(/\*\*/g, '');
+  return { title: plain.split(/[.:!?](\s|$)/)[0].slice(0, 70), steps: [
+    { h:'The big idea', p:key, cue:['think','Say this idea out loud in your own words, then make up your own example.'] },
+    x.ex ? { h:'See it in action', p:x.ex.q + '\n' + x.ex.steps.map((t, k) => (k + 1) + '. ' + t).join('\n') } : null
+  ].filter(Boolean), wrap:[['discuss','Teach this idea to someone at home. Can they find an example in real life?'], ['khan', 'Find a short video or practice set on this idea.', x.search || name]] };
+}
+function openMini(skill, n){
+  const x = L[skill] || {}, keys = x.keys || [];
+  const m = (window.MINI && window.MINI[skill] && window.MINI[skill][n]) || autoMini(skill, n);
+  let d = $('#mini'); if (!d) { d = document.createElement('dialog'); d.id = 'mini'; d.className = 'mini'; document.body.appendChild(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
+  let h = `<div class="mini-top"><span class="stk">${esc(skillName(skill))} · Idea ${n + 1} of ${keys.length}</span><button class="sq" id="miniX" aria-label="Close">${ICON.x}</button></div>
+    <h2 class="mini-h">${fmt(m.title)}</h2>`;
+  if (m.hook) h += `<p class="mini-hook">${fmt(m.hook)}</p>`;
+  h += `<div class="mini-key">${fmt(keys[n])}</div><ol class="mini-steps">`;
+  m.steps.forEach((st, k) => {
+    h += `<li><div class="ms-h"><span class="ms-n">${k + 1}</span>${fmt(st.h)}</div>${st.p ? `<p>${fmt(st.p)}</p>` : ''}`;
+    if (st.try) h += `<div class="mtry"><b>Your turn:</b> ${fmt(st.try.q)}<details><summary>Show answer</summary><div>${fmt(st.try.a)}</div></details></div>`;
+    if (st.cue) h += cueHtml(st.cue);
+    h += `</li>`;
+  });
+  h += `</ol>`;
+  if (m.wrap && m.wrap.length) h += `<div class="mini-wrap"><div class="h3">Keep going</div>${m.wrap.map(cueHtml).join('')}</div>`;
+  h += `<div class="nextrow">${n > 0 ? `<button class="revbtn" id="miniPrev">← Idea ${n}</button>` : ''}${n + 1 < keys.length ? `<button class="check" id="miniNext">Next idea →</button>` : `<a class="check as-link" href="index.html#skill=${skill}">Practice this skill →</a>`}</div>`;
+  d.innerHTML = h;
+  if (!d.open) d.showModal(); d.scrollTop = 0;
+  $('#miniX').onclick = () => d.close();
+  if ($('#miniPrev')) $('#miniPrev').onclick = () => openMini(skill, n - 1);
+  if ($('#miniNext')) $('#miniNext').onclick = () => openMini(skill, n + 1);
 }
 
 // ---------- ROUTER ----------
