@@ -281,11 +281,11 @@ function learnPage(){
 // ---------- MINI-LESSON POP-UP ----------
 // window.MINI[skill][n] = { title, hook, steps:[{ h, p, try:{q,a}, cue:[type, text, query|url] }], wrap:[cue...] }
 // cue types: search (kid-safe search), khan, experiment, discuss, think, write, real, app (url), watch
-const CUE = { search:['Learn more','#DCE6FF'], khan:['Learn more','#DCE6FF'], experiment:['Try it at home','#8EE0B4'], discuss:['Talk about it','#FFC48A'], think:['Think about it','#D2BEFF'], write:['Write about it','#FF9FBF'], real:['In real life','#8FE3EA'], app:['Play','#FFD84D'], watch:['Watch for it','#FFE27A'] };
+const CUE = { search:['Learn more','#DCE6FF'], khan:['Watch a video','#C9F0D8'], experiment:['Try it at home','#8EE0B4'], discuss:['Talk about it','#FFC48A'], think:['Think about it','#D2BEFF'], write:['Write about it','#FF9FBF'], real:['In real life','#8FE3EA'], app:['Play','#FFD84D'], watch:['Watch for it','#FFE27A'] };
 function cueHtml(c){
   const [type, text, q] = c, [label, bg] = CUE[type] || ['Note', '#fff'];
   const url = !q ? '' : /^(https?:|\.\.\/|[a-z]+\/)/.test(q) ? q : type === 'khan' ? 'https://www.khanacademy.org/search?page_search_query=' + encodeURIComponent(q) : 'https://www.kiddle.co/s.php?q=' + encodeURIComponent(q);
-  return `<div class="cue"><span class="cue-l" style="background:${bg}">${label}</span><span class="cue-t">${fmt(text)}${url ? ` <a href="${url}" target="_blank" rel="noopener">${type === 'app' ? 'Open →' : 'Search “' + esc(q.length > 40 ? text : q) + '” ↗'}</a>` : ''}</span></div>`;
+  return `<div class="cue"><span class="cue-l" style="background:${bg}">${label}</span><span class="cue-t">${fmt(text)}${url ? ` <a href="${url}" target="_blank" rel="noopener">${type === 'app' ? 'Open →' : type === 'khan' ? 'Watch on Khan Academy ↗' : 'Search “' + esc(q.length > 40 ? text : q) + '” ↗'}</a>` : ''}</span></div>`;
 }
 function autoMini(skill, n){
   const x = L[skill] || {}, key = x.keys[n], name = skillName(skill);
@@ -295,9 +295,13 @@ function autoMini(skill, n){
     x.ex ? { h:'See it in action', p:x.ex.q + '\n' + x.ex.steps.map((t, k) => (k + 1) + '. ' + t).join('\n') } : null
   ].filter(Boolean), wrap:[['discuss','Teach this idea to someone at home. Can they find an example in real life?'], ['khan', 'Find a short video or practice set on this idea.', x.search || name]] };
 }
+const NO_KHAN = /geography|massachusetts|civic_participation|source_evaluation|adv_high_school/;
 function openMini(skill, n){
   const x = L[skill] || {}, keys = x.keys || [];
   const m = (window.MINI && window.MINI[skill] && window.MINI[skill][n]) || autoMini(skill, n);
+  // Add a Khan Academy video link wherever Khan covers the topic and the lesson doesn't already have one.
+  const hasKhan = (m.wrap || []).concat(m.steps.map(st => st.cue)).some(c => c && c[0] === 'khan');
+  if (!hasKhan && !NO_KHAN.test(skill)) m.wrap = (m.wrap || []).concat([['khan', 'Watch a short Khan Academy video on ' + m.title.replace(/[*?]/g, '').toLowerCase() + '.', m.title.replace(/[*'"?]/g, '')]]);
   let d = $('#mini'); if (!d) { d = document.createElement('dialog'); d.id = 'mini'; d.className = 'mini'; document.body.appendChild(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
   let h = `<div class="mini-top"><span class="stk">${esc(skillName(skill))} · Idea ${n + 1} of ${keys.length}</span><button class="sq" id="miniX" aria-label="Close">${ICON.x}</button></div>
     <h2 class="mini-h">${fmt(m.title)}</h2>`;
