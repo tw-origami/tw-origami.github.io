@@ -1,6 +1,33 @@
 {
  "editions": [
   {
+   "date": "2026-12-15",
+   "freshSince": "2026-12-15",
+   "top": "storm-wind-rain-boston",
+   "more": [
+    "boston-snow-squad",
+    "plymouth-girls-basketball-rivalry",
+    "plymouth-south-softball-signings",
+    "cosmic-ray-soil-sensors",
+    "comedy-wildlife-photo-awards",
+    "hanalei-land-gift",
+    "snowplow-leads-ambulance",
+    "front-yard-garden-kindness",
+    "cultivated-meat-explainer",
+    "celtics-beat-nets",
+    "ohio-imagination-library-record"
+   ],
+   "bigQuestion": "If you could plow a path for anyone in a storm, who would you help, and why?",
+   "didYouKnow": {
+    "fact": "Great horned owls’ “horns” are just feathers.",
+    "detail": "They aren’t ears or horns. Owls’ real ears are hidden on the sides of their heads."
+   },
+   "mindsetMoment": {
+    "headline": "Help is part of the job.",
+    "line": "Deloy Kunz plowed 50 miles on his day off. Doing a little extra can change someone’s whole day."
+   }
+  },
+  {
    "date": "2026-12-13",
    "freshSince": "2026-12-13",
    "top": "whale-shark-cameras",
@@ -386,22 +413,22 @@
   }
  },
  "scoreboard": {
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "teams": [
    {
     "team": "Celtics",
     "sport": "🏀",
-    "last": "Won 94–84 vs. San Antonio, NBA Cup final (Fri., Dec. 11)",
-    "next": "Sun., Dec. 13 · at Brooklyn",
-    "record": "16–8",
+    "last": "Won 115–110 at Brooklyn (Sun., Dec. 13)",
+    "next": "",
+    "record": "17–8",
     "url": "https://www.nba.com/celtics/news"
    },
    {
     "team": "Bruins",
     "sport": "🏒",
-    "last": "Lost 5–3 vs. New Jersey (Sat., Dec. 12)",
-    "next": "Sun., Dec. 13 · at Carolina, 1 p.m.",
-    "record": "18–12–1",
+    "last": "Lost 4–1 at Carolina (Sun., Dec. 13)",
+    "next": "",
+    "record": "18–13–1",
     "url": "https://www.nhl.com/bruins/news"
    },
    {
@@ -416,24 +443,31 @@
  },
  "videoNews": [
   {
-   "yt": "ybgJHJf8ceo",
-   "title": "What counts as ultraprocessed food? The government proposes a first-ever definition",
+   "yt": "tBr4vHfmDZA",
+   "title": "Powerful storm to slam Massachusetts: heavy rain, 60 mph winds, damage possible",
    "source": "Boston 25 News",
-   "date": "2026-12-05",
-   "tag": "Health"
+   "date": "2026-12-13",
+   "tag": "Weather"
   },
   {
-   "yt": "DLaPxWV3Rx8",
-   "title": "Haverhill could run out of water in about 4 months, officials warn",
-   "source": "Boston 25 News",
-   "date": "2026-12-05",
+   "yt": "3-XKqhRMmvI",
+   "title": "Commonwealth Shakespeare Company brings \"A Christmas Carol\" to Boston",
+   "source": "CBS Boston",
+   "date": "2026-12-14",
+   "tag": "Arts"
+  },
+  {
+   "yt": "_T_OiGo3BWs",
+   "title": "99 Restaurants to be sold for $15 million",
+   "source": "CBS Boston",
+   "date": "2026-12-14",
    "tag": "Local"
   },
   {
-   "yt": "ErjLLoLxpCM",
-   "title": "Boston teachers and students rally against a plan to close 3 public schools",
-   "source": "Boston 25 News",
-   "date": "2026-12-05",
+   "yt": "QHod0cPi7UU",
+   "title": "Legal expert says Massachusetts social media restrictions could face court challenge",
+   "source": "CBS Boston",
+   "date": "2026-12-11",
    "tag": "Local"
   }
  ]

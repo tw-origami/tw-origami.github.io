@@ -1,5 +1,979 @@
 [
  {
+  "slug": "storm-wind-rain-boston",
+  "title": "A warm, wild December storm roars through New England",
+  "topic": "science",
+  "date": "2026-12-14",
+  "isTopStory": true,
+  "newEngland": true,
+  "dek": "Heavy rain, gusts over 60 mph and temperatures in the 50s: Monday night’s storm felt more like spring than December.",
+  "quickVersion": [
+   "A fast storm brought rain and strong winds Monday night.",
+   "Gusts near the coast were expected to reach 60 to 65 mph.",
+   "It was so warm that Boston could break a record. Colder air comes Wednesday."
+  ],
+  "body": [
+   "If you heard the wind howling last night, you weren’t dreaming. A powerful storm swept across New England on Monday, bringing heavy rain in the evening and strong winds overnight.",
+   "Forecasters expected the strongest gusts between midnight and 6 a.m. Tuesday: 60 to 65 mph along the coast of Massachusetts and Rhode Island, and possibly over 70 mph in parts of southeastern New England. Inland, gusts of 45 to 55 mph were expected.",
+   "Strong wind can knock tree branches onto power lines. By 1:15 a.m. Tuesday, about 1,170 homes and businesses in Massachusetts had lost power, according to the state’s emergency agency.",
+   "Most places got about an inch of rain, and some spots got close to two. Because the storm moved quickly, forecasters said big flooding wasn’t a major worry.",
+   "The strangest part was the warmth. The storm pulled air up from the Gulf of Mexico and the Southeast, keeping temperatures in the 50s all night. If Boston stays above 48°F all day Tuesday, it will set a record for the warmest low temperature on that date.",
+   "Winter is not gone for good. Colder air arrives Wednesday, and by Thursday temperatures should be 15 to 20 degrees colder, back to normal for December."
+  ],
+  "learn": {
+   "title": "Why storms bring wind",
+   "paragraphs": [
+    "Wind is air moving from a place with high air pressure to a place with low air pressure.",
+    "A strong storm has very low pressure in its middle. The bigger the difference in pressure, the faster the air rushes in, and the stronger the wind.",
+    "This storm also worked like a giant conveyor belt, carrying warm, wet air north from the Gulf of Mexico."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Gust",
+    "definition": "A sudden, short burst of strong wind."
+   },
+   {
+    "term": "Air pressure",
+    "definition": "How hard the air presses down on everything around it."
+   },
+   {
+    "term": "Record",
+    "definition": "The highest or lowest number ever measured."
+   }
+  ],
+  "location": {
+   "name": "Boston, Massachusetts",
+   "lat": 42.36,
+   "lng": -71.06
+  },
+  "talkAboutIt": [
+   "What did you hear or see during the storm?",
+   "Why might a warm storm in December be surprising?",
+   "How can families get ready before a big windstorm?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make a wind meter",
+   "steps": [
+    "Tape a strip of tissue paper to the end of a pencil.",
+    "Hold it outside or in front of a fan on low, then high.",
+    "Watch how far the strip lifts. Stronger wind lifts it higher. Write down what you see each day this week."
+   ]
+  },
+  "whyGoodNews": "Forecasters warned people early, so families could charge devices, bring in loose things and stay safe through the storm.",
+  "sources": [
+   {
+    "name": "NBC Boston",
+    "url": "https://www.nbcboston.com/news/local/damaging-winds-power-outages-possible-as-powerful-storm-hits-new-england-tonight/4063933/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/storm-wind-rain-boston.jpg",
+   "alt": "People with umbrellas walking on a wet street",
+   "caption": "Umbrellas out on a rainy street. Monday’s storm brought about an inch of rain to New England.",
+   "credit": "bckfwd on Unsplash",
+   "page": "https://unsplash.com/photos/three-people-using-umbrella-walking-in-the-street-yDOzSz7YcYE?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-15",
+  "readMinutes": 3,
+  "ageRange": "8+"
+ },
+ {
+  "slug": "boston-snow-squad",
+  "title": "Boston starts a “snow squad” so neighbors can help neighbors",
+  "topic": "community",
+  "date": "2026-12-14",
+  "newEngland": true,
+  "readMinutes": 2,
+  "dek": "There’s no snow yet, but the city is getting ready, with volunteers who will shovel for people who can’t.",
+  "quickVersion": [
+   "Boston hasn’t had any snow yet this winter.",
+   "Mayor Michelle Wu shared the city’s plan for snowy days.",
+   "A new snow squad will match volunteers with neighbors who need help shoveling."
+  ],
+  "body": [
+   "It was almost 60 degrees outside when Boston Mayor Michelle Wu talked about winter on Monday. She joked it might be the warmest winter weather press conference the city had ever held.",
+   "But she said the weather can change fast, from 60 degrees to snow flurries in a hurry. Last winter, Boston got its most snow in more than ten years.",
+   "This year, the city is trying something new: a snow squad. Volunteers sign up to help shovel sidewalks and steps for older neighbors or people with disabilities who can’t do it themselves. The idea came from a program in nearby Somerville, and Boston hopes to help 300 households.",
+   "The city also added a new weather station and put temperature sensors on city trucks, so crews know exactly where roads are getting icy."
+  ],
+  "learn": {
+   "title": "Why clear sidewalks matter",
+   "paragraphs": [
+    "When sidewalks are covered in snow and ice, it is hard for people using wheelchairs, walkers or strollers to get around.",
+    "Many cities have rules that people must clear the sidewalk in front of their home after a storm.",
+    "Salt helps melt ice because salty water freezes at a colder temperature than plain water."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Volunteer",
+    "definition": "Someone who helps without being paid."
+   },
+   {
+    "term": "Pilot program",
+    "definition": "A small first try to see if an idea works."
+   },
+   {
+    "term": "Household",
+    "definition": "The people who live together in one home."
+   }
+  ],
+  "location": {
+   "name": "Boston, Massachusetts",
+   "lat": 42.36,
+   "lng": -71.06
+  },
+  "talkAboutIt": [
+   "Who on your street might need help after a snowstorm?",
+   "Why do you think Boston copied an idea from Somerville?",
+   "What are other ways neighbors can help each other in winter?"
+  ],
+  "tryThisAtHome": {
+   "title": "Salt and ice test",
+   "steps": [
+    "Put two ice cubes on two separate plates.",
+    "Sprinkle a pinch of salt on one cube.",
+    "Check every five minutes. Which one melts faster? Why do you think cities salt roads?"
+   ]
+  },
+  "whyGoodNews": "A city is helping neighbors help each other, so no one gets stuck inside after a storm.",
+  "sources": [
+   {
+    "name": "NBC Boston",
+    "url": "https://www.nbcboston.com/news/local/mayor-wu-to-discuss-winter-weather-preps-at-1030-watch-live/4063850/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/boston-snow-squad.jpg",
+   "alt": "Illustration of a boy and an older woman shoveling a snowy sidewalk",
+   "caption": "An illustration of neighbors shoveling snow together. Boston’s new snow squad pairs volunteers with people who need a hand.",
+   "credit": "AI-generated illustration",
+   "license": "AI-generated (The Daily Acorn)"
+  },
+  "added": "2026-12-15",
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
+  "slug": "plymouth-girls-basketball-rivalry",
+  "title": "Plymouth North edges Plymouth South 52-50 in a thrilling opener",
+  "topic": "bigwins",
+  "date": "2026-12-14",
+  "newEngland": true,
+  "basketball": true,
+  "dek": "South had lost the last six meetings by an average of 16 points. This time, it came down to the final buzzer.",
+  "quickVersion": [
+   "Plymouth’s two high school girls’ basketball teams opened their season against each other.",
+   "North won 52-50, but South made it a nail-biter.",
+   "They play again on Jan. 12 at Plymouth South."
+  ],
+  "body": [
+   "Friday night’s game between Plymouth North and Plymouth South was the first of the season for both girls’ basketball teams, and it was a good one.",
+   "North had won all six meetings since the 2021-22 season, usually by a lot. This time, South took its first lead, 23-21, in the third quarter, and the game stayed close until the end.",
+   "North’s senior captains, Ashley Hilliard and Audrey Allen, scored 19 points each. For South, sophomore Lilly Reizakis scored 23 points and junior Aubrey Pells added 11.",
+   "With time running out, South’s Kyleigh Shea took a jump shot at the buzzer that could have tied the game. It missed, and North held on to win 52-50.",
+   "The two teams meet again on Jan. 12 at Plymouth South, and the new faces on both teams mean the rivalry is back."
+  ],
+  "learn": {
+   "title": "What makes a rivalry",
+   "paragraphs": [
+    "A rivalry is when two teams play each other again and again and both want badly to win.",
+    "Rivalries are often between nearby towns or schools, like Plymouth North and Plymouth South.",
+    "Close games make rivalries more exciting, because either team could win."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Rivalry",
+    "definition": "A long-running competition between two teams."
+   },
+   {
+    "term": "Buzzer",
+    "definition": "The loud sound that ends a quarter or a game."
+   },
+   {
+    "term": "Sophomore",
+    "definition": "A student in the second year of high school."
+   }
+  ],
+  "location": {
+   "name": "Plymouth, Massachusetts",
+   "lat": 41.96,
+   "lng": -70.67
+  },
+  "talkAboutIt": [
+   "How do you think South’s players felt after coming so close?",
+   "What is good about having a rival?",
+   "How can you be a good sport after a close loss?"
+  ],
+  "tryThisAtHome": {
+   "title": "Buzzer-beater challenge",
+   "steps": [
+    "Set a timer for 30 seconds.",
+    "Toss a rolled-up sock into a laundry basket from a few steps away.",
+    "Count your baskets before the buzzer. Can you beat your score?"
+   ]
+  },
+  "whyGoodNews": "Two hometown teams gave Plymouth an exciting night, and young players stepped up big.",
+  "sources": [
+   {
+    "name": "Plymouth Independent",
+    "url": "https://www.plymouthindependent.org/new-faces-help-revive-girls-basketball-rivalry/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/plymouth-girls-basketball-rivalry.jpg",
+   "alt": "Illustration of two girls’ basketball players racing up the court in a packed gym",
+   "caption": "An illustration of a high school girls’ basketball game in front of a big crowd.",
+   "credit": "AI-generated illustration",
+   "license": "AI-generated (The Daily Acorn)"
+  },
+  "added": "2026-12-15",
+  "readMinutes": 3,
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
+  "slug": "plymouth-south-softball-signings",
+  "title": "Two Plymouth South softball stars will play in college",
+  "topic": "careers",
+  "date": "2026-12-10",
+  "newEngland": true,
+  "readMinutes": 2,
+  "dek": "Pitcher Kaylee Gendron is headed to the University of Maine, and outfielder Fiona Pennino to St. Michael’s College.",
+  "quickVersion": [
+   "Two Plymouth South seniors signed to play college softball.",
+   "Kaylee Gendron will pitch at the University of Maine.",
+   "Fiona Pennino will play at St. Michael’s College in Vermont and study to become a nurse."
+  ],
+  "body": [
+   "Two seniors from Plymouth South High School signed letters of intent, promises to play softball for a college team.",
+   "Kaylee Gendron is a pitcher who will play at the University of Maine, a Division I school. As a junior she hit 10 home runs, a school record, and she has struck out 521 batters in her high school career. She was named the most valuable player in her league.",
+   "Fiona Pennino is an outfielder headed to St. Michael’s College in Vermont. Last season she batted .371 with four home runs. She plans to study health sciences so she can become a nurse.",
+   "Both players also play together on a travel team called RI Thunder Gold. Their coach at Plymouth South, Stephanie Finn, said they are next-level players."
+  ],
+  "learn": {
+   "title": "What is a batting average?",
+   "paragraphs": [
+    "A batting average shows how often a player gets a hit.",
+    "Divide hits by times at bat. If you get 3 hits in 8 at-bats, your average is 3 ÷ 8 = .375.",
+    "An average over .300 is considered very good."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Letter of intent",
+    "definition": "A signed promise to play for a college team."
+   },
+   {
+    "term": "Division I",
+    "definition": "The top level of college sports."
+   },
+   {
+    "term": "Strikeout",
+    "definition": "When a pitcher gets a batter out with three strikes."
+   }
+  ],
+  "location": {
+   "name": "Plymouth, Massachusetts",
+   "lat": 41.96,
+   "lng": -70.67
+  },
+  "career": {
+   "job": "Nurse",
+   "does": "Cares for patients, gives medicine, checks health and helps doctors.",
+   "skills": [
+    "Kindness and patience",
+    "Science knowledge",
+    "Staying calm under pressure"
+   ],
+   "path": "Nurses study nursing or health sciences in college, then pass a license test."
+  },
+  "talkAboutIt": [
+   "How can sports and school help you reach a goal?",
+   "Fiona wants to be a nurse. What job might you want?",
+   "What does it take to practice something for years?"
+  ],
+  "tryThisAtHome": {
+   "title": "Figure your average",
+   "steps": [
+    "Toss a ball at a target 10 times.",
+    "Count how many hits you get.",
+    "Divide hits by 10. That’s your average! Try again and see if it goes up."
+   ]
+  },
+  "whyGoodNews": "Years of hard work paid off for two hometown athletes, and one is aiming to help people as a nurse.",
+  "sources": [
+   {
+    "name": "Plymouth Independent",
+    "url": "https://www.plymouthindependent.org/gendron-pennino-are-next-level-softball-players/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/plymouth-south-softball-signings.jpg",
+   "alt": "Illustration of a softball pitcher winding up at sunset",
+   "caption": "An illustration of a softball pitcher mid-throw.",
+   "credit": "AI-generated illustration",
+   "license": "AI-generated (The Daily Acorn)"
+  },
+  "added": "2026-12-15",
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
+  "slug": "cosmic-ray-soil-sensors",
+  "title": "A clever sensor tells farmers exactly how wet their soil is",
+  "topic": "science",
+  "date": "2026-12-14",
+  "dek": "It counts tiny invisible particles to measure water in the ground, helping farmers save water and towns prepare for floods.",
+  "quickVersion": [
+   "Scientists built sensors that measure water in the soil without digging.",
+   "The sensors helped farmers in Ethiopia save 25 to 30 percent of their water.",
+   "Some versions ride in trucks, and some are carried by people or donkeys."
+  ],
+  "body": [
+   "Knowing how wet the ground is matters a lot. Farmers need to know when to water crops. Towns need to know if melting snow might cause floods.",
+   "Usually, people measure soil moisture by poking sensors into the dirt, one small spot at a time. A newer kind of sensor can measure a whole field at once.",
+   "It works by counting neutrons, tiny particles that are everywhere around us and harmless to people. Water in the soil soaks up neutrons. So when the sensor counts fewer neutrons, it means the ground is wetter.",
+   "In Wyoming, Colorado State University student Dawson Carney drives a truck carrying a sensor slowly through a forest that burned in a wildfire six years ago. The U.S. Army Corps of Engineers uses the information to plan for snowmelt and floods.",
+   "Around the world, the sensors are helping farmers. In Ethiopia, farmers using them saved 25 to 30 percent of their water. In the mountains of Bolivia, people carry the sensors in backpacks or on donkeys."
+  ],
+  "learn": {
+   "title": "Where does soil water go?",
+   "paragraphs": [
+    "When rain falls, some soaks into the soil, some runs off into streams and some goes back into the air.",
+    "Plant roots drink water from the soil.",
+    "Too little water and crops dry out. Too much and the extra water is wasted or causes floods."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Soil moisture",
+    "definition": "How much water is in the dirt."
+   },
+   {
+    "term": "Sensor",
+    "definition": "A tool that measures something."
+   },
+   {
+    "term": "Irrigation",
+    "definition": "Watering crops with pipes, ditches or sprinklers."
+   }
+  ],
+  "location": {
+   "name": "Medicine Bow-Routt National Forest, Wyoming",
+   "lat": 41.3,
+   "lng": -106.3
+  },
+  "career": {
+   "job": "Hydrologist",
+   "does": "Studies how water moves through soil, rivers and the air.",
+   "skills": [
+    "Math and science",
+    "Working outdoors",
+    "Using computers to study data"
+   ],
+   "path": "Hydrologists usually study earth science, geology or engineering in college."
+  },
+  "talkAboutIt": [
+   "Why would saving water help farmers?",
+   "How could knowing about soil water help a town?",
+   "What else would you like to measure with a sensor?"
+  ],
+  "tryThisAtHome": {
+   "title": "Soil squeeze test",
+   "steps": [
+    "Fill two cups with dirt. Add a few spoonfuls of water to one.",
+    "Squeeze a handful from each cup.",
+    "Wet soil holds its shape; dry soil crumbles. Check a houseplant the same way!"
+   ]
+  },
+  "whyGoodNews": "A smart tool is helping farmers around the world grow food with less water.",
+  "sources": [
+   {
+    "name": "NPR",
+    "url": "https://text.npr.org/nx-s1-6019128"
+   }
+  ],
+  "heroImage": {
+   "src": "img/cosmic-ray-soil-sensors.jpg",
+   "alt": "A farmer working in a wet green rice field",
+   "caption": "A farmer in a watery field. Soil sensors help farmers know exactly how much water their crops need.",
+   "credit": "Guru Moorthy Gokul on Unsplash",
+   "page": "https://unsplash.com/photos/woman-in-white-shirt-and-blue-denim-shorts-holding-white-plastic-bucket-on-water-BnsyVc5z0zs?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-15",
+  "readMinutes": 3,
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
+  "slug": "comedy-wildlife-photo-awards",
+  "title": "A squirrel surprises an owl in the year’s funniest wildlife photo",
+  "topic": "creativity",
+  "date": "2026-12-13",
+  "fun": true,
+  "readMinutes": 2,
+  "dek": "The Comedy Wildlife Photography Awards picked a squirrel leaping at a startled young owl as the winner.",
+  "quickVersion": [
+   "A contest picks the funniest wildlife photos every year.",
+   "The winning photo shows a squirrel diving at a surprised baby owl.",
+   "Other winners include a water buffalo and a tiny bird."
+  ],
+  "body": [
+   "Animals can be very funny, and the Comedy Wildlife Photography Awards celebrate that every year.",
+   "This year’s top prize went to photographer Kevin Lohman. His picture shows a squirrel diving toward a 7-month-old great horned owl, which looks very surprised. Lohman wins a safari trip.",
+   "Other winning photos included an orangutan in Borneo, a tiny goldcrest bird in Germany, a caiman in Brazil and a water buffalo named Doris in Sri Lanka.",
+   "The contest also teaches people about protecting animals. It supports Born Free, a charity that helps wild animals. Next year’s contest opens in March."
+  ],
+  "learn": {
+   "title": "Meet the great horned owl",
+   "paragraphs": [
+    "Great horned owls live across most of North America, including Massachusetts.",
+    "Their “horns” are just feathers, not ears or horns.",
+    "Young owls are called owlets or fledglings once they leave the nest."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Fledgling",
+    "definition": "A young bird that has just learned to fly."
+   },
+   {
+    "term": "Wildlife",
+    "definition": "Animals that live in the wild."
+   },
+   {
+    "term": "Charity",
+    "definition": "A group that raises money to help others."
+   }
+  ],
+  "talkAboutIt": [
+   "What do you think the owl was thinking?",
+   "Why might funny photos help people care about animals?",
+   "What funny animal moment have you seen?"
+  ],
+  "tryThisAtHome": {
+   "title": "Backyard photo safari",
+   "steps": [
+    "Take a phone or camera outside with a grown-up.",
+    "Watch quietly for birds, squirrels or bugs.",
+    "Snap a photo and give it a funny title!"
+   ]
+  },
+  "whyGoodNews": "Laughing at animals helps people love them, and the contest raises money to protect wildlife.",
+  "sources": [
+   {
+    "name": "Comedy Wildlife Photography Awards",
+    "url": "https://www.comedywildlifephoto.com/"
+   },
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/244772-2/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/comedy-wildlife-photo-awards.jpg",
+   "alt": "A great horned owl perched on a tree stump in the woods",
+   "caption": "A great horned owl, the same kind of bird as the surprised young owl in the winning photo.",
+   "credit": "Raakesh Blokhra on Unsplash",
+   "page": "https://unsplash.com/photos/an-owl-sitting-on-a-tree-stump-in-the-woods--lbOzfeKsno?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-15",
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
+  "slug": "hanalei-land-gift",
+  "title": "122 acres in Hawaiʻi are saved for nature and culture",
+  "topic": "planet",
+  "date": "2026-12-10",
+  "dek": "A gift of land on Kauaʻi protects a 600-year-old fishpond and homes for rare birds and bats.",
+  "quickVersion": [
+   "A couple gave 122 acres of land on Kauaʻi to a group that protects land.",
+   "The land has an ancient Hawaiian fishpond with a stone wall about 600 years old.",
+   "It was once going to become a resort."
+  ],
+  "body": [
+   "On the island of Kauaʻi in Hawaiʻi, a special piece of land near Hanalei Bay will be protected forever.",
+   "Pierre and Pam Omidyar gave 122 acres to the Hawaiʻi Land Trust. The land is worth about $91.9 million, the most valuable gift the group has ever received. It will be called the Hanalei Iki Preserve.",
+   "The land includes the Kamoʻomaikaʻi fishpond. Its sea wall is made of stacked basalt rock, almost 1,300 feet long, and was built around the year 1390.",
+   "The land is home to the ʻalae ʻula, a rare Hawaiian waterbird, and the ʻōpeʻapeʻa, Hawaiʻi’s only native land mammal, a bat. Builders once planned to put 86 resort homes there.",
+   "Community days begin in January, and the trust will plan the land’s future with kūpuna, Hawaiian elders. Its leader says caring for the land is kuleana, which means responsibility."
+  ],
+  "learn": {
+   "title": "Hawaiian fishponds",
+   "paragraphs": [
+    "Long ago, Native Hawaiians built stone walls in the ocean to make fishponds.",
+    "Small fish could swim in through gates, eat and grow, but became too big to swim out.",
+    "It was a clever way to raise fish for food, and some ponds are still used today."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Preserve",
+    "definition": "Land protected for nature."
+   },
+   {
+    "term": "Basalt",
+    "definition": "A dark rock made from cooled lava."
+   },
+   {
+    "term": "Kuleana",
+    "definition": "A Hawaiian word for responsibility."
+   }
+  ],
+  "location": {
+   "name": "Hanalei, Kauaʻi, Hawaiʻi",
+   "lat": 22.2,
+   "lng": -159.5
+  },
+  "talkAboutIt": [
+   "Why might people choose to protect land instead of building on it?",
+   "What place near you should be protected?",
+   "What does responsibility for a place mean to you?"
+  ],
+  "tryThisAtHome": {
+   "title": "Build a mini fishpond wall",
+   "steps": [
+    "Fill a tray with water.",
+    "Stack small stones to make a curved wall with one tiny gap.",
+    "Float bits of leaf. Can they slip in through the gap?"
+   ]
+  },
+  "whyGoodNews": "Ancient history and rare animals are safe, and Hawaiian elders will help guide the land’s future.",
+  "sources": [
+   {
+    "name": "Aloha State Daily",
+    "url": "https://alohastatedaily.com/2026/12/11/hawaii-land-trust-gifted-122-acres-in-hanalei/"
+   },
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/hawaiian-land-preserve-hanalei/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/hanalei-land-gift.jpg",
+   "alt": "Boats on Hanalei Bay with green mountains behind",
+   "caption": "Hanalei Bay on Kauaʻi. The newly protected land sits nearby.",
+   "credit": "Irina Zhikh on Unsplash",
+   "page": "https://unsplash.com/photos/a-group-of-boats-floating-on-top-of-a-body-of-water-NGEHO-qEY1U?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-15",
+  "readMinutes": 3,
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
+  "slug": "snowplow-leads-ambulance",
+  "title": "An off-duty snowplow driver clears the way for a newborn baby",
+  "topic": "careers",
+  "date": "2026-12-11",
+  "readMinutes": 2,
+  "dek": "On his day off, an Idaho road worker plowed 50 snowy miles ahead of an ambulance.",
+  "quickVersion": [
+   "An ambulance needed to take a newborn baby to a bigger hospital in a snowstorm.",
+   "Snowplow driver Deloy Kunz plowed the road ahead of it for 50 miles.",
+   "The baby is doing well."
+  ],
+  "body": [
+   "On Nov. 20, a newborn baby girl in Montpelier, Idaho, needed to get to a bigger hospital in Pocatello. But a big snowstorm was dumping 3 to 4 inches of snow every hour.",
+   "Deloy Kunz works for the Idaho Transportation Department and has plowed roads for 16 years. It was his day off, but he got in his plow anyway.",
+   "He drove ahead of the ambulance for 50 miles, clearing a path through snow so thick drivers could barely see.",
+   "The baby made it safely and is doing well. Kunz said he was glad to help and called it part of the job. He also said, “The road is always better behind the snowplow than in front of it.”"
+  ],
+  "learn": {
+   "title": "How plows keep roads open",
+   "paragraphs": [
+    "A snowplow has a big metal blade in front that pushes snow off the road.",
+    "Many plows also spread salt or sand to help tires grip.",
+    "Plow drivers often work all night during storms."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Whiteout",
+    "definition": "When snow is so thick you can’t see."
+   },
+   {
+    "term": "Newborn",
+    "definition": "A baby just a few days or weeks old."
+   },
+   {
+    "term": "Off duty",
+    "definition": "Not working that day."
+   }
+  ],
+  "location": {
+   "name": "Montpelier, Idaho",
+   "lat": 42.32,
+   "lng": -111.3
+  },
+  "career": {
+   "job": "Snowplow driver",
+   "does": "Clears snow and ice from roads so people can travel safely.",
+   "skills": [
+    "Driving big trucks",
+    "Staying alert at night",
+    "Knowing the roads well"
+   ],
+   "path": "Plow drivers get a commercial driver’s license and train with a town or state road crew."
+  },
+  "talkAboutIt": [
+   "Why do you think Deloy helped on his day off?",
+   "Who are the helpers in your town during storms?",
+   "What does “part of the job” mean?"
+  ],
+  "tryThisAtHome": {
+   "title": "Thank-you card",
+   "steps": [
+    "Think of a worker who keeps your town running: a plow driver, mail carrier or crossing guard.",
+    "Draw a thank-you card.",
+    "Ask a grown-up to help you deliver it."
+   ]
+  },
+  "whyGoodNews": "A worker went above and beyond, and a tiny baby got the care she needed.",
+  "sources": [
+   {
+    "name": "East Idaho News",
+    "url": "https://www.eastidahonews.com/2026/12/idaho-snowplow-driver-helps-ambulance-transport-baby-girl-through-snowstorm/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/snowplow-leads-ambulance.jpg",
+   "alt": "Illustration of an orange snowplow leading an ambulance on a snowy road",
+   "caption": "An illustration of a snowplow clearing the way for an ambulance.",
+   "credit": "AI-generated illustration",
+   "license": "AI-generated (The Daily Acorn)"
+  },
+  "added": "2026-12-15",
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
+  "slug": "front-yard-garden-kindness",
+  "title": "A front-yard garden grows into 1,000 bouquets of kindness",
+  "topic": "community",
+  "date": "2026-12-13",
+  "readMinutes": 2,
+  "dek": "A Michigan woman planted flowers by her sidewalk. Now neighbors grow them together and give them away.",
+  "quickVersion": [
+   "Kristen Freeland planted a flower garden in her front yard in 2023.",
+   "Neighbors started stopping to talk, and a community grew.",
+   "Her group has given away more than 1,000 kindness bouquets."
+  ],
+  "body": [
+   "In 2023, Kristen Freeland of Grand Rapids, Michigan, planted a cottage garden full of flowers in her front yard.",
+   "People walking by began stopping to admire the flowers and chat. Soon, neighbors who had never met were becoming friends.",
+   "Kristen started a group called Kind Hearts Bloom. Volunteers now grow flowers in shared yards, give away thousands of plants and seeds, and have made more than 1,000 kindness bouquets for people who could use a smile."
+  ],
+  "learn": {
+   "title": "Why flowers make people happy",
+   "paragraphs": [
+    "Studies show that getting flowers can boost people’s mood.",
+    "Gardens give bees and butterflies food too.",
+    "A front-yard garden is easy for neighbors to see and enjoy."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Cottage garden",
+    "definition": "A garden packed with lots of different flowers."
+   },
+   {
+    "term": "Nonprofit",
+    "definition": "A group that works to help others, not to make money."
+   },
+   {
+    "term": "Bouquet",
+    "definition": "A bunch of flowers."
+   }
+  ],
+  "location": {
+   "name": "Grand Rapids, Michigan",
+   "lat": 42.96,
+   "lng": -85.67
+  },
+  "talkAboutIt": [
+   "Who would you give a kindness bouquet to?",
+   "How can one small idea grow into something big?",
+   "How could you meet more of your neighbors?"
+  ],
+  "tryThisAtHome": {
+   "title": "Paper bouquet",
+   "steps": [
+    "Cut flower shapes from colored paper.",
+    "Tape them to straws or pipe cleaners.",
+    "Tie them with string and give them to someone who needs a smile."
+   ]
+  },
+  "whyGoodNews": "One garden turned strangers into friends and spread more than 1,000 bouquets of kindness.",
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/"
+   },
+   {
+    "name": "Kind Hearts Bloom",
+    "url": "https://kindheartsbloom.org/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/front-yard-garden-kindness.jpg",
+   "alt": "Illustration of neighbors planting flowers in a front yard",
+   "caption": "An illustration of neighbors planting a front-yard garden together.",
+   "credit": "AI-generated illustration",
+   "license": "AI-generated (The Daily Acorn)"
+  },
+  "added": "2026-12-15",
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
+  "slug": "cultivated-meat-explainer",
+  "title": "Meat grown from cells? Here’s how it works",
+  "topic": "science",
+  "date": "2026-12-14",
+  "dek": "Some restaurants now serve chicken grown in big tanks instead of on farms. Scientists explain what it is.",
+  "quickVersion": [
+   "Some companies grow meat from a small sample of animal cells.",
+   "The cells grow in big tanks, doubling about every day.",
+   "It’s new, and people are still asking questions about it."
+  ],
+  "body": [
+   "Most meat comes from animals raised on farms. But some scientists are trying a different way: growing meat from animal cells.",
+   "A company called UPSIDE Foods takes a tiny sample of chicken cells, about the size of a teardrop. The cells go into big tanks called bioreactors, where they get food and warmth and keep doubling about every 24 hours.",
+   "After a few weeks, workers collect the cells and mix them with seasonings and plant ingredients to make chicken patties and pieces. Last month, the chicken arrived at a few restaurants in California.",
+   "Scientists say growing meat this way uses less land and water than farms, but the tanks need a lot of electricity. There is still very little research about its nutrition.",
+   "Not everyone is a fan. Some states have banned it, and many people aren’t sure they want to try it. Experts say it will be a while before it’s common or cheap."
+  ],
+  "learn": {
+   "title": "What are cells?",
+   "paragraphs": [
+    "Cells are the tiny building blocks of every living thing.",
+    "Your body has trillions of them!",
+    "Cells grow by splitting in two, which is how one cell can become many."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Cell",
+    "definition": "The smallest living unit of a plant or animal."
+   },
+   {
+    "term": "Bioreactor",
+    "definition": "A big tank where living cells are grown."
+   },
+   {
+    "term": "Cultivated",
+    "definition": "Grown on purpose."
+   }
+  ],
+  "location": {
+   "name": "California",
+   "lat": 37.8,
+   "lng": -122.3
+  },
+  "talkAboutIt": [
+   "Would you try meat grown from cells? Why or why not?",
+   "Why might some farmers worry about it?",
+   "What questions would you ask a scientist about it?"
+  ],
+  "tryThisAtHome": {
+   "title": "Doubling math",
+   "steps": [
+    "Start with 1 bean.",
+    "Double it each “day”: 2, 4, 8…",
+    "How many days until you’d have over 1,000? (Hint: about 10!)"
+   ]
+  },
+  "whyGoodNews": "Scientists are exploring new ways to make food that could use less land and water.",
+  "sources": [
+   {
+    "name": "NPR",
+    "url": "https://text.npr.org/nx-s1-6071930"
+   }
+  ],
+  "heroImage": {
+   "src": "img/cultivated-meat-explainer.jpg",
+   "alt": "A scientist in gloves working with petri dishes",
+   "caption": "A scientist works with cell cultures in a lab, the first step in growing meat from cells.",
+   "credit": "Trnava University on Unsplash",
+   "page": "https://unsplash.com/photos/person-in-white-long-sleeve-shirt-holding-blue-pen-Lr_MKzNGhUU?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-15",
+  "readMinutes": 3,
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
+  "slug": "celtics-beat-nets",
+  "title": "Fresh off the NBA Cup, the Celtics beat the Nets",
+  "topic": "bigwins",
+  "date": "2026-12-13",
+  "newEngland": true,
+  "basketball": true,
+  "readMinutes": 2,
+  "dek": "Jayson Tatum scored 36 points, and Boston won its sixth game in a row.",
+  "quickVersion": [
+   "Two days after winning the NBA Cup, the Celtics played the Brooklyn Nets.",
+   "They won 115-110.",
+   "Jayson Tatum scored 36 points with 11 assists."
+  ],
+  "body": [
+   "On Friday, the Boston Celtics won the NBA Cup by beating San Antonio 94-84. Jayson Tatum was named the Cup’s most valuable player.",
+   "On Sunday, they were back on the court in Brooklyn. Boston trailed 55-47 at halftime, and Tatum had missed most of his shots.",
+   "Then he caught fire. In the third quarter, Tatum made all five of his three-pointers and scored 20 points as Boston scored 44 points in that quarter.",
+   "Tatum finished with 36 points and 11 assists, and Derrick White added 22 points. Boston won 115-110, its sixth straight win."
+  ],
+  "learn": {
+   "title": "What is the NBA Cup?",
+   "paragraphs": [
+    "The NBA Cup is a tournament held during the regular season.",
+    "Teams play special games in November and December to win a trophy.",
+    "The championship game doesn’t count in the regular-season standings."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Assist",
+    "definition": "A pass that leads to a teammate scoring."
+   },
+   {
+    "term": "Halftime",
+    "definition": "The break in the middle of the game."
+   },
+   {
+    "term": "Three-pointer",
+    "definition": "A shot from far away worth three points."
+   }
+  ],
+  "location": {
+   "name": "Brooklyn, New York",
+   "lat": 40.68,
+   "lng": -73.97
+  },
+  "talkAboutIt": [
+   "How do players bounce back after a bad first half?",
+   "Why is it hard to play well right after a big win?",
+   "What does it mean to “catch fire”?"
+  ],
+  "tryThisAtHome": {
+   "title": "Halftime comeback",
+   "steps": [
+    "Toss 10 socks at a basket and count your score.",
+    "Take a break and think about what to change.",
+    "Try 10 more. Did you come back stronger?"
+   ]
+  },
+  "whyGoodNews": "The Celtics showed how to keep going after a slow start, and they’re on a roll.",
+  "sources": [
+   {
+    "name": "AP via Daily Independent",
+    "url": "https://www.yourvalley.net/stories/tatum-leads-the-celtics-past-the-nets-115-110-in-their-return-from-the-nba-cup-title,749277"
+   }
+  ],
+  "heroImage": {
+   "src": "img/celtics-beat-nets.jpg",
+   "alt": "An empty outdoor basketball court with a hoop",
+   "caption": "A basketball court. The Celtics won their sixth game in a row on Sunday.",
+   "credit": "Kellen Riggin on Unsplash",
+   "page": "https://unsplash.com/photos/an-empty-basketball-court-with-a-hoop-4t09k3tBZi8?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-15",
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
+  "slug": "ohio-imagination-library-record",
+  "title": "Ohio kids sign up for free books in record numbers",
+  "topic": "community",
+  "date": "2026-12-10",
+  "readMinutes": 2,
+  "dek": "More than 447,000 Ohio children get a free book in the mail every month.",
+  "quickVersion": [
+   "Dolly Parton’s Imagination Library mails free books to kids under 5.",
+   "In Ohio, 67 percent of young kids are now signed up.",
+   "Ohio lets parents sign up their babies when they fill out birth paperwork."
+  ],
+  "body": [
+   "Imagine getting a new book in the mail every month, for free, from the day you’re born until your fifth birthday. That’s what Dolly Parton’s Imagination Library does.",
+   "Singer Dolly Parton started the program in her Tennessee hometown in 1995. She was inspired by her father, who never learned to read or write.",
+   "In Ohio, the program now reaches all 88 counties. More than 447,000 children are signed up, which is 67 percent of the kids who can join, up from 62 percent a year ago. Enrollment has set a record 13 months in a row.",
+   "Ohio was the first state to let parents sign up their babies on birth certificate paperwork. More than 100,000 babies have joined that way."
+  ],
+  "learn": {
+   "title": "Why early reading matters",
+   "paragraphs": [
+    "Reading with little kids helps them learn new words.",
+    "Kids who have books at home often do better in school.",
+    "Even babies benefit from hearing stories and looking at pictures."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Enroll",
+    "definition": "To sign up for something."
+   },
+   {
+    "term": "Literacy",
+    "definition": "The ability to read and write."
+   },
+   {
+    "term": "County",
+    "definition": "An area of a state with its own local government."
+   }
+  ],
+  "location": {
+   "name": "Xenia, Ohio",
+   "lat": 39.68,
+   "lng": -83.93
+  },
+  "talkAboutIt": [
+   "What was your favorite book when you were little?",
+   "Why do you think Dolly Parton cared so much about reading?",
+   "Who could you read to this week?"
+  ],
+  "tryThisAtHome": {
+   "title": "Little-kid story time",
+   "steps": [
+    "Pick a picture book you loved when you were small.",
+    "Read it out loud to a younger sibling, cousin or stuffed animal.",
+    "Use funny voices for each character!"
+   ]
+  },
+  "whyGoodNews": "Hundreds of thousands of young kids are growing up with books at home.",
+  "sources": [
+   {
+    "name": "Axios",
+    "url": "https://www.axios.com/local/north-of-cincy/2026/12/10/dolly-parton-ohio-imagination-library-enroll-books"
+   }
+  ],
+  "heroImage": {
+   "src": "img/ohio-imagination-library-record.jpg",
+   "alt": "Illustration of kids reading in a cozy library corner as snow falls outside",
+   "caption": "An illustration of kids reading in a library.",
+   "credit": "AI-generated illustration",
+   "license": "AI-generated (The Daily Acorn)"
+  },
+  "added": "2026-12-15",
+  "ageRange": "8+",
+  "isTopStory": false
+ },
+ {
   "slug": "bricklayer-darts-championship",
   "title": "A Rhode Island bricklayer heads to the World Darts Championship",
   "topic": "careers",
