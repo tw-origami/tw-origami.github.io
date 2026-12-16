@@ -1,6 +1,6 @@
 # Acorn AI image library
 
-459 AI-generated pictures cut from the collages in `~/Downloads/AI Images/`, each labeled with keywords in `index.json`.
+498 AI-generated pictures cut from the collages in `~/Downloads/AI Images/`, each labeled with keywords in `index.json`.
 
 **Use only as a fallback.** First look for a real photo (Unsplash, Wikimedia, NASA, etc.). Use one of these only when no fitting real photo exists.
 
