@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Gym</title>
+<style>
+  :root{
+    --ink:#1e293b; --muted:#64748b; --accent:#4f46e5; --accent-soft:#eef2ff;
+    --shadow:0 10px 30px rgba(30,41,99,.12);
+    /* feedback: never color alone. "good" is pale with a dark check, "oops" is dark with a white X */
+    --good-bg:#d1fae5; --good-ink:#064e3b; --oops-bg:#3f1d2b; --oops-ink:#fff;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; color:var(--ink);
+    background:linear-gradient(160deg,#eef2ff,#f8fafc); min-height:100vh; }
+  nav{ display:flex; align-items:center; gap:10px; padding:12px 18px; max-width:960px; margin:0 auto; }
+  nav a, nav button{ text-decoration:none; font-weight:800; font-size:14px; color:var(--accent); background:#fff; border:none;
+    padding:8px 14px; border-radius:999px; box-shadow:var(--shadow); cursor:pointer; font-family:inherit; }
+  nav .sp{ flex:1; }
+  nav .who{ font-weight:800; color:var(--muted); font-size:14px; }
+  main{ max-width:960px; margin:0 auto; padding:8px 18px 60px; }
+  h1{ font-size:34px; margin:10px 0 4px; letter-spacing:-1px; text-align:center; }
+  .sub{ color:var(--muted); text-align:center; margin:0 0 24px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:18px; }
+  .card{ background:#fff; border-radius:22px; box-shadow:var(--shadow); padding:22px; border:2px solid transparent; cursor:pointer;
+    text-align:center; transition:transform .15s, border-color .15s; font-family:inherit; color:inherit; font-size:inherit; }
+  .card:hover{ transform:translateY(-4px); border-color:var(--accent); }
+  .card .ic{ font-size:52px; line-height:1; margin-bottom:10px; }
+  .card h2{ margin:0 0 4px; font-size:20px; }
+  .card p{ margin:0; color:var(--muted); font-size:14px; line-height:1.35; }
+  .lvl{ display:inline-block; margin-top:10px; font-size:12px; font-weight:800; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:999px; }
+  .little .card .ic{ font-size:76px; }
+  .little .card h2, .little .card p{ display:none; }
+  .btn{ font-family:inherit; font-weight:800; font-size:17px; border:none; border-radius:16px; padding:14px 22px; cursor:pointer;
+    background:var(--accent); color:#fff; box-shadow:var(--shadow); }
+  .btn.ghost{ background:#fff; color:var(--accent); }
+  .row{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+  input[type=text]{ font:inherit; font-size:18px; padding:12px 14px; border-radius:12px; border:2px solid #c7d2fe; width:100%; }
+
+  /* play area */
+  .hud{ display:flex; align-items:center; gap:12px; margin:6px 0 14px; }
+  .dots{ display:flex; gap:6px; flex:1; }
+  .dot{ width:16px; height:16px; border-radius:50%; background:#e2e8f0; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:900; }
+  .dot.good{ background:var(--good-bg); color:var(--good-ink); border:2px solid var(--good-ink); }
+  .dot.oops{ background:var(--oops-bg); color:var(--oops-ink); }
+  .hud .lv{ font-weight:800; color:var(--muted); }
+  .prompt{ text-align:center; font-size:22px; font-weight:800; margin:4px 0 16px; min-height:30px; }
+  .say{ background:#fff; border:none; border-radius:50%; width:44px; height:44px; font-size:22px; box-shadow:var(--shadow); cursor:pointer; vertical-align:middle; }
+  .stage{ background:#fff; border-radius:24px; box-shadow:var(--shadow); padding:22px; min-height:340px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; position:relative; }
+  .timer{ height:8px; width:100%; background:#e2e8f0; border-radius:8px; overflow:hidden; }
+  .timer i{ display:block; height:100%; background:var(--accent); width:100%; }
+
+  .pads{ display:grid; gap:12px; }
+  .pad{ width:84px; height:84px; border-radius:20px; border:3px solid #cbd5e1; background:#f1f5f9; font-size:40px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:transform .12s, background .12s; color:#94a3b8; font-family:inherit; }
+  .pad.on{ background:#fde68a; border-color:#78350f; transform:scale(1.12); color:#1e293b; box-shadow:0 0 0 6px rgba(253,230,138,.6); }
+  .pad:disabled{ cursor:default; }
+
+  .seq{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; font-size:44px; }
+  .seq span{ min-width:64px; height:72px; display:flex; align-items:center; justify-content:center; background:#f8fafc; border-radius:14px; border:2px solid #e2e8f0; padding:0 8px; font-weight:800; }
+  .seq span.q{ border:3px dashed var(--accent); color:var(--accent); }
+  .big .seq{ font-size:30px; }
+  .opts{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+  .opt{ min-width:90px; min-height:90px; border-radius:18px; border:3px solid #c7d2fe; background:#fff; font-size:44px; cursor:pointer; font-family:inherit; font-weight:800;
+    display:flex; align-items:center; justify-content:center; padding:8px; transition:transform .12s; color:var(--ink); }
+  .opt:hover{ transform:scale(1.05); border-color:var(--accent); }
+  .big .opt{ font-size:28px; }
+  .opt.good, .cell.good{ background:var(--good-bg); border-color:var(--good-ink); color:var(--good-ink); }
+  .opt.oops, .cell.oops{ background:var(--oops-bg); border-color:var(--oops-bg); color:var(--oops-ink); }
+  .shadow{ filter:brightness(0); }
+
+  .field{ display:grid; gap:8px; }
+  .cell{ width:56px; height:56px; border-radius:14px; border:2px solid #e2e8f0; background:#fff; font-size:32px; cursor:pointer; font-family:inherit;
+    display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--ink); padding:0; position:relative; }
+  .big .cell{ width:46px; height:46px; font-size:26px; font-family:Georgia,serif; }
+  .cell.good::after, .opt.good::after{ content:"✓"; position:absolute; top:-6px; right:-4px; font-size:14px; background:var(--good-ink); color:#fff; border-radius:50%; width:18px; height:18px; display:flex; align-items:center; justify-content:center; font-family:system-ui; }
+  .cell.oops::after, .opt.oops::after{ content:"✗"; position:absolute; top:-6px; right:-4px; font-size:13px; background:#fff; color:var(--oops-bg); border:2px solid var(--oops-bg); border-radius:50%; width:18px; height:18px; display:flex; align-items:center; justify-content:center; font-family:system-ui; font-weight:900; }
+  .opt{ position:relative; }
+  .target{ font-size:64px; background:#fef3c7; border:3px solid #78350f; border-radius:20px; padding:4px 18px; }
+  .big .target{ font-family:Georgia,serif; font-size:48px; font-weight:800; }
+
+  .count{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; font-size:46px; max-width:420px; }
+  .q-math{ font-size:44px; font-weight:900; letter-spacing:1px; }
+  .answer{ font-size:38px; font-weight:900; min-width:160px; min-height:60px; border-bottom:4px solid var(--accent); text-align:center; }
+  .pad-keys{ display:grid; grid-template-columns:repeat(3,72px); gap:10px; }
+  .pad-keys button{ height:58px; font-size:24px; font-weight:800; border-radius:14px; border:2px solid #c7d2fe; background:#fff; cursor:pointer; font-family:inherit; color:var(--ink); }
+  .pad-keys button.ok{ background:var(--accent); color:#fff; border-color:var(--accent); }
+
+  .toast{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:24px; font-size:30px; font-weight:900; pointer-events:none; animation:pop .25s ease-out; }
+  .toast.good{ background:rgba(209,250,229,.94); color:var(--good-ink); }
+  .toast.oops{ background:rgba(63,29,43,.92); color:#fff; }
+  .toast .e{ font-size:84px; line-height:1; }
+  @keyframes pop{ from{ transform:scale(.8); opacity:0 } to{ transform:scale(1); opacity:1 } }
+  .shake{ animation:shake .3s; }
+  @keyframes shake{ 25%{ transform:translateX(-6px) } 75%{ transform:translateX(6px) } }
+
+  .summary{ text-align:center; }
+  .summary .stars{ font-size:46px; letter-spacing:4px; margin:12px 0; }
+  .avatars{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .avatars button{ font-size:34px; background:#fff; border:3px solid transparent; border-radius:14px; padding:6px 10px; cursor:pointer; }
+  .avatars button.sel{ border-color:var(--accent); }
+  .modes{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .modes button{ text-align:left; }
+  .modes button.sel{ border-color:var(--accent); background:var(--accent-soft); }
+  .edit{ position:absolute; top:10px; right:12px; font-size:16px; background:none; border:none; cursor:pointer; opacity:.6; }
+  .pcard{ position:relative; }
+  svg.poly rect{ fill:#6366f1; stroke:#1e1b4b; stroke-width:2; }
+  @media (max-width:520px){
+    .pad{ width:66px; height:66px; font-size:32px; }
+    .cell{ width:44px; height:44px; font-size:26px; } .big .cell{ width:38px; height:38px; font-size:22px; }
+    .opt{ min-width:72px; min-height:72px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html">🏠 Home</a>
+  <button id="navPlayers" hidden>👥 Players</button>
+  <button id="navGames" hidden>🎮 Games</button>
+  <span class="sp"></span>
+  <span class="who" id="who"></span>
+  <button id="mute" title="Sound on/off">🔊</button>
+</nav>
+<main id="app"></main>
+
+<script>
+/* ===== storage (this device only) ===== */
+const KEY = 'brainGym.v1';
+const AVATARS = ['🦊','🐼','🦁','🐸','🐙','🦖','🚀','🐢','🦉','🐬'];
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.players) return s; }catch(e){}
+  return { players:[
+    { id:'ryland', name:'Ryland', avatar:'🦊', mode:null, levels:{}, stars:0 },
+    { id:'reid',   name:'Reid',   avatar:'🐼', mode:null, levels:{}, stars:0 },
+  ], current:null, muted:false };
+}
+let S = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const me = () => S.players.find(p => p.id === S.current);
+
+/* ===== helpers ===== */
+const $app = document.getElementById('app');
+const rnd = n => Math.floor(Math.random()*n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const h = (tag, attrs={}, ...kids) => { const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){ if(k==='on') for(const [ev,f] of Object.entries(v)) e.addEventListener(ev,f); else if(k==='class') e.className=v; else if(k==='html') e.innerHTML=v; else e.setAttribute(k,v); }
+  for(const c of kids.flat()) if(c!=null) e.append(c.nodeType?c:document.createTextNode(c)); return e; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* sound + voice */
+let actx;
+function tone(f, ms=220){ if(S.muted) return; try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+  const o=actx.createOscillator(), g=actx.createGain(); o.frequency.value=f; o.type='sine';
+  g.gain.setValueAtTime(.18, actx.currentTime); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+ms/1000);
+  o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime+ms/1000); }catch(e){} }
+function say(t){ if(S.muted || !('speechSynthesis' in window)) return; speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t); u.rate=.95; u.pitch=1.1; speechSynthesis.speak(u); }
+const isLittle = () => me() && me().mode === 'little';
+const cheer = () => pick(isLittle() ? ['Great job!','You did it!','Super!','Wow!','Yay!'] : ['Nice.','Sharp!','Correct.','Nailed it.','Clean.']);
+const soft  = () => pick(isLittle() ? ['Oops! Good try!','Almost!','Let\'s try another!'] : ['Not quite.','Close one.','Missed that one.']);
+
+const muteBtn = document.getElementById('mute');
+function paintMute(){ muteBtn.textContent = S.muted ? '🔇' : '🔊'; }
+muteBtn.onclick = () => { S.muted = !S.muted; save(); paintMute(); };
+paintMute();
+document.getElementById('navPlayers').onclick = () => { S.current=null; save(); showPlayers(); };
+document.getElementById('navGames').onclick = () => showGames();
+function setNav(players, games){ document.getElementById('navPlayers').hidden=!players; document.getElementById('navGames').hidden=!games;
+  document.getElementById('who').textContent = me() ? me().avatar+' '+me().name : ''; }
+
+/* ===== screens ===== */
+function showPlayers(){
+  SESSION++;
+  setNav(false,false); document.body.className='';
+  $app.replaceChildren(
+    h('h1',{},'🧠 Brain Gym'),
+    h('p',{class:'sub'},'Quick brain games that grow with you. Who\'s playing?'),
+    h('div',{class:'grid'},
+      S.players.map(p => h('div',{class:'card pcard', on:{click:()=>choose(p)}},
+        h('button',{class:'edit', title:'Edit', on:{click:e=>{ e.stopPropagation(); editPlayer(p); }}},'✏️'),
+        h('div',{class:'ic'},p.avatar), h('h2',{},p.name),
+        h('p',{}, p.mode==='little' ? 'Little (pictures + voice)' : p.mode==='big' ? 'Big (teen level)' : 'Tap to set up'),
+        h('span',{class:'lvl'},'⭐ '+(p.stars||0)))),
+      h('button',{class:'card', on:{click:()=>editPlayer(null)}}, h('div',{class:'ic'},'➕'), h('h2',{},'Add player'))
+    ));
+}
+function choose(p){ if(!p.mode) return editPlayer(p); S.current=p.id; save(); showGames(); }
+
+function editPlayer(p){
+  setNav(false,false);
+  const draft = p ? {...p} : { id:'p'+Date.now(), name:'', avatar:pick(AVATARS), mode:null, levels:{}, stars:0 };
+  const name = h('input',{type:'text', placeholder:'Name', value:draft.name});
+  const av = h('div',{class:'avatars'});
+  const paintAv = () => av.replaceChildren(...AVATARS.map(a => h('button',{class:a===draft.avatar?'sel':'', on:{click:()=>{draft.avatar=a; paintAv();}}},a)));
+  paintAv();
+  const modes = h('div',{class:'modes'});
+  const paintModes = () => modes.replaceChildren(
+    h('button',{class:'card'+(draft.mode==='little'?' sel':''), on:{click:()=>{draft.mode='little'; paintModes();}}},
+      h('h2',{},'🐣 Little (4–6)'), h('p',{},'No reading needed. Pictures, voice, gentle pace, no timers.')),
+    h('button',{class:'card'+(draft.mode==='big'?' sel':''), on:{click:()=>{draft.mode='big'; paintModes();}}},
+      h('h2',{},'🦅 Big (12–16)'), h('p',{},'Number puzzles, rotations, timed focus, mental math.')));
+  paintModes();
+  const msg = h('p',{class:'sub'});
+  $app.replaceChildren(
+    h('h1',{}, p ? 'Edit player' : 'New player'),
+    h('div',{class:'stage', style:'align-items:stretch'}, name, av, modes, msg,
+      h('div',{class:'row'},
+        h('button',{class:'btn', on:{click:()=>{
+          draft.name = name.value.trim(); if(!draft.name || !draft.mode){ msg.textContent='Add a name and pick Little or Big.'; return; }
+          if(p) Object.assign(p, draft); else S.players.push(draft); save(); showPlayers(); }}},'Save'),
+        h('button',{class:'btn ghost', on:{click:showPlayers}},'Cancel'),
+        p ? h('button',{class:'btn ghost', on:{click:()=>{ if(confirm('Remove '+p.name+' and their progress?')){ S.players=S.players.filter(x=>x!==p); save(); showPlayers(); } }}},'Remove') : null)));
+}
+
+function showGames(){
+  SESSION++;
+  const p = me(); if(!p) return showPlayers();
+  setNav(true,false); document.body.className = p.mode;
+  if(p.mode==='little') say('Pick a game!');
+  $app.replaceChildren(
+    h('h1',{}, p.avatar+' Hi, '+p.name+'!'),
+    h('p',{class:'sub'}, p.mode==='little' ? 'Tap a picture to play.' : 'Pick a game — '+Object.values(GAMES).filter(g => g.big).length+' to choose from. About 2 minutes each; levels adjust as you go.'),
+    h('div',{class:'grid'}, Object.entries(GAMES).filter(([,g]) => g[p.mode]).map(([id,g]) => {
+      const info = g[p.mode];
+      return h('button',{class:'card', on:{click:()=>playSession(id)}},
+        h('div',{class:'ic'},info.icon), h('h2',{},info.name), h('p',{},info.blurb),
+        h('span',{class:'lvl'},'Level '+(p.levels[id]||1)));
+    })));
+}
+
+/* ===== session engine: short sessions, adaptive level ===== */
+let SESSION = 0;
+async function playSession(id){
+  const mine = ++SESSION;
+  const p = me(), g = GAMES[id][p.mode], little = p.mode==='little';
+  setNav(true,true);
+  const rounds = little ? 6 : 8;
+  let level = p.levels[id] || 1, startLevel = level, streak = 0, misses = 0, got = 0;
+  const dots = h('div',{class:'dots'}, Array.from({length:rounds},()=>h('span',{class:'dot'})));
+  const lv = h('span',{class:'lv'});
+  const prompt = h('div',{class:'prompt'});
+  const stage = h('div',{class:'stage'});
+  $app.replaceChildren(h('div',{class:'hud'}, dots, lv), prompt, stage);
+  const ctx = {
+    stage, little,
+    prompt(text, spoken){ prompt.replaceChildren(little ? '' : text);
+      if(little){ const b=h('button',{class:'say', title:'Hear it again', on:{click:()=>say(spoken||text)}},'🔊'); prompt.append(b); say(spoken||text); } },
+  };
+  for(let r=0; r<rounds; r++){
+    lv.textContent = 'Level '+level;
+    stage.replaceChildren();
+    const ok = await g.round(level, ctx);
+    if(mine !== SESSION) return;
+    const d = dots.children[r]; d.classList.add(ok?'good':'oops'); d.textContent = ok?'✓':'✗';
+    if(ok){ got++; streak++; misses=0; tone(880,150); setTimeout(()=>tone(1175,180),120); }
+    else { misses++; streak=0; tone(220,250); }
+    let up = false;
+    if(ok && streak >= 2){ level = Math.min(20, level+1); streak = 0; up = true; }
+    if(!ok && misses >= 2){ level = Math.max(1, level-1); misses = 0; }
+    const msg = ok ? cheer() : soft();
+    stage.append(h('div',{class:'toast '+(ok?'good':'oops')}, h('div',{class:'e'}, ok?'✓':'✗'), msg, up && !little ? h('div',{style:'font-size:18px'},'Level up ↑') : null));
+    if(little) say(msg);
+    await wait(ok ? 900 : 1300);
+    if(mine !== SESSION) return;
+  }
+  p.levels[id] = level; p.stars = (p.stars||0) + got; save();
+  const n = little ? got : Math.round(got/rounds*5);
+  const change = level>startLevel ? (little?'🚀':'Level up: '+startLevel+' → '+level) : level<startLevel ? (little?'':'Eased to level '+level+' — keep going') : (little?'':'Holding at level '+level);
+  if(little) say(got >= 4 ? 'Amazing! You got '+got+' stars!' : 'Good playing! You got '+got+' stars!');
+  setNav(true,true);
+  $app.replaceChildren(h('div',{class:'stage summary'},
+    h('h1',{}, got>=rounds-1 ? '🏆' : got>=rounds/2 ? '🎉' : '💪'),
+    h('div',{class:'stars'}, '⭐'.repeat(n) + (little?'':'☆'.repeat(5-n))),
+    little ? null : h('p',{style:'font-size:20px;font-weight:800'}, got+' / '+rounds+' correct'),
+    h('p',{class:'sub'}, change),
+    h('div',{class:'row'},
+      h('button',{class:'btn', on:{click:()=>playSession(id)}}, little?'🔁':'Play again'),
+      h('button',{class:'btn ghost', on:{click:showGames}}, little?'🏠':'Other games'))));
+}
+
+function reveal(btns, isAns){ btns.forEach(b=>{ if(isAns(b)) { b.classList.add('good'); const s=b.querySelector('.shadow'); if(s) s.classList.remove('shadow'); } }); }
+/* resolve a round: returns a promise + finish fn */
+function roundPromise(){ let done; const p = new Promise(r => done = r); let fired=false; return [p, v => { if(!fired){ fired=true; done(v); } }]; }
+
+/* ===== GAME 1: Glow Trail (memory) ===== */
+const LITTLE_PADS = ['🐶','🐱','🐸','🐵','🐷','🐮'];
+const BIG_PADS = ['●','▲','■','★','◆','✚','♥','☾','⬟','✿','☀','♣','♠','◐','⬢','✦'];
+const NOTES = [262,294,330,349,392,440,494,523,587,659,698,784,880,988,1047,1175];
+async function glowRound(level, ctx){
+  const little = ctx.little;
+  const nPads = little ? (level < 6 ? 4 : 6) : (level < 8 ? 9 : 16);
+  const len = little ? 2 + Math.floor((level-1)/2) : 3 + Math.floor((level-1)/2);
+  const reverse = !little && level >= 10 && Math.random() < .5;
+  const cols = little ? (nPads===4?2:3) : Math.sqrt(nPads);
+  const syms = little ? LITTLE_PADS : BIG_PADS;
+  const seq = Array.from({length:len}, () => rnd(nPads));
+  const pads = Array.from({length:nPads}, (_,i) => h('button',{class:'pad', disabled:''}, syms[i]));
+  ctx.stage.append(h('div',{class:'pads', style:`grid-template-columns:repeat(${cols},auto)`}, pads));
+  ctx.prompt('Watch the trail…', 'Watch!');
+  await wait(700);
+  const speed = little ? 700 : Math.max(380, 650 - level*15);
+  for(const i of seq){ pads[i].classList.add('on'); tone(NOTES[i]); await wait(speed); pads[i].classList.remove('on'); await wait(speed*.35); }
+  const want = reverse ? seq.slice().reverse() : seq;
+  ctx.prompt(reverse ? 'Now tap it BACKWARDS ⟲ ('+len+')' : 'Your turn — repeat it ('+len+')', 'Your turn!');
+  const [p, done] = roundPromise(); let k = 0;
+  pads.forEach((pad,i) => { pad.disabled = false; pad.onclick = () => {
+    pad.classList.add('on'); tone(NOTES[i],150); setTimeout(()=>pad.classList.remove('on'),180);
+    if(i !== want[k]){ pad.classList.add('shake'); setTimeout(()=>done(false),300); return; }
+    if(++k === want.length) setTimeout(()=>done(true),300);
+  }; });
+  return p;
+}
+
+/* ===== GAME 2: Next in Line (patterns) ===== */
+const EMOJI_SETS = [['🍎','🍌','🍇','🍓'],['🚗','🚀','🚲','⛵'],['🌞','🌙','⭐','☁️'],['🐟','🐢','🦀','🐙'],['🎈','🎁','🧸','🪁']];
+const UNITS = ['AB','AB','AAB','ABC','ABB','AABB','ABC','ABCD','ABAC','AABC'];
+function littlePattern(level, ctx){
+  const set = shuffle(pick(EMOJI_SETS)), unit = UNITS[Math.min(level-1, UNITS.length-1)];
+  const map = c => set['ABCD'.indexOf(c)];
+  const showLen = Math.max(unit.length*2, 6) + rnd(unit.length);
+  const items = Array.from({length:showLen+1}, (_,i) => map(unit[i % unit.length]));
+  const ans = items.pop();
+  const used = [...new Set(unit)].map(map);
+  const nOpts = Math.min(level < 3 ? 2 : 3, 4);
+  let opts = shuffle([...new Set([ans, ...shuffle(used.filter(x=>x!==ans)), ...set])].slice(0, Math.max(nOpts, 2)));
+  if(!opts.includes(ans)) opts[0] = ans; opts = shuffle(opts);
+  return { seq: items, ans, opts, say:'What comes next?' };
+}
+function bigPattern(level){
+  const t = Math.min(level, 16), r = (a,b) => a + rnd(b-a+1);
+  let s = [];
+  if(t <= 3){ const a=r(1,20), d=r(2,9); s = Array.from({length:6},(_,i)=>a+d*i); }
+  else if(t <= 5){ if(Math.random()<.5){ const a=r(1,4), q=r(2,3); s=Array.from({length:6},(_,i)=>a*q**i); } else { const a=r(60,99), d=r(3,9); s=Array.from({length:6},(_,i)=>a-d*i); } }
+  else if(t <= 8){ if(Math.random()<.5){ const a=r(1,10), x=r(3,9), y=r(1,x-1); s=[a]; for(let i=1;i<7;i++) s.push(s[i-1] + (i%2 ? x : -y)); }
+                   else { const a=r(1,10), d=r(1,3); s=[a]; for(let i=1;i<6;i++) s.push(s[i-1] + d*i); } }
+  else if(t <= 11){ const k=pick([0,1,2]); if(k===0){ const o=r(1,4); s=Array.from({length:6},(_,i)=>(i+o)**2); } else if(k===1){ const c=r(-3,5); s=Array.from({length:6},(_,i)=>(i+1)**2+c); } else { let a=r(1,4), b=r(1,5); s=[a,b]; for(let i=2;i<7;i++) s.push(s[i-1]+s[i-2]); } }
+  else if(t <= 13){ const m=r(2,3), c=pick([-1,1,2]); s=[r(1,4)]; for(let i=1;i<6;i++) s.push(s[i-1]*m + c); }
+  else { const a=r(1,9), d=r(2,6), b=r(30,60), e=r(2,7); s=[]; for(let i=0;i<8;i++) s.push(i%2 ? b-e*((i-1)/2) : a+d*(i/2)); }
+  const ans = s.pop();
+  const set = new Set([ans]); const deltas = shuffle([1,-1,2,-2,s[s.length-1]-s[s.length-2], 10, -10, 3]);
+  for(const d of deltas){ if(set.size>=4) break; if(d && ans+d !== ans) set.add(ans+d); }
+  return { seq:s, ans, opts:shuffle([...set]) };
+}
+async function patternRound(level, ctx){
+  const q = ctx.little ? littlePattern(level, ctx) : bigPattern(level);
+  ctx.stage.append(h('div',{class:'seq'}, q.seq.map(x=>h('span',{},String(x))), h('span',{class:'q'},'?')));
+  ctx.prompt('What comes next?', q.say || 'What comes next?');
+  const [p, done] = roundPromise();
+  ctx.stage.append(h('div',{class:'opts'}, q.opts.map(o => { const b = h('button',{class:'opt'}, String(o)); if(o===q.ans) b.dataset.ans=1;
+    b.onclick = () => { const ok = o === q.ans; b.classList.add(ok?'good':'oops'); if(!ok) reveal([...b.parentNode.children], x=>x.dataset.ans); if(!ok) b.classList.add('shake'); setTimeout(()=>done(ok), ok?350:900); }; return b; })));
+  return p;
+}
+
+/* ===== GAME 3: Star Spotter (attention) ===== */
+const SPOT_LITTLE = [['🐸',['🐢','🦎','🐊','🐍']],['🐱',['🐶','🐭','🐹','🐰']],['🍎',['🍅','🍒','🍓','🌶️']],['⭐',['🌟','✨','☀️','🌙']],['🚗',['🚕','🚙','🚌','🚓']]];
+const SPOT_BIG = [['b',['d','p','q']],['6',['9','8']],['M',['W','N']],['E',['F','B']],['↗',['↖','↘','↙']],['ɐ',['a','e']],['S',['Ƨ','5']],['7',['1','L']]];
+async function spotRound(level, ctx){
+  const little = ctx.little;
+  const [target, others] = little ? pick(SPOT_LITTLE) : pick(SPOT_BIG);
+  const cells = little ? Math.min(6 + level*2, 24) : Math.min(16 + level*2, 48);
+  const nT = little ? Math.min(2 + Math.floor(level/3), 5) : Math.min(3 + Math.floor(level/3), 8);
+  const pool = little && level < 4 ? others.slice(0,2) : others;
+  const items = shuffle([...Array(nT).fill(target), ...Array.from({length:cells-nT}, () => pick(pool))]);
+  const cols = Math.ceil(Math.sqrt(cells * (little ? 1.3 : 1.4)));
+  ctx.stage.append(h('div',{style:'display:flex;align-items:center;gap:12px;font-weight:800'}, little ? '' : 'Find every', h('span',{class:'target'}, target), little ? '' : '('+nT+')'));
+  const names = {'🐸':'frogs','🐱':'cats','🍎':'apples','⭐':'stars','🚗':'cars'};
+  ctx.prompt('Tap all '+nT+' of them — watch for look-alikes!', 'Find all the '+(names[target]||'ones like this')+'!');
+  const [p, done] = roundPromise();
+  let found = 0, mistakes = 0;
+  const limit = little ? 0 : Math.max(9, 24 - level*0.8) * 1000;
+  let bar = null, timer = null;
+  if(limit){ bar = h('i'); ctx.stage.prepend(h('div',{class:'timer'}, bar));
+    const t0 = Date.now(); timer = setInterval(() => { const f = 1 - (Date.now()-t0)/limit; bar.style.width = Math.max(0,f*100)+'%'; if(f <= 0){ clearInterval(timer); done(false); } }, 100); }
+  ctx.stage.append(h('div',{class:'field', style:`grid-template-columns:repeat(${cols},auto)`}, items.map(it => { const b = h('button',{class:'cell'}, it);
+    b.onclick = () => { if(b.dataset.done) return; b.dataset.done = 1;
+      if(it === target){ b.classList.add('good'); tone(660,90); if(++found === nT){ clearInterval(timer); setTimeout(()=>done(mistakes <= 1), 250); } }
+      else { b.classList.add('oops','shake'); tone(200,120); if(++mistakes > (little?2:1)){ clearInterval(timer); setTimeout(()=>done(false), 300); } } };
+    return b; })));
+  return p;
+}
+
+/* ===== GAME 4: Turn & Match (spatial) ===== */
+const SHADOW_SETS = [['🐘','🦒','🐪','🦏','🐄'],['🦋','🐝','🐞','🦗','🕷️'],['🍐','🍎','🍋','🍊','🥭'],['✈️','🚁','🚀','🛸','🛩️'],['🎸','🎺','🥁','🎻','🪗'],['🌵','🌲','🌴','🌳','🍄']];
+async function shadowRound(level, ctx){
+  const set = shuffle(pick(SHADOW_SETS)), ans = set[0];
+  const n = Math.min(2 + Math.floor((level+1)/2), 5);
+  const opts = shuffle(set.slice(0, n));
+  const turn = level >= 6;
+  ctx.stage.append(h('div',{style:'font-size:110px;line-height:1'}, ans));
+  ctx.prompt('Which shadow matches?', turn ? 'Which shadow matches? Some are turned around!' : 'Which shadow matches?');
+  const [p, done] = roundPromise();
+  ctx.stage.append(h('div',{class:'opts'}, opts.map(o => { const rot = turn ? pick([90,180,270,0]) : 0;
+    const b = h('button',{class:'opt'}, h('span',{class:'shadow', style:`display:inline-block;transform:rotate(${rot}deg)${turn && Math.random()<.5?' scaleX(-1)':''}`}, o)); if(o===ans) b.dataset.ans=1;
+    b.onclick = () => { const ok = o === ans; b.firstChild.classList.remove('shadow'); b.classList.add(ok?'good':'oops'); if(!ok) reveal([...b.parentNode.children], x=>x.dataset.ans); setTimeout(()=>done(ok), ok?500:1000); }; return b; })));
+  return p;
+}
+const norm = cs => { const mx=Math.min(...cs.map(c=>c[0])), my=Math.min(...cs.map(c=>c[1])); return cs.map(([x,y])=>[x-mx,y-my]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]); };
+const key = cs => norm(cs).map(c=>c.join(',')).join(';');
+const rot = cs => cs.map(([x,y]) => [y,-x]);
+const mir = cs => cs.map(([x,y]) => [-x,y]);
+const rots = cs => { const out=[cs]; for(let i=0;i<3;i++) out.push(rot(out[i])); return out; };
+function genPoly(k){
+  for(;;){ const cs=[[0,0]], has=new Set(['0,0']);
+    while(cs.length<k){ const [x,y]=pick(cs), [dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]), nk=(x+dx)+','+(y+dy); if(!has.has(nk)){ has.add(nk); cs.push([x+dx,y+dy]); } }
+    const rk = new Set(rots(cs).map(key)); if(!rots(mir(cs)).some(m => rk.has(key(m)))) return cs; }
+}
+function polySvg(cs, size=22){ cs = norm(cs); const w=Math.max(...cs.map(c=>c[0]))+1, hh=Math.max(...cs.map(c=>c[1]))+1;
+  return h('span',{html:`<svg class="poly" width="${w*size+4}" height="${hh*size+4}">${cs.map(([x,y])=>`<rect x="${x*size+2}" y="${y*size+2}" width="${size}" height="${size}" rx="3"/>`).join('')}</svg>`}); }
+async function polyRound(level, ctx){
+  const k = Math.min(4 + Math.floor((level-1)/3), 8);
+  const shape = genPoly(k), rk = new Set(rots(shape).map(key));
+  const correct = rots(shape)[1 + rnd(3)];
+  const nOpts = level < 4 ? 3 : 4;
+  const distract = []; const seen = new Set([key(correct)]);
+  const mirrors = shuffle(rots(mir(shape)));
+  for(const m of mirrors){ if(distract.length >= nOpts-1) break; const kk=key(m); if(!seen.has(kk)){ seen.add(kk); distract.push(m); } if(level < 7 && distract.length >= 1) break; }
+  while(distract.length < nOpts-1){ const o = genPoly(k); const kk = key(o); if(!rk.has(kk) && !seen.has(kk)){ seen.add(kk); distract.push(rots(o)[rnd(4)]); } }
+  ctx.stage.append(h('div',{style:'padding:10px;border:3px solid #78350f;border-radius:18px;background:#fef3c7'}, polySvg(shape, 28)));
+  ctx.prompt('Which one is the SAME shape, just turned? (Flipped doesn\'t count.)');
+  const [p, done] = roundPromise();
+  const opts = shuffle([correct, ...distract]);
+  ctx.stage.append(h('div',{class:'opts'}, opts.map(o => { const b = h('button',{class:'opt'}, polySvg(o, 20)); if(o===correct) b.dataset.ans=1;
+    b.onclick = () => { const ok = o === correct; b.classList.add(ok?'good':'oops'); if(!ok) reveal([...b.parentNode.children], x=>x.dataset.ans); setTimeout(()=>done(ok), ok?450:1000); }; return b; })));
+  return p;
+}
+
+/* ===== GAME 5: Quick Count / Mental Math ===== */
+const COUNT_THINGS = [['🍎','apples'],['🐥','chicks'],['⚽','balls'],['🌸','flowers'],['🐞','ladybugs'],['🧁','cupcakes']];
+async function countRound(level, ctx){
+  const [e, word] = pick(COUNT_THINGS);
+  const n = 1 + rnd(Math.min(2 + level, 10));
+  ctx.stage.append(h('div',{class:'count'}, Array.from({length:n}, () => h('span',{}, e))));
+  ctx.prompt('How many?', 'How many '+word+'?');
+  const nOpts = level < 3 ? 2 : 3;
+  const set = new Set([n]); for(const d of shuffle([1,-1,2,-2])){ if(set.size>=nOpts) break; if(n+d>=1 && n+d<=12) set.add(n+d); }
+  const [p, done] = roundPromise();
+  ctx.stage.append(h('div',{class:'opts'}, shuffle([...set]).map(o => { const b = h('button',{class:'opt'}, String(o)); if(o===n) b.dataset.ans=1;
+    b.onclick = () => { const ok = o === n; say(String(o)); b.classList.add(ok?'good':'oops'); if(!ok) reveal([...b.parentNode.children], x=>x.dataset.ans); setTimeout(()=>done(ok), 600); }; return b; })));
+  return p;
+}
+function mathQ(level){
+  const r = (a,b) => a + rnd(b-a+1), t = Math.min(level, 16);
+  if(t <= 2){ const a=r(12,79), b=r(11,59); return [a+' + '+b, a+b]; }
+  if(t <= 4){ const a=r(40,99), b=r(11,a-5); return [a+' − '+b, a-b]; }
+  if(t <= 6){ const a=r(3,12), b=r(3,12); return [a+' × '+b, a*b]; }
+  if(t <= 8){ const b=r(3,12), q=r(3,12); return [(b*q)+' ÷ '+b, q]; }
+  if(t <= 10){ const a=r(3,12), b=r(3,9), c=r(5,40); return [a+' × '+b+' + '+c, a*b+c]; }
+  if(t <= 12){ const p=pick([10,20,25,50,75]), n=pick([40,60,80,120,200,240,300]); return [p+'% of '+n, p*n/100]; }
+  if(t <= 14){ if(Math.random()<.5){ const a=r(4,15); return [a+'²', a*a]; } const a=r(3,12), b=r(3,12); return ['? × '+a+' = '+(a*b), b]; }
+  const a=r(-15,15), b=r(2,9), c=r(2,6); return ['('+a+' + '+b+') × '+c, (a+b)*c];
+}
+async function mathRound(level, ctx){
+  const [q, ans] = mathQ(level);
+  const limit = Math.max(8, 20 - level*0.6) * 1000;
+  const bar = h('i'); ctx.stage.append(h('div',{class:'timer'}, bar));
+  ctx.stage.append(h('div',{class:'q-math'}, q));
+  const out = h('div',{class:'answer'}, '');
+  ctx.stage.append(out);
+  ctx.prompt('Solve it in your head — beat the bar.');
+  const [p, done] = roundPromise();
+  let val = '';
+  const t0 = Date.now(); const timer = setInterval(() => { const f = 1-(Date.now()-t0)/limit; bar.style.width = Math.max(0,f*100)+'%'; if(f<=0) finish(); }, 100);
+  function finish(){ clearInterval(timer); document.removeEventListener('keydown', onKey); const ok = val!=='' && Number(val) === ans;
+    out.textContent = ok ? val : (val||'—') + '  →  ' + ans; out.style.color = ok ? 'var(--good-ink)' : 'var(--ink)'; setTimeout(()=>done(ok), ok?300:1100); }
+  function press(k){ if(k==='⌫') val = val.slice(0,-1); else if(k==='−'){ val = val.startsWith('-') ? val.slice(1) : '-'+val; } else if(k==='✓'){ if(val!=='' && val!=='-') finish(); return; } else if(val.length < 6) val += k; out.textContent = val; }
+  function onKey(e){ if(/^[0-9]$/.test(e.key)) press(e.key); else if(e.key==='Backspace') press('⌫'); else if(e.key==='-') press('−'); else if(e.key==='Enter') press('✓'); }
+  document.addEventListener('keydown', onKey);
+  ctx.stage.append(h('div',{class:'pad-keys'}, ['7','8','9','4','5','6','1','2','3','−','0','⌫'].map(k => h('button',{on:{click:()=>press(k)}},k)),
+    h('button',{class:'ok', style:'grid-column:span 3', on:{click:()=>press('✓')}},'✓ Enter')));
+  return p;
+}
+
+/* ===== catalog ===== */
+const GAMES = {
+  glow:    { little:{ icon:'🐶', name:'Glow Trail',   blurb:'Watch the animals light up, then copy them.', round:glowRound },
+             big:   { icon:'✨', name:'Glow Trail',   blurb:'Repeat the light trail. Longer chains, bigger grids, backwards rounds.', round:glowRound } },
+  pattern: { little:{ icon:'🍎', name:'Next in Line', blurb:'What comes next in the pattern?', round:patternRound },
+             big:   { icon:'🔢', name:'Next in Line', blurb:'Crack the rule behind each number sequence.', round:patternRound } },
+  spot:    { little:{ icon:'🐸', name:'Star Spotter', blurb:'Find all the matching pictures.', round:spotRound },
+             big:   { icon:'🔍', name:'Star Spotter', blurb:'Find every target among look-alikes before time runs out.', round:spotRound } },
+  turn:    { little:{ icon:'🐘', name:'Shadow Match', blurb:'Which shadow belongs to the picture?', round:shadowRound },
+             big:   { icon:'🧩', name:'Turn & Match', blurb:'Spot the rotated shape — and don\'t fall for the mirror image.', round:polyRound } },
+  quick:   { little:{ icon:'🧁', name:'Quick Count',  blurb:'Count the things and tap the number.', round:countRound },
+             big:   { icon:'⚡', name:'Mental Math',  blurb:'Fast head math that ramps up: tables, %, squares, negatives.', round:mathRound } },
+};
+
+/* ===== boot ===== */
+window.addEventListener('load', () => { if(me() && me().mode) showGames(); else showPlayers(); });
+</script>
+<script src="games2.js"></script>
+<script src="games3.js"></script>
+</body>
+</html>
