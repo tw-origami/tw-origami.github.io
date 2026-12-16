@@ -281,11 +281,11 @@ function learnPage(){
 // ---------- MINI-LESSON POP-UP ----------
 // window.MINI[skill][n] = { title, hook, steps:[{ h, p, try:{q,a}, cue:[type, text, query|url] }], wrap:[cue...] }
 // cue types: search (kid-safe search), khan, experiment, discuss, think, write, real, app (url), watch
-const CUE = { search:['Learn more','#DCE6FF'], khan:['Watch a video','#C9F0D8'], experiment:['Try it at home','#8EE0B4'], discuss:['Talk about it','#FFC48A'], think:['Think about it','#D2BEFF'], write:['Write about it','#FF9FBF'], real:['In real life','#8FE3EA'], app:['Play','#FFD84D'], watch:['Watch for it','#FFE27A'] };
+const CUE = { search:['Learn more','#DCE6FF'], khan:['Watch a video','#C9F0D8'], cc:['Watch a video','#C9F0D8'], experiment:['Try it at home','#8EE0B4'], discuss:['Talk about it','#FFC48A'], think:['Think about it','#D2BEFF'], write:['Write about it','#FF9FBF'], real:['In real life','#8FE3EA'], app:['Play','#FFD84D'], watch:['Watch for it','#FFE27A'] };
 function cueHtml(c){
   const [type, text, q] = c, [label, bg] = CUE[type] || ['Note', '#fff'];
   const url = !q ? '' : /^(https?:|\.\.\/|[a-z]+\/)/.test(q) ? q : type === 'khan' ? 'https://www.khanacademy.org/search?page_search_query=' + encodeURIComponent(q) : 'https://www.kiddle.co/s.php?q=' + encodeURIComponent(q);
-  return `<div class="cue"><span class="cue-l" style="background:${bg}">${label}</span><span class="cue-t">${fmt(text)}${url ? ` <a href="${url}" target="_blank" rel="noopener">${type === 'app' ? 'Open →' : type === 'khan' ? 'Watch on Khan Academy ↗' : 'Search “' + esc(q.length > 40 ? text : q) + '” ↗'}</a>` : ''}</span></div>`;
+  return `<div class="cue"><span class="cue-l" style="background:${bg}">${label}</span><span class="cue-t">${fmt(text)}${url ? ` <a href="${url}" target="_blank" rel="noopener">${type === 'app' ? 'Open →' : type === 'khan' ? 'Watch on Khan Academy ↗' : type === 'cc' ? 'Watch on Crash Course ↗' : 'Search “' + esc(q.length > 40 ? text : q) + '” ↗'}</a>` : ''}</span></div>`;
 }
 function autoMini(skill, n){
   const x = L[skill] || {}, key = x.keys[n], name = skillName(skill);

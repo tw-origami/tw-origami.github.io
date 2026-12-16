@@ -388,3 +388,36 @@ r_adv_high_school_sc:[
 ]
 });
 })();
+
+// ---- Specific Crash Course video pages (thecrashcourse.com only) ----
+(function(){
+var B='https://thecrashcourse.com/courses/';
+var CC={
+ stat:['correlation-doesnt-equal-causation-crash-course-statistics-8','regression-crash-course-statistics-32','correlation-doesnt-equal-causation-crash-course-statistics-8','regression-crash-course-statistics-32','measures-of-spread-crash-course-statistics-4','probability-part-1-rules-and-patterns-crash-course-statistics-13'],
+ cell:['eukaryopolis-the-city-of-animal-cells-crash-course-biology-4','plant-cells-crash-course-biology-6','how-life-is-organized-crash-course-biology-4','what-really-happens-when-you-step-on-a-lego-nervous-endocrine-systems-crash-course-biology-46','mitosis-and-the-cell-cycle-crash-course-biology-29','circulatory-respiratory-systems-crashcourse-biology-27'],
+ mol:['biological-molecules-you-are-what-you-eat-crash-course-biology-3','how-do-we-get-energy-chemical-reactions-crash-course-biology-26','photosynthesis-the-original-solar-power-crash-course-biology-28','how-do-cells-get-their-energy-electron-transport-chain-crash-course-biology-27','atp-respiration-crash-course-biology-7'],
+ gen:['our-instruction-manual-for-existing-dna-structure-replication-crash-course-biology-33','how-rna-gets-translated-into-protein-power-crash-course-biology-35','why-your-cat-looks-like-that-genetics-crash-course-biology-31','heredity-crash-course-biology-9','why-are-all-humans-unique-meiosis-crash-course-biology-30','is-drinking-milk-a-superpower-genetic-mutations-crash-course-biology-37'],
+ evo:['natural-selection-crash-course-biology-14','population-genetics-when-darwin-met-mendel-crash-course-biology-18','what-a-weirdly-long-giraffe-nerve-can-teach-us-about-evolution-crash-course-biology-11','where-do-species-come-from-speciation-crash-course-biology-15','natural-selection-crash-course-biology-14'],
+ eco:['ecosystem-ecology-links-in-the-chain-crash-course-ecology-7','the-hydrologic-and-carbon-cycles-always-recycle-crash-course-ecology-8','population-ecology-crash-course-biology-7','community-ecology-crash-course-biology-6','conservation-biology-crash-course-biology-10'],
+ mot:['motion-in-a-straight-line-crash-course-physics-1','motion-in-a-straight-line-crash-course-physics-1','derivatives-crash-course-physics-2','integrals-crash-course-physics-3','motion-in-a-straight-line-crash-course-physics-1'],
+ force:['newtons-laws-crash-course-physics-5','newtons-laws-crash-course-physics-5','newtons-laws-crash-course-physics-5','friction-crash-course-physics-6','newtonian-gravity-crash-course-physics-8'],
+ mom:['collisions-crash-course-physics-10','collisions-crash-course-physics-10','collisions-crash-course-physics-10','collisions-crash-course-physics-10'],
+ energy:['work-energy-and-power-crash-course-physics-9','work-energy-and-power-crash-course-physics-9','work-energy-and-power-crash-course-physics-9','work-energy-and-power-crash-course-physics-9'],
+ waves:['traveling-waves-crash-course-physics-17','sound-crash-course-physics-18','traveling-waves-crash-course-physics-17','light-is-waves-crash-course-physics-39','geometric-optics-crash-course-physics-38'],
+ elec:['electric-charge-crash-course-physics-25','electric-current-crash-course-physics-28','circuit-analysis-crash-course-physics-30','circuit-analysis-crash-course-physics-30','induction-an-introduction-crash-course-physics-34'],
+ r_bivariate_data_and_stati:['correlation-doesnt-equal-causation-crash-course-statistics-8','regression-crash-course-statistics-32','correlation-doesnt-equal-causation-crash-course-statistics-8','regression-crash-course-statistics-32'],
+ r_two_way_tables:['probability-part-1-rules-and-patterns-crash-course-statistics-13','probability-part-1-rules-and-patterns-crash-course-statistics-13','probability-part-1-rules-and-patterns-crash-course-statistics-13'],
+ r_matter_and_chemical_reac:['the-creation-of-chemistry-the-fundamental-laws-crash-course-chemistry-3','precipitation-reactions-crash-course-chemistry-9','stoichiometry-chemistry-for-massive-creatures-crash-course-chemistry-6','kinetic-theory-and-phase-changes-crash-course-physics-21'],
+ r_conservation_of_mass:['the-creation-of-chemistry-the-fundamental-laws-crash-course-chemistry-3','the-creation-of-chemistry-the-fundamental-laws-crash-course-chemistry-3','stoichiometry-chemistry-for-massive-creatures-crash-course-chemistry-6'],
+ r_forces_motion_energy_and:['newtons-laws-crash-course-physics-5','work-energy-and-power-crash-course-physics-9','work-energy-and-power-crash-course-physics-9','traveling-waves-crash-course-physics-17'],
+ r_interpreting_motion_data:['motion-in-a-straight-line-crash-course-physics-1','motion-in-a-straight-line-crash-course-physics-1','motion-in-a-straight-line-crash-course-physics-1'],
+ r_cells_heredity_and_evolu:['eukaryopolis-the-city-of-animal-cells-crash-course-biology-4','heredity-crash-course-biology-9','natural-selection-crash-course-biology-14','how-animals-do-it-sexual-asexual-reproduction-crash-course-biology-47'],
+ r_heredity_and_probability:['heredity-crash-course-biology-9','heredity-crash-course-biology-9','why-your-cat-looks-like-that-genetics-crash-course-biology-31','heredity-crash-course-biology-9'],
+ r_ecosystems_and_energy_tr:['ecosystem-ecology-links-in-the-chain-crash-course-ecology-7','ecosystem-ecology-links-in-the-chain-crash-course-ecology-7','ecosystem-ecology-links-in-the-chain-crash-course-ecology-7','community-ecology-ii-predators-crash-course-ecology-5'],
+ r_earth_and_space_systems:[null,null,null,'what-is-climate-change-crash-course-biology-8','newtonian-gravity-crash-course-physics-8'],
+ r_engineering_and_scientif:['controlled-experiments-crash-course-statistics-9','controlled-experiments-crash-course-statistics-9','the-scientific-method-crash-course-biology-2','the-scientific-method-crash-course-biology-2']
+};
+for (var s in CC) (window.MINI[s]||[]).forEach(function(m,i){ var slug=CC[s][i]; if(!slug) return;
+  var name=slug.replace(/-crash-?course-.*$/,'').replace(/-/g,' ');
+  m.wrap=(m.wrap||[]).concat([['cc','Watch the Crash Course video: '+name.charAt(0).toUpperCase()+name.slice(1)+'.', B+slug+'/']]); });
+})();
