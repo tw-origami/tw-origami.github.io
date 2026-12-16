@@ -261,6 +261,8 @@ function learnPage(){
       <div class="intro-g"><div><div class="h3">Why we learn it</div><p>${fmt(I.why)}</p></div><div><div class="h3">What to expect</div><p>${fmt(I.expect)}</p></div>
       <div><div class="h3">What you'll walk away with</div><ul>${I.walk.map(w => `<li>${fmt(w)}</li>`).join('')}</ul></div></div>
       ${I.cc ? `<a class="intro-v" href="${I.cc[1]}" target="_blank" rel="noopener">▶ Watch first: ${esc(I.cc[0])} (Crash Course) ↗</a>` : ''}</section>`;
+    const RL = (window.REAL || {})[S.id];
+    if (RL) h += `<section class="real"><div class="real-h">🌎 Real Life</div><p class="real-p">${fmt(RL.plain)}</p><ul>${RL.uses.map(([who, how]) => `<li><b>${esc(who)}</b> ${fmt(how)}</li>`).join('')}</ul></section>`;
     Object.entries(S.skills).forEach(([id, name]) => {
       const x = L[id] || {};
       h += `<article class="lesson" id="${id}"><div class="crumb">Learn › ${esc(S.name)} › <b>${esc(name)}</b></div><h3>${esc(name)}</h3>`;

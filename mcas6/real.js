@@ -1,0 +1,23 @@
+// "Real Life" boxes: what each section is really about, in plain words, and who uses it.
+window.REAL = {
+math:{ plain:'Grade 6 math is really about comparing amounts and figuring out the unknown. Which deal is better? How much paint do I need? How many people will come?',
+ uses:[['Shoppers','compare unit prices to find the better deal at the grocery store.'],['Cooks and bakers','use ratios to double a recipe or cut it in half.'],['Builders and painters','find area and volume to order the right amount of flooring, paint or concrete.'],['Sports teams and coaches','use averages to track points per game and decide who plays.']] },
+ela:{ plain:'This is really about understanding what someone means, not just what they say, and showing how you know.',
+ uses:[['Lawyers','read every word of a contract to find what it really promises.'],['Doctors and nurses','read instructions carefully so medicine is given the right way.'],['Everyone online','spots when an ad or post is trying to persuade them.'],['Workers in any job','write clear emails so coworkers know exactly what to do.']] },
+lit:{ plain:'Stories are how people practice life. They let you see through someone else\'s eyes and think about what you would do.',
+ uses:[['Movie and game writers','build new stories on the hero\'s journey from ancient myths.'],['Teachers and parents','use fables to teach lessons like honesty and patience.'],['Songwriters','use the same tools as poets: rhythm, rhyme and imagery.'],['Actors and theater crews','turn plays into shows people watch in your town.']] },
+r_math:{ plain:'These are the basics that every other kind of math stands on: adding, place value, fractions, decimals and money.',
+ uses:[['Cashiers','count change and catch mistakes in a total.'],['Carpenters','measure in fractions of an inch.'],['Families','budget money for food, rent and fun.'],['Anyone at a restaurant','figures out a tip or splits the bill.']] },
+r_ela:{ plain:'Grammar and punctuation are the traffic signals of writing. They tell readers when to stop, slow down and what goes together.',
+ uses:[['Job seekers','send résumés with no mistakes so they get the interview.'],['News reporters','write clear sentences so facts are not misunderstood.'],['Texting friends','a missing comma can change "Let\'s eat, Grandma" into something else!'],['Editors','fix errors before a book or website is published.']] },
+r_read:{ plain:'Reading comprehension is figuring out the important parts of a text and remembering them.',
+ uses:[['Students','learn science, history and math from textbooks.'],['Drivers','read road signs and the driver\'s manual.'],['Patients and parents','understand medicine labels and school forms.'],['Scientists','read other scientists\' reports to build on their work.']] },
+r_write:{ plain:'Writing is how you share your thinking when you are not in the room. Good writing gets people to understand you and act.',
+ uses:[['Kids and grown-ups','write letters to the town to ask for a new crosswalk or park.'],['Scientists','write reports so others can repeat their experiments.'],['Business owners','write descriptions that convince customers to buy.'],['Authors','write the books, shows and games you love.']] },
+r_sci:{ plain:'Science is a way of asking questions about the world and testing ideas to find out what is really true.',
+ uses:[['Weather forecasters','predict storms so schools know when to close.'],['Doctors','use life science to figure out why someone is sick.'],['Engineers','design bridges, phones and safer cars.'],['Farmers','use soil and plant science to grow more food.']] },
+r_hist:{ plain:'History and civics explain how our country and communities got here, and how people make rules and decisions together.',
+ uses:[['Voters','choose leaders and decide on town questions.'],['Town meeting members','in Massachusetts vote directly on school budgets and roads.'],['Map users','use geography to plan trips, deliveries and emergency routes.'],['Museum guides and park rangers','teach visitors about the past at places like Plymouth.']] },
+r_adv:{ plain:'This is a sneak peek at the math coming next, so it feels familiar when you meet it in class.',
+ uses:[['Store owners','calculate percent off for sales.'],['Video game designers','use coordinates and negative numbers to place characters.'],['Bank tellers','track deposits (positive) and withdrawals (negative).'],['Pollsters','use statistics to describe what a whole town thinks.']] },
+};

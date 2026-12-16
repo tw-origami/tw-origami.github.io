@@ -210,3 +210,7 @@ dialog.mini::backdrop{background:rgba(20,20,20,.55)}
 .intro-g p,.intro-g ul{margin:6px 0 0;font-size:17px;line-height:1.5}.intro-g ul{padding-left:20px}
 .intro-v{display:inline-block;margin-top:16px;padding:10px 16px;border:3px solid var(--ink);border-radius:999px;background:#C9F0D8;color:var(--ink);font-weight:700;text-decoration:none}
 .intro-v:hover{transform:translateY(-2px)}
+
+.real{margin:0 0 26px;padding:20px 24px;border:3px solid var(--ink);border-radius:22px;background:#FFF6D6;box-shadow:6px 6px 0 var(--ink)}
+.real-h{font-weight:800;font-size:22px;margin-bottom:8px}.real-p{font-size:18px;line-height:1.5;margin:0 0 8px}
+.real ul{margin:0;padding-left:22px}.real li{font-size:17px;line-height:1.5;margin:4px 0}
