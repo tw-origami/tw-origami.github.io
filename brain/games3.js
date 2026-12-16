@@ -79,7 +79,7 @@ async function mailRound(level, ctx){
   ctx.prompt(reverse ? 'Deliver in REVERSE order ⟲' : 'Now deliver in the same order.');
   const [p, done] = roundPromise(); let k = 0; const visited = {};
   pickHandler = i => { if(k >= want.length) return;
-    if(i !== want[k]){ k = want.length; draw(i); setTimeout(() => done(false), 400); return; }
+    if(i !== want[k]){ k = want.length; draw(i); ctx.prompt('The route was: ' + want.map(w => tags[w]).join(' → ')); setTimeout(() => done(false), 400); return; }
     visited[i] = 1; k++; draw(i, visited); tone(660, 90); setTimeout(() => draw(-1, visited), 200);
     if(k === want.length) setTimeout(() => done(true), 400); };
   return p;
@@ -175,23 +175,33 @@ async function packetRound(level, ctx){
     if(end in D && D[end] >= g){ dist = D[end]; break; }
   }
   const path = [start]; let over = false;
+  const canGo = i => { const [ax,ay] = xy(path[path.length-1]), [bx,by] = xy(i); return Math.abs(ax-bx) + Math.abs(ay-by) === 1 && !path.includes(i) && !broken.has(i); };
+  // Rebuild one shortest route (walk back from the end through distance - 1 each step) to show after a miss.
+  const D2 = {[start]:0}, q2 = [start];
+  while(q2.length){ const c = q2.shift(), [x,y] = xy(c); for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=g||ny>=g) continue; const n = id(nx,ny); if(broken.has(n) || n in D2) continue; D2[n] = D2[c]+1; q2.push(n); } }
+  const showBest = () => { const best = [end]; while(best[0] !== start){ const [x,y] = xy(best[0]);
+      const prev = [[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy]) => [x+dx,y+dy]).filter(([nx,ny]) => nx>=0&&ny>=0&&nx<g&&ny<g).map(([nx,ny]) => id(nx,ny)).find(n => D2[n] === D2[best[0]] - 1); best.unshift(prev); }
+    path.length = 0; path.push(...best); draw(); ctx.prompt('A shortest route: ' + dist + ' steps (shown with dots).'); };
   const [p, done] = roundPromise();
   const box = isoBox(si => { if(over) return; const i = +si, last = path[path.length-1];
-    if(i === last && path.length > 1){ path.pop(); draw(); return; }
+    if(i === last && path.length > 1){ path.pop(); draw(); stepInfo(); return; }
     const [ax,ay] = xy(last), [bx,by] = xy(i);
-    if(Math.abs(ax-bx) + Math.abs(ay-by) !== 1 || path.includes(i)) return;
-    if(broken.has(i)){ over = true; path.push(i); draw(i); setTimeout(() => done(false), 700); return; }
-    path.push(i); tone(520 + path.length*20, 70); draw();
-    if(i === end){ over = true; const ok = !shortest || path.length-1 === dist; setTimeout(() => done(ok), 500); }
-    else if(shortest && path.length-1 >= dist){ over = true; setTimeout(() => done(false), 600); } });
+    if(Math.abs(ax-bx) + Math.abs(ay-by) !== 1 || path.includes(i)){ info.textContent = 'Tap a server touching your last one (the ones marked +).'; return; }
+    if(broken.has(i)){ over = true; path.push(i); draw(i); info.textContent = '✗ That server is broken.'; setTimeout(showBest, 900); setTimeout(() => done(false), 700); return; }
+    path.push(i); tone(520 + path.length*20, 70); draw(); stepInfo();
+    if(i === end){ over = true; const ok = !shortest || path.length-1 === dist; if(!ok) showBest(); setTimeout(() => done(ok), 500); }
+    else if(shortest && path.length-1 >= dist){ over = true; showBest(); setTimeout(() => done(false), 600); } });
   const draw = (bad = -1) => { const I = Iso(24);
     for(let i=0;i<g*g;i++){ const [x,y] = xy(i);
-      I.group(i, () => { if(broken.has(i)){ I.tile(x, y, i === bad ? '#fecaca' : '#334155'); I.label(x, y, 0, '✗', 16, null, true); }
-        else { const on = path.includes(i); I.cube(x, y, 0, on ? SH.indigo : SH.stone); if(on && i !== start && i !== end) I.label(x, y, 1, '•', 26);
+      I.group(i, () => { if(broken.has(i)){ I.cube(x, y, 0, i === bad ? SH.lava : SH.dark); I.label(x, y, 1, '✗', 18, null, true); }
+        else { const on = path.includes(i), nxt = !over && canGo(i); I.cube(x, y, 0, on ? SH.indigo : SH.stone); if(on && i !== start && i !== end) I.label(x, y, 1, '•', 26);
+          if(nxt && i !== end) I.label(x, y, 1, '+', 24);
           if(i === start) I.label(x, y, 1, '📡', 18, null, true); if(i === end) I.label(x, y, 1, '💻', 18, null, true); } }); }
     box.innerHTML = I.svg(460); };
-  draw(); ctx.stage.append(box);
-  ctx.prompt('Send the message from 📡 to 💻: tap neighboring servers one by one. Avoid ✗.' + (shortest ? ' Use a SHORTEST route.' : '') + ' (Tap the last one again to undo.)');
+  const info = h('div',{style:'font-weight:800;min-height:24px;color:var(--muted);text-align:center'});
+  const stepInfo = () => { if(!over) info.textContent = shortest ? 'Steps: ' + (path.length-1) + ' of ' + dist + ' (the shortest route is ' + dist + ' steps)' : 'Steps: ' + (path.length-1); };
+  draw(); ctx.stage.append(box, info); stepInfo();
+  ctx.prompt('Send the message from 📡 to 💻: tap a server marked + to move there. Avoid ✗ (broken).' + (shortest ? ' Get there in exactly ' + dist + ' steps.' : '') + ' Tap your last one again to undo.');
   return p;
 }
 
@@ -216,7 +226,7 @@ async function sortRound(level, ctx){
     const got = await new Promise(res => { const t = setTimeout(() => { resolve = null; res(null); }, d); resolve = b => { clearTimeout(t); resolve = null; res(b); }; });
     const ok = got === bin; if(!ok) errors++;
     msg.textContent = ok ? '✓ '+bin.name : (got ? '✗ that goes in '+bin.name : '⏱ that goes in '+bin.name); tone(ok ? 700 : 220, 90);
-    await wait(ok ? 300 : 800);
+    await wait(ok ? 300 : 1500);
   }
   return errors <= 1;
 }

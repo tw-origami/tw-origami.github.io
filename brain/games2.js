@@ -129,7 +129,7 @@ async function flankRound(level, ctx){
       const k = e => { if(e.key==='ArrowLeft') f('←'); if(e.key==='ArrowRight') f('→'); };
       document.addEventListener('keydown', k); L.onclick = () => f('←'); Rb.onclick = () => f('→'); if(limit) tm = setTimeout(() => f(null), limit); });
     const ok = got === dir; if(ok) right++;
-    show.innerHTML = ok ? '✓' : (got ? '✗' : '⏱'); tone(ok ? 700 : 220, 100); await sleep(400);
+    show.innerHTML = ok ? '✓' : `<span style="font-size:22px">${got ? '✗' : '⏱'} The middle arrow pointed</span> ${dir}`; tone(ok ? 700 : 220, 100); await sleep(ok ? 400 : 1600);
   }
   return right >= 4;
 }
@@ -208,9 +208,11 @@ async function orderRound(level, ctx){
   const [p, done] = roundPromise(); let k = 0, over = false;
   ctx.stage.append(h('div',{class:'opts'}, shuffle(items).map(it => { const b = h('button',{class:'opt', style: little ? 'min-width:100px;min-height:100px' : ''}, it.label);
     b.onclick = () => { if(over || b.classList.contains('good')) return;
-      if(it === sorted[k]){ b.classList.add('good'); b.append(h('span',{style:'position:absolute;bottom:2px;left:6px;font-size:13px'}, String(k+1))); tone(500 + k*90, 100); if(++k === sorted.length){ over = true; setTimeout(() => done(true), 400); } }
-      else { over = true; b.classList.add('oops','shake'); setTimeout(() => done(false), 900); } };
-    return b; })));
+      if(it === sorted[k]){ b.classList.add('good'); b.append(h('span',{class:'ordn', style:'position:absolute;bottom:2px;left:6px;font-size:13px'}, String(k+1))); tone(500 + k*90, 100); if(++k === sorted.length){ over = true; setTimeout(() => done(true), 400); } }
+      else { over = true; b.classList.add('oops','shake');
+        [...b.parentNode.children].forEach(x => { const n = sorted.indexOf(x._it) + 1; if(!x.querySelector('.ordn')) x.append(h('span',{class:'ordn', style:'position:absolute;bottom:2px;left:6px;font-size:15px;font-weight:900'}, String(n))); });
+        ctx.prompt('The right order is numbered 1, 2, 3… from smallest.', 'Here is the right order.'); setTimeout(() => done(false), 900); } };
+    b._it = it; return b; })));
   return p;
 }
 
@@ -269,7 +271,8 @@ async function catchRound(level, ctx){
       const k = e => { if(e.key === ' '){ e.preventDefault(); f(true); } };
       document.addEventListener('keydown', k); box.onclick = () => f(true); tm = setTimeout(() => f(false), d); });
     if(tgt !== null){ const ok = tapped === tgt; if(!ok) errors++;
-      if(tapped){ box.classList.add(ok ? 'good' : 'oops'); tone(ok ? 700 : 200, 90); } else if(!ok){ box.classList.add('oops'); box.textContent = '⏱'; } }
+      if(tapped){ box.classList.add(ok ? 'good' : 'oops'); tone(ok ? 700 : 200, 90); } else if(!ok){ box.classList.add('oops'); box.textContent = '⏱ ' + v; }
+      if(!ok){ tally.textContent = v + (tgt ? ' was a match — tap it next time' : ' was not a match — don’t tap'); await sleep(1500); } }
     prev = v; await sleep(tapped ? 300 : 200); box.textContent = ''; box.className = 'opt'; await sleep(200);
   }
   return errors <= 1;

@@ -390,14 +390,15 @@ async function spotRound(level, ctx){
   ctx.prompt('Tap all '+nT+' of them — watch for look-alikes!', 'Find all the '+(names[target]||'ones like this')+'!');
   const [p, done] = roundPromise();
   let found = 0, mistakes = 0;
+  const showMissed = () => { ctx.stage.querySelectorAll('.field .cell').forEach(c => { c.dataset.done = 1; if(c.textContent === target && !c.classList.contains('good')) c.classList.add('good','want'); }); ctx.prompt('Here are the ones you missed (outlined).', 'Here are the ones you missed.'); };
   const limit = little ? 0 : Math.max(9, 24 - level*0.8) * 1000;
   let bar = null, timer = null;
   if(limit){ bar = h('i'); ctx.stage.prepend(h('div',{class:'timer'}, bar));
-    const t0 = Date.now(); timer = setInterval(() => { const f = 1 - (Date.now()-t0)/limit; bar.style.width = Math.max(0,f*100)+'%'; if(f <= 0){ clearInterval(timer); done(false); } }, 100); }
+    const t0 = Date.now(); timer = setInterval(() => { const f = 1 - (Date.now()-t0)/limit; bar.style.width = Math.max(0,f*100)+'%'; if(f <= 0){ clearInterval(timer); showMissed(); done(false); } }, 100); }
   ctx.stage.append(h('div',{class:'field', style:`grid-template-columns:repeat(${cols},auto)`}, items.map(it => { const b = h('button',{class:'cell'}, it);
     b.onclick = () => { if(b.dataset.done) return; b.dataset.done = 1;
       if(it === target){ b.classList.add('good'); tone(660,90); if(++found === nT){ clearInterval(timer); setTimeout(()=>done(mistakes <= 1), 250); } }
-      else { b.classList.add('oops','shake'); tone(200,120); if(++mistakes > (little?2:1)){ clearInterval(timer); setTimeout(()=>done(false), 300); } } };
+      else { b.classList.add('oops','shake'); tone(200,120); if(++mistakes > (little?2:1)){ clearInterval(timer); showMissed(); setTimeout(()=>done(false), 300); } } };
     return b; })));
   return p;
 }
@@ -510,7 +511,7 @@ const GAMES = {
 /* ===== boot ===== */
 window.addEventListener('load', () => { if(me() && me().mode) showGames(); else showPlayers(); });
 </script>
-<script src="games2.js"></script>
-<script src="games3.js"></script>
+<script src="games2.js?v=2"></script>
+<script src="games3.js?v=2"></script>
 </body>
 </html>
