@@ -1,6 +1,36 @@
 {
  "editions": [
   {
+   "date": "2026-12-16",
+   "freshSince": "2026-12-16",
+   "top": "dingo-mom-rescue",
+   "more": [
+    "weather-spring-to-winter",
+    "plymouth-piano-holiday-show",
+    "plymouth-south-boys-hoops",
+    "plymouth-light-the-night",
+    "celtics-beat-wizards-dybantsa",
+    "michigan-cougar-kitten",
+    "true-blue-rose",
+    "cartwheeling-snakes",
+    "comedy-professor-second-city",
+    "jurassic-insect-songs",
+    "fountainhead-wright-house",
+    "springfield-wood-plant-canceled",
+    "imap-sun-bubble",
+    "outback-wildlife-sanctuary"
+   ],
+   "bigQuestion": "If a wild animal could ask you for help, which animal would you most want to help, and how?",
+   "didYouKnow": {
+    "fact": "Only male crickets chirp.",
+    "detail": "They chirp faster when it's warm. Count chirps in 14 seconds and add 40 to estimate the temperature in Fahrenheit."
+   },
+   "mindsetMoment": {
+    "headline": "Funny can be learned.",
+    "line": "Anne Libera says she wasn't a funny kid, but she practiced. Skills grow when you keep trying."
+   }
+  },
+  {
    "date": "2026-12-15",
    "freshSince": "2026-12-15",
    "top": "storm-wind-rain-boston",
