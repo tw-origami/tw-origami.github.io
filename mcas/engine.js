@@ -267,6 +267,8 @@ function learnPage(){
       const x = L[id] || {};
       h += `<article class="lesson" id="${id}"><div class="crumb">Learn › ${esc(S.name)} › <b>${esc(name)}</b></div><h3>${esc(name)}</h3>`;
       if (x.what) h += `<p class="what">${fmt(x.what)}</p>`;
+      const RS = (window.REAL_SKILL || {})[id];
+      if (RS) h += `<div class="real real-s"><div class="real-h">🌎 Real Life: why ${esc(name)} matters</div><ul><li><b>What it's for:</b> ${fmt(RS[0])}</li><li><b>What it makes possible:</b> ${fmt(RS[1])}</li><li><b>💵 Money and jobs:</b> ${fmt(RS[2])}</li></ul></div>`;
       if (x.keys) h += `<h4>Key ideas</h4><div class="ideas">${x.keys.map((k, n) => `<button class="idea" data-skill="${id}" data-n="${n}" aria-haspopup="dialog"><span class="num-badge" style="background:${IC[n % IC.length]}">${n + 1}</span><span class="idea-t"><span>${fmt(k)}</span><span class="idea-go">Open mini-lesson →</span></span></button>`).join('')}</div>`;
       if (x.ex) h += `<div class="ex"><div class="ex-h">Worked example</div><div class="ex-b"><p class="exq">${fmt(x.ex.q)}</p><ol>${x.ex.steps.map(k => `<li>${fmt(k)}</li>`).join('')}</ol></div></div>`;
       if (x.watch) h += `<div class="watch">${ICON.warn}<div><div class="h3">Watch out!</div><p>${fmt(x.watch)}</p></div></div>`;

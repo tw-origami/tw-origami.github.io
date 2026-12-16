@@ -214,3 +214,4 @@ dialog.mini::backdrop{background:rgba(20,20,20,.55)}
 .real{margin:0 0 26px;padding:20px 24px;border:3px solid var(--ink);border-radius:22px;background:#FFF6D6;box-shadow:6px 6px 0 var(--ink)}
 .real-h{font-weight:800;font-size:22px;margin-bottom:8px}.real-p{font-size:18px;line-height:1.5;margin:0 0 8px}
 .real ul{margin:0;padding-left:22px}.real li{font-size:17px;line-height:1.5;margin:4px 0}
+.real-s{margin:14px 0 18px;box-shadow:4px 4px 0 var(--ink);padding:16px 20px}.real-s .real-h{font-size:19px}
