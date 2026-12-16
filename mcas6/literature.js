@@ -1,0 +1,105 @@
+// Grade 6 Literature section: lessons, mini-lessons and practice questions.
+(function(){
+var B = window.BANK, CC = 'https://thecrashcourse.com/courses/';
+// Insert after the last core (non-readiness) section. Optional = not part of the placement check.
+var at = B.sections.findIndex(function(S){ return S.readiness; }); if (at < 0) at = B.sections.length;
+B.sections.splice(at, 0, { id:'lit', name:'Literature', emoji:'📚', optional:true, skills:{
+  lit_myth:'Greek myths & the hero\'s journey', lit_folk:'Fables, folktales & legends', lit_poem:'Poetry',
+  lit_novel:'Reading a novel', lit_drama:'Plays & drama' } });
+
+B.items.push(
+// ---- Myths ----
+{ s:'lit_myth', t:'mc', q:'In Greek myth, Persephone must spend part of each year in the Underworld. What does this myth explain?', c:['Why we have seasons','Why the ocean has waves','Where fire came from','Why the sun rises'], a:0, e:'Her mother Demeter, goddess of the harvest, grieves while Persephone is away, so crops stop growing: winter.' },
+{ s:'lit_myth', t:'mc', q:'Icarus flies too close to the sun, and his wax wings melt. What lesson does the myth teach?', c:['Overconfidence and ignoring advice can lead to disaster','Always fly at night','Inventions never work','Fathers should not build things'], a:0, e:'His father Daedalus warned him about the sun. The myth warns against hubris (too much pride).' },
+{ s:'lit_myth', t:'mc', q:'In the hero\'s journey, what usually happens right after the "call to adventure"?', c:['The hero hesitates or refuses at first','The hero returns home','The hero wins the final battle','The story ends'], a:0, e:'Many heroes first refuse the call, then a mentor or event pushes them to cross into the unknown.' },
+{ s:'lit_myth', t:'mc', q:'Prometheus is punished by Zeus. Why?', c:['He gave fire to humans','He stole Zeus\'s throne','He opened a forbidden box','He flew too high'], a:0, e:'Prometheus took fire from the gods to help humans. Pandora is the one who opened the jar (or box).' },
+// ---- Folktales ----
+{ s:'lit_folk', t:'mc', q:'Which feature makes "The Tortoise and the Hare" a fable?', c:['Animal characters and a stated moral','It is very long','It has a real historical hero','It rhymes'], a:0, e:'Fables are short stories, usually with talking animals, that end with a lesson (moral).' },
+{ s:'lit_folk', t:'mc', q:'A trickster character, like Anansi the spider, usually wins by...', c:['Being clever','Being the strongest','Using magic weapons','Waiting for help'], a:0, e:'Tricksters outwit bigger, stronger characters with cleverness (and sometimes get caught by their own tricks).' },
+{ s:'lit_folk', t:'mc', q:'Many cultures have a "Cinderella" story. What does this tell us?', c:['People everywhere share similar hopes and themes','All stories were copied from one book','Folktales are always true','Only Europe has folktales'], a:0, e:'Similar tales appear in China, Egypt, Native American traditions and more, showing universal themes like kindness rewarded.' },
+{ s:'lit_folk', t:'mc', q:'How is a legend different from a myth?', c:['A legend is often based on a real person or place, exaggerated over time','A legend is always about gods','A legend has talking animals','A legend has no hero'], a:0, e:'Legends (King Arthur, Johnny Appleseed) grow from real people or events. Myths explain the world, often with gods.' },
+// ---- Poetry ----
+{ s:'lit_poem', t:'mc', q:'"The wind whispered through the trees." Which device is this?', c:['Personification','Simile','Rhyme','Alliteration'], a:0, e:'Giving a human action (whispering) to something non-human (wind) is personification.' },
+{ s:'lit_poem', t:'mc', q:'A group of lines in a poem, like a paragraph, is called a...', c:['Stanza','Verse chapter','Meter','Couplet only'], a:0, e:'A stanza is a group of lines. Two rhyming lines together are a couplet.' },
+{ s:'lit_poem', t:'mc', q:'"Silly snakes slither slowly." What sound device is used?', c:['Alliteration','Onomatopoeia','Free verse','Metaphor'], a:0, e:'Repeating the starting consonant sound (s) is alliteration.' },
+{ s:'lit_poem', t:'mc', q:'In "The Road Not Taken," Robert Frost writes about choosing between two paths. The roads mostly stand for...', c:['Choices in life','Real hiking trails only','A map of New England','Two friends'], a:0, e:'The roads are a metaphor for life decisions and how we look back on them.' },
+// ---- Novel ----
+{ s:'lit_novel', t:'mc', q:'In Hatchet, Brian survives alone in the wilderness. What is the main type of conflict?', c:['Character vs. nature','Character vs. society','Character vs. technology','No conflict'], a:0, e:'Brian struggles against hunger, weather, animals and the wild itself: character vs. nature (plus inner conflict about his parents).' },
+{ s:'lit_novel', t:'mc', q:'Wonder is told by Auggie and several other characters. Why might an author use multiple narrators?', c:['To show how different people see the same events','To make the book shorter','Because one narrator got tired','To hide the plot'], a:0, e:'Seeing Via, Jack and others\' views builds empathy and shows that everyone has struggles.' },
+{ s:'lit_novel', t:'mc', q:'In Number the Stars, Annemarie hides her friend Ellen\'s Star of David necklace. What theme does this show?', c:['Courage and loyalty in dangerous times','Jewelry is valuable','Friends should keep secrets from parents','War is exciting'], a:0, e:'Annemarie risks danger to protect Ellen from the Nazis, showing everyday courage.' },
+{ s:'lit_novel', t:'mc', q:'A character who changes a lot during a novel is called...', c:['Dynamic','Static','Flat','Minor'], a:0, e:'Dynamic characters change. Static characters stay the same.' },
+// ---- Drama ----
+{ s:'lit_drama', t:'mc', q:'In a play script, the italic notes like (She slams the door.) are called...', c:['Stage directions','Dialogue','Narration','Footnotes'], a:0, e:'Stage directions tell actors how to move and speak, and describe the set.' },
+{ s:'lit_drama', t:'mc', q:'Plays are divided into large parts called...', c:['Acts','Chapters','Stanzas','Paragraphs'], a:0, e:'Plays have acts, which are split into scenes.' },
+{ s:'lit_drama', t:'mc', q:'The list of characters at the start of a play is the...', c:['Cast of characters','Glossary','Prologue only','Index'], a:0, e:'The cast list (dramatis personae) names who appears in the play.' },
+{ s:'lit_drama', t:'mc', q:'How is reading a play different from reading a novel?', c:['You learn about characters mostly through dialogue and action','Plays have no characters','Plays are always funny','Plays never have conflict'], a:0, e:'Plays usually have no narrator, so you infer feelings from what characters say and do.' }
+);
+
+Object.assign(window.LEARN = window.LEARN || {}, {
+lit_myth:{ what:'**Myths** are ancient stories that explain nature, teach lessons, and celebrate heroes. Greek myths are full of gods, monsters and heroes, and many follow the **hero\'s journey**.',
+  keys:['Myths often explain something in nature: Persephone explains the seasons.','Myths teach lessons: Icarus warns against **hubris**, too much pride.','The **hero\'s journey**: ordinary world → call to adventure → trials and helpers → the big ordeal → return home changed.','Greek gods act like people: they get jealous, angry and proud. Zeus rules from Mount Olympus.'],
+  ex:{ q:'Is Harry Potter a hero\'s journey?', steps:['Ordinary world: living under the stairs.','Call to adventure: the Hogwarts letter. Mentor: Dumbledore.','Trials, allies (Ron, Hermione) and an ordeal, then he returns home changed. Yes!'] },
+  watch:'Pandora opened a jar (often called a box). Prometheus gave fire. Don\'t mix them up.',
+  plan:['Read D\'Aulaires\' Book of Greek Myths or Rick Riordan\'s Percy Jackson\'s Greek Gods.','Map a favorite movie onto the hero\'s journey.','Find Greek words in brands and space: Nike, Apollo, Atlas.'],
+  links:[['Crash Course: The Hero\'s Journey',CC+'the-heros-journey-and-the-monomyth-crash-course-world-mythology-25/']], search:'Greek mythology hero\'s journey' },
+lit_folk:{ what:'**Folktales** are stories passed down by word of mouth. **Fables** are short tales with a moral, **legends** grow from real people, and **tricksters** win with brains.',
+  keys:['A **fable** is short, often has talking animals, and ends with a moral (Aesop\'s fables).','**Tricksters** like Anansi, Coyote and Br\'er Rabbit outsmart stronger characters.','Many cultures tell similar tales (Cinderella stories worldwide), showing **universal themes**.','A **legend** is based on a real person or place, exaggerated over time (King Arthur, Paul Bunyan).'],
+  ex:{ q:'"The Lion and the Mouse": a mouse frees a trapped lion. Moral?', steps:['The lion once spared the tiny mouse.','Later, the mouse chews the net to save the lion.','Moral: little friends may prove great friends; kindness is never wasted.'] },
+  watch:'A moral is the lesson, not a summary. "A mouse saves a lion" is a summary.',
+  plan:['Read Cinderella stories from three cultures and compare.','Write your own fable with a moral.','Ask a grandparent for a story they heard as a kid.'],
+  links:[['Crash Course: Tricksters',CC+'tricksters-an-introduction-crash-course-world-mythology-20/']], search:'fables folktales legends' },
+lit_poem:{ what:'**Poetry** packs big feelings into few words, using sound, images and comparisons. Read it aloud!',
+  keys:['Poems are built from **lines** and **stanzas**. Some rhyme; **free verse** doesn\'t.','**Sound devices**: rhyme, rhythm, alliteration (silly snakes), onomatopoeia (buzz).','**Figurative language**: simile (like/as), metaphor, personification.','Find the **speaker\'s** feeling and the poem\'s message: what changes from beginning to end?'],
+  ex:{ q:'Robert Frost, "Stopping by Woods on a Snowy Evening" ends: "And miles to go before I sleep." What does it mean?', steps:['Literally, the speaker has far to travel.','Figuratively, he has many responsibilities left in life.','Repeating the line twice makes it feel heavier and more thoughtful.'] },
+  watch:'The speaker is not always the poet. Say "the speaker."',
+  plan:['Read one poem aloud each day for a week.','Memorize a short poem (Frost or Dickinson).','Write a poem using one simile and one example of alliteration.'],
+  links:[['Crash Course: Emily Dickinson',CC+'before-i-got-my-eye-put-out-the-poetry-of-emily-dickinson-crash-course-english-lit-8/']], search:'poetry for middle school' },
+lit_novel:{ what:'A **novel** is a long story with characters who change, conflicts that build, and themes that develop. Sixth graders often read books like Hatchet, Wonder and Number the Stars.',
+  keys:['**Conflict** drives the plot: vs. nature, vs. person, vs. society, vs. self.','**Dynamic** characters change; **static** ones don\'t. Track the main character from start to end.','**Point of view** shapes what we know: first person ("I") or third person.','**Theme** grows across the whole book. Look at what the character learns.'],
+  ex:{ q:'Hatchet: how does Brian change?', steps:['At first he is scared, hungry and feels sorry for himself.','He learns to make fire, fish and build shelter through trial and error.','By the end he is patient and self-reliant. Theme: hardship can reveal strength.'] },
+  watch:'Theme is a sentence about life, not one word like "survival."',
+  plan:['Keep a reading journal: one sentence about the character each chapter.','Read Hatchet, Wonder or Number the Stars together and discuss.','Draw a plot mountain for the book.'],
+  links:[['Crash Course: How and Why We Read',CC+'how-and-why-we-read-crash-course-english-literature-1/']], search:'reading a novel middle school' },
+lit_drama:{ what:'A **play** is a story written to be performed. It uses dialogue and stage directions instead of narration.',
+  keys:['Plays are divided into **acts** and **scenes**.','**Stage directions** (in italics or parentheses) describe actions, settings and tone.','**Dialogue** carries the story. Each line starts with the speaker\'s name.','Without a narrator, you **infer** characters\' feelings from their words and actions.'],
+  ex:{ q:'(MAYA crosses her arms and turns away.) MAYA: Fine. Whatever. How does Maya feel?', steps:['Stage direction: crossed arms, turning away.','Dialogue: short, dismissive words.','She is upset or hurt, even though she says "fine."'] },
+  watch:'Don\'t read stage directions aloud as dialogue when acting a scene.',
+  plan:['Read a short play aloud as a family, each person taking a role.','Turn a page of a favorite novel into a script.','See a local theater or school play.'],
+  links:[['Crash Course: What Is Theater?',CC+'what-is-theater-crash-course-theater-1/']], search:'reading drama plays' }
+});
+
+window.MINI = window.MINI || {};
+function M(t,hk,h,p,q,a,c,w){return {title:t,hook:hk,steps:[{h:h,p:p,try:{q:q,a:a},cue:c}],wrap:w||[]};}
+Object.assign(window.MINI, {
+lit_myth:[
+ M('Myths explain nature','Before science, people told stories.','Explanation myths','Persephone eats pomegranate seeds in the Underworld and must return each year. Her mother Demeter grieves, causing winter.','What natural event does the Persephone myth explain?','The seasons.',['write','Invent a myth explaining why the moon changes shape.'],[['cc','Watch the Crash Course video: What Is Myth?',CC+'what-is-myth-crash-course-world-mythology-1/']]),
+ M('Myths teach lessons','Pride comes before a fall.','Hubris','Icarus ignored his father\'s warning and flew too high. His wings melted.','What is hubris?','Too much pride or overconfidence.',['discuss','When has overconfidence gotten someone in trouble?'],[]),
+ M('The hero\'s journey','Most adventure stories share one shape.','Stages','Ordinary world → call → refusal → mentor → trials → ordeal → reward → return changed.','Name the mentor in Star Wars (A New Hope).','Obi-Wan Kenobi.',['write','Map your favorite movie onto the hero\'s journey.'],[['cc','Watch the Crash Course video: The Hero\'s Journey',CC+'the-heros-journey-and-the-monomyth-crash-course-world-mythology-25/']]),
+ M('Gods with human flaws','Greek gods were powerful and moody.','Olympians','Zeus (sky), Poseidon (sea), Athena (wisdom), Hades (Underworld). They feel jealousy, anger and pride.','Who is the goddess of wisdom?','Athena.',['search','Learn more: search "Greek gods family tree"','Greek gods family tree'],[['cc','Watch the Crash Course video: Greek and Roman Pantheons',CC+'the-greeks-and-romans-pantheons-part-3-crash-course-world-mythology-9/']])
+],
+lit_folk:[
+ M('Fables','Short stories with a lesson.','Find the moral','Aesop\'s fables use animals to teach. The tortoise wins by steady effort.','Moral of "The Boy Who Cried Wolf"?','Liars aren\'t believed, even when they tell the truth.',['write','Write a 5-sentence fable with a moral.'],[]),
+ M('Tricksters','Brains beat brawn.','Clever heroes','Anansi (West Africa), Coyote (Native American), Br\'er Rabbit (African American folklore).','How do tricksters usually win?','By being clever.',['discuss','Which modern characters are tricksters? (Bugs Bunny?)'],[['cc','Watch the Crash Course video: Tricksters',CC+'tricksters-an-introduction-crash-course-world-mythology-20/']]),
+ M('Universal themes','The same story, around the world.','Compare versions','Cinderella-like tales: Yeh-Shen (China), Rhodopis (Egypt), Sootface (Ojibwe).','What theme do Cinderella stories share?','Kindness and goodness are rewarded.',['search','Learn more: search "Cinderella stories around the world"','Cinderella stories around the world'],[]),
+ M('Legends','Real roots, tall branches.','Legend vs. myth','Legends grow from real people (Johnny Appleseed was real). Myths explain the world.','Was King Arthur a myth or legend?','A legend (possibly based on a real leader).',['real','Look up a Plymouth or Massachusetts legend.'],[])
+],
+lit_poem:[
+ M('Lines and stanzas','Poems are shaped on purpose.','Structure','A line is one row; a stanza is a group of lines. Free verse doesn\'t rhyme or follow a beat.','Two rhyming lines together?','A couplet.',['experiment','Rearrange a short poem\'s lines. Does the meaning change?'],[]),
+ M('Sound devices','Poems are made to be heard.','Hear it','Rhyme, rhythm, alliteration, onomatopoeia.','"Buzz," "pop," "sizzle" are examples of?','Onomatopoeia.',['experiment','Read a poem aloud and clap the rhythm.'],[]),
+ M('Figurative language','Comparisons create pictures.','Simile, metaphor, personification','"Snow is a blanket." "The sun smiled."','"The sun smiled" is?','Personification.',['write','Write a metaphor about your best friend.'],[['cc','Watch the Crash Course video: The Poetry of Emily Dickinson',CC+'before-i-got-my-eye-put-out-the-poetry-of-emily-dickinson-crash-course-english-lit-8/']]),
+ M('Speaker and message','Who is talking, and what changes?','Find the shift','Look for a turn: words like "but" or "yet," or a new stanza mood.','Why say "speaker" not "poet"?','The voice in a poem may not be the poet\'s own.',['discuss','Read "The Road Not Taken." What choice is the speaker thinking about?'],[])
+],
+lit_novel:[
+ M('Conflict','No problem, no story.','Four types','vs. nature (Hatchet), vs. person, vs. society (Number the Stars), vs. self.','Annemarie vs. Nazi soldiers is?','Character vs. society (and person).',['write','Name the main conflict in the book you\'re reading.'],[]),
+ M('Character change','Watch who grows.','Dynamic vs. static','Auggie grows more confident; classmates like Jack learn kindness.','A character who stays the same?','Static.',['write','Describe your main character at the start vs. end.'],[]),
+ M('Point of view','Who tells the story matters.','First vs. third','Hatchet is third person, close to Brian. Wonder is first person, with multiple narrators.','Why use several narrators?','To show different perspectives.',['write','Retell a scene from another character\'s view.'],[]),
+ M('Theme across a book','Big lessons build slowly.','Track it','Note moments when a character learns something.','One theme of Wonder?','"Choose kind," or kindness matters.',['discuss','What theme stays with you from a favorite book?'],[['cc','Watch the Crash Course video: How and Why We Read',CC+'how-and-why-we-read-crash-course-english-literature-1/']])
+],
+lit_drama:[
+ M('Acts and scenes','Plays have chapters too.','Structure','Acts are big sections; scenes change place or time.','What usually starts a new scene?','A change in place or time.',['experiment','Act out one scene with family.'],[['cc','Watch the Crash Course video: What Is Theater?',CC+'what-is-theater-crash-course-theater-1/']]),
+ M('Stage directions','Hidden instructions.','Read the italics','(whispering) tells how to say a line; (Lights fade.) sets the mood.','Are stage directions spoken aloud?','No.',['write','Add stage directions to a short dialogue.'],[]),
+ M('Dialogue','Talk drives the story.','Script format','NAME: line. No quotation marks.','How do you know who\'s speaking in a script?','The name before the line.',['write','Write a 6-line script of a funny argument.'],[]),
+ M('Inferring feelings','No narrator to explain.','Words + actions','Combine what characters say with what they do.','"(Smiling) I\'m fine." vs. "(Tearing up) I\'m fine." Difference?','The first is likely fine; the second is upset.',['discuss','Watch a short scene with the sound off. What can you tell?'],[])
+]
+});
+})();

@@ -256,11 +256,16 @@ function learnPage(){
   const IC = ['#FFD84D','#8FB0FF','#8EE0B4','#FF9FBF','#D2BEFF','#FFC48A','#8FE3EA'];
   B.sections.forEach(S => {
     h += `<h2 class="lsec"><span class="stk" style="background:${pal(S)[0]}">${esc(S.name)}</span></h2>`;
+    const I = (window.INTRO || {})[S.id];
+    if (I) h += `<section class="intro" style="--band:${pal(S)[0]}"><div class="intro-h">Crash course: ${esc(S.name.replace(/^Readiness: /, ''))}</div>
+      <div class="intro-g"><div><div class="h3">Why we learn it</div><p>${fmt(I.why)}</p></div><div><div class="h3">What to expect</div><p>${fmt(I.expect)}</p></div>
+      <div><div class="h3">What you'll walk away with</div><ul>${I.walk.map(w => `<li>${fmt(w)}</li>`).join('')}</ul></div></div>
+      ${I.cc ? `<a class="intro-v" href="${I.cc[1]}" target="_blank" rel="noopener">▶ Watch first: ${esc(I.cc[0])} (Crash Course) ↗</a>` : ''}</section>`;
     Object.entries(S.skills).forEach(([id, name]) => {
       const x = L[id] || {};
       h += `<article class="lesson" id="${id}"><div class="crumb">Learn › ${esc(S.name)} › <b>${esc(name)}</b></div><h3>${esc(name)}</h3>`;
       if (x.what) h += `<p class="what">${fmt(x.what)}</p>`;
-      if (x.keys) h += `<h4>Key ideas</h4><div class="ideas">${x.keys.map((k, n) => `<button class="idea" data-skill="${id}" data-n="${n}" aria-haspopup="dialog"><span class="num-badge" style="background:${IC[n % IC.length]}">${n + 1}</span><span class="idea-t">${fmt(k)}<span class="idea-go">Open mini-lesson →</span></span></button>`).join('')}</div>`;
+      if (x.keys) h += `<h4>Key ideas</h4><div class="ideas">${x.keys.map((k, n) => `<button class="idea" data-skill="${id}" data-n="${n}" aria-haspopup="dialog"><span class="num-badge" style="background:${IC[n % IC.length]}">${n + 1}</span><span class="idea-t"><span>${fmt(k)}</span><span class="idea-go">Open mini-lesson →</span></span></button>`).join('')}</div>`;
       if (x.ex) h += `<div class="ex"><div class="ex-h">Worked example</div><div class="ex-b"><p class="exq">${fmt(x.ex.q)}</p><ol>${x.ex.steps.map(k => `<li>${fmt(k)}</li>`).join('')}</ol></div></div>`;
       if (x.watch) h += `<div class="watch">${ICON.warn}<div><div class="h3">Watch out!</div><p>${fmt(x.watch)}</p></div></div>`;
       const nq = ALL.filter(q => q.s === id).length;

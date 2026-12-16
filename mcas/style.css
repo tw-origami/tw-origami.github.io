@@ -203,3 +203,10 @@ dialog.mini::backdrop{background:rgba(20,20,20,.55)}
 .mini-wrap .h3{font-size:22px}
 .as-link{display:flex;align-items:center;justify-content:center;text-decoration:none}
 @media(max-width:640px){dialog.mini{padding:20px}.mini-h{font-size:27px}}
+
+.intro{margin:0 0 26px;padding:22px 24px;border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:6px 6px 0 var(--ink);border-top:14px solid var(--band)}
+.intro-h{font-weight:800;font-size:22px;margin-bottom:12px}
+.intro-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.intro-g p,.intro-g ul{margin:6px 0 0;font-size:17px;line-height:1.5}.intro-g ul{padding-left:20px}
+.intro-v{display:inline-block;margin-top:16px;padding:10px 16px;border:3px solid var(--ink);border-radius:999px;background:#C9F0D8;color:var(--ink);font-weight:700;text-decoration:none}
+.intro-v:hover{transform:translateY(-2px)}
