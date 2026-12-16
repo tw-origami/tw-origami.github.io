@@ -91,6 +91,11 @@
   .toast.good{ background:rgba(209,250,229,.94); color:var(--good-ink); }
   .toast.oops{ background:rgba(63,29,43,.92); color:#fff; }
   .toast .e{ font-size:84px; line-height:1; }
+  .stage.review{ pointer-events:none; }
+  .review-bar{ display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin:14px auto 0; padding:12px 18px; border-radius:18px; background:#3f1d2b; color:#fff; font-weight:800; font-size:18px; max-width:640px; animation:pop .25s ease-out; }
+  .review-bar .btn{ font-size:20px; }
+  .pad .stepn{ position:absolute; top:2px; right:6px; font-size:14px; font-weight:900; }
+  .pad.want{ outline:4px solid #10b981; outline-offset:-4px; }
   @keyframes pop{ from{ transform:scale(.8); opacity:0 } to{ transform:scale(1); opacity:1 } }
   .shake{ animation:shake .3s; }
   @keyframes shake{ 25%{ transform:translateX(-6px) } 75%{ transform:translateX(6px) } }
@@ -260,9 +265,22 @@ async function playSession(id){
     if(ok && streak >= 2){ level = Math.min(20, level+1); streak = 0; up = true; }
     if(!ok && misses >= 2){ level = Math.max(1, level-1); misses = 0; }
     const msg = ok ? cheer() : soft();
-    stage.append(h('div',{class:'toast '+(ok?'good':'oops')}, h('div',{class:'e'}, ok?'✓':'✗'), msg, up && !little ? h('div',{style:'font-size:18px'},'Level up ↑') : null));
     if(little) say(msg);
-    await wait(ok ? 900 : 1300);
+    if(ok){
+      stage.append(h('div',{class:'toast good'}, h('div',{class:'e'}, '✓'), msg, up && !little ? h('div',{style:'font-size:18px'},'Level up ↑') : null));
+      await wait(900);
+    } else {
+      // Wrong: leave the puzzle on screen (with the right answer shown) and wait for Next, so they can see why.
+      stage.classList.add('review');
+      let go; const next = new Promise(r => go = r);
+      const btn = h('button',{class:'btn', on:{click:()=>go()}}, little ? '👉' : 'Next →');
+      const bar = h('div',{class:'review-bar'}, h('span',{}, '✗ ' + (little ? '' : 'Not quite — look at the right answer, then tap Next.')), btn);
+      stage.after(bar); setTimeout(()=>btn.focus(), 50);
+      const key = e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); go(); } };
+      setTimeout(()=>document.addEventListener('keydown', key), 400);
+      await next;
+      document.removeEventListener('keydown', key); bar.remove(); stage.classList.remove('review');
+    }
     if(mine !== SESSION) return;
   }
   p.levels[id] = level; p.stars = (p.stars||0) + got; save();
@@ -307,7 +325,10 @@ async function glowRound(level, ctx){
   const [p, done] = roundPromise(); let k = 0;
   pads.forEach((pad,i) => { pad.disabled = false; pad.onclick = () => {
     pad.classList.add('on'); tone(NOTES[i],150); setTimeout(()=>pad.classList.remove('on'),180);
-    if(i !== want[k]){ pad.classList.add('shake'); setTimeout(()=>done(false),300); return; }
+    if(i !== want[k]){ pad.classList.add('shake'); pads.forEach(x=>x.disabled=true);
+      [...new Set(want)].forEach(w => { pads[w].classList.add('want'); pads[w].style.position='relative';
+        pads[w].append(h('span',{class:'stepn'}, want.map((v,m)=>v===w?m+1:null).filter(Boolean).join(','))); });
+      ctx.prompt('The trail was: ' + want.map(w=>syms[w]).join(' → '), 'Here is the trail'); setTimeout(()=>done(false),300); return; }
     if(++k === want.length) setTimeout(()=>done(true),300);
   }; });
   return p;
