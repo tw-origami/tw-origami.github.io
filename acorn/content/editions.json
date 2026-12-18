@@ -1,6 +1,29 @@
 {
  "editions": [
   {
+   "date": "2026-12-17",
+   "freshSince": "2026-12-17",
+   "top": "walter-paster-104",
+   "more": [
+    "pantanal-jaguar-refuge",
+    "plymouth-linemen-college",
+    "bark-act-pet-shelters",
+    "andes-church-restored",
+    "food-allergies-falling",
+    "prom-queen-105",
+    "weather-cold-weekend"
+   ],
+   "bigQuestion": "If you could throw a party for someone in your community, who would it be and what would you do?",
+   "didYouKnow": {
+    "fact": "A jaguar has the strongest bite of any big cat for its size.",
+    "detail": "It can bite right through a turtle shell."
+   },
+   "mindsetMoment": {
+    "headline": "Keep working, keep dreaming.",
+    "line": "Matt Eliason says never be totally satisfied. Keep working toward your goal, one step at a time."
+   }
+  },
+  {
    "date": "2026-12-16",
    "freshSince": "2026-12-16",
    "top": "dingo-mom-rescue",
