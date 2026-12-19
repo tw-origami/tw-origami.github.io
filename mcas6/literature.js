@@ -107,3 +107,6 @@ lit_drama:[
 // Full-length lessons, shown as buttons on the skill page.
 window.DEEP = Object.assign(window.DEEP || {}, { rp:[{ title:'Ratios: whose lemonade is more lemony?', href:'lessons/ratios.html' }] });
 window.DEEP.evid = [{ title:'Evidence: who ate the last muffin?', href:'lessons/evidence.html' }];
+Object.assign(window.DEEP, {
+  idea:[{ title:'Theme: what is this story really about?', href:'lessons/theme.html' }],
+  ns:[{ title:'Fractions: how many scoops are in the bag?', href:'lessons/fractions.html' }] });

@@ -111,3 +111,6 @@ window.DEEP = Object.assign(window.DEEP || {}, {
 Object.assign(window.DEEP, {
   lit_ody:[{ title:'The Odyssey: would you tell the giant your name?', href:'lessons/odyssey.html' }],
   force:[{ title:'Newton\'s laws: who pushed you forward?', href:'lessons/newtons-laws.html' }] });
+Object.assign(window.DEEP, {
+  gen:[{ title:'Heredity: where did those blue eyes come from?', href:'lessons/heredity.html' }],
+  lin:[{ title:'Linear equations: which phone plan is cheaper?', href:'lessons/linear-equations.html' }] });
