@@ -224,7 +224,7 @@ function depth(t){
   if (t.type === "rug") return -2000;
   if (WALL.includes(t.type)) return -1000;
   const seat = t.on && S.things.find(o=>o.id===t.on);
-  return seat ? seat.y+1 : t.y;
+  return seat ? depth(seat)+1 : t.y;
 }
 const visible = t => t.place === S.place || t.place === "bag";
 function drawScene(){ $("scene").innerHTML = PLACES[S.place].draw(S); }
@@ -316,19 +316,19 @@ svg.addEventListener("pointermove", e => {
   const p = point(e);
   if (Math.hypot(p.x-d.sx,p.y-d.sy) > 8) d.moved = true;
   const x = Math.max(30,Math.min(970,p.x+d.dx)), y = Math.max(50,Math.min(742,p.y+d.dy));
-  for (const r of S.things) if (r.on === d.t.id){ r.x += x-d.t.x; r.y += y-d.t.y; place(r); }  // riders come along
+  carry(d.t.id, x-d.t.x, y-d.t.y);  // whatever is on it comes along
   d.t.x = x; d.t.y = y; place(d.t);
 });
 function drop(e){
   const d = drags.get(e.pointerId); if (!d) return;
   drags.delete(e.pointerId);
   const t = d.t;
-  if (!d.moved){ settle(t); render(); poke(t); bounce(t.id); return; }
+  if (!d.moved){ land(t); render(); poke(t); bounce(t.id); return; }
   const b = $("box").getBoundingClientRect();
   if (e.clientX>b.left && e.clientX<b.right && e.clientY<b.bottom && !isFriend(t) && t.type!=="gull" && t.type!=="keys"){
-    remove(t); tone(200,.3); render(); return;
+    letGo(t.id); remove(t); tone(200,.3); render(); return;
   }
-  settle(t); render();
+  land(t); render();
 }
 svg.addEventListener("pointerup", drop);
 svg.addEventListener("pointercancel", drop);
@@ -349,7 +349,30 @@ function poke(t){
   }
 }
 const near = (t,x,y,r) => Math.hypot(t.x-x,t.y-y) < r;
-const SEATS = {sofa:.3, armchair:.3, swing:.3, bed:.42};
+/* things that hold other things: how far up (0 = feet, 1 = top) their surface is */
+const SURFACE = {bed:.42, sofa:.3, armchair:.3, swing:.3, cushion:.55, rowboat:.45, laundry:.6,
+  worktable:.95, sidetable:.94, cabinet:.94, desk:.56, nightstand:.56, vanity:.43, sinkunit:.62, cart:.82,
+  shelf:.92, bookshelf:.95, fridge:.97, fridge2:.97, washer:.95, microwave:.93, case:.93, toaster:.9};
+const SEATED = ["bed","sofa","armchair","swing"];  // friends and pets get comfy on these
+const canStack = t => !WALL.includes(t.type) && t.type!=="rug" && t.type!=="shelf" && (!(t.type in BIG) || ["tv","microwave","mixer"].includes(t.type));
+const ridersOf = id => S.things.filter(r=>r.on===id);
+const carry = (id,dx,dy) => { for (const r of ridersOf(id)){ r.x += dx; r.y += dy; if (nodes.has(r.id)) place(r); carry(r.id,dx,dy); } };
+const isAbove = (o,id) => !!o && (o.id===id || isAbove(S.things.find(p=>p.id===o.on),id));  // never stack in a circle
+function letGo(id){  // whatever was on it goes to the floor
+  for (const r of ridersOf(id)){ const y = 645; delete r.on; delete r.sleep; carry(r.id,0,y-r.y); r.y = y; }
+}
+function surfaceUnder(t,others){
+  const tops = others.filter(o=>o.type in SURFACE && !isAbove(o,t.id))
+    .map(o=>({o, y:o.y-heightOf(o)*SURFACE[o.type]}))
+    .filter(({o,y})=>Math.abs(t.x-o.x)<Math.max(widthOf(o)*.48,40) && t.y>=y-80 && t.y<=Math.min(o.y-8,y+55));
+  return tops.sort((a,b)=>Math.abs(t.y-a.y)-Math.abs(t.y-b.y))[0];
+}
+function land(t){
+  const x = t.x, y = t.y;
+  settle(t);
+  if (t.place==="bag" || !S.things.includes(t)) letGo(t.id);
+  else carry(t.id, t.x-x, t.y-y);
+}
 function settle(t){
   if (t.y > BAG_Y){ t.place = "bag"; t.y = 735; t.x = Math.max(60,Math.min(t.x,820));
     const taken = S.things.filter(o=>o!==t && o.place==="bag").map(o=>o.x);   // slide into the nearest free spot
@@ -381,13 +404,15 @@ function settle(t){
   if (S.place==="cottage" && t.type==="keys" && !S.chest && t.x>780 && t.y>450){
     remove(t); S.chest = true; spawn("crown",890,490,"cottage").y = 490; found("chest"); return;
   }
-  if (isFriend(t) || t.type in PETS){
-    const seat = others.find(o=>o.type in SEATS && Math.abs(t.x-o.x)<widthOf(o)/2 && t.y>o.y-heightOf(o)-20 && t.y<o.y+15);
-    if (seat){
-      t.on = seat.id; t.y = seat.y - heightOf(seat)*SEATS[seat.type];
-      if (seat.type==="bed"){ t.sleep = true; tone(196,.6); } else tone(294,.2);
+  if (canStack(t)){
+    const top = surfaceUnder(t,others);
+    if (top){
+      t.on = top.o.id; t.y = top.y;
+      if (top.o.type==="bed" && (isFriend(t) || t.type in PETS)){ t.sleep = true; tone(196,.6); } else tone(294,.12);
       return;
     }
+  }
+  if (isFriend(t) || t.type in PETS){
     if (S.place==="light" && t.x>80 && t.x<345 && t.y>380 && t.y<560){ t.sleep = true; t.y = 505; tone(196,.6); return; }
   }
   if (WALL.includes(t.type)){ tone(330,.08); return; }
