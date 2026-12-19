@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Pebble Harbor · The Learn Zone</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1f3347;font-family:ui-rounded,-apple-system,system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+  body{display:flex;flex-direction:column;height:100dvh}
+  nav{display:flex;gap:6px;padding:6px;justify-content:center;flex-wrap:wrap}
+  button,nav a{font:700 16px ui-rounded,system-ui,sans-serif;min-height:48px;padding:6px 12px;border-radius:14px;border:3px solid #fff;background:#fff;color:#1f3347;text-decoration:none;display:flex;align-items:center;gap:6px;cursor:pointer}
+  nav button[aria-current="true"]{border-color:#111;box-shadow:0 0 0 3px #fff;text-decoration:underline;text-underline-offset:4px}
+  #stage{flex:1;min-height:0;width:100%;touch-action:none;display:block}
+  .thing{cursor:grab}
+  .tap{cursor:pointer}
+  .sheet#toys>div{max-width:760px;line-height:1.4}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+  #grid button{justify-content:center;margin:0;padding:4px;height:82px;border:2px solid #d9c3b0}
+  #grid img{max-width:100%;max-height:68px;pointer-events:none}
+  .sheet{position:fixed;inset:0;background:rgba(10,20,30,.7);display:none;align-items:center;justify-content:center;padding:16px}
+  .sheet.open{display:flex}
+  .sheet>div{background:#fff;color:#1f3347;border-radius:20px;padding:20px 24px;max-width:420px;max-height:90%;overflow:auto;font-size:18px;line-height:1.9}
+  .sheet h2{margin:0 0 8px}
+  .sheet>div>button{border-color:#1f3347;margin-top:12px}
+  .sheet ul{list-style:none;padding:0;margin:0}
+  @media (prefers-reduced-motion:no-preference){
+    .bounce{animation:b .5s} @keyframes b{40%{transform:translateY(-22px)}}
+    .float{animation:f 1.4s ease-out forwards} @keyframes f{to{transform:translateY(-70px);opacity:0}}
+    .sway{animation:s 3s ease-in-out infinite alternate} @keyframes s{to{transform:translateX(14px)}}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="../dev.html" aria-label="Back to The Learn Zone">← Back</a>
+  <span id="places" style="display:contents"></span>
+  <button id="box">🎁 Toy box</button>
+  <button id="stars">★ <span id="count">0/6</span></button>
+  <button id="music" aria-pressed="false">♪ Music: off</button>
+</nav>
+<svg id="stage" viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet" aria-label="Pebble Harbor play area">
+  <defs><linearGradient id="shade" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7a2a20" stop-opacity=".25"/></linearGradient></defs>
+  <g id="scene"></g><g id="bag"></g><g id="things"></g><g id="fx" pointer-events="none"></g>
+</svg>
+<div id="toys" class="sheet"><div>
+  <h2>Toy box</h2>
+  <p>Tap something to put it in this room. To put it away, drag it onto the 🎁 Toy box button.</p>
+  <div id="grid"></div>
+  <button id="toysClose">Done</button>
+</div></div>
+<div id="panel" class="sheet"><div>
+  <h2>Harbor secrets</h2>
+  <ul id="list"></ul>
+  <button id="close">Keep playing</button>
+  <button id="reset">Start over</button>
+</div></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const BAG_Y = 660, KEY = "pebbleHarbor5";
+const SIZES = {"alert":[187,143],"arcade":[159,152],"armchair":[200,178],"backpack":[199,173],"bag":[163,145],"bandaid":[205,132],"bathtub":[221,155],"beanie":[173,176],"bed":[210,179],"bird":[183,155],"bolt":[160,137],"bookshelf":[172,185],"boots":[193,161],"bow":[163,134],"bunnytoy":[181,165],"cactus":[141,163],"camera":[189,119],"can":[186,129],"cap":[197,134],"cat":[187,170],"chat":[170,126],"check":[180,131],"clip":[186,123],"clock":[151,143],"confetti":[176,134],"cushion":[179,145],"desk":[238,164],"desklamp":[140,169],"dog":[188,166],"dollhouse":[180,157],"drops":[109,117],"duck":[137,127],"earphones":[156,134],"fireworks":[200,148],"fishbowl":[193,153],"flower":[145,150],"flowers":[175,177],"fridge":[142,184],"frog":[128,115],"gift":[181,153],"guitar":[175,158],"hamster":[161,158],"headphones":[183,177],"hearts":[165,115],"keys":[172,134],"ladybug":[163,119],"laptop":[169,129],"laundry":[199,146],"monstera":[174,146],"moon":[173,146],"nightstand":[144,156],"notes":[187,114],"overalls":[178,172],"painting":[163,144],"purse":[179,178],"rabbit":[162,169],"radio":[171,133],"rainbow":[230,130],"raincloud":[182,141],"rug":[221,120],"scarf":[197,175],"shine":[176,127],"shoes":[205,148],"shopbag":[165,143],"sink":[163,177],"skateboard":[217,117],"slippers":[189,123],"socks":[175,166],"sofa":[207,158],"sparkles":[148,125],"splash":[169,126],"starglasses":[207,109],"strawhat":[243,134],"sunglasses":[187,94],"swing":[145,194],"teddy":[160,170],"toaster":[190,127],"towels":[189,137],"train":[222,129],"turtle":[222,141],"tv":[170,175],"umbrella":[99,151],"vanity":[157,195],"washer":[148,147],"sugarpot":[140,177],"sprinkles":[125,160],"flourjar":[124,157],"cakebox":[163,156],"tin":[172,158],"bowl":[176,116],"rollingpin":[186,55],"whisk":[73,162],"spatula":[69,162],"spoon":[77,158],"jug":[160,125],"scale":[135,160],"muffintin":[175,115],"tray":[180,104],"mitts":[157,154],"apron":[177,174],"cloth":[140,138],"eggs":[160,135],"milk":[89,158],"butter":[168,89],"dough":[343,254],"flour":[153,145],"bread":[382,234],"cookies":[189,121],"cupcake":[262,329],"croissant":[167,108],"piping":[121,167],"plate":[167,142],"pitcher":[149,141],"geranium":[156,168],"oven":[275,321],"ovenopen":[279,338],"fridge2":[206,352],"worktable":[363,242],"shelf":[345,100],"cabinet":[302,234],"sinkunit":[292,308],"mixer":[262,272],"microwave":[292,210],"case":[329,289],"cart":[276,253],"sidetable":[354,234],"gull":[331,313],"fish":[403,197],"apple":[269,292],"crown":[318,238],"chest":[355,267],"chestopen":[343,317]};
+
+/* ---------- art (all drawn here; origin = bottom centre) ---------- */
+const O = 'stroke="#4a2030" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+const rect = (x,y,w,h,fill,r=6,extra="") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${O} ${extra}/>`;
+const shine = (tag,fill) => fill==="none" ? "" : tag.replace("/>",' style="fill:url(#shade);stroke:none"/>');
+const circ = (x,y,r,fill) => { const c = `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${O}/>`; return c + (r>8?shine(c,fill):""); };
+const path = (d,fill="none",extra="") => { const p = `<path d="${d}" fill="${fill}" ${O} ${extra}/>`; return p + shine(p,fill); };
+const pic = (name,x,y,w,h) => `<image href="img/s/${name}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const tag = (x,y,t,w=150) => rect(x-w/2,y-22,w,34,"#fff6e6",17)+text(x,y+3,t,21,"#4a2030");
+const text = (x,y,t,size=22,fill="#23303d") => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${fill}">${t}</text>`;
+
+const FRIENDS = {pip:100.5, juno:100.5, bo:86.0, mia:92.1};  // width at 165 tall
+function friendArt(t){
+  const w = FRIENDS[t.type];
+  return `<image href="img/${t.type}${t.sleep?"_sleep":""}.webp" x="${-w/2}" y="-165" width="${w}" height="165" preserveAspectRatio="xMidYMax meet"/>` + worn(t);
+}
+/* things that can be worn: [width, bottom edge on a friend, sideways shift] */
+const HEAD = {cap:[80,-122,4], strawhat:[108,-118,0], beanie:[78,-116,0], bow:[44,-124,22], clip:[40,-122,-22], headphones:[92,-80,0], earphones:[96,-80,0], crown:[58,-132,0]};
+const FACE = {sunglasses:[64,-92,0], starglasses:[74,-88,0]};
+function wearArt(type){
+  const [w,bottom,dx] = HEAD[type] || FACE[type];
+  const h = w*SIZES[type][1]/SIZES[type][0];
+  return pic(type,dx-w/2,bottom-h,w,h);
+}
+function worn(t){
+  const art = (t.face?wearArt(t.face):"") + (t.hat?wearArt(t.hat):"");
+  if (!art) return art;
+  if (isFriend(t)) return `<g transform="translate(0,-121) scale(1.07) translate(0,106)">${art}</g>`;  // fit the bigger heads
+  return `<g transform="translate(${t.type==="gull"?13:0},${-heightOf(t)+90}) scale(.65)">${art}</g>`;
+}
+const ART = {
+  gull: t => { const w = 90*SIZES.gull[0]/SIZES.gull[1]; return pic("gull",-w/2,-90,w,90) + (t ? worn(t) : ""); }
+};
+for (const k in FRIENDS) ART[k] = friendArt;
+
+/* ---------- stickers: height on screen, by kind ---------- */
+const BIG = {fridge2:200,worktable:180,sidetable:125,cabinet:150,sinkunit:175,mixer:110,microwave:95,case:185,cart:140,oven:280,bed:150,sofa:130,armchair:140,swing:190,fridge:190,desk:135,bookshelf:180,bathtub:125,vanity:165,sink:125,washer:120,dollhouse:135,arcade:145,tv:110,nightstand:105};
+const PETS = {cat:85,dog:90,hamster:60,turtle:60,frog:48,bird:65,rabbit:80,ladybug:36,duck:55};
+const WALL = ["clock","painting","rainbow","moon","raincloud"];
+const HEIGHT = Object.assign({fish:42,apple:46,crown:48,shelf:70,dough:45,bread:48,cupcake:58,croissant:48,cookies:55,sugarpot:70,sprinkles:68,flourjar:68,cakebox:65,tin:75,bowl:48,rollingpin:32,whisk:75,spatula:75,spoon:75,jug:60,scale:80,muffintin:45,tray:40,eggs:55,milk:68,butter:40,flour:68,piping:70,plate:55,pitcher:65,geranium:80,apron:90,rug:80,clock:80,painting:95,rainbow:90,moon:90,raincloud:80,guitar:95,umbrella:100,monstera:105,teddy:90,bunnytoy:90,train:70,skateboard:45,desklamp:85,flowers:85,cactus:75,laundry:80,fishbowl:65,backpack:75,bag:80}, BIG, PETS);
+const NAMES = Object.keys(SIZES);
+for (const n of NAMES){
+  const h = HEIGHT[n] || 55, w = h*SIZES[n][0]/SIZES[n][1];
+  if (!ART[n]) ART[n] = t => pic(n,-w/2,-h,w,h) + (t && PETS[n] ? worn(t) : "");
+}
+const FOOD = ["bread","cupcake","apple","fish","croissant","cookies"], HATS = Object.keys(HEAD).concat(Object.keys(FACE));
+const isFriend = t => t.type in FRIENDS;
+const wearsHats = t => isFriend(t) || t.type === "gull" || t.type in PETS;
+const heightOf = t => isFriend(t) ? 165 : t.type === "gull" ? 90 : SIZES[t.type] ? (HEIGHT[t.type] || 55) : 45;
+const widthOf = t => SIZES[t.type] ? heightOf(t)*SIZES[t.type][0]/SIZES[t.type][1] : 90;
+
+/* ---------- places ---------- */
+// a fixed sticker: centre x, bottom y, width
+const prop = (n,x,y,w) => `<image href="img/s/${n}.webp" x="${x-w/2}" y="${y-w*SIZES[n][1]/SIZES[n][0]}" width="${w}" height="${w*SIZES[n][1]/SIZES[n][0]}"/>`;
+const bg = n => `<image href="img/${n}.jpg" width="1000" height="750"/>`;
+const hot = (act,x,y,w,h) => `<rect class="tap" data-act="${act}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>`;
+const PLACES = {
+  dock: {name:"Dock", icon:"⚓",
+    floors:[[0,630,518],[720,930,505],[0,1000,645]],
+    draw: () => bg("dock") + tag(845,595,"Tap to fish") + hot("fish",660,520,340,140)},
+  bakery: {name:"Bakery", icon:"🥖",
+    floors:[[0,1000,645],[350,650,473],[60,360,330]],
+    draw: s => bg("cottage") + tag(500,130,"Pebble Bakery",220)
+      + prop("shelf",210,408,300)
+      + prop("worktable",500,648,300)
+      + `<g class="tap" data-act="dough">${prop("tin",100,645,140)}${tag(100,610,"Dough +",130)}</g>`
+      + `<g class="tap" data-act="cupcake">${prop("cakebox",260,645,130)}${prop("cupcake",260,540,52)}${tag(260,610,"Cupcake +",126)}</g>`
+      + prop(s.baking?"oven":"ovenopen",830,650,235)
+      + tag(830,340,s.baking?"Baking… door shut":"Oven: add dough",210)},
+  light: {name:"Lighthouse", icon:"🗼",
+    floors:[[0,1000,645],[660,915,238]],
+    draw: s => bg("light")
+      + (s.lamp ? `<rect width="1000" height="750" fill="#101a45" opacity=".6"/>`
+        + `<path d="M787,178 L0,60 L0,330z" fill="#fff3a8" opacity=".5"/>`
+        + rect(737,153,101,52,"#fff3a8") + pic("moon",60,50,140,118)
+        + [[300,70],[420,150],[560,90],[930,200],[250,260]].map(p=>text(p[0],p[1],"✦",28,"#fff")).join("") : "")
+      + tag(210,585,"Nap bed",120)
+      + `<g class="tap" data-act="lamp">${rect(735,478,105,88,"#fff6e6",16)}${text(787,512,"LAMP",22)}${text(787,546,s.lamp?"ON ☀":"OFF ○",26)}</g>`},
+  cottage: {name:"Cottage", icon:"🏠",
+    floors:[[0,1000,645],[50,330,300]],
+    draw: s => bg("cottage")
+      + prop("shelf",190,378,300)
+      + `<g class="tap" data-act="chest">${prop(s.chest?"chestopen":"chest",885,652,170)}${tag(885,622,s.chest?"OPEN":"LOCKED",116)}</g>`}
+};
+
+/* ---------- state ---------- */
+const SECRETS = {bake:"Bake a loaf of bread", feed:"Share a snack with a friend", fish:"Catch a fish", lamp:"Light up the lighthouse", gull:"Give the gull a hat", chest:"Open the treasure chest"};
+let nextId = 1;
+const make = (type,place,x,y) => ({id:nextId++,type,place,x,y});
+function fresh(){
+  nextId = 1;
+  const things = [];
+  const add = (type,place,x,y,more) => things.push(Object.assign(make(type,place,x,y),more));
+  add("pip","dock",215,518); add("juno","dock",395,518); add("gull","dock",542,518); add("keys","dock",825,505);
+  add("bo","bag",90,735); add("mia","bakery",690,645);
+  add("flourjar","bakery",120,330); add("sprinkles","bakery",200,330); add("sugarpot","bakery",290,330);
+  add("bowl","bakery",400,473); add("rollingpin","bakery",500,473); add("eggs","bakery",595,473); add("apple","bag",200,735);
+  add("painting","cottage",430,250); add("clock","cottage",620,200); add("bed","cottage",150,645);
+  add("rug","cottage",440,655); add("armchair","cottage",620,645); add("teddy","cottage",360,645);
+  add("cat","cottage",470,645); add("monstera","cottage",740,645);
+  add("cap","cottage",95,300); add("strawhat","cottage",190,300); add("beanie","cottage",285,300);
+  add("dog","light",470,645);
+  return {place:"dock", lamp:false, chest:false, baking:false, found:[], things};
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+if (!S || !Array.isArray(S.things)) S = fresh();
+nextId = 1 + Math.max(0, ...S.things.map(t=>t.id));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+
+/* ---------- sound ---------- */
+let ac, musicOn = false, tune, step = 0;
+function tone(freq, dur=.15, when=0, vol=.12, type="triangle"){
+  if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + when;
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur);
+}
+const jingle = notes => notes.forEach((n,i)=>tone(n,.2,i*.1));
+function wake(){
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!ac && C) ac = new C();
+  if (ac && ac.state === "suspended") ac.resume();
+}
+// original little waltz for the harbor
+const MELODY = [392,0,494,587,0,494, 440,0,523,659,0,523, 587,494,392,440,0,370, 392,0,0,294,0,0];
+$("music").onclick = () => {
+  wake(); musicOn = !musicOn; clearInterval(tune);
+  $("music").textContent = "♪ Music: " + (musicOn?"on":"off");
+  $("music").setAttribute("aria-pressed", musicOn);
+  if (musicOn) tune = setInterval(()=>{
+    if (document.hidden) return;
+    const n = MELODY[step % MELODY.length];
+    if (n) tone(n,.45,0,.06,"sine");
+    if (step % 3 === 0) tone([196,220,147,196][Math.floor(step/6)%4],.7,0,.05,"sine");
+    step++;
+  }, 260);
+};
+
+/* ---------- drawing ---------- */
+const nodes = new Map();
+function node(t){
+  let g = nodes.get(t.id);
+  if (!g){ g = document.createElementNS(NS,"g"); g.dataset.id = t.id; g.setAttribute("class","thing"); nodes.set(t.id,g); }
+  // invisible pad makes small things easy to grab
+  const h = Math.max(heightOf(t),60), w = Math.max(Math.min(widthOf(t),170),70);
+  g.innerHTML = `<rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="transparent"/><g>${ART[t.type](t)}${t.sleep?text(52,-160,"Z z z",28,'#fff" stroke="#4a2030" stroke-width="5" paint-order="stroke'):""}</g>`;
+  place(t,g);
+  return g;
+}
+function place(t,g=nodes.get(t.id)){
+  const k = t.place === "bag" && !held(t.id) ? Math.min(1,80/heightOf(t),140/widthOf(t)) : 1;  // small in the backpack
+  g.setAttribute("transform",`translate(${t.x},${t.y}) scale(${k})`);
+}
+/* what is in front: rugs, then the wall, then by how low it stands */
+function depth(t){
+  if (t.place === "bag") return 5000;
+  if (t.type === "rug") return -2000;
+  if (WALL.includes(t.type)) return -1000;
+  const seat = t.on && S.things.find(o=>o.id===t.on);
+  return seat ? seat.y+1 : t.y;
+}
+const visible = t => t.place === S.place || t.place === "bag";
+function drawScene(){ $("scene").innerHTML = PLACES[S.place].draw(S); }
+function drawThings(){
+  $("things").replaceChildren(...S.things.filter(visible).sort((a,b)=>depth(a)-depth(b)).map(node));
+}
+function render(){
+  drawScene(); drawThings();
+  $("places").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current", b.dataset.p===S.place));
+  $("count").textContent = `${S.found.length}/${Object.keys(SECRETS).length}`;
+  save();
+}
+$("bag").innerHTML = rect(6,662,988,82,"#fbe3b8",24) + pic("bag",884,668,70,62) + text(919,739,"Backpack",18);
+for (const [k,p] of Object.entries(PLACES)){
+  const b = document.createElement("button");
+  b.dataset.p = k; b.textContent = `${p.icon} ${p.name}`;
+  b.onclick = () => { wake(); drags.clear(); S.place = k; tone(523); render(); };
+  $("places").append(b);
+}
+function fx(name,x,y,h=70){
+  const g = document.createElementNS(NS,"g"), w = h*SIZES[name][0]/SIZES[name][1];
+  g.innerHTML = `<g class="float">${pic(name,x-w/2,y-h/2,w,h)}</g>`;
+  $("fx").append(g); setTimeout(()=>g.remove(),1400);
+}
+function pop(x,y,t,size=34){
+  const g = document.createElementNS(NS,"g");
+  g.innerHTML = `<g class="float"><text x="${x}" y="${y}" font-size="${size}" font-weight="800" text-anchor="middle" fill="#fff" stroke="#23303d" stroke-width="6" paint-order="stroke">${t}</text></g>`;
+  if (y === 180){ $("fx").querySelector(".banner")?.remove(); g.setAttribute("class","banner"); }   // one announcement at a time
+  $("fx").append(g); setTimeout(()=>g.remove(),1400);
+}
+function found(k){
+  if (S.found.includes(k)) return;
+  S.found.push(k); pop(500,180,"★ Secret found: "+SECRETS[k]); fx("sparkles",150,170,90); fx("confetti",850,170,90); jingle([523,659,784,1047]);
+}
+const bounce = id => { const g = nodes.get(id); if (g){ const i = g.lastElementChild; i.classList.remove("bounce"); void i.getBBox(); i.classList.add("bounce"); } };
+const remove = t => { S.things = S.things.filter(o=>o!==t); nodes.delete(t.id); };
+function spawn(type,x,y,place=S.place){
+  const same = S.things.filter(t=>t.type===type && !held(t.id));
+  if (same.length >= 5) remove(same[0]);   // keeps the harbor tidy
+  const t = make(type,place,x,y); S.things.push(t); return t;
+}
+
+/* ---------- taps on the scenery ---------- */
+let fishing = false;
+const ACTS = {
+  dough(){ spawn("dough",180,645); jingle([330,440]); },
+  cupcake(){ spawn("cupcake",330,645); jingle([440,554]); },
+  lamp(){ S.lamp = !S.lamp; jingle(S.lamp?[392,587,784]:[587,392]); if (S.lamp) found("lamp"); },
+  chest(){
+    if (S.chest) return;
+    pop(850,500,"You need keys!"); tone(180,.3);
+  },
+  fish(){
+    if (fishing) return;
+    fishing = true; pop(830,540,"Plip… wait for it"); fx("splash",830,630); tone(300,.2);
+    setTimeout(()=>{ fishing = false; spawn("fish",470,518,"dock"); found("fish"); jingle([659,880]); render(); },1800);
+  }
+};
+
+/* ---------- dragging ---------- */
+const drags = new Map();  // pointerId -> {t, dx, dy, sx, sy, moved}
+const held = id => [...drags.values()].some(d=>d.t.id===id);
+const svg = $("stage");
+function point(e){ const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return {x:p.x,y:p.y}; }
+
+svg.addEventListener("pointerdown", e => {
+  wake();
+  const p = point(e), g = e.target.closest(".thing");
+  if (!g){
+    const a = e.target.closest("[data-act]");
+    if (a){ ACTS[a.dataset.act](); render(); }
+    return;
+  }
+  let t = S.things.find(o=>o.id === +g.dataset.id);
+  if (!t || held(t.id)) return;
+  // grabbing the top of a hat takes it off
+  const slot = t.hat ? "hat" : t.face ? "face" : null;
+  if (slot && t.place !== "bag" && p.y < t.y - (isFriend(t)?143:heightOf(t)*.75)){
+    const item = spawn(t[slot],p.x,p.y+25); delete t[slot]; node(t); t = item;
+  }
+  delete t.sleep; delete t.on; t.place = S.place;
+  e.preventDefault();
+  try { svg.setPointerCapture(e.pointerId); } catch(err) {}
+  drags.set(e.pointerId,{t, dx:t.x-p.x, dy:t.y-p.y, sx:p.x, sy:p.y, moved:false});
+  drawThings(); place(t); $("things").append(nodes.get(t.id));
+});
+svg.addEventListener("pointermove", e => {
+  const d = drags.get(e.pointerId); if (!d) return;
+  const p = point(e);
+  if (Math.hypot(p.x-d.sx,p.y-d.sy) > 8) d.moved = true;
+  const x = Math.max(30,Math.min(970,p.x+d.dx)), y = Math.max(50,Math.min(742,p.y+d.dy));
+  for (const r of S.things) if (r.on === d.t.id){ r.x += x-d.t.x; r.y += y-d.t.y; place(r); }  // riders come along
+  d.t.x = x; d.t.y = y; place(d.t);
+});
+function drop(e){
+  const d = drags.get(e.pointerId); if (!d) return;
+  drags.delete(e.pointerId);
+  const t = d.t;
+  if (!d.moved){ settle(t); render(); poke(t); bounce(t.id); return; }
+  const b = $("box").getBoundingClientRect();
+  if (e.clientX>b.left && e.clientX<b.right && e.clientY<b.bottom && !isFriend(t) && t.type!=="gull" && t.type!=="keys"){
+    remove(t); tone(200,.3); render(); return;
+  }
+  settle(t); render();
+}
+svg.addEventListener("pointerup", drop);
+svg.addEventListener("pointercancel", drop);
+
+/* tapping a thing makes it do something */
+function poke(t){
+  const x = t.x, y = t.y-heightOf(t)-10, n = t.type;
+  if (isFriend(t)){ jingle([523,784]); pop(x,y,"Hi!"); }
+  else if (n === "gull"){ jingle([880,740,880]); pop(x,y,"Squawk!"); }
+  else if (n in PETS){ jingle([660,880]); fx("hearts",x,y); }
+  else if (["radio","guitar","earphones","train"].includes(n)){ jingle([392,494,587,494,659]); fx("notes",x,y); }
+  else if (["tv","arcade","laptop","desklamp","dollhouse"].includes(n)){ jingle([587,740]); fx("shine",x,y); }
+  else if (["bathtub","sink","washer","can","fishbowl"].includes(n)){ jingle([500,420,560]); fx("splash",x,y); }
+  else if (n === "camera"){ tone(1200,.08); fx("shine",x,y,100); }
+  else if (n === "gift"){
+    const toys = ["teddy","bunnytoy","train","duck","skateboard","guitar"];
+    remove(t); spawn(toys[Math.floor(Math.random()*toys.length)],x,645); fx("confetti",x,y,100); jingle([523,659,784]); render();
+  }
+}
+const near = (t,x,y,r) => Math.hypot(t.x-x,t.y-y) < r;
+const SEATS = {sofa:.3, armchair:.3, swing:.3, bed:.42};
+function settle(t){
+  if (t.y > BAG_Y){ t.place = "bag"; t.y = 735; t.x = Math.max(60,Math.min(t.x,820));
+    const taken = S.things.filter(o=>o!==t && o.place==="bag").map(o=>o.x);   // slide into the nearest free spot
+    const spots = Array.from({length:10},(_,i)=>70+i*82).filter(x=>taken.every(o=>Math.abs(o-x)>60));
+    if (spots.length) t.x = spots.sort((p,q)=>Math.abs(p-t.x)-Math.abs(q-t.x))[0];
+    tone(262); return; }
+  t.place = S.place;
+  const others = S.things.filter(o=>o!==t && o.place===S.place && !held(o.id));
+  const mid = t.y - Math.min(heightOf(t)/2,30);
+  if (HATS.includes(t.type)){
+    const w = others.find(o=>wearsHats(o) && near({x:t.x,y:mid},o.x,o.y-heightOf(o)*.85,60));
+    if (w){
+      const slot = t.type in FACE ? "face" : "hat";
+      if (w[slot]) spawn(w[slot],w.x+70,w.y,w.place);
+      w[slot] = t.type; remove(t); jingle([587,880]); if (w.type==="gull" && slot==="hat") found("gull"); return;
+    }
+  }
+  if (FOOD.includes(t.type)){
+    const eater = others.find(o=>(isFriend(o) || o.type in PETS || (o.type==="gull" && t.type==="fish")) && near({x:t.x,y:mid},o.x,o.y-heightOf(o)*.6,60));
+    if (eater){
+      remove(t); pop(eater.x,eater.y-heightOf(eater),"Yum!"); fx("hearts",eater.x,eater.y-heightOf(eater)-50); jingle([220,330,220,440]); found("feed");
+      setTimeout(()=>bounce(eater.id),0); return;
+    }
+  }
+  if (S.place==="bakery" && t.type==="dough" && !S.baking && t.x>700 && t.y>330){
+    remove(t); S.baking = true; jingle([262,330]);
+    setTimeout(bakeDone,4000); return;
+  }
+  if (S.place==="cottage" && t.type==="keys" && !S.chest && t.x>780 && t.y>450){
+    remove(t); S.chest = true; spawn("crown",890,490,"cottage").y = 490; found("chest"); return;
+  }
+  if (isFriend(t) || t.type in PETS){
+    const seat = others.find(o=>o.type in SEATS && Math.abs(t.x-o.x)<widthOf(o)/2 && t.y>o.y-heightOf(o)-20 && t.y<o.y+15);
+    if (seat){
+      t.on = seat.id; t.y = seat.y - heightOf(seat)*SEATS[seat.type];
+      if (seat.type==="bed"){ t.sleep = true; tone(196,.6); } else tone(294,.2);
+      return;
+    }
+    if (S.place==="light" && t.x>80 && t.x<345 && t.y>380 && t.y<560){ t.sleep = true; t.y = 505; tone(196,.6); return; }
+  }
+  if (WALL.includes(t.type)){ tone(330,.08); return; }
+  // fall to the first floor at or below; big furniture only stands on the ground
+  const all = PLACES[S.place].floors, ground = Math.max(...all.map(f=>f[2]));
+  const floors = all.filter(f=>t.x>=f[0] && t.x<=f[1] && f[2]>=t.y-25 && (!(t.type in BIG || t.type==="rug") || f[2]===ground)).map(f=>f[2]);
+  t.y = floors.length ? Math.min(...floors) : ground;
+  if (t.type==="rug") t.y = 655;
+  tone(330,.08);
+}
+function bakeDone(){
+  S.baking = false; spawn("bread",680,645,"bakery"); found("bake"); jingle([784,988,1175]); render();
+}
+
+/* ---------- secrets panel ---------- */
+$("stars").onclick = () => {
+  $("list").innerHTML = Object.entries(SECRETS).map(([k,v])=>`<li>${S.found.includes(k)?"★ Done:":"☐"} ${v}</li>`).join("");
+  $("panel").classList.add("open");
+};
+/* ---------- toy box ---------- */
+for (const n of NAMES.filter(n=>!["keys","gull","chest","chestopen","oven","ovenopen","sparkles","alert","chat","check","drops","splash","shine"].includes(n))){
+  const b = document.createElement("button");
+  b.setAttribute("aria-label",n); b.innerHTML = `<img src="img/s/${n}.webp" alt="" loading="lazy">`;
+  b.onclick = () => {
+    if (S.things.length >= 90){ alert("The harbor is full! Drag something onto the Toy box to put it away."); return; }
+    $("toys").classList.remove("open");
+    const t = spawn(n, 300+Math.random()*400, WALL.includes(n)?250:645);
+    render(); bounce(t.id); jingle([523,659]);
+  };
+  $("grid").append(b);
+}
+$("box").onclick = () => { wake(); $("toys").classList.add("open"); };
+$("toysClose").onclick = () => $("toys").classList.remove("open");
+$("close").onclick = () => $("panel").classList.remove("open");
+$("reset").onclick = () => {
+  if (!confirm("Start over? Everything goes back to the beginning.")) return;
+  drags.clear(); nodes.clear(); S = fresh(); $("panel").classList.remove("open"); render();
+};
+
+if (S.baking) setTimeout(bakeDone,1000);
+render();
+</script>
+</body>
+</html>
