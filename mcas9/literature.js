@@ -104,3 +104,4 @@ lit_novel:[
 
 // Full-length lessons, shown as a button on the skill page and in its mini-lessons.
 window.DEEP = Object.assign(window.DEEP || {}, { lit_poem:{ title:'Sonnets: read Shakespeare\'s Sonnet 18', href:'lessons/sonnets.html' } });
+window.DEEP = Object.assign(window.DEEP || {}, { mol:{ title:'Enzymes: the pineapple mystery', href:'lessons/enzymes.html', idea:1 } });

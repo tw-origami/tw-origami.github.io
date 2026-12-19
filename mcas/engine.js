@@ -353,7 +353,7 @@ function openMini(skill, n){
   let h = `<div class="mini-top"><span class="stk">${esc(skillName(skill))} · Idea ${n + 1} of ${keys.length}</span><button class="sq" id="miniX" aria-label="Close">${ICON.x}</button></div>
     <h2 class="mini-h">${fmt(m.title)}</h2>`;
   if (m.hook) h += `<p class="mini-hook">${fmt(m.hook)}</p>`;
-  h += `<div class="mini-key">${fmt(keys[n])}</div>${(window.DEEP || {})[skill] ? `<a class="deep" href="${window.DEEP[skill].href}">📖 Full lesson: ${esc(window.DEEP[skill].title)} →</a>` : ''}<ol class="mini-steps">`;
+  h += `<div class="mini-key">${fmt(keys[n])}</div>${(window.DEEP || {})[skill] && [undefined, n].includes(window.DEEP[skill].idea) ? `<a class="deep" href="${window.DEEP[skill].href}">📖 Full lesson: ${esc(window.DEEP[skill].title)} →</a>` : ''}<ol class="mini-steps">`;
   m.steps.forEach((st, k) => {
     h += `<li><div class="ms-h"><span class="ms-n">${k + 1}</span>${fmt(st.h)}</div>${st.p ? `<p>${fmt(st.p)}</p>` : ''}`;
     if (st.try) h += `<div class="mtry"><b>Your turn:</b> ${fmt(st.try.q)}<details><summary>Show answer</summary><div>${fmt(st.try.a)}</div></details></div>`;
