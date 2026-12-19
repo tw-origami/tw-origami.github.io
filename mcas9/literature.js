@@ -102,6 +102,9 @@ lit_novel:[
 });
 })();
 
-// Full-length lessons, shown as a button on the skill page and in its mini-lessons.
-window.DEEP = Object.assign(window.DEEP || {}, { lit_poem:{ title:'Sonnets: read Shakespeare\'s Sonnet 18', href:'lessons/sonnets.html' } });
-window.DEEP = Object.assign(window.DEEP || {}, { mol:{ title:'Enzymes: the pineapple mystery', href:'lessons/enzymes.html', idea:1 } });
+// Full-length lessons, shown as buttons on the skill page. `ideas` limits which mini-lesson pop-ups show one.
+window.DEEP = Object.assign(window.DEEP || {}, {
+  lit_poem:[{ title:'Sonnets: read Shakespeare\'s Sonnet 18', href:'lessons/sonnets.html' }],
+  lit_rj:[{ title:'Romeo and Juliet: why tell us the ending first?', href:'lessons/romeo-and-juliet.html' }],
+  mol:[{ title:'Enzymes: the pineapple mystery', href:'lessons/enzymes.html', ideas:[1] },
+       { title:'Photosynthesis: where does a tree get its wood?', href:'lessons/photosynthesis.html', ideas:[2,3,4] }] });

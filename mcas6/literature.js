@@ -103,3 +103,6 @@ lit_drama:[
 ]
 });
 })();
+
+// Full-length lessons, shown as buttons on the skill page.
+window.DEEP = Object.assign(window.DEEP || {}, { rp:[{ title:'Ratios: whose lemonade is more lemony?', href:'lessons/ratios.html' }] });

@@ -250,6 +250,7 @@ function pendingPage(){
 // Three levels, so nothing is one giant scroll: overview (#) → section (#sec-id) → skill (#skillid), shown one step at a time.
 let fromQuiz = false;
 const shortName = S => S.name.replace(/^Readiness: /, '');
+const deepLinks = (id, n) => ((window.DEEP || {})[id] || []).filter(d => n === undefined || !d.ideas || d.ideas.includes(n)).map(d => `<a class="deep" href="${d.href}">📖 Full lesson: ${esc(d.title)} →</a>`).join('');
 const plainText = t => String(t || '').replace(/\*\*/g, '');
 const prog = id => { const p = pct(id); return p == null ? '' : p >= 80 ? '★ ' + p + '%' : p + '%'; };
 const crumbs = list => `<nav class="crumbs" aria-label="You are here">${list.map(([t, h]) => h == null ? `<b aria-current="page">${esc(t)}</b>` : `<a href="${h}">${esc(t)}</a>`).join('<span aria-hidden="true">›</span>')}</nav>`;
@@ -304,7 +305,7 @@ function learnSkill(id){
   const ids = B.sections.flatMap(z => Object.keys(z.skills)), at = ids.indexOf(id), nextId = ids[at + 1];
   app.innerHTML = nav('learn') + `<main class="wrap narrow">${crumbs([['All topics', '#'], [shortName(S), '#sec-' + S.id], [name, null]])}
     <article class="lesson" id="${id}"><h1 class="sk-h">${esc(name)}</h1>
-    ${(window.DEEP || {})[id] ? `<a class="deep" href="${window.DEEP[id].href}">📖 Full lesson: ${esc(window.DEEP[id].title)} →</a>` : ''}
+    ${deepLinks(id)}
     <div class="steps" role="group" aria-label="Lesson steps">${steps.map(([t], n) => `<button class="step" data-i="${n}"><b>${n + 1}</b><span>${t}</span></button>`).join('')}</div>
     ${steps.map(([t, h], n) => `<section class="pane" data-i="${n}" aria-label="${t}">${h}</section>`).join('')}
     <div class="nextrow"><button class="revbtn" id="back">← Back</button><button class="check" id="fwd">Next →</button></div></article></main>`;
@@ -353,7 +354,7 @@ function openMini(skill, n){
   let h = `<div class="mini-top"><span class="stk">${esc(skillName(skill))} · Idea ${n + 1} of ${keys.length}</span><button class="sq" id="miniX" aria-label="Close">${ICON.x}</button></div>
     <h2 class="mini-h">${fmt(m.title)}</h2>`;
   if (m.hook) h += `<p class="mini-hook">${fmt(m.hook)}</p>`;
-  h += `<div class="mini-key">${fmt(keys[n])}</div>${(window.DEEP || {})[skill] && [undefined, n].includes(window.DEEP[skill].idea) ? `<a class="deep" href="${window.DEEP[skill].href}">📖 Full lesson: ${esc(window.DEEP[skill].title)} →</a>` : ''}<ol class="mini-steps">`;
+  h += `<div class="mini-key">${fmt(keys[n])}</div>${deepLinks(skill, n)}<ol class="mini-steps">`;
   m.steps.forEach((st, k) => {
     h += `<li><div class="ms-h"><span class="ms-n">${k + 1}</span>${fmt(st.h)}</div>${st.p ? `<p>${fmt(st.p)}</p>` : ''}`;
     if (st.try) h += `<div class="mtry"><b>Your turn:</b> ${fmt(st.try.q)}<details><summary>Show answer</summary><div>${fmt(st.try.a)}</div></details></div>`;
