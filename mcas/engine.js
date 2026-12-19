@@ -247,44 +247,81 @@ function pendingPage(){
 }
 
 // ---------- LEARN PAGE ----------
+// Three levels, so nothing is one giant scroll: overview (#) → section (#sec-id) → skill (#skillid), shown one step at a time.
+let fromQuiz = false;
+const shortName = S => S.name.replace(/^Readiness: /, '');
+const plainText = t => String(t || '').replace(/\*\*/g, '');
+const prog = id => { const p = pct(id); return p == null ? '' : p >= 80 ? '★ ' + p + '%' : p + '%'; };
+const crumbs = list => `<nav class="crumbs" aria-label="You are here">${list.map(([t, h]) => h == null ? `<b aria-current="page">${esc(t)}</b>` : `<a href="${h}">${esc(t)}</a>`).join('<span aria-hidden="true">›</span>')}</nav>`;
 function learnPage(){
-  const [skill, from] = location.hash.slice(1).split('&');
-  const resume = from === 'from=quiz' && sessionStorage.getItem(RKEY);
-  let h = nav('learn') + `<div class="wrap learn"><aside class="side"><nav aria-label="Lessons">` + B.sections.map(S => `<div class="side-sec"><div class="side-h" style="background:${pal(S)[0]}">${esc(S.name.replace(/^Readiness: /, 'Ready: '))}</div>` + Object.entries(S.skills).map(([id, n]) => `<a href="#${id}" data-id="${id}"${id === skill ? ' class="on"' : ''}>${esc(n)}</a>`).join('') + `</div>`).join('') + `</nav></aside><main class="lmain">
-    <div class="pagehead"><h1>Learn: ${esc(B.title.replace(' Test Prep',''))}</h1><p class="lead">Short lessons for every skill on the test, with a worked example and a plan for learning more.</p></div>`;
-  if (resume) h += `<button class="resume" id="resume">↩ Back to my quiz <small>Pick up right where you left off</small></button>`;
+  const [hash, from] = location.hash.slice(1).split('&');
+  if (from === 'from=quiz') fromQuiz = true;
+  const sec = hash.startsWith('sec-') && B.sections.find(S => S.id === hash.slice(4));
+  const dlg = $('#mini'); if (dlg && dlg.open) dlg.close();
+  if (sec) learnSection(sec);
+  else if (B.sections.some(S => S.skills[hash])) learnSkill(hash);
+  else learnOverview();
+  if (fromQuiz && sessionStorage.getItem(RKEY)) {
+    app.insertAdjacentHTML('beforeend', `<button class="resume" id="resume">↩ Back to my quiz <small>Pick up right where you left off</small></button>`);
+    $('#resume').onclick = () => { location.href = 'index.html#resume'; };
+  }
+  scrollTo(0, 0);
+}
+function learnOverview(){
+  const card = S => `<section class="ov-card sticker"><a class="ov-head" href="#sec-${S.id}" style="background:${pal(S)[0]}"><span class="h2">${esc(shortName(S))}</span><span class="ov-meta">${Object.keys(S.skills).length} skill${Object.keys(S.skills).length > 1 ? 's' : ''} · Open →</span></a>
+    <ul class="ov-list">${Object.entries(S.skills).map(([id, n]) => `<li><a href="#${id}"><span>${esc(n)}</span><small>${prog(id)}</small></a></li>`).join('')}</ul></section>`;
+  const core = B.sections.filter(S => !S.readiness), ready = B.sections.filter(S => S.readiness);
+  app.innerHTML = nav('learn') + `<main class="wrap"><div class="pagehead"><h1>Learn: ${esc(B.title.replace(' Test Prep',''))}</h1><p class="lead">Here is everything on the test. Pick one section, or jump straight to one skill. ★ means you're getting 80% or more right.</p></div>
+    <div class="ov-grid">${core.map(card).join('')}</div>
+    ${ready.length ? `<h2 class="ov-h">Get ready: ${esc((B.readinessTitle || 'Readiness').replace(/ Readiness$/, ''))}</h2><div class="ov-grid">${ready.map(card).join('')}</div>` : ''}</main>`;
+}
+function learnSection(S){
+  const I = (window.INTRO || {})[S.id], RL = (window.REAL || {})[S.id], i = B.sections.indexOf(S);
+  const P = B.sections[i - 1], N = B.sections[i + 1];
+  let about = '';
+  if (I) about += `<details class="fold"><summary>Why we learn it</summary><div class="fold-b"><p>${fmt(I.why)}</p></div></details>
+    <details class="fold"><summary>What to expect, and what you'll walk away with</summary><div class="fold-b"><p>${fmt(I.expect)}</p><ul>${I.walk.map(w => `<li>${fmt(w)}</li>`).join('')}</ul></div></details>`;
+  if (RL) about += `<details class="fold"><summary>🌎 Real Life: where this shows up</summary><div class="fold-b"><p>${fmt(RL.plain)}</p><ul>${RL.uses.map(([who, how]) => `<li><b>${esc(who)}</b> ${fmt(how)}</li>`).join('')}</ul></div></details>`;
+  app.innerHTML = nav('learn') + `<main class="wrap narrow">${crumbs([['All topics', '#'], [shortName(S), null]])}
+    <div class="pagehead"><h1><span class="stk" style="background:${pal(S)[0]}">${esc(shortName(S))}</span></h1></div>
+    <h2 class="ov-h">Pick a skill</h2>
+    <ol class="sk-list">${Object.entries(S.skills).map(([id, n], k) => { const w = plainText((L[id] || {}).what).split(/(?<=[.!?])\s/)[0]; return `<li><a href="#${id}"><span class="num-badge" style="background:${pal(S)[0]}">${k + 1}</span><span class="sk-t"><b>${esc(n)}</b>${w ? `<span>${esc(w)}</span>` : ''}</span><small>${prog(id)}</small></a></li>`; }).join('')}</ol>
+    ${about ? `<h2 class="ov-h">About this section</h2>${about}` : ''}
+    ${I && I.cc ? `<a class="intro-v" href="${I.cc[1]}" target="_blank" rel="noopener">▶ Video: ${esc(I.cc[0])} (Crash Course) ↗</a>` : ''}
+    <div class="pager">${P ? `<a class="revbtn" href="#sec-${P.id}">← ${esc(shortName(P))}</a>` : ''}${N ? `<a class="revbtn" href="#sec-${N.id}">${esc(shortName(N))} →</a>` : ''}</div></main>`;
+}
+function learnSkill(id){
+  const S = B.sections.find(x => x.skills[id]), name = S.skills[id], x = L[id] || {}, RS = (window.REAL_SKILL || {})[id];
   const IC = ['#FFD84D','#8FB0FF','#8EE0B4','#FF9FBF','#D2BEFF','#FFC48A','#8FE3EA'];
-  B.sections.forEach(S => {
-    h += `<h2 class="lsec"><span class="stk" style="background:${pal(S)[0]}">${esc(S.name)}</span></h2>`;
-    const I = (window.INTRO || {})[S.id];
-    if (I) h += `<section class="intro" style="--band:${pal(S)[0]}"><div class="intro-h">Crash course: ${esc(S.name.replace(/^Readiness: /, ''))}</div>
-      <div class="intro-g"><div><div class="h3">Why we learn it</div><p>${fmt(I.why)}</p></div><div><div class="h3">What to expect</div><p>${fmt(I.expect)}</p></div>
-      <div><div class="h3">What you'll walk away with</div><ul>${I.walk.map(w => `<li>${fmt(w)}</li>`).join('')}</ul></div></div>
-      ${I.cc ? `<a class="intro-v" href="${I.cc[1]}" target="_blank" rel="noopener">▶ Watch first: ${esc(I.cc[0])} (Crash Course) ↗</a>` : ''}</section>`;
-    const RL = (window.REAL || {})[S.id];
-    if (RL) h += `<section class="real"><div class="real-h">🌎 Real Life</div><p class="real-p">${fmt(RL.plain)}</p><ul>${RL.uses.map(([who, how]) => `<li><b>${esc(who)}</b> ${fmt(how)}</li>`).join('')}</ul></section>`;
-    Object.entries(S.skills).forEach(([id, name]) => {
-      const x = L[id] || {};
-      h += `<article class="lesson" id="${id}"><div class="crumb">Learn › ${esc(S.name)} › <b>${esc(name)}</b></div><h3>${esc(name)}</h3>`;
-      if (x.what) h += `<p class="what">${fmt(x.what)}</p>`;
-      const RS = (window.REAL_SKILL || {})[id];
-      if (RS) h += `<div class="real real-s"><div class="real-h">🌎 Real Life: why ${esc(name)} matters</div><ul><li><b>What it's for:</b> ${fmt(RS[0])}</li><li><b>What it makes possible:</b> ${fmt(RS[1])}</li><li><b>💵 Money and jobs:</b> ${fmt(RS[2])}</li></ul></div>`;
-      if (x.keys) h += `<h4>Key ideas</h4><div class="ideas">${x.keys.map((k, n) => `<button class="idea" data-skill="${id}" data-n="${n}" aria-haspopup="dialog"><span class="num-badge" style="background:${IC[n % IC.length]}">${n + 1}</span><span class="idea-t"><span>${fmt(k)}</span><span class="idea-go">Open mini-lesson →</span></span></button>`).join('')}</div>`;
-      if (x.ex) h += `<div class="ex"><div class="ex-h">Worked example</div><div class="ex-b"><p class="exq">${fmt(x.ex.q)}</p><ol>${x.ex.steps.map(k => `<li>${fmt(k)}</li>`).join('')}</ol></div></div>`;
-      if (x.watch) h += `<div class="watch">${ICON.warn}<div><div class="h3">Watch out!</div><p>${fmt(x.watch)}</p></div></div>`;
-      const nq = ALL.filter(q => q.s === id).length;
-      h += `<div class="ready"><div><div class="h2">Ready to try it?</div><div>Practice ${esc(name)}: ${nq} questions</div></div><a class="pill big" href="index.html#skill=${id}">Start practice →</a></div>`;
-      h += `<details class="plan"><summary>Plan to learn more (for a parent or tutor)</summary>`;
-      if (x.plan) h += `<ol>${x.plan.map(k => `<li>${fmt(k)}</li>`).join('')}</ol>`;
-      const links = (x.links || []).concat([['Khan Academy: ' + name, 'https://www.khanacademy.org/search?page_search_query=' + encodeURIComponent(x.search || name)]]);
-      h += `<p><b>Resources:</b></p><ul>${links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></details></article>`;
-    });
-  });
-  h += `</main></div>`;
-  app.innerHTML = h;
-  if (resume) $('#resume').onclick = () => { location.href = 'index.html#resume'; };
+  const nq = ALL.filter(q => q.s === id).length;
+  const steps = [];
+  if (x.what || RS) steps.push(['What it is', (x.what ? `<p class="what">${fmt(x.what)}</p>` : '') + (RS ? `<details class="fold"><summary>🌎 Real Life: why this matters</summary><div class="fold-b"><ul><li><b>What it's for:</b> ${fmt(RS[0])}</li><li><b>What it makes possible:</b> ${fmt(RS[1])}</li><li><b>💵 Money and jobs:</b> ${fmt(RS[2])}</li></ul></div></details>` : '')]);
+  if (x.keys) steps.push(['Key ideas', `<p class="hint">Tap one idea to open its mini-lesson.</p><div class="ideas">${x.keys.map((k, n) => `<button class="idea" data-skill="${id}" data-n="${n}" aria-haspopup="dialog"><span class="num-badge" style="background:${IC[n % IC.length]}">${n + 1}</span><span class="idea-t"><span>${fmt(k)}</span><span class="idea-go">Open mini-lesson →</span></span></button>`).join('')}</div>`]);
+  if (x.ex) steps.push(['Example', `<div class="ex"><div class="ex-h">Worked example</div><div class="ex-b"><p class="exq">${fmt(x.ex.q)}</p><ol id="exsteps">${x.ex.steps.map((k, n) => `<li${n ? ' hidden' : ''}>${fmt(k)}</li>`).join('')}</ol>${x.ex.steps.length > 1 ? '<button class="chip-btn" id="more">Show next step</button>' : ''}</div></div>${x.watch ? `<div class="watch">${ICON.warn}<div><div class="h3">Watch out!</div><p>${fmt(x.watch)}</p></div></div>` : ''}`]);
+  const links = (x.links || []).concat([['Khan Academy: ' + name, 'https://www.khanacademy.org/search?page_search_query=' + encodeURIComponent(x.search || name)]]);
+  steps.push(['Practice', `${!x.ex && x.watch ? `<div class="watch">${ICON.warn}<div><div class="h3">Watch out!</div><p>${fmt(x.watch)}</p></div></div>` : ''}<div class="ready"><div><div class="h2">Ready to try it?</div><div>Practice ${esc(name)}: ${nq} questions</div></div><a class="pill big" href="index.html#skill=${id}">Start practice →</a></div>
+    <details class="plan"><summary>Plan to learn more (for a parent or tutor)</summary>${x.plan ? `<ol>${x.plan.map(k => `<li>${fmt(k)}</li>`).join('')}</ol>` : ''}<p><b>Resources:</b></p><ul>${links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></details>`]);
+  const ids = B.sections.flatMap(z => Object.keys(z.skills)), at = ids.indexOf(id), nextId = ids[at + 1];
+  app.innerHTML = nav('learn') + `<main class="wrap narrow">${crumbs([['All topics', '#'], [shortName(S), '#sec-' + S.id], [name, null]])}
+    <article class="lesson" id="${id}"><h1 class="sk-h">${esc(name)}</h1>
+    <div class="steps" role="group" aria-label="Lesson steps">${steps.map(([t], n) => `<button class="step" data-i="${n}"><b>${n + 1}</b><span>${t}</span></button>`).join('')}</div>
+    ${steps.map(([t, h], n) => `<section class="pane" data-i="${n}" aria-label="${t}">${h}</section>`).join('')}
+    <div class="nextrow"><button class="revbtn" id="back">← Back</button><button class="check" id="fwd">Next →</button></div></article></main>`;
+  let cur = 0;
+  const show = (n, scroll) => {
+    cur = n;
+    app.querySelectorAll('.pane').forEach(p => p.hidden = +p.dataset.i !== n);
+    app.querySelectorAll('.step').forEach(b => { const on = +b.dataset.i === n; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    $('#back').hidden = n === 0;
+    $('#fwd').textContent = n + 1 < steps.length ? 'Next: ' + steps[n + 1][0] + ' →' : nextId ? 'Next skill: ' + skillName(nextId) + ' →' : 'Back to all topics →';
+    if (scroll) $('.steps').scrollIntoView({ block:'nearest' });
+  };
+  app.querySelectorAll('.step').forEach(b => b.onclick = () => show(+b.dataset.i));
+  $('#back').onclick = () => show(cur - 1, true);
+  $('#fwd').onclick = () => { if (cur + 1 < steps.length) show(cur + 1, true); else location.hash = nextId || ''; };
+  if ($('#more')) $('#more').onclick = () => { const li = app.querySelector('#exsteps li[hidden]'); if (li) li.hidden = false; if (!app.querySelector('#exsteps li[hidden]')) $('#more').remove(); };
   app.querySelectorAll('button.idea').forEach(b => b.onclick = () => openMini(b.dataset.skill, +b.dataset.n));
-  if (skill) { const el = document.getElementById(skill); if (el) { el.classList.add('focus'); setTimeout(() => el.scrollIntoView({ block:'start' }), 30); } }
+  show(0);
 }
 
 // ---------- MINI-LESSON POP-UP ----------
@@ -333,7 +370,7 @@ function openMini(skill, n){
 }
 
 // ---------- ROUTER ----------
-if (PAGE === 'learn') { learnPage(); window.addEventListener('hashchange', () => { const el = document.getElementById(location.hash.slice(1).split('&')[0]); if (el) el.scrollIntoView(); document.querySelectorAll('.side a').forEach(a => a.classList.toggle('on', a.dataset.id === el?.id)); }); }
+if (PAGE === 'learn') { learnPage(); window.addEventListener('hashchange', learnPage); }
 else {
   const h = location.hash.slice(1);
   const saved = sessionStorage.getItem(RKEY);
