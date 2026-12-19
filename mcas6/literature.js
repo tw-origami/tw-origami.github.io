@@ -147,3 +147,12 @@ Object.assign(window.DEEP, {
   r_decimals_and_money:[{ title:"Decimals and money: Did you get the right change?", href:"lessons/decimals-money.html" }],
   r_expressions_and_patterns:[{ title:"Expressions and patterns: How many toothpicks make 100 squares?", href:"lessons/patterns.html" }],
   r_geometry_measurement_and:[{ title:"Geometry, measurement and data: Will the new couch fit through the door?", href:"lessons/geometry-data.html" }] });
+Object.assign(window.DEEP, {
+  r_grammar_and_sentence_str:[{ title:"Grammar and sentence structure: When is a sentence not a sentence?", href:"lessons/sentence-structure.html" }],
+  r_punctuation_and_capitali:[{ title:"Punctuation and capitalization: Why does one apostrophe change who owns the cookies?", href:"lessons/punctuation.html" }],
+  r_vocabulary_and_word_mean:[{ title:"Vocabulary and word meaning: Why do so many words have \u201ctele\u201d in them?", href:"lessons/vocabulary.html" }],
+  r_literary_reading_compreh:[{ title:"Literary reading comprehension: What isn\u2019t the story telling you?", href:"lessons/literary-reading.html" }],
+  r_informational_reading_co:[{ title:"Informational reading comprehension: How can you find the answer without reading every word twice?", href:"lessons/informational-reading.html" }],
+  r_adv_percentages_an:[{ title:"Percentages and ratios: Is 30% off then 20% off the same as half price?", href:"lessons/adv-percentages.html" }],
+  r_adv_expressions_an:[{ title:"Expressions and equations: What\u2019s my number?", href:"lessons/adv-expressions.html" }],
+  r_adv_integers:[{ title:"Integers: Can you owe more than nothing?", href:"lessons/adv-integers.html" }] });

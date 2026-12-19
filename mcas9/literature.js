@@ -161,3 +161,16 @@ Object.assign(window.DEEP, {
   r_massachusetts_state_and_:[{ title:"Massachusetts state and local government: Who decides when your street gets plowed?", href:"lessons/ma-government.html" }],
   r_civic_participation_and_:[{ title:"Civic participation and media literacy: What can you change before you can vote?", href:"lessons/civic-participation.html" }],
   r_source_evaluation_and_ci:[{ title:"Source evaluation and civic reasoning: How do you know that post is true?", href:"lessons/source-evaluation.html" }] });
+Object.assign(window.DEEP, {
+  r_grammar_and_verbals:[{ title:"Grammar and verbals: When does a verb stop acting like a verb?", href:"lessons/verbals.html" }],
+  r_sentence_structure_and_p:[{ title:"Sentence structure and punctuation: What can a semicolon do that a comma can\u2019t?", href:"lessons/semicolons.html" }],
+  r_vocabulary_figurative_la:[{ title:"Vocabulary, figurative language and nuance: Why say \u201ctime is a thief\u201d?", href:"lessons/figurative-language.html" }],
+  r_literary_analysis_and_ev:[{ title:"Literary analysis and evidence: Which line proves it best?", href:"lessons/literary-evidence.html" }],
+  r_informational_reading_an:[{ title:"Informational reading and comparing arguments: Two experts disagree, so who do you believe?", href:"lessons/comparing-arguments.html" }],
+  r_informative_writing:[{ title:"Informative writing: Can you explain it to someone who knows nothing?", href:"lessons/informative-writing.html" }],
+  r_narrative_writing:[{ title:"Narrative writing: How do you stretch ten seconds into a page?", href:"lessons/narrative-writing.html" }],
+  r_forces_motion_energy_and:[{ title:"Forces, motion, energy and waves: What is really happening when you catch a ball?", href:"lessons/forces-energy.html" }],
+  r_interpreting_motion_data:[{ title:"Interpreting motion data: What story does a zigzag graph tell?", href:"lessons/motion-data.html" }],
+  r_cells_heredity_and_evolu:[{ title:"Cells, heredity and evolution: How did one cell become all of you?", href:"lessons/cells-heredity.html" }],
+  r_heredity_and_probability:[{ title:"Heredity and probability: If you flip four heads, is tails due?", href:"lessons/probability-heredity.html" }],
+  r_ecosystems_and_energy_tr:[{ title:"Ecosystems and energy transfer: Why are there so few lions and so much grass?", href:"lessons/ecosystems.html" }] });
