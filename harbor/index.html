@@ -659,16 +659,24 @@ svg.addEventListener("pointerdown", e => {
   delete t.swim; delete t.float; delete t.sunk; delete t.sleep; delete t.on; delete t.hand; t.place = S.place; along(t);
   e.preventDefault();
   try { svg.setPointerCapture(e.pointerId); } catch(err) {}
-  drags.set(e.pointerId,{t, dx:t.x-p.x, dy:t.y-p.y, sx:p.x, sy:p.y, moved:false});
+  drags.set(e.pointerId,{t, dx:t.x-p.x, dy:t.y-p.y, sx:p.x, sy:p.y, moved:false, home:edgeSide(p,0)});
   drawThings(); place(t); $("things").append(nodes.get(t.id));
 });
 /* hold something at the side of the screen to carry it to the next area */
 const TOUR = ["dock","bakery","pizza0","pizza3","pizza1","pizza2",...SETS.map((n,i)=>"studio"+i),...WALK.map(i=>"market"+i),"light","beach","cottage"];
-const atEdge = p => p.y >= BAG_Y ? 0 : p.x <= 30 ? -1 : p.x >= 970 ? 1 : 0;
+/* a wide zone to get in, a wider one to get out, so a wobbly finger doesn't keep restarting the wait */
+const edgeSide = (p,was) => p.y >= BAG_Y ? 0 : p.x <= (was<0 ? 150 : 90) ? -1 : p.x >= (was>0 ? 850 : 910) ? 1 : 0;
+const edgeGlow = side => {
+  $("edgeglow")?.remove();
+  if (!side) return;
+  const g = document.createElementNS(NS,"g"); g.id = "edgeglow"; g.setAttribute("pointer-events","none");
+  g.innerHTML = `<rect x="${side<0?0:910}" y="0" width="90" height="${BAG_Y}" fill="#fff6e6" opacity=".45"/>` + text(side<0?45:955,350,side<0?"◀":"▶",54,"#4a2030");
+  svg.append(g);
+};
 function edgeWatch(d,side){
   if (side === (d.side||0)) return;
-  clearTimeout(d.timer); d.side = side;
-  if (side) d.timer = setTimeout(()=>travel(d,side), 600);
+  clearTimeout(d.timer); d.side = side; edgeGlow(side);
+  if (side) d.timer = setTimeout(()=>travel(d,side), 450);
 }
 function travel(d,side){
   const id = [...drags].find(([,v])=>v===d)?.[0];
@@ -678,7 +686,7 @@ function travel(d,side){
   S.place = t.place = next;
   for (const r of ridersOf(t.id)) r.place = next;
   along(t); tone(523); tone(784,.15,.1); render(); place(t); $("things").append(nodes.get(t.id));
-  pop(500,220,PLACES[next].name,34);
+  pop(500,220,PLACES[next].name,34); edgeGlow(side);
   d.timer = setTimeout(()=>travel(d,side), 1400);  // still there: keep going
 }
 svg.addEventListener("pointermove", e => {
@@ -688,11 +696,14 @@ svg.addEventListener("pointermove", e => {
   const x = Math.max(30,Math.min(970,p.x+d.dx)), y = Math.max(50,Math.min(742,p.y+d.dy));
   carry(d.t.id, x-d.t.x, y-d.t.y);  // whatever is on it comes along
   d.t.x = x; d.t.y = y; place(d.t); roll(d.t); sprinkle(d.t);
-  edgeWatch(d, d.moved ? atEdge(p) : 0);
+  let side = d.moved ? edgeSide(p,d.side||0) : 0;
+  if (d.home && side!==d.home) d.home = 0;
+  if (side && side===d.home && Math.abs(p.x-d.sx) < 40) side = 0;
+  edgeWatch(d, side);
 });
 function drop(e){
   const d = drags.get(e.pointerId); if (!d) return;
-  drags.delete(e.pointerId); clearTimeout(d.timer);
+  drags.delete(e.pointerId); clearTimeout(d.timer); edgeGlow(0);
   const t = d.t;
   if (!d.moved){ land(t); render(); poke(t); bounce(t.id); return; }
   const b = $("box").getBoundingClientRect();
