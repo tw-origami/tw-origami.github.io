@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear relationships and systems</title><style>*{box-sizing:border-box}body{margin:0;color:#142d3a;background:#fffefa;font:18px/1.6 Arial,sans-serif}h1,h2,h3{font: bold 35px/1.13 Georgia;margin:15px 0;text-wrap:balance}h1{font-size:clamp(42px,6vw,72px);letter-spacing:-2px}h3{font-size:25px}header{background:#fff3d6;padding:32px 0}.w,nav{width:min(90%,850px);margin:auto}nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:16px}nav{padding:16px 0}small,nav{font:bold 13px/1.5 Arial;letter-spacing:1.3px;text-transform:uppercase;color:#046760}i{display:block;color:#963c26;font:italic 28px/1.3 Georgia}section{padding:24px 0;border-bottom:1px solid #becfc7}p{margin:12px 0}a,summary,b{color:#076660}summary,button{cursor:pointer;font-weight:bold}details,.box{background:#edf6f3;padding:18px;border-left:4px solid #08766e;margin:16px 0}button,textarea{color:#142d3a;background:white;border:1px solid #08766e;border-radius:6px;padding:11px;font-size:16px;margin:5px 4px 5px 0}button:hover,button[aria-pressed=true]{background:#08685f;color:white}textarea,input{width:100%;accent-color:#08685f}textarea{font:18px/1.4 Georgia}output{display:block;margin-top:8px}.grid,.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.tiles>div,.grid a{padding:18px;background:#fff2d4;border-radius:8px;font-weight:bold}.tiles>div:nth-child(2),.tiles>div:nth-child(3){background:#daefeb}.grid a{text-decoration:none;border-bottom:3px solid #efac3b;color:inherit}.grid a:hover{background:#daf0eb}.grid span{display:block;font:16px/1.4 Arial}.grid h3{margin:8px 0}.lab{background:#142d3a;color:white;padding:22px;border-radius:10px}.lab b,.lab small{color:#ffda85}.lab input{accent-color:#ffca63}.lab svg{width:100%;max-height:190px}.mark{width:136px;flex:none}.end{padding:30px 0 60px}article[hidden],div[hidden]{display:none}label{display:block;font-weight:bold}.print{display:none}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.mark{width:64px}header .flex{display:block}.mark{float:right;margin:0 0 6px 8px}.tiles>div{font-size:15px;padding:10px}nav{font-size:11px}.tiles{gap:6px}i{font-size:23px}h2{font-size:29px}button{max-width:100%}}
+@page{size:letter;margin:0}
+@media print{.screen,nav,#home,.lab,details,.box,textarea,button,output,.end,label{display:none!important}.print{display:block}body{background:white;font:11.5pt/1.35 Arial;print-color-adjust:exact}.w{width:100%}article{padding:0 32pt;break-after:page}article:last-child{break-after:auto}header{padding:20pt 32pt 14pt;margin:0 -32pt 8pt}.mark{width:75pt}h1{font-size:30pt;letter-spacing:-1pt;margin:6pt 0}i{font-size:15pt}section{padding:7pt 0;border:0}h2,h3{font-size:16pt;margin:2pt 0 4pt}p{margin:4pt 0}.tiles{margin:8pt 0 2pt;gap:4pt}.tiles>div{font-size:10.5pt;padding:7pt 10pt}small{font-size:8.5pt}.exit{background:#142d3a;color:white;padding:10pt 13pt;margin:8pt 0}.exit small{color:#ffda85}.src{font-size:9.5pt}.check{border-left:3pt solid #08685f;padding-left:9pt;margin:7pt 0}.print a{color:#076660}}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:20px}header h1{font-size:clamp(40px,5.8vw,61px)}header i{font-size:clamp(23px,3vw,29px)}.visual{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #b2ccc4}th{background:#dff2ea}td:first-child{font-weight:bold;color:#08655f}section h2{font-size:clamp(27px,3.5vw,34px)}.exp{background:#fff3d6;padding:20px;margin:18px 0;border-radius:12px}.exp .controls{padding:8px 0}.exp input[type="range"]{margin:12px 0 20px}.exp input[type="checkbox"]{width:20px;height:20px}.readout{padding:14px 18px;border-radius:8px;background:#163442;color:white}.viz svg{display:block;width:100%;max-width:510px;margin:10px auto;background:#fffefa;border-radius:8px}.passage{font:21px/1.58 Georgia,serif;padding:18px 24px;background:#fff8e8;border-left:4px solid #f4bb46}.exit{padding-top:24px}.src{font-size:15px}.status{font-size:15px}button:focus-visible,a:focus-visible{outline:3px solid #a33c12}.controls button{color:#084f4d}.controls button:hover,.controls button[aria-pressed=true]{color:white}.controls b{float:right}.readout:empty{display:none}textarea{resize:vertical}.team{display:flex;gap:10px;flex-wrap:wrap}#home .grid a{background:#fff5de}#home .grid a:hover{background:#e0f3ed}
+@media(max-width:600px){header .w{display:block}.mark{width:68px}header h1{letter-spacing:-1px}button{white-space:normal}td,th{padding:7px 4px;font-size:14px}.exp{padding:13px}table{overflow-wrap:anywhere}.passage{font-size:18px;padding:14px}.w{width:91%}.grid{grid-template-columns:1fr}nav{font-size:10px}}
+@media print{.w{width:100%}header .w{display:flex}header{padding:17pt 32pt 13pt}header h1{font-size:29pt;letter-spacing:-.8pt;margin:5pt 0}header i{font-size:16pt}.mark{width:77pt}section h2{font-size:15pt}section{padding:5pt 0}body{font:11.6pt/1.36 Arial}th,td{font-size:10.7pt;padding:5pt 7pt}table{margin:4pt 0}.visual{overflow:visible}.exp{display:none}.passage{font:12pt/1.35 Georgia;padding:5pt 9pt}.exit{padding:10pt 13pt}.src{font-size:9pt}.print{display:block}.pad{padding-top:4pt}.check{padding:4pt 9pt;background:#eff6f2}.exit p{margin-bottom:0}.plotgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:8pt;align-items:center}.plotgrid svg{width:100%;max-height:125pt}.plotgrid table{table-layout:auto}.plotgrid td,.plotgrid th{font-size:9.5pt;padding:4pt}.mark{float:none}.plotgrid .viz svg{margin:0}.print b{color:#006963}}
+
+a.ref{color:#06665d;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#5ca79a}a.ref:hover{background:#fff0ba;color:#143744}.src{line-height:1.9;padding:13px 0}.src a{font-weight:400}select{font:inherit;color:#143744;padding:6px;border:1px solid #08766e;margin:5px 0;border-radius:6px}header h1{overflow-wrap:break-word;line-height:1.09}h1{hyphens:auto}.controls button{overflow-wrap:anywhere}header .w p{margin-bottom:4px}header h1{font-size:clamp(35px,5.4vw,60px)}.exp .viz svg{max-width:500px}section a.ref:focus-visible{outline:2px solid #a0482b}
+@media print{header h1{font-size:27pt}.src{padding:0;line-height:1.35;font-size:9pt}.src a.ref{font-weight:400}a.ref{font-weight:normal;text-underline-offset:1px}.mark{width:70pt}body{font-size:11.5pt}}
+@media print{article{zoom:0.9782066008117007}}
+nav{display:none!important}html{overflow-y:hidden}
+</style><body data-n="65"><article><nav><span>Grade 9 &nbsp; / &nbsp; Math</span><a href="#guide">Teaching guide ↓</a></nav>
+<header><div class="w"><div><small>Grade 9 &nbsp; / &nbsp; Math &nbsp; / &nbsp; Lesson 65</small><h1>Linear relationships and systems</h1><i>Which streaming plan wins after a year?</i></div><svg class="mark" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="67" fill="#ffcb56"/><path d="M8 96Q52 155 119 26Q160 98 89 133Q29 146 8 96" fill="#6dc8b3"/><circle cx="70" cy="70" r="49" fill="#142d3a"/><text x="70" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="white">x,y</text></svg></div><div class="w"><p>A fictional music service offers two plans. Echo costs $12 a month with no setup fee. Pulse costs $36 upfront and $8 a month. You can cancel after any full month. Which plan would you choose for summer? What about twelve months?</p></div></header>
+<div class="w">
+<section><h2>1 &nbsp; Name the starting cost</h2><p class="">Use m for months paid. Echo’s total is E = 12m. Pulse’s is P = 36 + 8m. At month zero, immediately after signup, the totals start at $0 and $36. These starting values are the <a class="ref" target="_blank" rel="noopener noreferrer" title="OpenStax · Linear functions" href="https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions">vertical intercepts</a>.</p></section><section><h2>2 &nbsp; Follow the rate</h2><p class="">Every month Echo adds $12 while Pulse adds $8. The <a class="ref" target="_blank" rel="noopener noreferrer" title="OpenStax · Linear functions" href="https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions">slope</a> tells how fast each total rises. Pulse starts $36 higher, but Echo closes the gap by $4 each month. How many $4 steps erase a $36 gap?</p><div class="paired plotgrid"><div class="print viz"><svg viewBox="0 0 380 226" role="img" aria-label="Echo $72 · Pulse $84. Echo costs $12 less."><text x="42" y="19" fill="#143744" font-size="13" text-anchor="start">Total dollars</text><text x="196" y="218" fill="#143744" font-size="13" text-anchor="middle">Months paid</text><line x1="42" y1="175" x2="352" y2="175" stroke="#c6d8d6" stroke-width="2" stroke-dasharray=""></line><text x="36" y="180" fill="#143744" font-size="13" text-anchor="end">0</text><line x1="42" y1="130" x2="352" y2="130" stroke="#c6d8d6" stroke-width="2" stroke-dasharray=""></line><text x="36" y="135" fill="#143744" font-size="13" text-anchor="end">60</text><line x1="42" y1="85" x2="352" y2="85" stroke="#c6d8d6" stroke-width="2" stroke-dasharray=""></line><text x="36" y="90" fill="#143744" font-size="13" text-anchor="end">120</text><line x1="42" y1="40" x2="352" y2="40" stroke="#c6d8d6" stroke-width="2" stroke-dasharray=""></line><text x="36" y="45" fill="#143744" font-size="13" text-anchor="end">180</text><text x="42" y="194" fill="#143744" font-size="13" text-anchor="middle">0</text><text x="104" y="194" fill="#143744" font-size="13" text-anchor="middle">3</text><text x="166" y="194" fill="#143744" font-size="13" text-anchor="middle">6</text><text x="228" y="194" fill="#143744" font-size="13" text-anchor="middle">9</text><text x="290" y="194" fill="#143744" font-size="13" text-anchor="middle">12</text><text x="352" y="194" fill="#143744" font-size="13" text-anchor="middle">15</text><line x1="42" y1="33" x2="42" y2="175" stroke="#143744" stroke-width="2" stroke-dasharray=""></line><line x1="42" y1="175" x2="352" y2="175" stroke="#143744" stroke-width="2" stroke-dasharray=""></line><line x1="42" y1="175" x2="352" y2="40" stroke="#006963" stroke-width="3" stroke-dasharray=""></line><line x1="42" y1="148" x2="352" y2="58" stroke="#a43819" stroke-width="3" stroke-dasharray="6 4"></line><line x1="166" y1="34" x2="166" y2="175" stroke="#143744" stroke-width="2" stroke-dasharray="3 4"></line><circle cx="166" cy="121" r="7" stroke="#143744" stroke-width="1.7" fill="#fabf42"></circle><circle cx="166" cy="112" r="4" stroke="#143744" stroke-width="1.7" fill="#ff9467"></circle></svg></div><div class="visual"><table><tr><th>Months paid</th><th>Echo</th><th>Pulse</th></tr><tr><td>3</td><td>$36</td><td>$60</td></tr><tr><td>9</td><td>$108</td><td>$108</td></tr><tr><td>12</td><td>$144</td><td>$132</td></tr></table></div></div></section>
+<section><h2>3 &nbsp; Find the intersection</h2><p class="">A <a class="ref" target="_blank" rel="noopener noreferrer" title="OpenStax · Linear systems" href="https://openstax.org/books/precalculus-2e/pages/9-1-systems-of-linear-equations-two-variables">system of equations</a> asks when both rules give the same total at the same time. Set 12m = 36 + 8m. Subtract 8m from both sides. The equation 4m = 36 gives m = 9. Check both rules at 9 months to get the point (9, 108).</p><div class="exp"><small>Explore</small><h3>Compare the bills</h3><p>Choose a month. Echo is the solid line. Pulse is dashed. Follow the vertical marker and explain why their order switches.</p><div class="controls"><label for="r0">Months paid <b>6</b></label><input type="range" id="r0" min="0" max="15" step="1" value="6"></div><div class="viz"></div><output class="readout" aria-live="polite"></output></div><div class="box"><small>Check 1 of 2</small><p><b>What does 108 measure in that ordered pair?</b></p><button data-msg="Exactly. The point records the accumulated charge at nine months.">Total dollars paid by either customer</button><button data-msg="Try again. The monthly charges are 12 and 8 dollars.">The monthly price</button><output aria-live="polite"></output></div><div class="print check"><b>Check your thinking</b> &nbsp; What does 108 measure in that ordered pair? <br>The monthly price &nbsp; / &nbsp; Total dollars paid by either customer</div></section>
+<section><h2>4 &nbsp; Make a recommendation</h2><p class="">Echo wins through month 8. Month 9 is a tie. Pulse saves $12 after a year. A <a class="ref" target="_blank" rel="noopener noreferrer" title="OpenStax · Applications of systems" href="https://openstax.org/books/college-algebra-2e/pages/7-1-systems-of-linear-equations-two-variables">break-even point</a> tells us when costs match. The better plan also depends on how long the customer stays. Connecting the points shows the trend, though billing occurs in whole months.</p><p><b>Take it further</b> &nbsp; What changes if Pulse doubles its signup fee?</p><details><summary>Compare your reasoning</summary><p>The gap becomes $72 and still closes by $4 each month. The tie moves to month 18. A one-year subscriber would choose Echo.</p></details><div class="box"><small>Check 2 of 2</small><p><b>If both charge $12 monthly and Pulse keeps the setup fee, when do they tie?</b></p><button data-msg="Exactly. Parallel cost lines stay $36 apart.">Never</button><button data-msg="Try again. The nine-month result relied on a $4 difference in rates.">At month 9</button><output aria-live="polite"></output></div></section>
+<div class="exit"><small>Exit task &nbsp; / &nbsp; Explain your thinking</small><p>A third plan costs $24 upfront and $9 per month. Compare it with Echo. Find the tie and the cheaper plan after twelve months.</p></div>
+<div class="screen"><label for="notes">Your response</label><textarea id="notes" rows="5" placeholder="My first idea…&#10;A detail or calculation that supports it…&#10;A question I still have…"></textarea><button class="save">Download notes</button><output class="status" aria-live="polite"></output><details><summary>Compare your response</summary><p>12m = 24 + 9m gives m = 8. Both cost $96 there. After twelve months the third plan costs $132, saving $12 over Echo.</p></details>
+<details id="guide"><summary>Teaching guide · 30 minutes</summary>
+<p><b>0–4 min · Predict</b> &nbsp; Which streaming plan wins after a year? Collect an initial answer and a reason before introducing the terms.</p>
+<p><b>4–11 min · Model</b> &nbsp; Read “Name the starting cost” and “Follow the rate” together. Ask students to explain a row of the table and follow a linked phrase to check the underlying idea.</p>
+<p><b>11–18 min · Explore</b> &nbsp; Choose a month. Echo is the solid line. Pulse is dashed. Follow the vertical marker and explain why their order switches. Compare two outcomes. Name the detail or input that changed your answer.</p>
+<p><b>18–24 min · Discuss</b> &nbsp; What changes if Pulse doubles its signup fee? Have partners defend a choice in each checkpoint and explain why the other answer is less convincing.</p>
+<p><b>24–30 min · Assess</b> &nbsp; A third plan costs $24 upfront and $9 per month. Compare it with Echo. Find the tie and the cheaper plan after twelve months.</p><p><b>Look for</b> &nbsp; 12m = 24 + 9m gives m = 8. Both cost $96 there. After twelve months the third plan costs $132, saving $12 over Echo.</p></details></div>
+<p class="src"><small>Sources &nbsp; / &nbsp; </small><a class="ref" target="_blank" rel="noopener noreferrer" title="OpenStax · Linear functions" href="https://openstax.org/books/college-algebra-2e/pages/4-1-linear-functions">OpenStax · Linear functions</a> · <a class="ref" target="_blank" rel="noopener noreferrer" title="OpenStax · Linear systems" href="https://openstax.org/books/precalculus-2e/pages/9-1-systems-of-linear-equations-two-variables">OpenStax · Linear systems</a> · <a class="ref" target="_blank" rel="noopener noreferrer" title="OpenStax · Applications of systems" href="https://openstax.org/books/college-algebra-2e/pages/7-1-systems-of-linear-equations-two-variables">OpenStax · Applications of systems</a></p><p class="screen fine">Download your response before closing this lesson. The lesson works offline. Source links need internet access.</p>
+</div></article><script>const by=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],i=Number(document.body.dataset.n)
+const ink='#143744',gold='#fabf42',green='#006963',orange='#a43819'
+let svg='',desc='',extra=''
+function line(a,b,c,d,col=ink,dash='',width=2){svg+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function dot(x,y,r=5,c=gold){svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+ink+'" stroke-width="1.7" fill="'+c+'"/>'}
+function tx(x,y,t,a='middle'){svg+='<text x="'+x+'" y="'+y+'" fill="'+ink+'" font-size="13" text-anchor="'+a+'">'+t+'</text>'}
+function rect(x,y,w,h,c){svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" stroke="'+ink+'" fill="'+c+'"/>'}
+let choice=0
+const usd=n=>'$'+(n/100).toFixed(2),num=n=>n.toLocaleString('en-US')
+function chart(maxX,maxY,xl,yl,xt,yt){
+let X=a=>42+310*a/maxX,Y=a=>175-135*a/maxY
+tx(42,19,yl,'start');tx(196,218,xl)
+for(let j of yt){line(42,Y(j),352,Y(j),'#c6d8d6');tx(36,Y(j)+5,j,'end')}
+for(let j of xt)tx(X(j),194,j)
+line(42,33,42,175);line(42,175,352,175);return [X,Y]}
+function draw(){
+svg='';desc=''
+let [x,y]=all('.controls input').map(r=>{r.previousElementSibling.querySelector('b').textContent=num(+r.value);return +r.value})
+let k=choice,selected=all('.controls button')[k]
+if(selected)desc=selected.dataset.result
+if(i===62){
+ let a='0.'+'9'.repeat(x),b='0.'+'0'.repeat(x-1)+'1',l=x==1?'0':'0.'+'9'.repeat(x-1)
+ tx(190,42,'Magnified interval · '+l+' to 1');line(26,120,346,120)
+ for(let j=0;j<=10;j++)line(26+32*j,112,26+32*j,128)
+ line(314,120,346,120,orange,'',5);dot(314,120,6);tx(22,151,l,'start');tx(346,151,1);tx(315,94,a,'end');tx(190,192,'Remaining gap = '+b)
+ desc='With '+x+' nines the gap is '+b+'. The zoom keeps the shrinking gap visible. No slider position represents infinitely many digits.'
+}else if(i===63){
+ let n=Math.round(1000*x),s=n*n/1000000,z=102+(n-1400)*4
+ tx(190,29,'Side length on a magnified number line');line(40,100,340,100)
+ for(let t=0;t<=30;t++)line(40+10*t,96,40+10*t,t%5==0?112:105)
+ tx(40,132,'1.400');tx(340,132,'1.430');line(182.1356,59,182.1356,110,green,'3 3');tx(182,49,'√2');dot(40+(n-1400)*10,100,7)
+ tx(190,183,x.toFixed(3)+' × '+x.toFixed(3)+' = '+s.toFixed(6));desc='The area is '+Math.abs(2-s).toFixed(6)+' square units '+(s<2?'below':'above')+' the target. The dashed mark estimates √2.'
+}else if(i===64){
+ tx(20,32,'Admission + time charges','start');rect(20,81,48,48,'#a8ded1');tx(44,111,'$4')
+ for(let j=0;j<x;j++){rect(68+j*36,81,36,48,j>=5?'#f99a77':gold);tx(86+j*36,111,'$3')}
+ line(260,54,260,156,orange,'5 3',3);tx(260,175,'$20 limit');tx(190,207,x*15+' minutes')
+ let c=4+3*x;desc='Total $'+c+'. '+(c>20?'Over by $'+(c-20):'$'+(20-c)+' left')+'.'
+}else if(i===65){
+ let [X,Y]=chart(15,180,'Months paid','Total dollars',[0,3,6,9,12,15],[0,60,120,180])
+ line(X(0),Y(0),X(15),Y(180),green,'',3);line(X(0),Y(36),X(15),Y(156),orange,'6 4',3)
+ line(X(x),34,X(x),175,ink,'3 4');dot(X(x),Y(12*x),7);dot(X(x),Y(36+8*x),4,'#ff9467')
+ desc='Echo $'+12*x+' · Pulse $'+(36+8*x)+'. '+(x===9?'They match.':(x<9?'Echo':'Pulse')+' costs $'+Math.abs(36-4*x)+' less.')
+}else if(i===66){
+ let v=2*x+3;tx(190,29,'Input '+x)
+ for(let j=0;j<2;j++){let a=50+80*j;rect(20,a,74,49,'#f9df93');tx(57,a+29,'Rule '+'AB'[j]);line(94,a+24,253,a+24);rect(118,a,120,49,'#d5eee9');tx(178,a+29,j&&x===4?'Exception at 4':'2 × ('+x+') + 3');rect(253,a,100,49,'#b6ddcf');tx(303,a+29,j&&x===4?100:v)}
+ desc=x===4?'A returns 11 and B returns 100. You found the exception.':'Both return '+v+'. Does matching here prove they agree everywhere?'
+}else if(i===67){
+ let cx=k?0:2,cy=k?0:1,X=n=>190+14*n,Y=n=>108-14*n
+ for(let j=-6;j<=6;j++){let c=j===0?ink:'#e3e7dd';line(X(j),Y(-6),X(j),Y(6),c,'',1);line(X(-6),Y(j),X(6),Y(j),c,'',1)}
+ tx(292,113,'x');tx(189,16,'y');let p=[[2,1],[4,1],[5,2]]
+ let r=p.map(([a,b])=>{a-=cx;b-=cy;for(let j=0;j<x;j++) [a,b]=[-b,a];return [a+cx,b+cy]})
+ for(let j=0;j<2;j++){let [a,b]=p[j],[c,d]=p[j+1];line(X(a),Y(b),X(c),Y(d),'#aa6346','4 3',5);[a,b]=r[j];[c,d]=r[j+1];line(X(a),Y(b),X(c),Y(d),green,'',6)}
+ for(let [a,b] of r)dot(X(a),Y(b),4)
+ dot(X(cx),Y(cy),5,'#ff8658');tx(190,216,'Dashed = start · solid = after '+90*x+'°')
+ desc='Pivot ('+cx+', '+cy+'). Shoulder ('+r[0].join(', ')+'). Hand ('+r[2].join(', ')+'). '+(k&&x%4?'The shoulder moved too.':'The shoulder is at its starting point.')
+}else if(i===68){
+ let [X,Y]=chart(90,k?4:8,'Cones sold',k?'Reports per 100 visitors':'Number of reports',[0,20,40,60,80],k?[0,1,2,3,4]:[0,2,4,6,8])
+ for(let j=1;j<=4;j++){let a=X(20*j),b=Y(k?2:2*j);dot(a,b,7);tx(a+12,b-9,'ABCD'[j-1])}
+}else if(i===69){
+ let d=[80,42,120][k];tx(190,44,'24 of '+d);rect(25,70,330,60,'#e0eee9');rect(25,70,330*24/d,60,gold);tx(25+165*24/d,105,'24');tx(190,164,'Share = '+Number((2400/d).toFixed(1))+'%');tx(190,199,selected.textContent)
+}else if(i===71){
+ for(let [n,v,d,z] of [[36,x,300,'House'],[126,y,90,'Senate']]){tx(20,n,z+' · '+v+' of '+d,'start');rect(20,n+12,330,25,'#e4efea');if(v)rect(20,n+12,330*v/d,25,'#84cdbc');line(240,n+4,240,n+44,orange,'',3);tx(240,n+60,'Two thirds = '+d*2/3)}
+ desc=x>=200&&y>=60?'Override passes both chambers.':'Override falls short. '+(x<200?'House needs '+(200-x)+' more. ':'')+(y<60?'Senate needs '+(60-y)+' more.':'')
+}else if(i===76){
+ let g=Math.floor(x/4),r=x%4
+ for(let j=0;j<x;j++){let a=22+69*(Math.floor(j/4)%5)+26*(j%2),b=13+60*Math.floor(j/20)+23*(Math.floor(j/2)%2);rect(a,b,24,21,j<4*g?'#bce8d8':gold);tx(a+12,b+15,'25')}
+ tx(190,207,g+' complete stacks · '+r+' extra envelopes');desc=g+' × 100 + '+r+' × 25 = '+num(x*25)+' stickers.'
+}else if(i===77){
+ let a=34+(x-900000)*310/200000;tx(190,31,'Exact count · '+num(x));line(34,107,344,107)
+ for(let j=0;j<=4;j++){let z=34+j*77.5;line(z,90,z,125);tx(z,149,(900+j*50)+'k')}
+ dot(a,107,7);tx(190,185,'Nearest 100,000 · '+num(Math.round(x/100000)*100000))
+ desc=(x>=1000000?'Target reached. '+num(x-1000000)+' over.':num(1000000-x)+' points still needed.')+' The k on the axis means thousand.'
+}else if(i===78){
+ for(let [left,n,t] of [[18,x,x/3],[212,36,18]]){tx(left+72,22,left===18?'Large · one third':'Small · one half')
+ for(let j=0;j<n;j++)rect(left+j%12*12,63+Math.floor(j/12)*12,12,12,j<t?'#6bc8af':'#fff4cd')
+ tx(left+72,192,t+' square units')}
+ desc=x===54?'Tie. Both portions have 18 square units.':(x>54?'One third of the large':'Half the small')+' wins by '+Math.abs(18-x/3)+' square units.'
+}else if(i===79){
+ let v=735+x;tx(190,30,'Price + change returned');rect(20,76,220.5,46,'#9bdac8');rect(240.5,76,x*.3,46,gold);tx(129,104,'$7.35');tx(240+x*.15,104,usd(x));line(320,57,320,152,ink,'5 3',2);tx(320,172,'$10.00');desc='Total '+usd(v)+'. '+(v===1000?'Balanced. The change is correct.':usd(Math.abs(v-1000))+(v>1000?' too much returned.':' too little returned.'))
+}else if(i===80){
+ let n=Math.min(x,10),a=190-16*n
+ for(let j=0;j<=n;j++){let z=a+j*32;line(z,72,z,104,green,'',4);if(j<n){line(z+3,72,z+29,72,orange,'',4);line(z+3,104,z+29,104,orange,'',4)}}
+ tx(190,39,x>10?'First 10 squares only':x+' connected squares');tx(190,153,'All '+x+' squares · '+(2*x)+' horizontal + '+(x+1)+' vertical')
+ desc='4 + 3 × '+(x-1)+' = '+(3*x+1)+' sticks. Separate squares would need '+(4*x)+'.'
+}else if(i===81){
+ let w=k?30:36,n=Math.min(31,x)
+ for(let [j,d] of [33,31,x].entries()){let mid=68+j*122;tx(mid,27,d+' in');rect(mid-w*1.25,77,w*2.5,k?90:75,'#ffdc85');for(let f of [-1,1])line(mid+f*d*1.25,46,mid+f*d*1.25,174,ink,'',3);tx(mid,199,(d>w?'+':'')+(d-w)+' in')}
+ desc='Couch width '+w+' in. Narrowest opening '+n+' in. '+(n<w?'Blocked by '+(w-n)+' in.':n===w?'No spare space.':(n-w)+' in of spare width at the tightest point.')+' Width check only.'
+}
+if(svg)by('.exp .viz').innerHTML='<svg viewBox="0 0 380 226" role="img" aria-label="'+desc.replaceAll('"','&quot;')+'">'+svg+'</svg>'
+by('.readout').textContent=desc
+}
+all('.controls input').forEach(t=>t.oninput=draw)
+all('.controls button').forEach((b,j)=>b.onclick=()=>{choice=j;all('.controls button').forEach(t=>t.setAttribute('aria-pressed',t===b));draw()})
+if([67,68,69,81].includes(i))by('.controls button').click()
+else if(!by('.controls button'))draw()
+all('.box').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{q.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',t===b));q.querySelector('output').textContent=b.dataset.msg}))
+by('.save').onclick=()=>{let v=by('textarea').value.trim();if(!v)return by('.status').textContent='Write a note first.';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([by('h1').innerText+'\n'+v],{type:'text/plain'}));a.download='Lesson-'+i+'-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);by('.status').textContent='Download requested. Check your downloads.'}
+by('nav a').onclick=()=>by('#guide').open=true
+by('nav a').onclick=ev=>{ev.preventDefault();by('#guide').open=true;by('#guide').scrollIntoView()}
+</script></body></html>

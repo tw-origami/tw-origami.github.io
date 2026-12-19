@@ -13,6 +13,8 @@
 <div class="exit"><small>Exit task &nbsp; / &nbsp; Make your case</small><p>Plan a snack run with $10 and at least three items.</p></div>
 <label for="t">Your notes</label><textarea id="t" rows="6" placeholder="At first I thought…&#10;The evidence I used…&#10;Now I think…"></textarea><button class="save">Download notes</button><output class="status" aria-live="polite"></output><details><summary>Check your exit task</summary><p>Totals and change are correct.</p></details>
 <p class="src"><small>Source &nbsp; / &nbsp; </small><a target="_blank" rel="noopener" href="https://openstax.org/books/prealgebra-2e/pages/5-2-decimal-operations">OpenStax Prealgebra • Decimals</a></p>
+<details id="deeper" class="screen" style="padding:12px 4px"><summary style="padding:0 10px;font-size:20px">🔎 Dig in deeper: more to read and try</summary><iframe title="Dig in deeper" data-src="deeper/decimals-money.html" style="width:100%;border:0;margin-top:12px;background:#fffefa;display:block;height:600px"></iframe></details>
+<script>(()=>{const d=document.getElementById('deeper'),f=d.querySelector('iframe');d.addEventListener('toggle',()=>{if(!d.open||f.src)return;f.onload=()=>{const b=f.contentDocument.body,fit=()=>{if(b.offsetHeight)f.style.height=b.offsetHeight+'px'};new ResizeObserver(fit).observe(b);fit()};f.src=f.dataset.src})})()</script>
 <div class="end screen">Save notes before closing the page. &nbsp; <a href="../index.html#skill=r_decimals_and_money">Practice these questions →</a></div></div></article><script>
 const q=s=>document.querySelector(s),r=q('input')
 function lab(x){return ["<b>$13.65 paid with $20</b><br>Change $6.35", "<b>$4.09 paid with $5</b><br>Change $0.91", "<b>3 items at $2.50 paid with $10</b><br>Total $7.50, change $2.50"][x]}
