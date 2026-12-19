@@ -126,3 +126,17 @@ Object.assign(window.DEEP, {
   lit_poem:[{ title:"Poetry: Can a poem paint a picture of something invisible?", href:"lessons/poetry.html" }],
   lit_novel:[{ title:"Reading a novel: Who is telling the story, and can you trust them?", href:"lessons/novels.html" }],
   lit_drama:[{ title:"Plays and drama: How do you know a feeling with no narrator?", href:"lessons/drama.html" }] });
+Object.assign(window.DEEP, {
+  r_life_science:[{ title:"Life science: Why don\u2019t you fall apart if you\u2019re made of tiny cells?", href:"lessons/life-science.html" }],
+  r_earth_science_and_astron:[{ title:"Earth science and astronomy: Why is it summer in Australia during our winter?", href:"lessons/earth-science.html" }],
+  r_physical_science:[{ title:"Physical science: Where does a puddle go?", href:"lessons/physical-science.html" }],
+  r_scientific_investigation:[{ title:"Scientific investigation and engineering: Which paper towel is really the strongest?", href:"lessons/investigation.html" }],
+  r_geography_and_map_skills:[{ title:"Geography and map skills: Why does Greenland look so huge on maps?", href:"lessons/maps.html" }],
+  r_colonial_america_and_ame:[{ title:"Colonial America and American Revolution: Why would anyone dump tea in a harbor?", href:"lessons/revolution.html" }],
+  r_government_and_civics:[{ title:"Government and civics: Who can tell the President no?", href:"lessons/civics.html" }],
+  r_expansion_civil_war_and_:[{ title:"Expansion, Civil War and civil rights: How can one country split in two?", href:"lessons/civil-war.html" }],
+  r_opinion_writing:[{ title:"Opinion writing: Can you win the case for a class pet?", href:"lessons/opinion-writing.html" }],
+  r_narrative_writing:[{ title:"Narrative writing: How do you make a reader feel they\u2019re there?", href:"lessons/narrative-writing.html" }],
+  r_informational_writing:[{ title:"Informational writing: Could an alien make a sandwich from your directions?", href:"lessons/informative-writing.html" }],
+  r_evidence_based_writing:[{ title:"Evidence-based writing: How do you prove it with the text?", href:"lessons/evidence-writing.html" }],
+  r_editing_and_conventions:[{ title:"Editing and conventions: Can you catch the mistake spellcheck misses?", href:"lessons/editing.html" }] });

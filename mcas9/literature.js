@@ -138,3 +138,11 @@ Object.assign(window.DEEP, {
   gram:[{ title:"Grammar and usage: Who was wearing the pajamas, you or the bear?", href:"lessons/grammar.html" }],
   lit_short:[{ title:"Short stories: How can a few pages surprise you so much?", href:"lessons/short-stories.html" }],
   lit_novel:[{ title:"Classic novels: Why are people still reading this?", href:"lessons/classic-novels.html" }] });
+Object.assign(window.DEEP, {
+  r_matter_and_chemical_reac:[{ title:"Matter and chemical reactions: Why does a cut apple turn brown?", href:"lessons/reactions.html" }],
+  r_conservation_of_mass:[{ title:"Conservation of mass: Where does a burned log go?", href:"lessons/conservation-of-mass.html" }],
+  r_earth_and_space_systems:[{ title:"Earth and space systems: How do we know what\u2019s inside Earth?", href:"lessons/earth-systems.html" }],
+  r_engineering_and_scientif:[{ title:"Engineering and scientific investigations: How do you build a bridge from spaghetti?", href:"lessons/engineering.html" }],
+  r_argumentative_writing:[{ title:"Argumentative writing: How do you answer someone who disagrees?", href:"lessons/argument-writing.html" }],
+  r_text_based_literary_anal:[{ title:"Text-based literary analysis: How can one object explain a whole story?", href:"lessons/literary-analysis.html" }],
+  r_revision_and_editing:[{ title:"Revision and editing: Why is a first draft never the last?", href:"lessons/revision.html" }] });
