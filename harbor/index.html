@@ -42,7 +42,7 @@
 </nav>
 <svg id="stage" viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet" aria-label="Pebble Harbor play area">
   <defs><linearGradient id="shade" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7a2a20" stop-opacity=".25"/></linearGradient></defs>
-  <g id="scene"></g><g id="bag"></g><g id="things"></g><g id="fx" pointer-events="none"></g>
+  <g id="scene"></g><g id="bag"></g><g id="things"></g><g id="air"></g><g id="fx" pointer-events="none"></g>
 </svg>
 <div id="toys" class="sheet"><div>
   <h2>Toy box</h2>
@@ -532,6 +532,57 @@ $("reset").onclick = () => {
   if (!confirm("Start over? Everything goes back to the beginning.")) return;
   drags.clear(); nodes.clear(); S = fresh(); $("panel").classList.remove("open"); render();
 };
+
+/* ---------- gulls and airplanes in the sky: catch one, let go, and it flies back ---------- */
+const OUTSIDE = ["dock","light","beach"];
+const gullArt = () => pic("gull",-35,-34,70,70*SIZES.gull[1]/SIZES.gull[0]);
+const planeArt = body => path("M-8,-6 l-20,-30 h16 l30,28z",body) + path("M-48,-4 l-12,-28 h14 l18,24z",body)
+  + path("M-58,0 q4,-16 40,-16 h42 q34,4 34,18 q-6,14 -40,14 h-50 q-24,-2 -26,-16z","#fff6e6")
+  + path("M-6,6 l-22,34 h18 l32,-32z",body) + [-14,4,22].map(x=>circ(x,-3,5,"#9fd0ea")).join("") + circ(52,0,5,body);
+const flyers = [  // speed is units a second; a negative speed flies left
+  {art:gullArt, y:130, speed:55, start:120, bob:18},
+  {art:gullArt, y:215, speed:-40, start:700, bob:14},
+  {art:()=>planeArt("#e4695e"), y:75, speed:85, start:420, bob:6, plane:true},
+  {art:()=>planeArt("#3f88c5"), y:170, speed:-65, start:950, bob:8, plane:true}
+];
+for (const f of flyers){
+  const g = document.createElementNS(NS,"g");
+  g.setAttribute("class","thing flyer"); g.setAttribute("aria-label",f.plane?"airplane":"seagull");
+  g.innerHTML = `<rect x="-60" y="-45" width="120" height="90" fill="transparent"/><g transform="scale(${f.speed<0?-1:1},1)">${f.art()}</g>`;
+  f.g = g; f.off = {x:0,y:0}; f.pointer = null; $("air").append(g);
+  g.addEventListener("pointerdown", e => {
+    e.stopPropagation(); e.preventDefault(); wake();
+    if (f.pointer !== null) return;
+    f.pointer = e.pointerId; const p = point(e); f.grab = {x:f.at.x-p.x, y:f.at.y-p.y};
+    try { g.setPointerCapture(e.pointerId); } catch(err) {}
+    if (f.plane){ tone(150,.35,0,.1,"sawtooth"); pop(f.at.x,f.at.y-40,"Vroom!"); }
+    else { jingle([880,740,880]); pop(f.at.x,f.at.y-40,"Squawk!"); }
+  });
+  g.addEventListener("pointermove", e => {
+    if (e.pointerId !== f.pointer) return;
+    const p = point(e); f.held = {x:p.x+f.grab.x, y:p.y+f.grab.y};
+  });
+  const release = e => {
+    if (e.pointerId !== f.pointer) return;
+    if (f.held) f.off = {x:f.held.x-f.lane.x, y:f.held.y-f.lane.y};
+    f.pointer = null; f.held = null; tone(600,.1);
+  };
+  g.addEventListener("pointerup", release); g.addEventListener("pointercancel", release);
+}
+let last = performance.now(), clock = 0;
+function fly(now){
+  const dt = Math.min(.05,(now-last)/1000); last = now; clock += dt;
+  $("air").style.display = OUTSIDE.includes(S.place) ? "" : "none";
+  for (const f of flyers){
+    const span = 1160, x = ((f.start + f.speed*clock) % span + span) % span - 80;
+    f.lane = {x, y:f.y + Math.sin(clock*2 + f.start)*f.bob};
+    f.off.x *= Math.exp(-dt*2.5); f.off.y *= Math.exp(-dt*2.5);  // glide back
+    f.at = f.held || {x:f.lane.x+f.off.x, y:f.lane.y+f.off.y};
+    f.g.setAttribute("transform",`translate(${f.at.x},${f.at.y})`);
+  }
+  requestAnimationFrame(fly);
+}
+fly(last);
 
 if (S.baking) setTimeout(bakeDone,1000);
 render();
