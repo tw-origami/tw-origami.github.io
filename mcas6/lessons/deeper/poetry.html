@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poetry</title><style>*{box-sizing:border-box}body{margin:0;color:#142d3a;background:#fffefa;font:18px/1.6 Arial,sans-serif}h1,h2,h3{font: bold 35px/1.13 Georgia;margin:15px 0;text-wrap:balance}h1{font-size:clamp(42px,6vw,72px);letter-spacing:-2px}h3{font-size:25px}header{background:#fff3d6;padding:32px 0}.w,nav{width:min(90%,850px);margin:auto}nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:16px}nav{padding:16px 0}small,nav{font:bold 13px/1.5 Arial;letter-spacing:1.3px;text-transform:uppercase;color:#046760}i{display:block;color:#963c26;font:italic 28px/1.3 Georgia}section{padding:24px 0;border-bottom:1px solid #becfc7}p{margin:12px 0}a,summary,b{color:#076660}summary,button{cursor:pointer;font-weight:bold}details,.box{background:#edf6f3;padding:18px;border-left:4px solid #08766e;margin:16px 0}button,textarea{color:#142d3a;background:white;border:1px solid #08766e;border-radius:6px;padding:11px;font-size:16px;margin:5px 4px 5px 0}button:hover,button[aria-pressed=true]{background:#08685f;color:white}textarea,input{width:100%;accent-color:#08685f}textarea{font:18px/1.4 Georgia}output{display:block;margin-top:8px}.grid,.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.tiles>div,.grid a{padding:18px;background:#fff2d4;border-radius:8px;font-weight:bold}.tiles>div:nth-child(2),.tiles>div:nth-child(3){background:#daefeb}.grid a{text-decoration:none;border-bottom:3px solid #efac3b;color:inherit}.grid a:hover{background:#daf0eb}.grid span{display:block;font:16px/1.4 Arial}.grid h3{margin:8px 0}.lab{background:#142d3a;color:white;padding:22px;border-radius:10px}.lab b,.lab small{color:#ffda85}.lab input{accent-color:#ffca63}.lab svg{width:100%;max-height:190px}.mark{width:136px;flex:none}.end{padding:30px 0 60px}article[hidden],div[hidden]{display:none}label{display:block;font-weight:bold}.print{display:none}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.mark{width:64px}header .flex{display:block}.mark{float:right;margin:0 0 6px 8px}.tiles>div{font-size:15px;padding:10px}nav{font-size:11px}.tiles{gap:6px}i{font-size:23px}h2{font-size:29px}button{max-width:100%}}
+@page{size:letter;margin:0}
+@media print{.screen,nav,#home,.lab,details,.box,textarea,button,output,.end,label{display:none!important}.print{display:block}body{background:white;font:11.5pt/1.35 Arial;print-color-adjust:exact}.w{width:100%}article{padding:0 32pt;break-after:page}article:last-child{break-after:auto}header{padding:20pt 32pt 14pt;margin:0 -32pt 8pt}.mark{width:75pt}h1{font-size:30pt;letter-spacing:-1pt;margin:6pt 0}i{font-size:15pt}section{padding:7pt 0;border:0}h2,h3{font-size:16pt;margin:2pt 0 4pt}p{margin:4pt 0}.tiles{margin:8pt 0 2pt;gap:4pt}.tiles>div{font-size:10.5pt;padding:7pt 10pt}small{font-size:8.5pt}.exit{background:#142d3a;color:white;padding:10pt 13pt;margin:8pt 0}.exit small{color:#ffda85}.src{font-size:9.5pt}.check{border-left:3pt solid #08685f;padding-left:9pt;margin:7pt 0}.print a{color:#076660}}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:20px}header h1{font-size:clamp(40px,5.8vw,61px)}header i{font-size:clamp(23px,3vw,29px)}.visual{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #b2ccc4}th{background:#dff2ea}td:first-child{font-weight:bold;color:#08655f}section h2{font-size:clamp(27px,3.5vw,34px)}.exp{background:#fff3d6;padding:20px;margin:18px 0;border-radius:12px}.exp .controls{padding:8px 0}.exp input[type="range"]{margin:12px 0 20px}.exp input[type="checkbox"]{width:20px;height:20px}.readout{padding:14px 18px;border-radius:8px;background:#163442;color:white}.viz svg{display:block;width:100%;max-width:510px;margin:10px auto;background:#fffefa;border-radius:8px}.passage{font:21px/1.58 Georgia,serif;padding:18px 24px;background:#fff8e8;border-left:4px solid #f4bb46}.exit{padding-top:24px}.src{font-size:15px}.status{font-size:15px}button:focus-visible,a:focus-visible{outline:3px solid #a33c12}.controls button{color:#084f4d}.controls button:hover,.controls button[aria-pressed=true]{color:white}.controls b{float:right}.readout:empty{display:none}textarea{resize:vertical}.team{display:flex;gap:10px;flex-wrap:wrap}#home .grid a{background:#fff5de}#home .grid a:hover{background:#e0f3ed}
+@media(max-width:600px){header .w{display:block}.mark{width:68px}header h1{letter-spacing:-1px}button{white-space:normal}td,th{padding:7px 4px;font-size:14px}.exp{padding:13px}table{overflow-wrap:anywhere}.passage{font-size:18px;padding:14px}.w{width:91%}.grid{grid-template-columns:1fr}nav{font-size:10px}}
+@media print{.w{width:100%}header .w{display:flex}header{padding:17pt 32pt 13pt}header h1{font-size:29pt;letter-spacing:-.8pt;margin:5pt 0}header i{font-size:16pt}.mark{width:77pt}section h2{font-size:15pt}section{padding:5pt 0}body{font:11.6pt/1.36 Arial}th,td{font-size:10.7pt;padding:5pt 7pt}table{margin:4pt 0}.visual{overflow:visible}.exp{display:none}.passage{font:12pt/1.35 Georgia;padding:5pt 9pt}.exit{padding:10pt 13pt}.src{font-size:9pt}.print{display:block}.pad{padding-top:4pt}.check{padding:4pt 9pt;background:#eff6f2}.exit p{margin-bottom:0}.plotgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:8pt;align-items:center}.plotgrid svg{width:100%;max-height:125pt}.plotgrid table{table-layout:auto}.plotgrid td,.plotgrid th{font-size:9.5pt;padding:4pt}.mark{float:none}.plotgrid .viz svg{margin:0}.print b{color:#006963}}
+
+@media print{article{zoom:0.8954776380444741}}
+nav{display:none!important}html{overflow-y:hidden}
+</style><body data-n="39"><article><nav><span>Grade 6 &nbsp; / &nbsp; Poetry</span><a href="#guide">Teaching guide ↓</a></nav>
+<header><div class="w"><div><small>Grade 6 &nbsp; / &nbsp; Batch 10 &nbsp; / &nbsp; Lesson 39</small><h1>Poetry</h1><i>Can a poem paint a picture?</i></div><svg class="mark" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="67" fill="#ffcb56"/><path d="M8 96Q52 155 119 26Q160 98 89 133Q29 146 8 96" fill="#6dc8b3"/><circle cx="70" cy="70" r="49" fill="#142d3a"/><text x="70" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="white">♪</text></svg></div><div class="w"><p>Picture fog moving across a harbor. Now picture a cat crossing a room. What could those two things have in common? Try answering without using the word gray.</p></div></header>
+<div class="w">
+<section><h2>1 &nbsp; Read “Fog” by Carl Sandburg</h2><p class="passage">The fog comes<br>on little cat feet.<br><br>It sits looking<br>over harbor and city<br>on silent haunches<br>and then moves on.</p></section><section><h2>2 &nbsp; Let the words make a picture</h2><p class="">Imagery is language that calls up a sense such as sight, sound or touch. “Little cat feet” suggests the quiet arrival of a soft-footed animal. Haunches are the upper back legs an animal rests on when sitting. Imagine the fog settling over rooftops.</p><div class="paired"><div class="visual"><table><tr><th>Words</th><th>What the cat does</th><th>What the fog does</th></tr><tr><td>Comes</td><td>Pads into view</td><td>Arrives quietly</td></tr><tr><td>Sits</td><td>Pauses to look</td><td>Hangs over the city</td></tr><tr><td>Moves on</td><td>Walks away</td><td>Drifts out</td></tr></table></div></div></section>
+<section><h2>3 &nbsp; Stretch a comparison</h2><p class="">A metaphor describes one thing in terms of another. The poem gives fog a cat’s feet and posture. It never needs to say “the fog is a cat.” The comparison continues through the whole poem, so a reader can follow the fog’s movement like a tiny story.</p><div class="exp"><small>Explore</small><h3>Move the line break</h3><p>Read each original example aloud. The slash marks the end of a line. Pause just enough to hear which word gets extra attention.</p><div class="controls"><button data-layout="0" aria-pressed="false" data-result="“The rain waits / at my window.” We pause on the idea that rain can choose when to act.">After “waits”</button><button data-layout="1" aria-pressed="false" data-result="“The rain waits at my / window.” The delay makes us wait for the place and draws attention to “my.”">After “my”</button><button data-layout="2" aria-pressed="false" data-result="“The rain waits at my window.” The sentence flows in one movement. Does it feel more like prose to you?">No break</button></div><div class="viz"></div><output class="readout" aria-live="polite"></output></div><div class="box"><small>Check 1 of 2</small><p><b>Which detail makes the fog seem to pause?</b></p><button data-msg="Exactly. Sitting suggests that the motion stops for a moment.">It sits looking.</button><button data-msg="Try again. Coming describes the arrival. Find the moment after it arrives.">The fog comes.</button><output aria-live="polite"></output></div><div class="print check"><b>Check your thinking</b> &nbsp; Which detail makes the fog seem to pause? <br>The fog comes. &nbsp; / &nbsp; It sits looking.</div></section>
+<section><h2>4 &nbsp; Hear the white space</h2><p class="">The break after “comes” lets us wonder how the fog arrives. The next line answers. The blank space between the two groups of lines, called stanzas, gives the reader a place to pause before the fog settles over the city.</p><p><b>Take it further</b> &nbsp; What if the poet compared fog to a marching band?</p><details><summary>Compare your reasoning</summary><p>A band suggests noise, rhythm and a crowd. Those ideas clash with the quiet arrival suggested by the cat. A different comparison changes the whole scene.</p></details><div class="box"><small>Check 2 of 2</small><p><b>Which line extends a metaphor of rain as a drummer?</b></p><button data-msg="Try again. A day gives us timing but no sound or musical image.">The rain falls on Tuesday.</button><button data-msg="Exactly. The action keeps the musical comparison alive.">It taps a beat on every roof.</button><output aria-live="polite"></output></div></section>
+<div class="exit"><small>Exit task &nbsp; / &nbsp; Explain your thinking</small><p>Write three lines about weather as an animal. Give it one movement, one pause and one sound or silence. Explain your most important word.</p></div>
+<div class="screen"><label for="notes">Your response</label><textarea id="notes" rows="5" placeholder="My first idea…&#10;A detail or calculation that supports it…&#10;A question I still have…"></textarea><button class="save">Download notes</button><output class="status" aria-live="polite"></output><details><summary>Compare your response</summary><p>“The wind paws at the gate. / It crouches in the hedge. / One low growl.” “Paws” lets us imagine an animal before we hear it.</p></details>
+<details id="guide"><summary>Teaching guide · 30 minutes</summary>
+<p><b>0–4 min · Predict</b> &nbsp; Can a poem paint a picture? Collect an initial answer and a reason before introducing the terms.</p>
+<p><b>4–11 min · Model</b> &nbsp; Read “Read “Fog” by Carl Sandburg” and “Let the words make a picture” together. Ask one student to explain the first row of the table and another to add a detail that supports it.</p>
+<p><b>11–18 min · Explore</b> &nbsp; Read each original example aloud. The slash marks the end of a line. Pause just enough to hear which word gets extra attention. Record two examples and explain how they differ.</p>
+<p><b>18–24 min · Discuss</b> &nbsp; What if the poet compared fog to a marching band? Have partners defend a choice in each checkpoint and explain why the other answer is less convincing.</p>
+<p><b>24–30 min · Assess</b> &nbsp; Write three lines about weather as an animal. Give it one movement, one pause and one sound or silence. Explain your most important word.</p><p><b>Look for</b> &nbsp; “The wind paws at the gate. / It crouches in the hedge. / One low growl.” “Paws” lets us imagine an animal before we hear it.</p></details></div>
+<p class="src"><small>Read further &nbsp; / &nbsp; </small><a href="https://www.poetryfoundation.org/poems/45032/fog-56d2245d7b36c" target="_blank" rel="noopener">Carl Sandburg · Fog, Poetry Foundation</a></p><p class="screen fine">Download your response before closing this lesson. The reading and activities work offline.</p>
+</div></article><script>const by=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],i=Number(document.body.dataset.n)
+const ink='#143744',gold='#fabf42',green='#006963',orange='#a43819'
+let svg='',desc='',extra=''
+function line(a,b,c,d,col=ink,dash='',width=2){svg+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function dot(x,y,r=5,c=gold){svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+ink+'" stroke-width="1.7" fill="'+c+'"/>'}
+function tx(x,y,t,a='middle'){svg+='<text x="'+x+'" y="'+y+'" fill="'+ink+'" font-size="13" text-anchor="'+a+'">'+t+'</text>'}
+function plot(mx,my,xl,yl,xs,ys){
+let X=x=>44+310*x/mx,Y=y=>177-140*y/my
+tx(44,19,yl,'start');tx(200,217,xl)
+for(let k of ys){line(44,Y(k),354,Y(k),'#c6d8d6');tx(37,Y(k)+4,k,'end')}
+for(let k of xs)tx(X(k),195,k)
+line(44,34,44,177);line(44,177,354,177)
+return [X,Y]}
+function render(){
+svg='';desc='';extra=''
+let [x,y]=all('.controls input[type=range]').map(t=>{t.previousElementSibling.querySelector('b').textContent=t.value;return +t.value})
+if(i===18||i===21){
+let walk=i===18,[X,Y]=walk?plot(8,600,'Minutes after 8:00','Position (m)',[0,2,4,6,8],[0,200,400,600]):plot(16,240,'Weeks','Balance ($)',[0,4,8,12,16],[0,60,120,180,240])
+let A=t=>walk?100*(t<=2?t:t<=4?2:t-2):60+4*t,B=t=>walk?75*t:12+y*t
+let m=walk?8:16
+for(let k=0;k<m;k++)line(X(k),Y(A(k)),X(k+1),Y(A(k+1)),green,'',3)
+line(X(0),Y(B(0)),X(m),Y(B(m)),orange,'7 4',3);line(X(x),32,X(x),177,ink,'3 4');dot(X(x),Y(A(x)),7);dot(X(x),Y(B(x)),4,'#ff9271')
+desc=walk?'Minute '+x+' · Maya '+A(x)+' m, Theo '+B(x)+' m. '+(A(x)==B(x)?'Side by side.':(A(x)>B(x)?'Maya':'Theo')+' leads by '+Math.abs(A(x)-B(x))+' m.'):'Rae $'+A(x)+' · Dev $'+B(x)+'. '+(A(x)==B(x)?'Balances match.':y==4?'They stay $48 apart.':(A(x)>B(x)?'Rae':'Dev')+' leads by $'+Math.abs(A(x)-B(x))+'.')
+}else if(i===22||i===34){
+let nums=(i===22?[4,5,5,6,x]:[140,144,146,148,150,152,x]).sort((a,b)=>a-b),mn=nums.reduce((a,b)=>a+b)/nums.length,md=nums[(nums.length-1)/2],start=i==22?0:140,end=i==22?100:180,X=t=>30+(t-start)*320/(end-start)
+tx(24,24,i===22?'Tickets per play':'Heights in cm','start');line(30,132,350,132)
+for(let k=0;k<=4;k++){let a=start+(end-start)*k/4;tx(X(a),151,a)}
+nums.forEach((n,k)=>dot(X(n),119-15*(k-nums.indexOf(n)),i==22?2.3:5.5))
+line(X(md),47,X(md),132,green,'5 4',3);line(X(mn),62,X(mn),132,orange)
+tx(190,183,'Dashed = median    /    Solid = mean');tx(190,205,'Values: '+nums.join(', '))
+desc='Mean '+Number(mn.toFixed(2))+' · Median '+md+' · Range '+(nums.at(-1)-nums[0])+'. '+(Math.abs(mn-md)<0.001?'The two measures of center coincide.':'Compare each marker with the cluster of dots.')
+}else if(i===23){
+let [X,Y]=plot(120,600,'Time (ms)','Force magnitude (N)',[0,30,60,90,120],[0,200,400,600])
+let v=12000/x;svg+='<rect x="44" y="'+Y(v)+'" width="'+(X(x)-44)+'" height="'+(177-Y(v))+'" fill="#70c8af" stroke="#006963"/>'
+desc=x+' ms = '+x/1000+' s. Average force magnitude ≈ '+Number(v.toFixed(1))+' N. Impulse magnitude stays 12 N·s.'
+}else if(i===24){
+tx(16,22,'Wave at '+x+' nm','start');line(18,80,360,80,'#b2c6c1')
+for(let j=18;j<359;j++){let w=k=>80-35*Math.sin((k-18)*Math.PI*2/(x/5));line(j,w(j),j+1,w(j+1),green)}
+let fac=(650/x)**4
+tx(16,150,'Relative scattering strength','start');line(18,176,18+46*fac,176,orange,'',12);line(18,200,64,200,ink,'',10);tx(75,205,'650 nm reference','start')
+desc='At '+x+' nm the model gives '+fac.toFixed(2)+' times the scattering at 650 nm. Wave height is held fixed.'
+}else if(i===25){
+let [X,Y]=plot(6,3.5,'Horizontal distance (m)','Height (m)',[0,1,2,3,4,5,6],[0,1,2,3]),h=t=>3-.25*(t-2)**2
+for(let k=0;k<546;k++)line(X(k/100),Y(h(k/100)),X((k+1)/100),Y(h((k+1)/100)),green,'',3)
+line(X(x),Y(h(x)),X(x),177,orange,'3 4');dot(X(x),Y(h(x)),7)
+desc='At '+x+' m, height ≈ '+h(x).toFixed(2)+' m. '+(x==2?'At the vertex.':x<2?'Rising.':x>=5.46?'At court level to two decimal places.':'Falling.')
+}else if(i===26){
+let parallel=by('[data-layout="1"]').getAttribute('aria-pressed')==='true',open=by('#break').checked
+line(27,35,27,102);line(27,120,27,184);line(13,102,41,102);line(19,120,35,120);line(27,184,352,184);line(352,35,352,184)
+if(parallel){[35,95,155].forEach((yy,k)=>{line(74,yy,175,yy);line(205,yy,352,yy)});line(27,35,74,35);line(74,35,74,155)}
+else{line(27,35,75,35);line(105,35,175,35);line(205,35,275,35);line(305,35,352,35)}
+for(let k=0;k<3;k++){let xx=parallel?190:90+100*k,yy=parallel?35+60*k:35,lit=!open||(parallel&&k!=1);dot(xx,yy,15,lit?gold:'white');tx(xx,yy+5,'ABC'[k]);if(open&&k===1){line(xx-17,yy+16,xx+17,yy-16,orange,'',3)}}
+tx(190,211,'Ideal bulbs · no bypass')
+desc=!open?'All three bulbs light.':parallel?'B is open. A and C still have complete paths.':'B breaks the only loop. All three are dark.'
+}else if(i===33){
+for(let k=0;k<x;k++){let u=78+k%3*110,v=55+Math.floor(k/3)*100;dot(u,v,42,'#f9c85d');dot(u,v,34,'#fff0b8');for(let j=0;j<y;j++)dot(u+21*Math.sin(j*1.257),v-21*Math.cos(j*1.257),7,'#d96648')}
+desc=x+' × ($9 + $'+2*y+') + $3 = $'+(x*(9+2*y)+3)+'. One more topping on every pizza would add $'+(2*x)+'.'
+}
+if(svg)by('.exp .viz').innerHTML='<svg viewBox="0 0 380 226" role="img" aria-label="'+desc+'">'+svg+'</svg>'
+if(desc)by('.readout').textContent=desc
+}
+all('.controls input').forEach(t=>t.oninput=render)
+all('.controls button').forEach(t=>t.onclick=()=>{all('.controls button').forEach(b=>b.setAttribute('aria-pressed',b===t));if(i==26)render();else by('.readout').textContent=t.dataset.result})
+if(i==26)by('.controls button').click()
+render()
+all('.box').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{q.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',t===b));q.querySelector('output').textContent=b.dataset.msg}))
+by('.save').onclick=()=>{let v=by('textarea').value.trim();if(!v)return by('.status').textContent='Write a note first.';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([by('h1').innerText+'\n'+v],{type:'text/plain'}));a.download='Lesson-'+i+'-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);by('.status').textContent='Download requested. Check your downloads.'}
+by('nav a').onclick=()=>by('#guide').open=true
+by('nav a').onclick=ev=>{ev.preventDefault();by('#guide').open=true;by('#guide').scrollIntoView()}
+</script></body></html>
