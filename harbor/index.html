@@ -12,6 +12,7 @@
   nav{display:flex;gap:6px;padding:6px;justify-content:center;flex-wrap:wrap}
   button,nav a{font:700 16px ui-rounded,system-ui,sans-serif;min-height:48px;padding:6px 12px;border-radius:14px;border:3px solid #fff;background:#fff;color:#1f3347;text-decoration:none;display:flex;align-items:center;gap:6px;cursor:pointer}
   nav button[aria-current="true"]{border-color:#111;box-shadow:0 0 0 3px #fff;text-decoration:underline;text-underline-offset:4px}
+  @media (max-width:1100px){ nav{gap:4px;padding:5px 4px} button,nav a{font-size:14px;padding:6px 7px;gap:4px} }
   #stage{flex:1;min-height:0;width:100%;touch-action:none;display:block}
   .thing{cursor:grab}
   .tap{cursor:pointer}
@@ -26,6 +27,8 @@
   .sheet>div>button{border-color:#1f3347;margin-top:12px}
   .sheet ul{list-style:none;padding:0;margin:0}
   @media (prefers-reduced-motion:no-preference){
+    .bob{animation:bob 1.8s ease-in-out infinite alternate} @keyframes bob{to{transform:translateY(7px) rotate(2deg)}}
+    .bubble{animation:up 1.6s ease-in infinite} @keyframes up{to{transform:translateY(-40px);opacity:0}}
     .bounce{animation:b .5s} @keyframes b{40%{transform:translateY(-22px)}}
     .float{animation:f 1.4s ease-out forwards} @keyframes f{to{transform:translateY(-70px);opacity:0}}
     .sway{animation:s 3s ease-in-out infinite alternate} @keyframes s{to{transform:translateX(14px)}}
@@ -61,7 +64,7 @@
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const BAG_Y = 660, KEY = "pebbleHarbor5";
-const SIZES = {"alert":[187,143],"arcade":[159,152],"armchair":[200,178],"backpack":[199,173],"bag":[163,145],"bandaid":[205,132],"bathtub":[221,155],"beanie":[173,176],"bed":[210,179],"bird":[183,155],"bolt":[160,137],"bookshelf":[172,185],"boots":[193,161],"bow":[163,134],"bunnytoy":[181,165],"cactus":[141,163],"camera":[189,119],"can":[186,129],"cap":[197,134],"cat":[187,170],"chat":[170,126],"check":[180,131],"clip":[186,123],"clock":[151,143],"confetti":[176,134],"cushion":[179,145],"desk":[238,164],"desklamp":[140,169],"dog":[188,166],"dollhouse":[180,157],"drops":[109,117],"duck":[137,127],"earphones":[156,134],"fireworks":[200,148],"fishbowl":[193,153],"flower":[145,150],"flowers":[175,177],"fridge":[142,184],"frog":[128,115],"gift":[181,153],"guitar":[175,158],"hamster":[161,158],"headphones":[183,177],"hearts":[165,115],"keys":[172,134],"ladybug":[163,119],"laptop":[169,129],"laundry":[199,146],"monstera":[174,146],"moon":[173,146],"nightstand":[144,156],"notes":[187,114],"overalls":[178,172],"painting":[163,144],"purse":[179,178],"rabbit":[162,169],"radio":[171,133],"rainbow":[230,130],"raincloud":[182,141],"rug":[221,120],"scarf":[197,175],"shine":[176,127],"shoes":[205,148],"shopbag":[165,143],"sink":[163,177],"skateboard":[217,117],"slippers":[189,123],"socks":[175,166],"sofa":[207,158],"sparkles":[148,125],"splash":[169,126],"starglasses":[207,109],"strawhat":[243,134],"sunglasses":[187,94],"swing":[145,194],"teddy":[160,170],"toaster":[190,127],"towels":[189,137],"train":[222,129],"turtle":[222,141],"tv":[170,175],"umbrella":[99,151],"vanity":[157,195],"washer":[148,147],"sugarpot":[140,177],"sprinkles":[125,160],"flourjar":[124,157],"cakebox":[163,156],"tin":[172,158],"bowl":[176,116],"rollingpin":[186,55],"whisk":[73,162],"spatula":[69,162],"spoon":[77,158],"jug":[160,125],"scale":[135,160],"muffintin":[175,115],"tray":[180,104],"mitts":[157,154],"apron":[177,174],"cloth":[140,138],"eggs":[160,135],"milk":[89,158],"butter":[168,89],"dough":[343,254],"flour":[153,145],"bread":[382,234],"cookies":[189,121],"cupcake":[262,329],"croissant":[167,108],"piping":[121,167],"plate":[167,142],"pitcher":[149,141],"geranium":[156,168],"oven":[275,321],"ovenopen":[279,338],"fridge2":[206,352],"worktable":[363,242],"shelf":[345,100],"cabinet":[302,234],"sinkunit":[292,308],"mixer":[262,272],"microwave":[292,210],"case":[329,289],"cart":[276,253],"sidetable":[354,234],"gull":[331,313],"fish":[403,197],"apple":[269,292],"crown":[318,238],"chest":[355,267],"chestopen":[343,317],"rod":[262,283],"net":[253,292],"bucket":[248,257],"shell":[257,223],"starfish":[254,242],"crab":[270,225],"octopus":[273,260],"anchor":[234,275],"lifering":[264,260],"rowboat":[315,238],"bottle":[238,268],"telescope":[344,195],"map":[350,266],"piratehat":[351,260],"parasol":[282,259],"deckchair":[238,252],"beachtowel":[268,179],"beachball":[218,216],"basket":[232,236],"cooler":[227,230],"sandcastle":[282,241],"mold":[187,164],"pail":[196,199],"shovel":[144,218],"truck":[281,177],"kite":[263,265],"surfboard":[134,265],"bodyboard":[184,235],"snorkel":[259,244],"flippers":[239,209],"duckring":[260,214],"flipflops":[220,211],"beachbag":[243,213],"sunhat":[288,182],"shades":[247,103],"sunscreen":[124,221],"popsicle":[126,225],"coconut":[244,216],"stripechair":[363,421],"foldchair":[305,403],"lowchair":[339,360],"lounger":[411,408],"yellowchair":[360,433],"cushionlounger":[402,408],"greenchair":[339,399],"directorchair":[334,413]};
+const SIZES = {"alert":[187,143],"arcade":[159,152],"armchair":[200,178],"backpack":[199,173],"bag":[163,145],"bandaid":[205,132],"bathtub":[221,155],"beanie":[173,176],"bed":[210,179],"bird":[183,155],"bolt":[160,137],"bookshelf":[172,185],"boots":[193,161],"bow":[163,134],"bunnytoy":[181,165],"cactus":[141,163],"camera":[189,119],"can":[186,129],"cap":[197,134],"cat":[187,170],"chat":[170,126],"check":[180,131],"clip":[186,123],"clock":[151,143],"confetti":[176,134],"cushion":[179,145],"desk":[238,164],"desklamp":[140,169],"dog":[188,166],"dollhouse":[180,157],"drops":[109,117],"duck":[137,127],"earphones":[156,134],"fireworks":[200,148],"fishbowl":[193,153],"flower":[145,150],"flowers":[175,177],"fridge":[142,184],"frog":[128,115],"gift":[181,153],"guitar":[175,158],"hamster":[161,158],"headphones":[183,177],"hearts":[165,115],"keys":[172,134],"ladybug":[163,119],"laptop":[169,129],"laundry":[199,146],"monstera":[174,146],"moon":[173,146],"nightstand":[144,156],"notes":[187,114],"overalls":[178,172],"painting":[163,144],"purse":[179,178],"rabbit":[162,169],"radio":[171,133],"rainbow":[230,130],"raincloud":[182,141],"rug":[221,120],"scarf":[197,175],"shine":[176,127],"shoes":[205,148],"shopbag":[165,143],"sink":[163,177],"skateboard":[217,117],"slippers":[189,123],"socks":[175,166],"sofa":[207,158],"sparkles":[148,125],"splash":[169,126],"starglasses":[207,109],"strawhat":[243,134],"sunglasses":[187,94],"swing":[145,194],"teddy":[160,170],"toaster":[190,127],"towels":[189,137],"train":[222,129],"turtle":[222,141],"tv":[170,175],"umbrella":[99,151],"vanity":[157,195],"washer":[148,147],"sugarpot":[140,177],"sprinkles":[125,160],"flourjar":[124,157],"cakebox":[163,156],"tin":[172,158],"bowl":[176,116],"rollingpin":[186,55],"whisk":[73,162],"spatula":[69,162],"spoon":[77,158],"jug":[160,125],"scale":[135,160],"muffintin":[175,115],"tray":[180,104],"mitts":[157,154],"apron":[177,174],"cloth":[140,138],"eggs":[160,135],"milk":[89,158],"butter":[168,89],"dough":[343,254],"flour":[144,155],"bread":[382,234],"cookies":[189,121],"cupcake":[262,329],"croissant":[167,108],"piping":[121,167],"plate":[167,142],"pitcher":[149,141],"geranium":[156,168],"oven":[275,321],"ovenopen":[279,338],"fridge2":[206,352],"worktable":[363,242],"shelf":[345,100],"cabinet":[302,234],"sinkunit":[292,308],"mixer":[262,272],"microwave":[292,210],"case":[329,289],"cart":[276,253],"sidetable":[354,234],"gull":[331,313],"fish":[403,197],"apple":[269,292],"crown":[318,238],"chest":[355,267],"chestopen":[343,317],"rod":[262,283],"net":[253,292],"bucket":[248,257],"shell":[257,223],"starfish":[254,242],"crab":[270,225],"octopus":[273,260],"anchor":[234,275],"lifering":[264,260],"rowboat":[315,238],"bottle":[238,268],"telescope":[344,195],"map":[350,266],"piratehat":[351,260],"parasol":[282,259],"deckchair":[238,252],"beachtowel":[268,179],"beachball":[218,216],"basket":[232,236],"cooler":[227,230],"sandcastle":[282,241],"mold":[187,164],"pail":[196,199],"shovel":[144,218],"truck":[281,177],"kite":[263,265],"surfboard":[134,265],"bodyboard":[184,235],"snorkel":[259,244],"flippers":[239,209],"duckring":[260,214],"flipflops":[220,211],"beachbag":[243,213],"sunhat":[288,182],"shades":[247,103],"sunscreen":[124,221],"popsicle":[126,225],"coconut":[244,216],"stripechair":[363,421],"foldchair":[305,403],"lowchair":[339,360],"lounger":[411,408],"yellowchair":[360,433],"cushionlounger":[402,408],"greenchair":[339,399],"directorchair":[334,413],"brickoven":[182,210],"brickovenshut":[169,208],"pzfridge":[101,192],"pzsink":[158,167],"glasscase":[173,153],"pzshelf":[169,136],"pzcounter":[210,127],"whitecounter":[184,112],"menuboard":[141,170],"pzchair":[110,186],"checktable":[206,169],"register":[155,174],"stool":[114,175],"booth":[201,169],"roundtable":[161,159],"pzbench":[216,139],"peel":[173,175],"pzbowl":[161,121],"bellpepper":[165,136],"basil":[171,128],"saucejar":[123,134],"tomato":[139,126],"mushrooms":[170,121],"olives":[157,114],"mozzarella":[179,119],"pepperoni":[160,115],"pizzaveg":[178,129],"pizzacheese":[175,129],"pizzapep":[175,126],"slicepep":[145,130],"slicecheese":[144,125],"salad":[172,133],"garlicbread":[169,114],"spaghetti":[198,116],"soda":[91,171],"openbox":[154,146],"napkins":[114,143],"cutter":[149,135],"shakers":[152,122],"pizzabox":[178,109],"pzplate":[187,115],"pztray":[219,106],"pineapple":[362,162],"wetcat":[260,203],"octoanchor":[252,260],"wetteddy":[260,258],"sandpile":[260,219],"chairraft":[236,260],"giantcake":[260,229],"puddle":[260,191],"dishsink":[240,203],"sodafountain":[219,240],"drinkfridge":[141,240],"trashopen":[143,240],"icemachine":[163,240],"trash":[163,225],"delivbagopen":[204,224],"highchair":[188,224],"redlamp":[173,212],"creamlamp":[172,212],"delivbag":[221,193],"booster":[205,164],"kitchendoor":[163,223],"dooropen":[202,232],"till":[228,203],"redbooth":[240,181],"parkbench":[240,158],"coathooks":[235,68],"mopbucket":[240,229],"extinguisher":[137,229],"rack":[231,218],"tickets":[204,195],"cardreader":[181,192],"bell":[187,166],"grater":[190,223],"sauceladle":[195,204],"ladle":[195,204],"sauceclosed":[180,207],"openjar":[171,200],"cheesebowl":[228,173],"burntpizza":[240,201],"boxempty":[233,218],"boxfull":[233,218],"steam":[218,190],"cheesyslice":[195,193],"boxclosed":[223,158],"flourpile":[214,132],"sidechair":[145,240]};
 
 /* ---------- art (all drawn here; origin = bottom centre) ---------- */
 const O = 'stroke="#4a2030" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
@@ -74,12 +77,57 @@ const tag = (x,y,t,w=150) => rect(x-w/2,y-22,w,34,"#fff6e6",17)+text(x,y+3,t,21,
 const text = (x,y,t,size=22,fill="#23303d") => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${fill}">${t}</text>`;
 
 const FRIENDS = {pip:100.5, juno:100.5, bo:86.0, mia:92.1};  // width at 165 tall
-const PEOPLE = {"lifeguard":[205,106.5,180,1],"sunboy":[165,88.6,125,0],"pigtails":[160,93.6,118,0],"stripeboy":[165,78.5,133,0],"dad":[200,108.2,177,1],"mum":[195,102.5,159,1],"surfer":[195,96.0,173,1],"grandpa":[195,101.7,168,1],"fisher":[195,102.4,172,1],"baker":[190,93.6,155,1],"grandma":[180,99.3,145,1],"swimmer":[190,100.9,154,1]};  // height, width, eye height, grown-up
+const PEOPLE = {"lifeguard":[205,106.5,180,1],"sunboy":[165,88.6,125,0],"pigtails":[160,93.6,118,0],"stripeboy":[165,78.5,133,0],"dad":[200,108.2,177,1],"mum":[195,102.5,159,1],"surfer":[195,96.0,173,1],"grandpa":[195,101.7,168,1],"fisher":[195,102.4,172,1],"baker":[190,93.6,155,1],"grandma":[180,99.3,145,1],"swimmer":[190,100.9,154,1],"overalls":[160,73.4,124,0],"afroboy":[165,67.3,122,0],"glassesman":[195,78.5,155,1],"curlywoman":[195,94.5,154,1],"mustache":[185,79.9,147,1],"braidgirl":[170,75.8,139,0],"curlyboy":[165,84.7,124,0],"ponytail":[165,95.5,118,0],"beardman":[200,113.3,169,1],"waveswoman":[195,105.8,156,1],"nana":[180,102.3,144,1],"hoodieboy":[170,86.8,131,0]};  // height, width, eye height, grown-up
 for (const k in PEOPLE) FRIENDS[k] = PEOPLE[k][1];
-const SIT = {"lifeguard":[190,96.1,106,53],"sunboy":[160,90.7,75,45],"pigtails":[158,91.9,73,44],"stripeboy":[161,77.3,80,45],"dad":[185,100.5,109,52],"mum":[180,104.7,91,50],"surfer":[177,91.4,104,49],"grandpa":[180,97.8,103,50],"fisher":[180,101.8,101,50],"baker":[174,94.4,85,49],"grandma":[168,99.0,83,47],"swimmer":[173,101.2,87,49]};  // height, width, eyes above the seat, hip height
+const SIT = {"lifeguard":[190,96.1,106,53],"sunboy":[160,90.7,75,45],"pigtails":[158,91.9,73,44],"stripeboy":[161,77.3,80,45],"dad":[185,100.5,109,52],"mum":[180,104.7,91,50],"surfer":[177,91.4,104,49],"grandpa":[180,97.8,103,50],"fisher":[180,101.8,101,50],"baker":[174,94.4,85,49],"grandma":[168,99.0,83,47],"swimmer":[173,101.2,87,49],"overalls":[155,92.0,76,41],"afroboy":[161,86.0,81,40],"glassesman":[192,106.0,105,43],"curlywoman":[190,117.9,109,40],"mustache":[181,102.6,104,41],"braidgirl":[164,97.2,95,39],"curlyboy":[159,70.2,77,42],"ponytail":[161,85.2,76,41],"beardman":[198,95.8,106,51],"waveswoman":[192,100.3,95,49],"nana":[176,82.9,89,51],"hoodieboy":[166,76.0,92,44]};  // height, width, eyes above the seat, hip height
 const SWIM = {"lifeguard":[184,115,22,85,1],"sunboy":[147,96,16,59,0],"pigtails":[150,93,24,55,0],"stripeboy":[158,91,27,59,0],"dad":[181,108,25,80,1],"mum":[173,109,24,77,1],"surfer":[171,102,24,72,1],"grandpa":[177,106,29,77,1],"fisher":[176,111,24,82,1],"baker":[163,109,16,69,1],"grandma":[158,103,14,65,1],"swimmer":[167,111,21,71,1]};  // width, height, eyes across, eyes up, grown-up
+// people with an eating pose: hat shift standing, hat shift sitting, seen from the side
+const LOOK = {"overalls":[7,-2,1],"afroboy":[1,-5,1],"glassesman":[6,-5,1],"curlywoman":[11,0,1],"mustache":[4,-7,1],"braidgirl":[4,-1,1],"curlyboy":[-2,-1,0],"ponytail":[9,13,0],"beardman":[1,0,0],"waveswoman":[0,2,0],"nana":[3,5,0],"hoodieboy":[1,0,0]};
+const chewing = new Set();  // who is having a bite right now
+/* side-on people turn towards the nearest table, or else the middle of the room */
+function facing(t){
+  if (!LOOK[t.type]?.[2] && t.type!=="sidechair") return 1;
+  const seat = t.on && S.things.find(o=>o.id===t.on);
+  if (seat?.type==="sidechair") return facing(seat);
+  const tables = S.things.filter(o=>o.place===t.place && ["checktable","roundtable","worktable","sidetable","desk"].includes(o.type) && Math.abs(o.x-t.x)<320)
+    .sort((a,b)=>Math.abs(a.x-t.x)-Math.abs(b.x-t.x));
+  return (tables.length ? tables[0].x<t.x : t.x>500) ? -1 : 1;
+}
 // the sitting picture, for the new people on a chair or sofa (not a bed)
 const sitting = t => { const seat = SIT[t.type] && !t.hand && t.on && S.things.find(o=>o.id===t.on); return seat && seat.type!=="bed" && SEATED.includes(seat.type) ? SIT[t.type] : null; };
+/* ---------- water: some things float, some sink ---------- */
+const SINKS = ["anchor","keys","crown","fridge","fridge2","tv","washer","mixer","microwave","radio","rollingpin","shovel","laptop","toaster","arcade","camera","scale","muffintin","tray"];
+function wetArt(t,art){
+  const up = S.things.find(o=>o.id===t.on);                 // riding on a raft: bob with it, stay dry
+  if (up?.float) return `<g class="bob">${art}</g>`;
+  if (!t.float && !t.sunk) return art;
+  const wooden = ["yellowchair","lowchair","lounger","stripechair","foldchair","greenchair","directorchair","deckchair","cushionlounger","pzchair","sidechair"];
+  if (t.float && wooden.includes(t.type)) return `<g class="bob">${pic("chairraft",-80,-SIZES.chairraft[1]*160/SIZES.chairraft[0]+22,160,SIZES.chairraft[1]*160/SIZES.chairraft[0])}</g>`;
+  if (t.float && t.type==="teddy"){ const h2 = heightOf(t)*1.1, w2 = h2*SIZES.wetteddy[0]/SIZES.wetteddy[1]; art = pic("wetteddy",-w2/2,-h2,w2,h2); }
+  const w = Math.min(Math.max(widthOf(t),50),200), h = heightOf(t);
+  const wave = y => `<path d="M${-w*.6},${y} q${w*.15},-8 ${w*.3},0 t${w*.3},0 t${w*.3},0 t${w*.3},0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+  if (t.sunk) return `<g opacity=".45">${art}</g><ellipse cx="0" cy="${-h/2}" rx="${w*.6}" ry="${h*.55}" fill="#2f86a8" opacity=".35"/>` + wave(-h-6)
+    + [-.2,.15,.3].map((x,i)=>`<circle class="bubble" style="animation-delay:${i*.45}s" cx="${w*x}" cy="${-h-12-i*6}" r="${5+i}" fill="none" stroke="#fff" stroke-width="3"/>`).join("");
+  const heavy = S.things.some(r=>r.on===t.id && SINKS.includes(r.type));  // a heavy passenger pushes it lower
+  const deep = h*(heavy?.45:.22);
+  return `<g class="bob">${art}</g><ellipse cx="0" cy="${-deep/2}" rx="${w*.6}" ry="${deep*.6+4}" fill="#4bb3cf" opacity=".6"/>` + wave(-deep);
+}
+/* what happens when something lands in the water; returns true if it was dealt with */
+function dunk(t){
+  const n = t.type, x = t.x, y = t.y;
+  if (n==="cat"){ fx("wetcat",x+60,y-90,110); pop(x,y-160,"NOPE!"); jingle([900,700,1100]); fx("splash",x,y-20);
+    const land = {dock:[Math.min(x,560),518], beach:[x,520], light:[Math.min(x,560),645]}[S.place]; [t.x,t.y] = land; return true; }
+  if (n==="sandcastle"){ t.type = "sandpile"; pop(x,y-80,"Sploosh!"); fx("puddle",x,y-20,90); tone(130,.4); setTimeout(()=>{ fx("crab",x,y-70,55); jingle([660,880]); },500); return true; }
+  if (SINKS.includes(n)){ t.sunk = true; pop(x,y-heightOf(t)-20,"GLUG!"); tone(160,.3); tone(110,.4,.15);
+    if (n==="anchor") setTimeout(()=>{
+      if (!t.sunk || !S.things.includes(t) || held(t.id)) return;
+      delete t.sunk; [t.x,t.y] = {dock:[300,518], beach:[x,540], light:[300,645]}[t.place] || [x,645];
+      pop(t.x,t.y-130,"Octopus: here you go!",28); fx("octoanchor",t.x+80,t.y-60,120); jingle([523,659,784]); render();
+    },2500);
+    return true; }
+  t.float = true; tone(520,.1); tone(390,.2,.08); fx("splash",x,y-20); return true;
+}
+const inWater = (t,y=t.y) => { const sea = PLACES[S.place].water; return !!sea && y>=sea.top && y<=sea.bottom && (!sea.right || t.x<sea.right); };
 function friendArt(t){
   const q = PEOPLE[t.type], down = sitting(t);
   if (t.swim && SWIM[t.type]){
@@ -88,8 +136,9 @@ function friendArt(t){
       + `<ellipse cx="0" cy="${y+8}" rx="${w*.55}" ry="${h*.13}" fill="#4bb3cf" opacity=".6"/>`
       + `<path d="M${-w*.55},${y} q${w*.14},-9 ${w*.28},0 t${w*.28},0 t${w*.28},0 t${w*.26},0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
   }
-  if (down) return `<image href="img/p/${t.type}_sit.webp" x="${-down[1]/2}" y="${down[3]-down[0]}" width="${down[1]}" height="${down[0]}"/>` + worn(t);
-  if (q) return `<image href="img/p/${t.type}.webp" x="${-q[1]/2}" y="${-q[0]}" width="${q[1]}" height="${q[0]}"/>` + worn(t);
+  const turn = art => facing(t)<0 ? `<g transform="scale(-1,1)">${art}</g>` : art;
+  if (down) return turn(`<image href="img/p/${t.type}${chewing.has(t.id)?"_eat":"_sit"}.webp" x="${-down[1]/2}" y="${down[3]-down[0]}" width="${down[1]}" height="${down[0]}" preserveAspectRatio="xMidYMax meet"/>` + worn(t));
+  if (q) return turn(`<image href="img/p/${t.type}.webp" x="${-q[1]/2}" y="${-q[0]}" width="${q[1]}" height="${q[0]}"/>` + worn(t));
   const busy = S.things.some(r=>r.hand && r.on===t.id);  // fists up while holding something
   return `<image href="img/${t.type}${busy?"_hold":""}${t.sleep?"_sleep":""}.webp" x="-60" y="-165" width="120" height="165" preserveAspectRatio="xMidYMax meet"/>` + worn(t);
 }
@@ -107,7 +156,7 @@ function worn(t){
   if (!art) return art;
   const q = PEOPLE[t.type], w = t.swim && SWIM[t.type];
   if (w) return `<g transform="translate(${w[2]},${-w[3]}) scale(${w[4]?.86:1}) translate(0,106)">${art}</g>`;
-  if (isFriend(t)) return `<g transform="translate(0,${sitting(t)?-sitting(t)[2]:q?-q[2]:-121}) scale(${q&&q[3]?.86:1.07}) translate(0,106)">${art}</g>`;  // fit the bigger heads
+  if (isFriend(t)) return `<g transform="translate(${LOOK[t.type]?.[sitting(t)?1:0]||0},${sitting(t)?-sitting(t)[2]:q?-q[2]:-121}) scale(${q&&q[3]?.86:1.07}) translate(0,106)">${art}</g>`;  // fit the bigger heads
   return `<g transform="translate(${t.type==="gull"?13:0},${-heightOf(t)+90}) scale(.65)">${art}</g>`;
 }
 const ART = {
@@ -116,21 +165,43 @@ const ART = {
 for (const k in FRIENDS) ART[k] = friendArt;
 
 /* ---------- stickers: height on screen, by kind ---------- */
-const BIG = {stripechair:145,foldchair:135,lowchair:120,lounger:125,yellowchair:145,cushionlounger:135,greenchair:145,directorchair:145,parasol:230,deckchair:135,sandcastle:125,surfboard:170,fridge2:200,worktable:180,sidetable:125,cabinet:150,sinkunit:175,mixer:110,microwave:95,case:185,cart:140,oven:280,bed:150,sofa:130,armchair:140,swing:190,fridge:190,desk:135,bookshelf:180,bathtub:125,vanity:165,sink:125,washer:120,dollhouse:135,arcade:145,tv:110,nightstand:105};
+const BIG = {sidechair:140,drinkfridge:210,dishsink:150,trash:110,trashopen:128,highchair:140,redbooth:150,parkbench:120,kitchendoor:230,dooropen:230,rack:140,mopbucket:140,brickoven:220,pzfridge:200,pzsink:140,pzshelf:150,pzcounter:125,whitecounter:125,glasscase:165,menuboard:120,pzchair:140,checktable:125,booth:160,roundtable:115,pzbench:125,stool:115,stripechair:145,foldchair:135,lowchair:120,lounger:125,yellowchair:145,cushionlounger:135,greenchair:145,directorchair:145,parasol:230,deckchair:135,sandcastle:125,surfboard:170,fridge2:200,worktable:180,sidetable:125,cabinet:150,sinkunit:175,mixer:110,microwave:95,case:185,cart:140,oven:280,bed:150,sofa:130,armchair:140,swing:190,fridge:190,desk:135,bookshelf:180,bathtub:125,vanity:165,sink:125,washer:120,dollhouse:135,arcade:145,tv:110,nightstand:105};
 const PETS = {crab:55,octopus:80,cat:85,dog:90,hamster:60,turtle:60,frog:48,bird:65,rabbit:80,ladybug:36,duck:55};
-const WALL = ["kite","clock","painting","rainbow","moon","raincloud"];
+const WALL = ["redlamp","creamlamp","coathooks","kite","clock","painting","rainbow","moon","raincloud"];
 const HEIGHT = Object.assign({beachtowel:60,beachball:65,basket:85,cooler:90,mold:60,pail:65,shovel:75,truck:80,kite:120,bodyboard:110,snorkel:60,flippers:65,duckring:85,flipflops:40,beachbag:80,sunhat:55,shades:40,sunscreen:62,popsicle:68,coconut:65,rod:120,net:110,bucket:65,shell:45,starfish:50,anchor:100,lifering:80,rowboat:85,bottle:65,telescope:55,map:75,fish:42,apple:46,crown:48,shelf:70,dough:45,bread:48,cupcake:58,croissant:48,cookies:55,sugarpot:70,sprinkles:68,flourjar:68,cakebox:65,tin:75,bowl:48,rollingpin:32,whisk:75,spatula:75,spoon:75,jug:60,scale:80,muffintin:45,tray:40,eggs:55,milk:68,butter:40,flour:68,piping:70,plate:55,pitcher:65,geranium:80,apron:90,rug:80,clock:80,painting:95,rainbow:90,moon:90,raincloud:80,guitar:95,umbrella:100,monstera:105,teddy:90,bunnytoy:90,train:70,skateboard:45,desklamp:85,flowers:85,cactus:75,laundry:80,fishbowl:65,backpack:75,bag:80}, BIG, PETS);
+Object.assign(HEIGHT,{brickoven:220,brickovenshut:220,pzfridge:200,pzsink:140,pzshelf:150,pzcounter:125,whitecounter:125,glasscase:165,
+  menuboard:120,pzchair:140,checktable:125,register:95,stool:115,booth:160,roundtable:115,pzbench:125,peel:100,flour:80,pzbowl:55,
+  bellpepper:55,basil:50,saucejar:65,tomato:45,mushrooms:50,olives:42,mozzarella:45,pepperoni:48,pineapple:42,pizzaveg:60,pizzacheese:60,pizzapep:60,
+  slicepep:55,slicecheese:55,salad:60,garlicbread:45,spaghetti:55,soda:70,openbox:75,napkins:55,cutter:55,shakers:50,pizzabox:50,pzplate:35,pztray:40});
+Object.assign(HEIGHT,{sandpile:85,giantcake:170});
+Object.assign(HEIGHT,{sodafountain:140,icemachine:140,drinkfridge:210,dishsink:150,trash:110,trashopen:128,highchair:140,redbooth:150,parkbench:120,kitchendoor:230,dooropen:230,rack:140,mopbucket:140,delivbag:80,delivbagopen:95,booster:65,redlamp:110,creamlamp:110,coathooks:40,till:90,cardreader:55,bell:45,
+  tickets:65,extinguisher:95,grater:65,ladle:60,sauceladle:60,openjar:60,sauceclosed:65,cheesebowl:55,burntpizza:65,boxclosed:65,boxempty:80,boxfull:85,cheesyslice:60,flourpile:40,steam:60});
+HEIGHT.sidechair = 140;
 const NAMES = Object.keys(SIZES);
 for (const n of NAMES){
   const h = HEIGHT[n] || 55, w = h*SIZES[n][0]/SIZES[n][1];
   if (!ART[n]) ART[n] = t => pic(n,-w/2,-h,w,h) + (t && PETS[n] ? worn(t) : "");
 }
 ART.flatdough = () => `<image href="img/s/dough.webp" x="-58" y="-24" width="116" height="24" preserveAspectRatio="none"/>`;
-const FOOD = ["popsicle","coconut","bread","cupcake","apple","fish","croissant","cookies"], HATS = Object.keys(HEAD).concat(Object.keys(FACE));
+/* ---------- pizza: a base plus layers, all cut from one sheet so they line up ---------- */
+const LAYERS = {"base":[386,177],"pepperoni":[372,158],"mushrooms":[378,154],"cheese":[376,162],"sauce":[378,156],"baked":[391,189],"basil":[369,165],"peppers":[379,165],"pineapple":[362,162],"olives":[358,159]};
+const TOPPING = {cheesebowl:"cheese", sauceladle:"sauce", openjar:"sauce", saucejar:"sauce", tomato:"sauce", mozzarella:"cheese", pepperoni:"pepperoni", mushrooms:"mushrooms", bellpepper:"peppers", olives:"olives", basil:"basil", pineapple:"pineapple"};
+const layer = (n,shrink) => { const k = 130/LAYERS.base[0]*shrink, w = LAYERS[n][0]*k, h = LAYERS[n][1]*k; return `<image href="img/s/layer_${n}.webp" x="${-w/2}" y="${-30-h/2}" width="${w}" height="${h}"/>`; };
+ART.pizza = t => {
+  const order = n => n==="sauce" ? 0 : n==="cheese" ? 1 : 2, tops = [...(t.tops||[])].sort((a,b)=>order(a)-order(b));
+  const art = layer("base",1) + tops.map(n=>layer(n, order(n)<2 ? .9 : .82)).join("");
+  if (t.burnt) return pic("burntpizza",-65,-65,130,130*SIZES.burntpizza[1]/SIZES.burntpizza[0]) + pic("steam",-25,-118,50,50*SIZES.steam[1]/SIZES.steam[0]);
+  if (!t.baked) return art;
+  const hot = `<g style="filter:saturate(1.3) brightness(.9) sepia(.15)">${art}</g>`;
+  if (!t.bitten) return hot + `<g opacity=".85">${pic("steam",-22,-105,44,44*SIZES.steam[1]/SIZES.steam[0])}</g>`;
+  return `<mask id="bite${t.id}" maskUnits="userSpaceOnUse" x="-90" y="-90" width="180" height="120"><rect x="-90" y="-90" width="180" height="120" fill="#fff"/><circle cx="62" cy="-34" r="16"/><circle cx="55" cy="-17" r="13"/><circle cx="56" cy="-50" r="12"/></mask><g mask="url(#bite${t.id})">${hot}</g>`;
+};
+ART.sidechair = t => { const h = 140, w = h*SIZES.sidechair[0]/SIZES.sidechair[1], art = pic("sidechair",-w/2,-h,w,h); return t && facing(t)<0 ? `<g transform="scale(-1,1)">${art}</g>` : art; };
+const FOOD = ["cheesyslice","giantcake","pizzaveg","pizzacheese","pizzapep","slicepep","slicecheese","salad","garlicbread","spaghetti","soda","popsicle","coconut","bread","cupcake","apple","fish","croissant","cookies"], HATS = Object.keys(HEAD).concat(Object.keys(FACE));
 const isFriend = t => t.type in FRIENDS;
 const wearsHats = t => isFriend(t) || t.type === "gull" || t.type in PETS;
-const heightOf = t => isFriend(t) ? (PEOPLE[t.type]?.[0] || 165) : t.type === "gull" ? 90 : SIZES[t.type] ? (HEIGHT[t.type] || 55) : 45;
-const widthOf = t => SIZES[t.type] ? heightOf(t)*SIZES[t.type][0]/SIZES[t.type][1] : 90;
+const heightOf = t => t.type === "pizza" ? 60 : isFriend(t) ? (PEOPLE[t.type]?.[0] || 165) : t.type === "gull" ? 90 : SIZES[t.type] ? (HEIGHT[t.type] || 55) : 45;
+const widthOf = t => t.type === "pizza" ? 130 : SIZES[t.type] ? heightOf(t)*SIZES[t.type][0]/SIZES[t.type][1] : 90;
 
 /* ---------- places ---------- */
 // a fixed sticker: centre x, bottom y, width
@@ -150,6 +221,15 @@ const PLACES = {
       + `<g class="tap" data-act="cupcake">${prop("cakebox",260,645,130)}${prop("cupcake",260,540,52)}${tag(260,610,"Cupcake +",126)}</g>`
       + prop(s.baking?"oven":"ovenopen",830,650,235)
       + tag(830,340,s.baking?"Baking… door shut":"Oven: add dough",210)},
+  pizza0: {name:"Pizza", icon:"🍕", floors:[[0,1000,645],[660,985,352]],
+    draw: s => bg("pizza0") + tag(455,95,"Pizza kitchen",200) + `<g class="tap" data-act="pz1">${tag(885,95,"Counter ▶",190)}</g>`
+      + prop(s.oven?"brickovenshut":"brickoven",450,648,300) + tag(450,265,s.oven?"Baking… door shut":"Oven: add pizza",215)
+      + prop("shelf",825,430,320)
+      + `<g class="tap" data-act="pzdough">${prop("tin",105,645,140)}${tag(105,610,"Dough +",130)}</g>`},
+  pizza1: {name:"Pizza counter", hide:true, floors:[[0,1000,645],[180,800,480]],
+    draw: () => bg("pizza1") + `<g class="tap" data-act="pz0">${tag(115,95,"◀ Kitchen",190)}</g><g class="tap" data-act="pz2">${tag(885,95,"Tables ▶",190)}</g>`},
+  pizza2: {name:"Pizza tables", hide:true, floors:[[0,1000,645]],
+    draw: () => bg("pizza2") + `<g class="tap" data-act="pz1">${tag(115,95,"◀ Counter",190)}</g>`},
   light: {name:"Lighthouse", icon:"🗼", water:{top:445,bottom:575,right:660},
     floors:[[0,1000,645],[660,915,238]],
     draw: s => bg("light")
@@ -183,6 +263,32 @@ function peopleIn(add){
   add("lifeguard","beach",400,540); add("surfer","beach",740,520);
   add("fisher","dock",60,518); add("baker","bakery",330,645); add("grandma","cottage",540,645);
 }
+function pizzaIn(add){
+  const k = (type,x,y) => add(type,"pizza0",x,y), c = (type,x,y) => add(type,"pizza1",x,y), d = (type,x,y) => add(type,"pizza2",x,y);
+  k("pzcounter",735,645); k("pzcounter",920,645);
+  k("saucejar",700,526); k("mozzarella",772,526); k("pepperoni",885,526); k("mushrooms",955,526);
+  k("bellpepper",695,352); k("olives",765,352); k("basil",835,352); k("tomato",900,352); k("pineapple",958,352);
+  k("rollingpin",330,645); k("cutter",590,645);
+  c("glasscase",300,645); c("whitecounter",620,645); c("register",680,526); c("menuboard",870,645);
+  c("pizzapep",300,490); c("soda",570,526); c("openbox",150,645);
+  d("checktable",260,645); d("sidechair",122,645); d("sidechair",402,645); d("booth",640,645); d("roundtable",870,645);
+  d("salad",230,526); d("spaghetti",300,526); d("shakers",870,536);
+}
+function dinerIn(add){
+  add("sodafountain","pizza1",440,480); add("icemachine","pizza1",590,480); add("drinkfridge","pizza1",945,645);
+  add("trash","pizza1",55,645); add("bell","pizza1",575,524);
+  add("redlamp","pizza2",260,250); add("creamlamp","pizza2",870,250); add("highchair","pizza2",510,645);
+  add("cheesebowl","pizza0",215,645);
+}
+function folksIn(add){
+  add("overalls","pizza2",125,599); add("glassesman","pizza2",405,599); add("waveswoman","pizza2",640,590);
+}
+function restPizza(){
+  for (const r of S.things.filter(o=>o.place.startsWith("pizza") && o.y<600 && o.y>400)){
+    const u = S.things.find(o=>o.place===r.place && o.type in SURFACE && o!==r && Math.abs(o.x-r.x)<widthOf(o)*.5);
+    if (u){ r.on = u.id; r.y = u.y-heightOf(u)*SURFACE[u.type]; }
+  }
+}
 function fresh(){
   nextId = 1;
   const things = [];
@@ -197,8 +303,8 @@ function fresh(){
   add("cat","cottage",470,645); add("monstera","cottage",740,645);
   add("cap","cottage",95,300); add("strawhat","cottage",190,300); add("beanie","cottage",285,300);
   add("dog","light",470,645);
-  beachThings(add); peopleIn(add);
-  return {people:true, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
+  beachThings(add); peopleIn(add); pizzaIn(add); dinerIn(add); folksIn(add);
+  return {people:true, diner:true, folks:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
@@ -245,7 +351,7 @@ function node(t){
   if (!g){ g = document.createElementNS(NS,"g"); g.dataset.id = t.id; g.setAttribute("class","thing"); nodes.set(t.id,g); }
   // invisible pad makes small things easy to grab
   const h = Math.max(heightOf(t),60), w = Math.max(Math.min(widthOf(t),170),70);
-  g.innerHTML = `<rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="transparent"/><g>${ART[t.type](t)}${t.sleep?text(52,5-heightOf(t),"Z z z",28,'#fff" stroke="#4a2030" stroke-width="5" paint-order="stroke'):""}</g>`;
+  g.innerHTML = `<rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="transparent"/><g>${wetArt(t,ART[t.type](t))}${t.sleep?text(52,5-heightOf(t),"Z z z",28,'#fff" stroke="#4a2030" stroke-width="5" paint-order="stroke'):""}</g>`;
   place(t,g);
   return g;
 }
@@ -269,12 +375,13 @@ function drawThings(){
 }
 function render(){
   drawScene(); drawThings();
-  $("places").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current", b.dataset.p===S.place));
+  $("places").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current", S.place.startsWith(b.dataset.p.replace("0",""))));
   $("count").textContent = `${S.found.length}/${Object.keys(SECRETS).length}`;
   save();
 }
 $("bag").innerHTML = rect(6,662,988,82,"#fbe3b8",24) + pic("bag",884,668,70,62) + text(919,739,"Backpack",18);
 for (const [k,p] of Object.entries(PLACES)){
+  if (p.hide) continue;
   const b = document.createElement("button");
   b.dataset.p = k; b.textContent = `${p.icon} ${p.name}`;
   b.onclick = () => { wake(); drags.clear(); S.place = k; tone(523); render(); };
@@ -306,6 +413,10 @@ function spawn(type,x,y,place=S.place){
 /* ---------- taps on the scenery ---------- */
 let fishing = false;
 const ACTS = {
+  pz0(){ drags.clear(); S.place = "pizza0"; tone(523); },
+  pz1(){ drags.clear(); S.place = "pizza1"; tone(587); },
+  pz2(){ drags.clear(); S.place = "pizza2"; tone(659); },
+  pzdough(){ spawn("dough",200,645); jingle([330,440]); },
   dough(){ spawn("dough",180,645); jingle([330,440]); },
   cupcake(){ spawn("cupcake",330,645); jingle([440,554]); },
   lamp(){ S.lamp = !S.lamp; jingle(S.lamp?[392,587,784]:[587,392]); if (S.lamp) found("lamp"); },
@@ -341,7 +452,8 @@ svg.addEventListener("pointerdown", e => {
   if (slot && t.place !== "bag" && p.y < t.y - (isFriend(t)?heightOf(t)*.87:heightOf(t)*.75)){
     const item = spawn(t[slot],p.x,p.y+25); delete t[slot]; node(t); t = item;
   }
-  delete t.swim; delete t.sleep; delete t.on; delete t.hand; t.place = S.place; along(t);
+  t.from = {x:t.x, y:t.y, place:t.place, on:t.hand?undefined:t.on};
+  delete t.swim; delete t.float; delete t.sunk; delete t.sleep; delete t.on; delete t.hand; t.place = S.place; along(t);
   e.preventDefault();
   try { svg.setPointerCapture(e.pointerId); } catch(err) {}
   drags.set(e.pointerId,{t, dx:t.x-p.x, dy:t.y-p.y, sx:p.x, sy:p.y, moved:false});
@@ -372,6 +484,14 @@ svg.addEventListener("pointercancel", drop);
 /* tapping a thing makes it do something */
 function poke(t){
   const x = t.x, y = t.y-heightOf(t)-10, n = t.type;
+  const SWAP = {trash:"trashopen", trashopen:"trash", delivbag:"delivbagopen", delivbagopen:"delivbag", kitchendoor:"dooropen", dooropen:"kitchendoor", boxfull:"boxclosed", boxclosed:"boxfull", sauceclosed:"openjar", openjar:"sauceclosed", ladle:"sauceladle", sauceladle:"ladle"};
+  if (SWAP[n]){ t.type = SWAP[n]; tone(440,.12); render(); return; }
+  if (n === "bell"){ tone(1568,.5); pop(x,y,"Ding!"); return; }
+  if (n === "sodafountain" || n === "drinkfridge"){ spawn("soda",t.x+(t.x>800?-110:110),645); jingle([330,392,494]); pop(x,y,"Glug glug",26); render(); return; }
+  if (n === "icemachine"){ tone(900,.06); tone(1100,.06,.08); pop(x,y,"Clink clink!",26); return; }
+  if (n === "till" || n === "register" || n === "cardreader"){ jingle([988,1319]); pop(x,y,"Ka-ching!",28); return; }
+  if (n === "redlamp" || n === "creamlamp"){ tone(520,.1); fx("shine",t.x,t.y,110); return; }
+  if (n === "extinguisher"){ tone(200,.5,0,.1,"sawtooth"); fx("splash",t.x+50,t.y-50,110); pop(x,y,"Pssshh!"); return; }
   if (isFriend(t)){ jingle([523,784]); pop(x,y,"Hi!"); }
   else if (n === "gull"){ jingle([880,740,880]); pop(x,y,"Squawk!"); }
   else if (n in PETS){ jingle([660,880]); fx("hearts",x,y); }
@@ -386,10 +506,10 @@ function poke(t){
 }
 const near = (t,x,y,r) => Math.hypot(t.x-x,t.y-y) < r;
 /* things that hold other things: how far up (0 = feet, 1 = top) their surface is */
-const SURFACE = {stripechair:.33, foldchair:.45, lowchair:.33, lounger:.34, yellowchair:.34, cushionlounger:.48, greenchair:.35, directorchair:.47, deckchair:.34, beachtowel:.7, cooler:.9, bed:.42, sofa:.3, armchair:.3, swing:.3, cushion:.55, rowboat:.45, laundry:.6,
+const SURFACE = {sidechair:.47, highchair:.55, booster:.45, redbooth:.36, parkbench:.4, rack:.95, pzcounter:.95, whitecounter:.95, checktable:.8, roundtable:.92, booth:.34, pzbench:.4, stool:.95, pzchair:.42, pzshelf:.9, glasscase:.97, stripechair:.33, foldchair:.45, lowchair:.33, lounger:.34, yellowchair:.34, cushionlounger:.48, greenchair:.35, directorchair:.47, deckchair:.34, beachtowel:.7, cooler:.9, bed:.42, sofa:.3, armchair:.3, swing:.3, cushion:.55, rowboat:.45, laundry:.6,
   worktable:.95, sidetable:.94, cabinet:.94, desk:.56, nightstand:.56, vanity:.43, sinkunit:.62, cart:.82,
   shelf:.92, bookshelf:.95, fridge:.97, fridge2:.97, washer:.95, microwave:.93, case:.93, toaster:.9};
-const SEATED = ["stripechair","foldchair","lowchair","lounger","yellowchair","cushionlounger","greenchair","directorchair","deckchair","bed","sofa","armchair","swing"];  // friends and pets get comfy on these
+const SEATED = ["sidechair","highchair","booster","redbooth","parkbench","booth","pzbench","stool","pzchair","stripechair","foldchair","lowchair","lounger","yellowchair","cushionlounger","greenchair","directorchair","deckchair","bed","sofa","armchair","swing"];  // friends and pets get comfy on these
 const canStack = t => !WALL.includes(t.type) && t.type!=="rug" && t.type!=="shelf" && (!(t.type in BIG) || ["tv","microwave","mixer"].includes(t.type));
 const ridersOf = id => S.things.filter(r=>r.on===id);
 const carry = (id,dx,dy) => { for (const r of ridersOf(id)){ r.x += dx; r.y += dy; if (nodes.has(r.id)) place(r); carry(r.id,dx,dy); } };
@@ -423,7 +543,7 @@ function surfaceUnder(t,others){
 function roll(pin){
   if (pin.type!=="rollingpin") return;
   for (const d of S.things) if (d.type==="dough" && visible(d) && Math.abs(d.x-pin.x)<55 && Math.abs(d.y-pin.y)<45){
-    d.type = "flatdough"; if (nodes.has(d.id)) node(d); pop(d.x,d.y-45,"Rolled flat!",26); tone(220,.25); save();
+    d.type = S.place.startsWith("pizza") ? "pizza" : "flatdough"; if (d.type==="pizza") d.tops = []; if (nodes.has(d.id)) node(d); pop(d.x,d.y-45,"Rolled flat!",26); fx("flourpile",d.x,d.y-20,55); tone(220,.25); save();
   }
 }
 function land(t){
@@ -451,15 +571,48 @@ function settle(t){
       w[slot] = t.type; remove(t); jingle([587,880]); if (w.type==="gull" && slot==="hat") found("gull"); return;
     }
   }
+  if (TOPPING[t.type]){
+    const pz = others.find(o=>(o.type==="pizza" && !o.baked || o.type==="flatdough") && near(t,o.x,o.y,75));
+    if (pz){
+      if (pz.type==="flatdough"){ pz.type = "pizza"; pz.tops = []; }
+      const n = TOPPING[t.type];
+      if (!pz.tops.includes(n)) pz.tops.push(n);
+      pop(pz.x,pz.y-80,"+ "+n,28); jingle([440,660]);
+      const f = t.from; if (f){ t.x = f.x; t.y = f.y; t.place = f.place; if (f.on) t.on = f.on; }  // the ingredient goes back
+      return;
+    }
+  }
+  if (t.type==="cutter"){
+    const pz = others.find(o=>o.type==="pizza" && o.baked && !o.burnt && near(t,o.x,o.y,75));
+    if (pz){
+      const slice = pz.tops.includes("pepperoni") ? "cheesyslice" : "slicecheese";
+      for (const dx of [-55,0,55]) spawn(slice,pz.x+dx,pz.y);
+      letGo(pz.id); remove(pz); pop(t.x,t.y-90,"Snip snip!",28); jingle([700,900,700]);
+    }
+  }
+  if (S.place==="pizza0" && (t.type==="pizza" && !t.burnt) && !S.oven && Math.abs(t.x-450)<150 && t.y>260 && t.y<600){
+    letGo(t.id); remove(t); S.oven = {tops:t.tops, burnt:!!t.baked}; jingle([262,330]); setTimeout(pizzaDone,4000); return;
+  }
+  if (!isFriend(t) && t.type!=="gull" && t.type!=="keys" && !(t.type in BIG)){
+    const bin = others.find(o=>o.type==="trashopen" && near(t,o.x,o.y-90,70));
+    if (bin){ letGo(t.id); remove(t); pop(bin.x,bin.y-140,"Munch! says the bin",26); tone(160,.3); return; }
+  }
+  if (t.type==="pizza" && t.baked && !t.burnt && !t.bitten){
+    const box = others.find(o=>(o.type==="boxempty" || o.type==="openbox") && near(t,o.x,o.y,75));
+    if (box){ box.type = "boxfull"; letGo(t.id); remove(t); pop(box.x,box.y-110,"Boxed up!",28); jingle([523,784]); return; }
+  }
   if (hold(t,others)) return;
-  if (FOOD.includes(t.type)){
+  if (FOOD.includes(t.type) || t.type==="pizza" && t.baked){
     const eater = others.find(o=>(isFriend(o) || o.type in PETS || (o.type==="gull" && t.type==="fish")) && near({x:t.x,y:mid},o.x,o.y-heightOf(o)*.6,60));
+    if (eater && t.burnt){ pop(eater.x,eater.y-heightOf(eater),"Yuck! Burnt!",28); tone(180,.4); t.x = eater.x+110; t.y = 645; return; }
+    if (eater && t.type==="pizza" && !t.bitten){ t.bitten = true; pop(eater.x,eater.y-heightOf(eater),"Chomp!"); jingle([220,330]); found("feed"); t.x = eater.x+100; t.y = eater.y; if (LOOK[eater.type]) chew(eater); return; }
     if (eater){
       remove(t); pop(eater.x,eater.y-heightOf(eater),"Yum!"); fx("hearts",eater.x,eater.y-heightOf(eater)-50); jingle([220,330,220,440]); found("feed");
+      if (LOOK[eater.type]) chew(eater);
       setTimeout(()=>bounce(eater.id),0); return;
     }
   }
-  if (S.place==="bakery" && (t.type==="dough" || t.type==="flatdough") && !S.baking && t.x>700 && t.y>330){
+  if (S.place==="bakery" && ["dough","flatdough","cupcake"].includes(t.type) && !S.baking && t.x>700 && t.y>330){
     remove(t); S.baking = t.type; jingle([262,330]);
     setTimeout(bakeDone,4000); return;
   }
@@ -477,10 +630,10 @@ function settle(t){
   if (isFriend(t) || t.type in PETS){
     if (S.place==="light" && t.x>80 && t.x<345 && t.y>380 && t.y<560){ t.sleep = true; t.y = 505; tone(196,.6); return; }
   }
-  const sea = PLACES[S.place].water;
-  if (SWIM[t.type] && sea && t.y>=sea.top && t.y<=sea.bottom && (!sea.right || t.x<sea.right)){
+  if (SWIM[t.type] && inWater(t)){
     t.swim = true; tone(520,.1); tone(390,.2,.08); fx("splash",t.x,t.y-20); return;
   }
+  if (!WALL.includes(t.type) && inWater(t)){ dunk(t); return; }
   if (WALL.includes(t.type)){ tone(330,.08); return; }
   // fall to the first floor at or below; big furniture only stands on the ground
   const all = PLACES[S.place].floors, ground = Math.max(...all.map(f=>f[2]));
@@ -488,9 +641,21 @@ function settle(t){
   const sand = PLACES[S.place].sand;
   t.y = sand && t.y>=sand ? Math.min(t.y,655) : floors.length ? Math.min(...floors) : ground;
   if (t.type==="rug") t.y = 655;
+  if (inWater(t)){ if (SWIM[t.type]) t.swim = true; else dunk(t); return; }
+  if (t.type==="sandpile"){ t.type = "sandcastle"; pop(t.x,t.y-140,"Rebuilt!",28); jingle([523,784]); }
   tone(330,.08);
 }
+function chew(f){
+  chewing.add(f.id);
+  setTimeout(()=>{ chewing.delete(f.id); if (nodes.has(f.id)) node(f); },2200);
+}
+function pizzaDone(){
+  if (!S.oven) return;
+  const p = spawn("pizza",450,645,"pizza0"); p.tops = S.oven.tops; p.baked = true; p.burnt = S.oven.burnt; S.oven = false;
+  pop(450,500,p.burnt?"Uh oh! Burnt!":"Ding! Pizza’s ready",30); if (p.burnt){ tone(150,.5); tone(110,.6,.2); } else jingle([784,988,1175]); render();
+}
 function bakeDone(){
+  if (S.baking==="cupcake"){ S.baking = false; spawn("giantcake",560,645,"bakery"); pop(560,440,"WHOA! Giant cake!",32); jingle([523,659,784,1047]); render(); return; }
   const flat = S.baking==="flatdough";  // flat dough comes out as cookies
   S.baking = false; spawn(flat?"cookies":"bread",680,645,"bakery"); if (!flat) found("bake"); jingle([784,988,1175]); render();
 }
@@ -501,7 +666,7 @@ $("stars").onclick = () => {
   $("panel").classList.add("open");
 };
 /* ---------- toy box ---------- */
-for (const n of NAMES.filter(n=>!["keys","gull","chest","chestopen","oven","ovenopen","sparkles","alert","chat","check","drops","splash","shine"].includes(n))){
+for (const n of NAMES.filter(n=>!["keys","gull","chest","chestopen","oven","ovenopen","brickovenshut","trashopen","delivbagopen","dooropen","steam","flourpile","burntpizza","sparkles","alert","chat","check","drops","splash","shine"].includes(n))){
   const b = document.createElement("button");
   b.setAttribute("aria-label",n); b.innerHTML = `<img src="img/s/${n}.webp" alt="" loading="lazy">`;
   b.onclick = () => {
@@ -519,7 +684,7 @@ for (const n of Object.keys(PEOPLE).reverse()){
     $("toys").classList.remove("open");
     let t = S.things.find(o=>o.type===n);
     if (!t){ t = make(n,S.place,0,0); S.things.push(t); }
-    delete t.on; delete t.sleep; delete t.swim; t.place = S.place; t.x = 300+Math.random()*400; t.y = S.place==="dock"?518:645;
+    delete t.on; delete t.sleep; delete t.swim; delete t.float; delete t.sunk; t.place = S.place; t.x = 300+Math.random()*400; t.y = S.place==="dock"?518:645;
     for (const r of ridersOf(t.id)) if (r.hand){ const h = handOf(t,r.hand); r.x = h.x; r.y = h.y+Math.min(heightOf(r)*.35,22); }
     along(t); render(); bounce(t.id); jingle([523,784]);
   };
@@ -530,7 +695,7 @@ $("toysClose").onclick = () => $("toys").classList.remove("open");
 $("close").onclick = () => $("panel").classList.remove("open");
 $("reset").onclick = () => {
   if (!confirm("Start over? Everything goes back to the beginning.")) return;
-  drags.clear(); nodes.clear(); S = fresh(); $("panel").classList.remove("open"); render();
+  drags.clear(); nodes.clear(); S = fresh(); S.pizzeria = true; restPizza(); $("panel").classList.remove("open"); render();
 };
 
 /* ---------- gulls and airplanes in the sky: catch one, let go, and it flies back ---------- */
@@ -583,8 +748,15 @@ function fly(now){
   requestAnimationFrame(fly);
 }
 fly(last);
+if (!S.pizzeria){
+  if (!S.things.some(t=>t.place.startsWith("pizza"))) pizzaIn((type,place,x,y)=>S.things.push(make(type,place,x,y)));
+  S.pizzeria = true; restPizza(); render();
+}
+if (!S.folks){ S.folks = true; folksIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
+if (!S.diner){ S.diner = true; dinerIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
 
 if (S.baking) setTimeout(bakeDone,1000);
+if (S.oven) setTimeout(pizzaDone,1000);
 render();
 </script>
 </body>
