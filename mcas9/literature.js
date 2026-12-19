@@ -108,3 +108,6 @@ window.DEEP = Object.assign(window.DEEP || {}, {
   lit_rj:[{ title:'Romeo and Juliet: why tell us the ending first?', href:'lessons/romeo-and-juliet.html' }],
   mol:[{ title:'Enzymes: the pineapple mystery', href:'lessons/enzymes.html', ideas:[1] },
        { title:'Photosynthesis: where does a tree get its wood?', href:'lessons/photosynthesis.html', ideas:[2,3,4] }] });
+Object.assign(window.DEEP, {
+  lit_ody:[{ title:'The Odyssey: would you tell the giant your name?', href:'lessons/odyssey.html' }],
+  force:[{ title:'Newton\'s laws: who pushed you forward?', href:'lessons/newtons-laws.html' }] });
