@@ -654,6 +654,25 @@ svg.addEventListener("pointerdown", e => {
   drags.set(e.pointerId,{t, dx:t.x-p.x, dy:t.y-p.y, sx:p.x, sy:p.y, moved:false});
   drawThings(); place(t); $("things").append(nodes.get(t.id));
 });
+/* hold something at the side of the screen to carry it to the next area */
+const TOUR = ["dock","bakery","pizza0","pizza3","pizza1","pizza2",...SETS.map((n,i)=>"studio"+i),...WALK.map(i=>"market"+i),"light","beach","cottage"];
+const atEdge = p => p.y >= BAG_Y ? 0 : p.x <= 30 ? -1 : p.x >= 970 ? 1 : 0;
+function edgeWatch(d,side){
+  if (side === (d.side||0)) return;
+  clearTimeout(d.timer); d.side = side;
+  if (side) d.timer = setTimeout(()=>travel(d,side), 600);
+}
+function travel(d,side){
+  const id = [...drags].find(([,v])=>v===d)?.[0];
+  if (id === undefined) return;  // already let go
+  const t = d.t, next = TOUR[(TOUR.indexOf(S.place)+side+TOUR.length)%TOUR.length];
+  drags.clear(); drags.set(id,d); d.edged = true;
+  S.place = t.place = next;
+  for (const r of ridersOf(t.id)) r.place = next;
+  along(t); tone(523); tone(784,.15,.1); render(); place(t); $("things").append(nodes.get(t.id));
+  pop(500,220,PLACES[next].name,34);
+  d.timer = setTimeout(()=>travel(d,side), 1400);  // still there: keep going
+}
 svg.addEventListener("pointermove", e => {
   const d = drags.get(e.pointerId); if (!d) return;
   const p = point(e);
@@ -661,17 +680,18 @@ svg.addEventListener("pointermove", e => {
   const x = Math.max(30,Math.min(970,p.x+d.dx)), y = Math.max(50,Math.min(742,p.y+d.dy));
   carry(d.t.id, x-d.t.x, y-d.t.y);  // whatever is on it comes along
   d.t.x = x; d.t.y = y; place(d.t); roll(d.t); sprinkle(d.t);
+  edgeWatch(d, d.moved ? atEdge(p) : 0);
 });
 function drop(e){
   const d = drags.get(e.pointerId); if (!d) return;
-  drags.delete(e.pointerId);
+  drags.delete(e.pointerId); clearTimeout(d.timer);
   const t = d.t;
   if (!d.moved){ land(t); render(); poke(t); bounce(t.id); return; }
   const b = $("box").getBoundingClientRect();
   if (e.clientX>b.left && e.clientX<b.right && e.clientY<b.bottom && !isFriend(t) && t.type!=="gull" && t.type!=="keys"){
     letGo(t.id); remove(t); tone(200,.3); render(); return;
   }
-  const at = point(e), door = DOORS[S.place]?.find(d=>Math.abs(at.x-d[0])<110 && (S.place.startsWith("market") ? at.y>150 && at.y<215 : at.y<150));
+  const at = point(e), door = !d.edged && DOORS[S.place]?.find(d=>Math.abs(at.x-d[0])<110 && (S.place.startsWith("market") ? at.y>150 && at.y<215 : at.y<150));
   if (door){
     drags.clear(); S.place = door[1]; t.place = door[1]; t.x = door[0]<500 ? 800 : 200; t.y = 645;
     carry(t.id, 0, 0); for (const r of ridersOf(t.id)){ r.place = t.place; if (!r.hand){ r.x = t.x; r.y = t.y-30; } } along(t);
