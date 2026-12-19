@@ -79,7 +79,7 @@ const text = (x,y,t,size=22,fill="#23303d") => `<text x="${x}" y="${y}" font-siz
 const FRIENDS = {pip:100.5, juno:100.5, bo:86.0, mia:92.1};  // width at 165 tall
 const PEOPLE = {"lifeguard":[205,106.5,180,1],"sunboy":[165,88.6,125,0],"pigtails":[160,93.6,118,0],"stripeboy":[165,78.5,133,0],"dad":[200,108.2,177,1],"mum":[195,102.5,159,1],"surfer":[195,96.0,173,1],"grandpa":[195,101.7,168,1],"fisher":[195,102.4,172,1],"baker":[190,93.6,155,1],"grandma":[180,99.3,145,1],"swimmer":[190,100.9,154,1],"overalls":[160,73.4,124,0],"afroboy":[165,67.3,122,0],"glassesman":[195,78.5,155,1],"curlywoman":[195,94.5,154,1],"mustache":[185,79.9,147,1],"braidgirl":[170,75.8,139,0],"curlyboy":[165,84.7,124,0],"ponytail":[165,95.5,118,0],"beardman":[200,113.3,169,1],"waveswoman":[195,105.8,156,1],"nana":[180,102.3,144,1],"hoodieboy":[170,86.8,131,0],"director":[185,89.0,148,1],"cameraman":[190,85.6,152,1],"soundgirl":[180,82.4,144,1],"grip":[190,84.7,152,1],"actress":[185,89.4,148,1],"astronaut":[190,82.9,152,1],"cowboy":[195,89.6,156,1],"royal":[190,114.4,152,1],"makeup":[170,73.9,136,0],"costumer":[190,91.8,152,1],"childactor":[155,64.9,124,0],"producer":[200,93.8,160,1]};  // height, width, eye height, grown-up
 for (const k in PEOPLE) FRIENDS[k] = PEOPLE[k][1];
-const SIT = {"lifeguard":[190,96.1,106,53],"sunboy":[160,90.7,75,45],"pigtails":[158,91.9,73,44],"stripeboy":[161,77.3,80,45],"dad":[185,100.5,109,52],"mum":[180,104.7,91,50],"surfer":[177,91.4,104,49],"grandpa":[180,97.8,103,50],"fisher":[180,101.8,101,50],"baker":[174,94.4,85,49],"grandma":[168,99.0,83,47],"swimmer":[173,101.2,87,49],"overalls":[155,92.0,76,41],"afroboy":[161,86.0,81,40],"glassesman":[192,106.0,105,43],"curlywoman":[190,117.9,109,40],"mustache":[181,102.6,104,41],"braidgirl":[164,97.2,95,39],"curlyboy":[159,70.2,77,42],"ponytail":[161,85.2,76,41],"beardman":[198,95.8,106,51],"waveswoman":[192,100.3,95,49],"nana":[176,82.9,89,51],"hoodieboy":[166,76.0,92,44]};  // height, width, eyes above the seat, hip height
+const SIT = {"lifeguard":[190,96.1,106,53],"sunboy":[160,90.7,75,45],"pigtails":[158,91.9,73,44],"stripeboy":[161,77.3,80,45],"dad":[185,100.5,109,52],"mum":[180,104.7,91,50],"surfer":[177,91.4,104,49],"grandpa":[180,97.8,103,50],"fisher":[180,101.8,101,50],"baker":[174,94.4,85,49],"grandma":[168,99.0,83,47],"swimmer":[173,101.2,87,49],"overalls":[155,92.0,76,41],"afroboy":[161,86.0,81,40],"glassesman":[192,106.0,105,43],"curlywoman":[190,117.9,109,40],"mustache":[181,102.6,104,41],"braidgirl":[164,97.2,95,39],"curlyboy":[159,70.2,77,42],"ponytail":[161,85.2,76,41],"beardman":[198,95.8,106,51],"waveswoman":[192,100.3,95,49],"nana":[176,82.9,89,51],"hoodieboy":[166,76.0,92,44],"director":[178,101.2,87,56],"cowboy":[188,106.3,94,66],"producer":[196,103.3,93,71],"childactor":[153,67.7,69,56]};  // height, width, eyes above the seat, hip height
 const SWIM = {"lifeguard":[184,115,22,85,1],"sunboy":[147,96,16,59,0],"pigtails":[150,93,24,55,0],"stripeboy":[158,91,27,59,0],"dad":[181,108,25,80,1],"mum":[173,109,24,77,1],"surfer":[171,102,24,72,1],"grandpa":[177,106,29,77,1],"fisher":[176,111,24,82,1],"baker":[163,109,16,69,1],"grandma":[158,103,14,65,1],"swimmer":[167,111,21,71,1]};  // width, height, eyes across, eyes up, grown-up
 // people with an eating pose: hat shift standing, hat shift sitting, seen from the side
 const LOOK = {"overalls":[7,-2,1],"afroboy":[1,-5,1],"glassesman":[6,-5,1],"curlywoman":[11,0,1],"mustache":[4,-7,1],"braidgirl":[4,-1,1],"curlyboy":[-2,-1,0],"ponytail":[9,13,0],"beardman":[1,0,0],"waveswoman":[0,2,0],"nana":[3,5,0],"hoodieboy":[1,0,0]};
@@ -93,6 +93,8 @@ function facing(t){
     .sort((a,b)=>Math.abs(a.x-t.x)-Math.abs(b.x-t.x));
   return (tables.length ? tables[0].x<t.x : t.x>500) ? -1 : 1;
 }
+// action poses: picture, width, height. t.act counts through them (0 = standing)
+const ACT = {"grip":[["act",85.6,188],["act2",135.8,150]],"cameraman":[["act",82.0,187],["act2",118.3,147]],"soundgirl":[["act",108.7,176],["act2",96.4,173]],"astronaut":[["act",88.3,190],["act2",150.6,161]],"actress":[["act",92.9,189],["act2",119.6,185]],"royal":[["act",128.3,190],["act2",147.2,175]],"makeup":[["act",87.2,170],["act2",78.4,163]],"costumer":[["act",106.4,191],["act2",125.1,201]],"director":[["act2",122.5,179]],"cowboy":[["act2",114.1,196]],"producer":[["act2",100.9,210]],"childactor":[["act2",79.7,153]]};
 // the sitting picture, for the new people on a chair or sofa (not a bed)
 const sitting = t => { const seat = SIT[t.type] && !t.hand && t.on && S.things.find(o=>o.id===t.on); return seat && seat.type!=="bed" && SEATED.includes(seat.type) ? SIT[t.type] : null; };
 /* ---------- water: some things float, some sink ---------- */
@@ -138,6 +140,11 @@ function friendArt(t){
   }
   const turn = art => facing(t)<0 ? `<g transform="scale(-1,1)">${art}</g>` : art;
   if (down) return turn(`<image href="img/p/${t.type}${chewing.has(t.id)?"_eat":"_sit"}.webp" x="${-down[1]/2}" y="${down[3]-down[0]}" width="${down[1]}" height="${down[0]}" preserveAspectRatio="xMidYMax meet"/>` + worn(t));
+  const pose = t.act && ACT[t.type]?.[(t.act-1) % ACT[t.type].length];
+  if (pose){
+    const [pic_,w,h] = pose, art = `<image href="img/p/${t.type}_${pic_}.webp" x="${-w/2}" y="${-h}" width="${w}" height="${h}"/>` + worn(t);
+    return t.x > 500 ? `<g transform="scale(-1,1)">${art}</g>` : art;
+  }
   if (q) return turn(`<image href="img/p/${t.type}.webp" x="${-q[1]/2}" y="${-q[0]}" width="${q[1]}" height="${q[0]}"/>` + worn(t));
   const busy = S.things.some(r=>r.hand && r.on===t.id);  // fists up while holding something
   return `<image href="img/${t.type}${busy?"_hold":""}${t.sleep?"_sleep":""}.webp" x="-60" y="-165" width="120" height="165" preserveAspectRatio="xMidYMax meet"/>` + worn(t);
@@ -585,8 +592,8 @@ svg.addEventListener("pointercancel", drop);
 function poke(t){
   const x = t.x, y = t.y-heightOf(t)-10, n = t.type;
   const SWAP = {trash:"trashopen", trashopen:"trash", delivbag:"delivbagopen", delivbagopen:"delivbag", kitchendoor:"dooropen", dooropen:"kitchendoor", boxfull:"boxclosed", boxclosed:"boxfull", flightcase:"opencase", opencase:"flightcase", sauceclosed:"openjar", openjar:"sauceclosed", ladle:"sauceladle", sauceladle:"ladle"};
-  if (n === "clapper"){ S.take = (S.take||0)+1; tone(180,.08); tone(900,.06,.1); pop(x,y,"Take "+S.take+"… Action!",30); return; }
-  if (n === "megaphone"){ t.cut = !t.cut; jingle(t.cut?[440,660]:[660,440]); pop(x,y,t.cut?"ACTION!":"CUT!",40); return; }
+  if (n === "clapper"){ S.take = (S.take||0)+1; tone(180,.08); tone(900,.06,.1); pop(x,y,"Take "+S.take+"… Action!",30); for (const o of S.things) if (o.place===t.place && ACT[o.type]) o.act = 1 + S.take % ACT[o.type].length; render(); return; }
+  if (n === "megaphone"){ t.cut = !t.cut; jingle(t.cut?[440,660]:[660,440]); pop(x,y,t.cut?"ACTION!":"CUT!",40); for (const o of S.things) if (o.place===t.place && ACT[o.type]) o.act = t.cut ? 1 : 0; render(); return; }
   if (["filmcama","filmcamb","tvcam","camcorder"].includes(n)){ tone(1200,.08); pop(x,y,"● Rolling",26); fx("shine",t.x,t.y-heightOf(t)/2,90); return; }
   if (["softbox","spotlight","ledpanel"].includes(n)){ t.lit = !t.lit; jingle(t.lit?[587,784]:[784,587]); render(); return; }
   if (n === "robot"){ [330,440,330,550].forEach((f,i)=>tone(f,.1,i*.11,.08,"square")); pop(x,y,"Beep boop!"); return; }
@@ -604,6 +611,7 @@ function poke(t){
   if (n === "till" || n === "register" || n === "cardreader"){ jingle([988,1319]); pop(x,y,"Ka-ching!",28); return; }
   if (n === "redlamp" || n === "creamlamp"){ tone(520,.1); fx("shine",t.x,t.y,110); return; }
   if (n === "extinguisher"){ tone(200,.5,0,.1,"sawtooth"); fx("splash",t.x+50,t.y-50,110); pop(x,y,"Pssshh!"); return; }
+  if (ACT[n]){ t.act = ((t.act|0)+1) % (ACT[n].length+1); jingle([523,784]); render(); pop(x,y,t.act?"Ta-da!":"Hi!"); return; }
   if (isFriend(t)){ jingle([523,784]); pop(x,y,"Hi!"); }
   else if (n === "gull"){ jingle([880,740,880]); pop(x,y,"Squawk!"); }
   else if (n in PETS){ jingle([660,880]); fx("hearts",x,y); }
