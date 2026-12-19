@@ -146,3 +146,18 @@ Object.assign(window.DEEP, {
   r_argumentative_writing:[{ title:"Argumentative writing: How do you answer someone who disagrees?", href:"lessons/argument-writing.html" }],
   r_text_based_literary_anal:[{ title:"Text-based literary analysis: How can one object explain a whole story?", href:"lessons/literary-analysis.html" }],
   r_revision_and_editing:[{ title:"Revision and editing: Why is a first draft never the last?", href:"lessons/revision.html" }] });
+Object.assign(window.DEEP, {
+  r_rational_numbers_and_fou:[{ title:"Rational numbers and foundational fluency: Is 0.999\u2026 really equal to 1?", href:"lessons/rational-numbers.html" }],
+  r_real_numbers_roots_and_e:[{ title:"Real numbers, roots and exponents: Can a number go on forever without repeating?", href:"lessons/real-numbers.html" }],
+  r_expressions_equations_an:[{ title:"Expressions, equations and inequalities: How long can you stay at the arcade on $20?", href:"lessons/expressions-equations.html" }],
+  r_linear_relationships_and:[{ title:"Linear relationships and systems: Which streaming plan wins after a year?", href:"lessons/linear-relationships.html" }],
+  r_functions:[{ title:"Functions: What does a machine do to every number you feed it?", href:"lessons/functions-review.html" }],
+  r_geometry_and_transformat:[{ title:"Geometry and transformations: How does a video game spin a character?", href:"lessons/transformations.html" }],
+  r_bivariate_data_and_stati:[{ title:"Bivariate data and statistics: Do ice cream sales cause sunburns?", href:"lessons/bivariate-data.html" }],
+  r_two_way_tables:[{ title:"Two-way tables: Do athletes really sleep less?", href:"lessons/two-way-tables.html" }],
+  r_foundations_of_american_:[{ title:"Foundations of American government: Why write the rules down?", href:"lessons/foundations.html" }],
+  r_federal_government_and_c:[{ title:"Federal government and constitutional principles: Who gets the final word?", href:"lessons/federal-government.html" }],
+  r_constitutional_rights_an:[{ title:"Constitutional rights and amendments: Can your school stop you from protesting?", href:"lessons/rights.html" }],
+  r_massachusetts_state_and_:[{ title:"Massachusetts state and local government: Who decides when your street gets plowed?", href:"lessons/ma-government.html" }],
+  r_civic_participation_and_:[{ title:"Civic participation and media literacy: What can you change before you can vote?", href:"lessons/civic-participation.html" }],
+  r_source_evaluation_and_ci:[{ title:"Source evaluation and civic reasoning: How do you know that post is true?", href:"lessons/source-evaluation.html" }] });

@@ -140,3 +140,10 @@ Object.assign(window.DEEP, {
   r_informational_writing:[{ title:"Informational writing: Could an alien make a sandwich from your directions?", href:"lessons/informative-writing.html" }],
   r_evidence_based_writing:[{ title:"Evidence-based writing: How do you prove it with the text?", href:"lessons/evidence-writing.html" }],
   r_editing_and_conventions:[{ title:"Editing and conventions: Can you catch the mistake spellcheck misses?", href:"lessons/editing.html" }] });
+Object.assign(window.DEEP, {
+  r_arithmetic_and_number_fl:[{ title:"Arithmetic and number fluency: How can you multiply 25 \u00d7 36 in your head?", href:"lessons/arithmetic.html" }],
+  r_place_value_and_rounding:[{ title:"Place value and rounding: When is \u201cabout a million\u201d good enough?", href:"lessons/place-value.html" }],
+  r_fractions:[{ title:"Fractions: Is a third of a big pizza more than half a small one?", href:"lessons/fractions-review.html" }],
+  r_decimals_and_money:[{ title:"Decimals and money: Did you get the right change?", href:"lessons/decimals-money.html" }],
+  r_expressions_and_patterns:[{ title:"Expressions and patterns: How many toothpicks make 100 squares?", href:"lessons/patterns.html" }],
+  r_geometry_measurement_and:[{ title:"Geometry, measurement and data: Will the new couch fit through the door?", href:"lessons/geometry-data.html" }] });
