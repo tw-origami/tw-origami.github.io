@@ -185,11 +185,14 @@ for (const n of NAMES){
 ART.flatdough = () => `<image href="img/s/dough.webp" x="-58" y="-24" width="116" height="24" preserveAspectRatio="none"/>`;
 /* ---------- pizza: a base plus layers, all cut from one sheet so they line up ---------- */
 const LAYERS = {"base":[386,177],"pepperoni":[372,158],"mushrooms":[378,154],"cheese":[376,162],"sauce":[378,156],"baked":[391,189],"basil":[369,165],"peppers":[379,165],"pineapple":[362,162],"olives":[358,159]};
+const PIECES = {"pepperoni":[80,49],"mushrooms":[73,48],"peppers":[95,60],"olives":[55,41],"basil":[93,62],"pineapple":[72,55]};
+const piece = ([n,dx,dy]) => { const k = 130/LAYERS.base[0]*.95, w = PIECES[n][0]*k, h = PIECES[n][1]*k; return `<image href="img/s/piece_${n}.webp" x="${dx-w/2}" y="${-30+dy-h/2}" width="${w}" height="${h}"/>`; };
 const TOPPING = {cheesebowl:"cheese", sauceladle:"sauce", openjar:"sauce", saucejar:"sauce", tomato:"sauce", mozzarella:"cheese", pepperoni:"pepperoni", mushrooms:"mushrooms", bellpepper:"peppers", olives:"olives", basil:"basil", pineapple:"pineapple"};
 const layer = (n,shrink) => { const k = 130/LAYERS.base[0]*shrink, w = LAYERS[n][0]*k, h = LAYERS[n][1]*k; return `<image href="img/s/layer_${n}.webp" x="${-w/2}" y="${-30-h/2}" width="${w}" height="${h}"/>`; };
 ART.pizza = t => {
   const order = n => n==="sauce" ? 0 : n==="cheese" ? 1 : 2, tops = [...(t.tops||[])].sort((a,b)=>order(a)-order(b));
-  const art = layer("base",1) + tops.map(n=>layer(n, order(n)<2 ? .9 : .82)).join("");
+  const sprinkled = new Set((t.bits||[]).map(b=>b[0]));
+  const art = layer("base",1) + tops.filter(n=>!sprinkled.has(n)).map(n=>layer(n, order(n)<2 ? .9 : .82)).join("") + (t.bits||[]).map(piece).join("");
   if (t.burnt) return pic("burntpizza",-65,-65,130,130*SIZES.burntpizza[1]/SIZES.burntpizza[0]) + pic("steam",-25,-118,50,50*SIZES.steam[1]/SIZES.steam[0]);
   if (!t.baked) return art;
   const hot = `<g style="filter:saturate(1.3) brightness(.9) sepia(.15)">${art}</g>`;
@@ -203,6 +206,46 @@ const wearsHats = t => isFriend(t) || t.type === "gull" || t.type in PETS;
 const heightOf = t => t.type === "pizza" ? 60 : isFriend(t) ? (PEOPLE[t.type]?.[0] || 165) : t.type === "gull" ? 90 : SIZES[t.type] ? (HEIGHT[t.type] || 55) : 45;
 const widthOf = t => t.type === "pizza" ? 130 : SIZES[t.type] ? heightOf(t)*SIZES[t.type][0]/SIZES[t.type][1] : 90;
 
+/* ---------- customers ask for a pizza ---------- */
+const ICON = {sauce:"saucejar", cheese:"mozzarella", pepperoni:"pepperoni", mushrooms:"mushrooms", peppers:"bellpepper", olives:"olives", basil:"basil", pineapple:"pineapple"};
+function newOrder(){
+  const names = Object.keys(PEOPLE).filter(n=>n!==S.order?.who && !S.things.some(t=>t.type===n && t.place.startsWith("pizza")));
+  const extras = ["pepperoni","mushrooms","peppers","olives","basil","pineapple"].sort(()=>Math.random()-.5).slice(0,Math.random()<.5?1:2);
+  S.order = {who:names[Math.floor(Math.random()*names.length)], want:["sauce","cheese",...extras]};
+}
+// what they want, as pictures with their names underneath
+function ticket(cx,y){
+  const w = S.order.want, step = 84, x0 = cx-(w.length-1)*step/2;
+  return rect(cx-w.length*step/2-8,y,w.length*step+16,92,"#fff6e6",20) + w.map((n,i)=>{
+    const c = ICON[n], h = Math.min(48,56*SIZES[c][1]/SIZES[c][0]), cw = h*SIZES[c][0]/SIZES[c][1];
+    return pic(c,x0+i*step-cw/2,y+10+(48-h)/2,cw,h) + text(x0+i*step,y+80,n,w[i].length>8?14:16,"#4a2030");
+  }).join("");
+}
+function customer(){
+  if (!S.order) newOrder();
+  const o = S.order, q = PEOPLE[o.who];
+  return o.served ? "" : `<image href="img/p/${o.who}.webp" x="${455-q[1]/2}" y="${645-q[0]}" width="${q[1]}" height="${q[0]}"/>`
+    + text(455,172,"I would like…",26,'#fff" stroke="#4a2030" stroke-width="6" paint-order="stroke') + ticket(455,186);
+}
+function serve(p){
+  const o = S.order, q = PEOPLE[o.who], head = 645-q[0];
+  if (p.burnt){ pop(455,head,"Yuck! Burnt!",30); tone(180,.4); p.x = 150; p.y = 645; return; }
+  if (!p.baked){ pop(455,head,"Bake it first!",30); tone(220,.3); p.x = 150; p.y = 645; return; }
+  const missing = o.want.filter(n=>!p.tops.includes(n)), extra = p.tops.filter(n=>!o.want.includes(n));
+  remove(p); o.served = true;
+  if (!missing.length && !extra.length){
+    S.coins = (S.coins||0)+1; pop(455,head,"Perfect! ★ +1 coin",34); fx("hearts",455,head+40,90); fx("confetti",650,240,100); jingle([523,659,784,1047]);
+  } else {
+    pop(455,head,"Hmm… interesting!",30); pop(455,head+40,(missing.length?"No "+missing.join(", ")+"? ":"")+(extra.length?"Extra "+extra.join(", ")+"!":""),22); jingle([440,330,392]);
+  }
+  setTimeout(()=>{ newOrder(); jingle([784,988]); render(); },2500);
+}
+
+/* the prep shelves: type, x, shelf height, word */
+const SHELF = [["saucejar",215,270,"sauce"],["mozzarella",405,270,"cheese"],["pepperoni",595,270,"pepperoni"],["mushrooms",785,270,"mushrooms"],
+  ["bellpepper",215,400,"peppers"],["olives",405,400,"olives"],["basil",595,400,"basil"],["pineapple",785,400,"pineapple"]];
+// drag something onto one of these signs to carry it through
+const DOORS = {pizza0:[[885,"pizza3"]], pizza3:[[115,"pizza0"],[885,"pizza1"]], pizza1:[[115,"pizza3"],[885,"pizza2"]], pizza2:[[115,"pizza1"]]};
 /* ---------- places ---------- */
 // a fixed sticker: centre x, bottom y, width
 const prop = (n,x,y,w) => `<image href="img/s/${n}.webp" x="${x-w/2}" y="${y-w*SIZES[n][1]/SIZES[n][0]}" width="${w}" height="${w*SIZES[n][1]/SIZES[n][0]}"/>`;
@@ -221,13 +264,18 @@ const PLACES = {
       + `<g class="tap" data-act="cupcake">${prop("cakebox",260,645,130)}${prop("cupcake",260,540,52)}${tag(260,610,"Cupcake +",126)}</g>`
       + prop(s.baking?"oven":"ovenopen",830,650,235)
       + tag(830,340,s.baking?"Baking… door shut":"Oven: add dough",210)},
-  pizza0: {name:"Pizza", icon:"🍕", floors:[[0,1000,645],[660,985,352]],
-    draw: s => bg("pizza0") + tag(455,95,"Pizza kitchen",200) + `<g class="tap" data-act="pz1">${tag(885,95,"Counter ▶",190)}</g>`
-      + prop(s.oven?"brickovenshut":"brickoven",450,648,300) + tag(450,265,s.oven?"Baking… door shut":"Oven: add pizza",215)
-      + prop("shelf",825,430,320)
-      + `<g class="tap" data-act="pzdough">${prop("tin",105,645,140)}${tag(105,610,"Dough +",130)}</g>`},
+  pizza0: {name:"Pizza", icon:"🍕", floors:[[120,880,270],[120,880,400],[215,785,556],[0,1000,645]],
+    draw: s => bg("prep")
+      + [270,400].map(y=>rect(130,y,740,16,"#c98a4b",8) + SHELF.filter(i=>i[2]===y).map(i=>tag(i[1],y+36,i[3],132)).join("")).join("")
+      + `<image href="img/s/pzcounter.webp" x="200" y="548" width="600" height="104" preserveAspectRatio="none"/>`
+      + (s.order && !s.order.served ? ticket(500,58) : tag(500,95,"Prep area",180))
+      + `<g class="tap" data-act="pz3">${tag(885,95,"Oven ▶",190)}</g>`
+      + `<g class="tap" data-act="pzdough">${prop("tin",95,645,130)}${tag(95,610,"Dough +",130)}</g>`},
+  pizza3: {name:"Pizza oven", hide:true, floors:[[0,1000,645]],
+    draw: s => bg("pizza0") + tag(500,95,"Pizza oven",180) + '<g class="tap" data-act="pz0">' + tag(115,95,"◀ Prep",190) + "</g>" + (s.order && !s.order.served ? text(210,150,"Order",22,"#4a2030") + ticket(210,160) : "") + `<g class="tap" data-act="pz1">${tag(885,95,"Counter ▶",190)}</g>`
+      + prop(s.oven?"brickovenshut":"brickoven",450,648,300) + tag(450,265,s.oven?"Baking… door shut":"Oven: add pizza",215)},
   pizza1: {name:"Pizza counter", hide:true, floors:[[0,1000,645],[180,800,480]],
-    draw: () => bg("pizza1") + `<g class="tap" data-act="pz0">${tag(115,95,"◀ Kitchen",190)}</g><g class="tap" data-act="pz2">${tag(885,95,"Tables ▶",190)}</g>`},
+    draw: s => bg("pizza1") + customer() + tag(455,95,"Coins: "+(s.coins||0),150) + `<g class="tap" data-act="pz3">${tag(115,95,"◀ Oven",190)}</g><g class="tap" data-act="pz2">${tag(885,95,"Tables ▶",190)}</g>`},
   pizza2: {name:"Pizza tables", hide:true, floors:[[0,1000,645]],
     draw: () => bg("pizza2") + `<g class="tap" data-act="pz1">${tag(115,95,"◀ Counter",190)}</g>`},
   light: {name:"Lighthouse", icon:"🗼", water:{top:445,bottom:575,right:660},
@@ -263,12 +311,14 @@ function peopleIn(add){
   add("lifeguard","beach",400,540); add("surfer","beach",740,520);
   add("fisher","dock",60,518); add("baker","bakery",330,645); add("grandma","cottage",540,645);
 }
+function prepIn(add){
+  for (const [type,x,y] of SHELF) add(type,"pizza0",x,y);
+  add("rollingpin","pizza0",265,556); add("cutter","pizza0",735,556);
+  add("pzsink","pizza3",800,645); add("pzfridge","pizza3",940,645); add("cheesebowl","pizza3",215,645);
+}
 function pizzaIn(add){
   const k = (type,x,y) => add(type,"pizza0",x,y), c = (type,x,y) => add(type,"pizza1",x,y), d = (type,x,y) => add(type,"pizza2",x,y);
-  k("pzcounter",735,645); k("pzcounter",920,645);
-  k("saucejar",700,526); k("mozzarella",772,526); k("pepperoni",885,526); k("mushrooms",955,526);
-  k("bellpepper",695,352); k("olives",765,352); k("basil",835,352); k("tomato",900,352); k("pineapple",958,352);
-  k("rollingpin",330,645); k("cutter",590,645);
+  prepIn(add);
   c("glasscase",300,645); c("whitecounter",620,645); c("register",680,526); c("menuboard",870,645);
   c("pizzapep",300,490); c("soda",570,526); c("openbox",150,645);
   d("checktable",260,645); d("sidechair",122,645); d("sidechair",402,645); d("booth",640,645); d("roundtable",870,645);
@@ -278,7 +328,7 @@ function dinerIn(add){
   add("sodafountain","pizza1",440,480); add("icemachine","pizza1",590,480); add("drinkfridge","pizza1",945,645);
   add("trash","pizza1",55,645); add("bell","pizza1",575,524);
   add("redlamp","pizza2",260,250); add("creamlamp","pizza2",870,250); add("highchair","pizza2",510,645);
-  add("cheesebowl","pizza0",215,645);
+ 
 }
 function folksIn(add){
   add("overalls","pizza2",125,599); add("glassesman","pizza2",405,599); add("waveswoman","pizza2",640,590);
@@ -304,7 +354,7 @@ function fresh(){
   add("cap","cottage",95,300); add("strawhat","cottage",190,300); add("beanie","cottage",285,300);
   add("dog","light",470,645);
   beachThings(add); peopleIn(add); pizzaIn(add); dinerIn(add); folksIn(add);
-  return {people:true, diner:true, folks:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
+  return {people:true, diner:true, folks:true, prep:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
@@ -414,9 +464,10 @@ function spawn(type,x,y,place=S.place){
 let fishing = false;
 const ACTS = {
   pz0(){ drags.clear(); S.place = "pizza0"; tone(523); },
+  pz3(){ drags.clear(); S.place = "pizza3"; tone(523); },
   pz1(){ drags.clear(); S.place = "pizza1"; tone(587); },
   pz2(){ drags.clear(); S.place = "pizza2"; tone(659); },
-  pzdough(){ spawn("dough",200,645); jingle([330,440]); },
+  pzdough(){ spawn("dough",500,556); jingle([330,440]); },
   dough(){ spawn("dough",180,645); jingle([330,440]); },
   cupcake(){ spawn("cupcake",330,645); jingle([440,554]); },
   lamp(){ S.lamp = !S.lamp; jingle(S.lamp?[392,587,784]:[587,392]); if (S.lamp) found("lamp"); },
@@ -465,7 +516,7 @@ svg.addEventListener("pointermove", e => {
   if (Math.hypot(p.x-d.sx,p.y-d.sy) > 8) d.moved = true;
   const x = Math.max(30,Math.min(970,p.x+d.dx)), y = Math.max(50,Math.min(742,p.y+d.dy));
   carry(d.t.id, x-d.t.x, y-d.t.y);  // whatever is on it comes along
-  d.t.x = x; d.t.y = y; place(d.t); roll(d.t);
+  d.t.x = x; d.t.y = y; place(d.t); roll(d.t); sprinkle(d.t);
 });
 function drop(e){
   const d = drags.get(e.pointerId); if (!d) return;
@@ -475,6 +526,12 @@ function drop(e){
   const b = $("box").getBoundingClientRect();
   if (e.clientX>b.left && e.clientX<b.right && e.clientY<b.bottom && !isFriend(t) && t.type!=="gull" && t.type!=="keys"){
     letGo(t.id); remove(t); tone(200,.3); render(); return;
+  }
+  const at = point(e), door = DOORS[S.place]?.find(d=>Math.abs(at.x-d[0])<110 && at.y<150);
+  if (door){
+    drags.clear(); S.place = door[1]; t.place = door[1]; t.x = door[0]<500 ? 800 : 200; t.y = 645;
+    carry(t.id, 0, 0); for (const r of ridersOf(t.id)){ r.place = t.place; if (!r.hand){ r.x = t.x; r.y = t.y-30; } } along(t);
+    tone(523); tone(784,.15,.1); render(); bounce(t.id); return;
   }
   land(t); render();
 }
@@ -539,6 +596,22 @@ function surfaceUnder(t,others){
     .filter(({o,y})=>Math.abs(t.x-o.x)<Math.max(widthOf(o)*.48,40) && t.y>=y-80 && t.y<=Math.min(o.y-8,y+55));
   return tops.sort((a,b)=>Math.abs(t.y-a.y)-Math.abs(t.y-b.y))[0];
 }
+/* dragging a topping across a raw pizza drops pieces where it goes */
+function sprinkle(t){
+  const n = TOPPING[t.type];
+  if (!n || !PIECES[n]) return;
+  const x = t.x, y = t.y - heightOf(t)/2;
+  for (const p of S.things){
+    if (p.type!=="pizza" || p.baked || !visible(p)) continue;
+    const dx = x-p.x, dy = y-(p.y-30);
+    if ((dx/55)**2 + (dy/28)**2 > 1) continue;
+    p.bits = p.bits || [];
+    if (p.bits.length >= 45 || p.bits.some(b=>b[0]===n && Math.hypot(b[1]-dx,b[2]-dy)<13)) return;
+    p.bits.push([n,Math.round(dx),Math.round(dy*.8)]);
+    if (!p.tops.includes(n)) p.tops.push(n);
+    tone(600+Math.random()*300,.05); node(p);
+  }
+}
 /* rolling the pin over dough flattens it */
 function roll(pin){
   if (pin.type!=="rollingpin") return;
@@ -577,6 +650,7 @@ function settle(t){
       if (pz.type==="flatdough"){ pz.type = "pizza"; pz.tops = []; }
       const n = TOPPING[t.type];
       if (!pz.tops.includes(n)) pz.tops.push(n);
+      if ((pz.bits||[]).filter(b=>b[0]===n).length < 4) pz.bits = (pz.bits||[]).filter(b=>b[0]!==n);
       pop(pz.x,pz.y-80,"+ "+n,28); jingle([440,660]);
       const f = t.from; if (f){ t.x = f.x; t.y = f.y; t.place = f.place; if (f.on) t.on = f.on; }  // the ingredient goes back
       return;
@@ -590,13 +664,14 @@ function settle(t){
       letGo(pz.id); remove(pz); pop(t.x,t.y-90,"Snip snip!",28); jingle([700,900,700]);
     }
   }
-  if (S.place==="pizza0" && (t.type==="pizza" && !t.burnt) && !S.oven && Math.abs(t.x-450)<150 && t.y>260 && t.y<600){
-    letGo(t.id); remove(t); S.oven = {tops:t.tops, burnt:!!t.baked}; jingle([262,330]); setTimeout(pizzaDone,4000); return;
+  if (S.place==="pizza3" && (t.type==="pizza" && !t.burnt) && !S.oven && Math.abs(t.x-450)<150 && t.y>260 && t.y<600){
+    letGo(t.id); remove(t); S.oven = {tops:t.tops, bits:t.bits, burnt:!!t.baked}; jingle([262,330]); setTimeout(pizzaDone,4000); return;
   }
   if (!isFriend(t) && t.type!=="gull" && t.type!=="keys" && !(t.type in BIG)){
     const bin = others.find(o=>o.type==="trashopen" && near(t,o.x,o.y-90,70));
     if (bin){ letGo(t.id); remove(t); pop(bin.x,bin.y-140,"Munch! says the bin",26); tone(160,.3); return; }
   }
+  if (t.type==="pizza" && !t.bitten && S.place==="pizza1" && S.order && !S.order.served && Math.abs(t.x-455)<80 && t.y>380){ serve(t); return; }
   if (t.type==="pizza" && t.baked && !t.burnt && !t.bitten){
     const box = others.find(o=>(o.type==="boxempty" || o.type==="openbox") && near(t,o.x,o.y,75));
     if (box){ box.type = "boxfull"; letGo(t.id); remove(t); pop(box.x,box.y-110,"Boxed up!",28); jingle([523,784]); return; }
@@ -649,9 +724,50 @@ function chew(f){
   chewing.add(f.id);
   setTimeout(()=>{ chewing.delete(f.id); if (nodes.has(f.id)) node(f); },2200);
 }
+/* a gull sneaks in for pizza that has been left out; tap it to shoo it */
+let gullBusy = false, nextGull = 0;
+const loot = () => S.things.filter(t=>t.place===S.place && !t.hand && !held(t.id) && (t.type==="cheesyslice" || t.type==="slicecheese" || t.type==="pizza" && t.baked && !t.burnt));
+let seen = new Map();
+function thief(){
+  const now = Date.now(), here = S.place.startsWith("pizza") ? loot() : [];
+  seen = new Map(here.map(t=>[t.id, seen.get(t.id)||now]));
+  const prize = here.find(t=>now-seen.get(t.id) > 15000);
+  if (prize && !gullBusy && now > nextGull) swoop(prize);
+}
+function swoop(prize){
+  gullBusy = true;
+  const room = S.place, g = document.createElementNS(NS,"g"), from = {x:-60,y:120};
+  g.setAttribute("class","thing"); g.setAttribute("aria-label","seagull thief");
+  g.innerHTML = `<rect x="-60" y="-45" width="120" height="90" fill="transparent"/>` + gullArt();
+  $("fx").append(g); jingle([880,740,880]);
+  let start = performance.now(), shooed = null;
+  const end = () => { g.remove(); gullBusy = false; nextGull = Date.now()+60000; };
+  g.addEventListener("pointerdown", e => {
+    e.stopPropagation(); e.preventDefault();
+    if (shooed) return;
+    shooed = {at:performance.now(), x:g.x, y:g.y}; pop(g.x,g.y-40,"Shoo!"); tone(900,.15);
+  });
+  (function step(now){
+    if (S.place!==room) return end();
+    if (shooed){
+      const k = (now-shooed.at)/900; g.x = shooed.x+k*500; g.y = shooed.y-k*400;
+      if (k>=1) return end();
+    } else {
+      const k = Math.min(1,(now-start)/3500);
+      g.x = from.x+(prize.x-from.x)*k; g.y = from.y+(prize.y-30-from.y)*k*k;
+      if (k===1){
+        if (S.things.includes(prize) && !held(prize.id) && prize.place===room){ letGo(prize.id); remove(prize); render(); pop(g.x,g.y-50,"Yoink!"); jingle([988,784]); }
+        shooed = {at:now, x:g.x, y:g.y};
+      }
+    }
+    g.setAttribute("transform",`translate(${g.x},${g.y})`);
+    requestAnimationFrame(step);
+  })(start);
+}
+setInterval(thief,1000);
 function pizzaDone(){
   if (!S.oven) return;
-  const p = spawn("pizza",450,645,"pizza0"); p.tops = S.oven.tops; p.baked = true; p.burnt = S.oven.burnt; S.oven = false;
+  const p = spawn("pizza",450,645,"pizza3"); p.tops = S.oven.tops; p.bits = S.oven.bits; p.baked = true; p.burnt = S.oven.burnt; S.oven = false;
   pop(450,500,p.burnt?"Uh oh! Burnt!":"Ding! Pizza’s ready",30); if (p.burnt){ tone(150,.5); tone(110,.6,.2); } else jingle([784,988,1175]); render();
 }
 function bakeDone(){
@@ -751,6 +867,15 @@ fly(last);
 if (!S.pizzeria){
   if (!S.things.some(t=>t.place.startsWith("pizza"))) pizzaIn((type,place,x,y)=>S.things.push(make(type,place,x,y)));
   S.pizzeria = true; restPizza(); render();
+}
+if (!S.prep){
+  S.prep = true;
+  const old = ["pzcounter","saucejar","mozzarella","pepperoni","mushrooms","bellpepper","olives","basil","pineapple","tomato","rollingpin","cutter","cheesebowl"];
+  for (const t of S.things.filter(t=>t.place==="pizza0")){
+    if (old.includes(t.type)){ for (const r of ridersOf(t.id)){ delete r.on; delete r.hand; r.y = 645; } remove(t); }
+    else if (!t.hand){ delete t.on; t.place = "pizza3"; t.y = 645; }
+  }
+  prepIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); render();
 }
 if (!S.folks){ S.folks = true; folksIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
 if (!S.diner){ S.diner = true; dinerIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
