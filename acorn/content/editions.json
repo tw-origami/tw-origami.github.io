@@ -1,6 +1,32 @@
 {
  "editions": [
   {
+   "date": "2026-12-19",
+   "freshSince": "2026-12-19",
+   "top": "orinoco-crocodile-release",
+   "more": [
+    "plymouth-waterfront-park",
+    "plymouth-volkringer-1000",
+    "weather-clipper-solstice",
+    "new-tiger-cat-species",
+    "mosquito-crew-christmas-lights",
+    "food-banks-billion-gift",
+    "grinch-heart-science",
+    "india-worlds-largest-museum",
+    "naked-mole-rat-skin-breathing",
+    "euro-birds-rivers-notes"
+   ],
+   "bigQuestion": "When something has been lost or broken for a long time, what does it take to bring it back?",
+   "didYouKnow": {
+    "fact": "Monday is the shortest day of the year.",
+    "detail": "December 21 is the winter solstice. After that, the days slowly start getting longer again."
+   },
+   "mindsetMoment": {
+    "headline": "Notice what’s a little different.",
+    "line": "Paola Nogales-Ascarrunz saw that one small cat looked unusual. She checked, and it was a brand-new species to science."
+   }
+  },
+  {
    "date": "2026-12-17",
    "freshSince": "2026-12-17",
    "top": "walter-paster-104",

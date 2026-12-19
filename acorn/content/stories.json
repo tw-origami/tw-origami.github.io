@@ -1,5 +1,876 @@
 [
  {
+  "slug": "orinoco-crocodile-release",
+  "title": "19 giant crocodiles go home to the Orinoco",
+  "topic": "planet",
+  "date": "2026-12-18",
+  "dek": "Colombia released 19 adult Orinoco crocodiles, one of the world’s most endangered reptiles, back into the wild.",
+  "quickVersion": [
+   "Colombia released 19 adult Orinoco crocodiles into El Tuparro National Natural Park.",
+   "Each animal weighed more than 550 pounds, so the Air Force helped by flying them in a big cargo plane.",
+   "People once hunted these crocodiles for their skin until they were nearly gone."
+  ],
+  "body": [
+   "How do you move a crocodile that weighs more than 550 pounds? Very carefully, and with a very big plane.",
+   "Colombia has released 19 adult Orinoco crocodiles in El Tuparro National Natural Park. Officials called it the “Miracle on the Orinoco.” It was the first time such large, fully grown animals had been returned to the river.",
+   "Orinoco crocodiles are among the most endangered reptiles in the world. People hunted them for their skin until very few were left.",
+   "These 19 lived at a research station. Before the trip, they moved to special enclosures where they saw fewer people and could build their hunting instincts. Then a team of 21, including vets and biologists, traveled with them. The Colombian Air Force carried them in a Hercules C-130 cargo plane.",
+   "The crocodiles have work to do. They keep fish populations in balance and dig burrows and channels that help keep wetlands healthy.",
+   "More releases are planned. “We will not allow an emblematic species of our biodiversity to become extinct,” said Environment Minister Fabio Arjona."
+  ],
+  "learn": {
+   "title": "Why does a river need a top predator?",
+   "paragraphs": [
+    "A top predator is an animal that few or no other animals hunt.",
+    "By eating fish and sick animals, it helps keep the whole food web in balance.",
+    "When top predators are doing well, it is often a sign that the water, plants and other animals are healthy too."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Endangered",
+    "definition": "At serious risk of disappearing forever."
+   },
+   {
+    "term": "Reintroduction",
+    "definition": "Returning a kind of animal to a place where it used to live."
+   },
+   {
+    "term": "Instinct",
+    "definition": "Something an animal knows how to do without being taught."
+   }
+  ],
+  "location": {
+   "name": "El Tuparro National Natural Park, Colombia",
+   "lat": 5.35,
+   "lng": -67.85
+  },
+  "talkAboutIt": [
+   "Why did the crocodiles need practice before their release?",
+   "Should people protect animals that can be dangerous? Why?",
+   "What jobs did it take to pull this off?"
+  ],
+  "tryThisAtHome": {
+   "title": "Build a river food web",
+   "steps": [
+    "Write crocodile, big fish, small fish, insects and plants on slips of paper.",
+    "Draw arrows from each food to whatever eats it.",
+    "Remove one slip. What changes?"
+   ]
+  },
+  "whyGoodNews": "A species people nearly wiped out is getting a second chance because people worked together.",
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/critically-endangered-crocodile-reintroduction-celebrated-as-miracle-on-the-orinoco/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/orinoco-crocodile-release.jpg",
+   "alt": "A large crocodile resting on a sandy riverbank with its mouth slightly open",
+   "caption": "An Orinoco crocodile rests on a riverbank. It is not one of the 19 in the story.",
+   "credit": "Fernando Flores via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Orinoco_crocodile_Cocodrilo_del_Orinoco_(Crocodylus_intermedius).jpg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
+  "slug": "plymouth-waterfront-park",
+  "title": "Plymouth gets to run its own waterfront park",
+  "topic": "community",
+  "date": "2026-12-19",
+  "newEngland": true,
+  "dek": "A new state law lets the town manage most of Pilgrim Memorial State Park after 106 years of state control.",
+  "quickVersion": [
+   "Gov. Maura Healey signed a law on Thursday that gives Plymouth control of most of its waterfront park.",
+   "Plymouth will lease the land from the state for 75 years, for free.",
+   "The state is keeping charge of one very famous part: Plymouth Rock."
+  ],
+  "body": [
+   "The park by Plymouth Rock hosts some of the town’s biggest days, including the Thanksgiving celebration and the Waterfront Festival. But for 106 years, the state has been in charge of it.",
+   "That meant event planners sometimes needed permission from both the town and the state. Summer concerts there couldn’t run past 9 p.m.",
+   "On Thursday, Gov. Maura Healey signed a law that lets Plymouth lease most of the park for 75 years at no cost. Both houses of the state Legislature passed it unanimously, which means every vote was a yes.",
+   "It took patience. Town Manager Derek Brindisi said the effort lasted four years. When talks with the state went nowhere, local lawmakers wrote a bill instead.",
+   "One thing isn’t changing hands. The governor wanted the state to keep control of Plymouth Rock, so the bill was changed to leave the rock out.",
+   "Olly deMacedo, who runs the Thanksgiving celebration, is happy about the new law. He called the waterfront pavilion “the heartbeat of our event.”"
+  ],
+  "learn": {
+   "title": "What does it mean to lease something?",
+   "paragraphs": [
+    "When you lease something, you get to use it for a set time, but someone else still owns it.",
+    "People lease apartments and cars. Towns can lease land.",
+    "Plymouth’s lease will last 75 years, so it would end around the year 2101."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Lease",
+    "definition": "An agreement to use something that belongs to someone else."
+   },
+   {
+    "term": "Unanimous",
+    "definition": "When everyone agrees."
+   },
+   {
+    "term": "Permit",
+    "definition": "Official permission to do something."
+   }
+  ],
+  "location": {
+   "name": "Plymouth, Massachusetts",
+   "lat": 41.958,
+   "lng": -70.662
+  },
+  "talkAboutIt": [
+   "Why might a town know best how to run its own park?",
+   "Why do you think the governor wanted to keep Plymouth Rock?",
+   "What event would you plan for the waterfront?"
+  ],
+  "tryThisAtHome": {
+   "title": "Plan a waterfront event",
+   "steps": [
+    "Pick a theme, such as music, food or games.",
+    "List what you need: space, helpers, safety and cleanup.",
+    "Draw a map showing where everything goes."
+   ]
+  },
+  "whyGoodNews": "People kept working on a problem for four years, and everyone who voted agreed on the answer.",
+  "sources": [
+   {
+    "name": "Plymouth Independent",
+    "url": "https://www.plymouthindependent.org/town-wrests-waterfront-park-from-state/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/plymouth-waterfront-park.jpg",
+   "alt": "Aerial view of a tall wooden sailing ship docked in a harbor with small boats",
+   "caption": "The Mayflower II at its dock on the Plymouth waterfront.",
+   "credit": "Roland Schumann on Unsplash",
+   "page": "https://unsplash.com/photos/a-large-sailboat-docked-at-a-pier-3X0IZtSJAX8?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
+  "slug": "plymouth-volkringer-1000",
+  "title": "1,000 points! A Plymouth South senior joins a tiny club",
+  "topic": "community",
+  "date": "2026-12-18",
+  "newEngland": true,
+  "dek": "Logan Volkringer is only the third player in Plymouth South basketball history to score 1,000 points.",
+  "quickVersion": [
+   "Logan Volkringer scored his 1,000th point on Wednesday in a 68-40 win over Braintree.",
+   "He needed 27 points that night and got there with 2:57 left to play.",
+   "One of the other two players in the club now leads the math department at Plymouth South."
+  ],
+  "body": [
+   "Logan Volkringer walked onto his home court on Wednesday needing 27 points to make history. With 2:57 left in the game, he drove to the basket and scored. That made 1,000 points in his high school career.",
+   "Plymouth South beat Braintree High, 68-40, and is now 3-0 this season.",
+   "Only two other Plymouth South players have ever scored 1,000. One is Ryan Morrissey, who did it in 2016. The other is Summer Ivan, who finished with 1,137 points. Today she chairs the math department at the school!",
+   "The team’s next four games were all away, so Volkringer hoped to reach the mark at home. “I wanted to do it in front of my family and friends,” he told the Plymouth Independent.",
+   "He started out by copying his older brother, Dylan. “I just followed him around as a kid,” he said. The two played together for two years in high school.",
+   "Points aren’t what he cares about most, though. He said he’d be OK scoring none at all, as long as he helped his team win."
+  ],
+  "learn": {
+   "title": "How do 1,000 points add up?",
+   "paragraphs": [
+    "Basketball shots are worth one, two or three points.",
+    "If a player averaged 12 points a game, it would take about 84 games to reach 1,000.",
+    "That is why it usually takes several seasons of steady play."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Milestone",
+    "definition": "An important point reached along the way."
+   },
+   {
+    "term": "Captain",
+    "definition": "A player chosen to lead the team."
+   },
+   {
+    "term": "Career",
+    "definition": "All the years someone spends doing something."
+   }
+  ],
+  "location": {
+   "name": "Plymouth, Massachusetts",
+   "lat": 41.9,
+   "lng": -70.62
+  },
+  "talkAboutIt": [
+   "Why did it matter to him to do this at home?",
+   "Who do you look up to and try to copy?",
+   "How can you help a team without scoring?"
+  ],
+  "tryThisAtHome": {
+   "title": "Track your own 1,000",
+   "steps": [
+    "Pick something to count, like pages read or free throws.",
+    "Keep a tally every day.",
+    "Work out how many days it will take to reach 1,000."
+   ]
+  },
+  "whyGoodNews": "Years of practice paid off, and his family and friends were there to see it.",
+  "sources": [
+   {
+    "name": "Plymouth Independent",
+    "url": "https://www.plymouthindependent.org/volkringer-starts-the-season-with-a-scoring-milestone/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/plymouth-volkringer-1000.jpg",
+   "alt": "An orange basketball on a shiny court with players’ feet behind it",
+   "caption": "A basketball waits on the court. This is not a photo of the Plymouth South game.",
+   "credit": "Gene Gallin on Unsplash",
+   "page": "https://unsplash.com/photos/orange-basketball-on-brown-wooden-floor-u_yi-1kUh2o?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
+  "slug": "weather-clipper-solstice",
+  "title": "A quiet Saturday, then maybe a few snowflakes",
+  "topic": "science",
+  "date": "2026-12-19",
+  "newEngland": true,
+  "dek": "Cool and calm today, light snow for some inland towns Sunday night, and a warm, wet, windy storm possible late next week.",
+  "quickVersion": [
+   "Saturday is dry and cool, with highs in the upper 30s to low 40s.",
+   "The best chance of an inch or more of snow is in the Worcester Hills and Berkshires on Sunday night.",
+   "Forecasters are watching for a warm, wet and windy storm around Thursday and Friday."
+  ],
+  "body": [
+   "Today is a good day to get outside. The National Weather Service expects a quiet, cool Saturday with highs in the upper 30s to low 40s. Inland towns could drop into the upper teens tonight.",
+   "On Sunday, a fast-moving storm called a clipper will slide across Canada and brush past us. The Worcester Hills and the Berkshires have the best chance of an inch or more of snow on Sunday night. Elsewhere, flakes are less likely to pile up.",
+   "Cape Cod could see a few light rain or snow showers on Sunday morning from a different storm, far out at sea.",
+   "Hoping for a white Christmas? Forecasters say Thursday and Friday could be warm, wet and windy instead. They also say it’s too early to know the exact timing, so keep checking.",
+   "One more thing to look forward to: the winter solstice is Monday, December 21. It’s the shortest day of the year. After that, we slowly start getting more daylight."
+  ],
+  "learn": {
+   "title": "Why is the solstice the shortest day?",
+   "paragraphs": [
+    "Earth is tilted. In December, the northern half of Earth leans away from the Sun.",
+    "That makes the Sun’s path across our sky low and short, so we get fewer hours of daylight.",
+    "After the solstice, daylight grows a little each day until June."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Solstice",
+    "definition": "One of two days a year with the most or the least daylight."
+   },
+   {
+    "term": "Clipper",
+    "definition": "A small, fast winter storm that comes from Canada."
+   },
+   {
+    "term": "Forecast",
+    "definition": "A careful prediction of the weather."
+   }
+  ],
+  "location": {
+   "name": "Norton, Massachusetts",
+   "lat": 41.97,
+   "lng": -71.19
+  },
+  "talkAboutIt": [
+   "Why do forecasters say “possible” instead of “definitely”?",
+   "Do you like short winter days? Why or why not?",
+   "What could your family do to mark the solstice?"
+  ],
+  "tryThisAtHome": {
+   "title": "Catch your solstice shadow",
+   "steps": [
+    "On a sunny day near noon, stand outside and have someone measure your shadow.",
+    "Write down the length and the date.",
+    "Measure again in a month. Is it shorter?"
+   ]
+  },
+  "whyGoodNews": "There’s calm weather for weekend fun, and longer days are just around the corner.",
+  "sources": [
+   {
+    "name": "National Weather Service Boston/Norton",
+    "url": "https://forecast.weather.gov/product.php?site=BOX&issuedby=BOX&product=AFD"
+   }
+  ],
+  "heroImage": {
+   "src": "img/weather-clipper-solstice.jpg",
+   "alt": "Snow-covered rooftops and a church steeple in a city",
+   "caption": "Snow covers Boston’s Back Bay on an earlier winter day.",
+   "credit": "Brett Wharton on Unsplash",
+   "page": "https://unsplash.com/photos/a-view-of-a-snowy-city-with-a-clock-tower-sUrz5bIY5UA?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
+  "slug": "new-tiger-cat-species",
+  "title": "Meet the first new living cat species in more than 100 years",
+  "topic": "science",
+  "date": "2026-12-15",
+  "dek": "A tiny spotted cat from Bolivia turned out to be a species that science had never named.",
+  "quickVersion": [
+   "Scientists named a new species of tiger cat, Leopardus tilcayo.",
+   "It weighs about 4.4 pounds, about the same as a four-month-old kitten.",
+   "A cat named Tigrino, who lives at a sanctuary in Bolivia, helped reveal the secret."
+  ],
+  "body": [
+   "Tigrino is a small spotted cat with a ringed tail who lives at an animal sanctuary in Bolivia. When cat conservationist Paola Nogales-Ascarrunz met him, she thought he looked a little different from the other wild cats in the area.",
+   "So she tested his genes. Then she shared the results with a team of scientists who were already studying tiger cats, a group of little wild cats that look a lot alike.",
+   "The team thought there were between two and four species of tiger cat. Instead, they found five, and one had never been described by science. They named it Leopardus tilcayo.",
+   "It is the first new living cat species described in more than a century. The last one was in 1923.",
+   "The cats seem to come from the Yungas, a forest region in the Andes Mountains. So far, scientists have data from just two of them: Tigrino, and a female who was treated for injuries and then released. Nobody knows yet how many live in the wild.",
+   "Scientist Jonas Lescroart didn’t expect so much excitement about the news. “I did not at all expect attention at this scale,” he said."
+  ],
+  "learn": {
+   "title": "How do genes reveal a new species?",
+   "paragraphs": [
+    "Genes are instructions inside the cells of every living thing.",
+    "Scientists compare genes from different animals to see how closely they are related.",
+    "Two animals can look almost the same and still have very different genes."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Species",
+    "definition": "A distinct kind of living thing."
+   },
+   {
+    "term": "Genes",
+    "definition": "Instructions in cells that help decide how a living thing looks and works."
+   },
+   {
+    "term": "Sanctuary",
+    "definition": "A safe place where animals are cared for."
+   }
+  ],
+  "location": {
+   "name": "Yungas forests, Bolivia",
+   "lat": -16.3,
+   "lng": -67.5
+  },
+  "talkAboutIt": [
+   "What did Nogales-Ascarrunz do that led to the discovery?",
+   "Do you think there are more animals waiting to be found?",
+   "What would you name a new species?"
+  ],
+  "tryThisAtHome": {
+   "title": "Be a difference detective",
+   "steps": [
+    "Find two leaves, shells or rocks that look the same.",
+    "Look closely and list five differences.",
+    "Draw both and label what you found."
+   ]
+  },
+  "whyGoodNews": "One person’s curiosity helped the world meet an animal science had overlooked.",
+  "sources": [
+   {
+    "name": "Science News Explores",
+    "url": "https://www.snexplores.org/article/new-living-cat-species"
+   }
+  ],
+  "heroImage": {
+   "src": "img/new-tiger-cat-species.jpg",
+   "alt": "A small spotted wild cat crouching and looking forward",
+   "caption": "This is an ocelot, a bigger relative of the newly named tiger cat.",
+   "credit": "Daley van de Sande on Unsplash",
+   "page": "https://unsplash.com/photos/brown-and-black-tiger-in-close-up-photography-uaAe0y4YTlI?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
+  "slug": "mosquito-crew-christmas-lights",
+  "title": "From zapping mosquitoes to hanging Christmas lights",
+  "topic": "careers",
+  "date": "2026-12-18",
+  "dek": "A New Jersey pest control boss found a bright way to keep his team working all winter.",
+  "quickVersion": [
+   "Mosquitoes disappear in winter, so Bryan Carbone’s business used to close for months.",
+   "This year his crew is hanging Christmas lights instead.",
+   "He gives 10% of the money from the lights to a group that helps people get food."
+  ],
+  "body": [
+   "Bryan Carbone owns a New Jersey company called Ticked Off Mosquito. There’s one big problem with that business: no mosquitoes in winter.",
+   "For about seven years, the company closed from November to March. Workers went without pay, and some never came back. “I knew I couldn’t continue to let that happen,” Carbone told the Good News Network.",
+   "So he asked himself what people need in winter. The answer was Christmas lights! Now his team hangs them around Bergen County.",
+   "They had a lot to learn. Carbone bought a 20-foot ladder and special gear for gripping steep roofs. He practiced on his own house first.",
+   "He also wanted to help families who are struggling. He promised 10% of the money from the lights to the Center for Food Action. The first gift was $300, and the group was grateful.",
+   "The team is already learning a new skill: putting up permanent outdoor lights. Next, they may need a new name. “We’re probably going to think of some other play on words,” he said."
+  ],
+  "learn": {
+   "title": "What is a seasonal business?",
+   "paragraphs": [
+    "Some businesses are busy for only part of the year, like ice cream stands and ski shops.",
+    "Owners have to plan ahead for the quiet months.",
+    "One solution is to offer something different in each season."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Seasonal",
+    "definition": "Happening only at certain times of the year."
+   },
+   {
+    "term": "Payroll",
+    "definition": "The money a business pays its workers."
+   },
+   {
+    "term": "Revenue",
+    "definition": "All the money a business brings in."
+   }
+  ],
+  "location": {
+   "name": "Bergen County, New Jersey",
+   "lat": 40.96,
+   "lng": -74.07
+  },
+  "talkAboutIt": [
+   "What skills could the crew use in both jobs?",
+   "Why practice on his own house first?",
+   "What winter job could a lemonade stand owner do?"
+  ],
+  "tryThisAtHome": {
+   "title": "Invent a two-season business",
+   "steps": [
+    "Choose a business that works best in summer.",
+    "Think of a winter service the same people could offer.",
+    "Draw a sign with a name that fits both."
+   ]
+  },
+  "whyGoodNews": "One creative idea kept people working and helped feed neighbors too.",
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/christmas-lights-were-this-pest-control-boss-chance-to-keep-his-team-employed-in-winter/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/mosquito-crew-christmas-lights.jpg",
+   "alt": "A house at night with blue string lights and glowing snowman and Santa figures",
+   "caption": "Holiday lights brighten a front yard. This display was not put up by the crew in the story.",
+   "credit": "James Wheeler on Unsplash",
+   "page": "https://unsplash.com/photos/snowman-and-santa-claus-near-house-decor-faMVPE56PnU?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
+  "slug": "food-banks-billion-gift",
+  "title": "A $1 billion surprise for America’s food banks",
+  "topic": "bigwins",
+  "date": "2026-12-16",
+  "newEngland": true,
+  "dek": "MacKenzie Scott’s gift is the largest in Feeding America’s history, and part of it is coming to Massachusetts.",
+  "quickVersion": [
+   "MacKenzie Scott gave $1 billion to be shared by food banks across the country.",
+   "The food bank in Worcester County, Massachusetts, is getting $3.5 million.",
+   "Each food bank can choose how to use the money."
+  ],
+  "body": [
+   "Food banks collect food and get it to people who need it. This week, food banks all over America got amazing news.",
+   "MacKenzie Scott, who is known for giving away huge amounts of money, donated $1 billion to be shared across Feeding America’s network of more than 250 food banks. It’s the biggest gift in the group’s history.",
+   "“We were shocked,” said Tami Nielsen, who leads the Food Bank of Iowa. Her group is getting $3.25 million. “We got goosebumps.”",
+   "The Los Angeles Regional Food Bank will receive $8.5 million, enough for about 24 million more meals. Closer to home, the food bank in Worcester County is getting $3.5 million.",
+   "The gift has no strings attached, so each food bank can decide what its community needs most. Some will buy more fresh fruits, vegetables and protein. Others will fix old delivery trucks.",
+   "“It is a powerful reminder of what generosity can accomplish and what is possible when we work together,” said Amy Breitmann, who leads a food bank in Georgia."
+  ],
+  "learn": {
+   "title": "How big is a billion?",
+   "paragraphs": [
+    "A billion is a thousand millions.",
+    "Counting to a million at one number per second would take about 12 days.",
+    "Counting to a billion would take almost 32 years!"
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Food bank",
+    "definition": "A place that collects food and shares it with people and groups who need it."
+   },
+   {
+    "term": "Donation",
+    "definition": "Something given to help others."
+   },
+   {
+    "term": "Generosity",
+    "definition": "Being willing to give and share."
+   }
+  ],
+  "location": {
+   "name": "Worcester County, Massachusetts",
+   "lat": 42.35,
+   "lng": -71.91
+  },
+  "talkAboutIt": [
+   "Why might it help to let each food bank decide how to spend the money?",
+   "If you ran a food bank, what would you do first?",
+   "How can small gifts make a difference?"
+  ],
+  "tryThisAtHome": {
+   "title": "Fill a giving box",
+   "steps": [
+    "Put a box by the kitchen door.",
+    "Add one unopened, unexpired food item each day for a week.",
+    "Take it to a local food pantry with a grown-up."
+   ]
+  },
+  "whyGoodNews": "One gift will turn into millions of meals, including some close to home.",
+  "sources": [
+   {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/mackenzie-scott-feeding-america-food-banks/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/food-banks-billion-gift.jpg",
+   "alt": "Two people filling rows of paper bags under a white tent",
+   "caption": "Volunteers pack bags of food. This photo was not taken at a food bank named in the story.",
+   "credit": "Ismael Paramo on Unsplash",
+   "page": "https://unsplash.com/photos/women-packing-food-bags-at-distribution-Cns0h4ypRyA?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
+  "slug": "grinch-heart-science",
+  "title": "Could a heart really grow three sizes in a day?",
+  "topic": "health",
+  "date": "2026-12-15",
+  "dek": "Scientists looked at the Grinch’s famous heart. It turns out pythons come closest to doing it for real.",
+  "quickVersion": [
+   "In the story, the Grinch’s small heart grows three sizes in one day.",
+   "Human hearts can grow stronger with exercise, but that takes time.",
+   "A python’s heart can grow by up to 25% in a day after a big meal!"
+  ],
+  "body": [
+   "At the end of How the Grinch Stole Christmas, the Grinch’s too-small heart grows three sizes in a day. Science News Explores asked heart experts whether that could really happen.",
+   "Your heart is a pump with four chambers that pushes blood around your body. It’s usually sized to fit you, so bigger people tend to have bigger hearts.",
+   "Hearts can grow in a healthy way. Swimmers and marathon runners often have bigger, thicker hearts that pump more blood each minute. When they stop training, their hearts shrink back within months.",
+   "But growing in one day? For that, you’d need to be a snake. After a python eats a big meal, its heart can grow by up to 25 percent in a day. When the meal is digested, the heart shrinks again, with no harm done.",
+   "Scientist Leslie Leinwand studies pythons in the hope of finding new ways to make human hearts healthier.",
+   "And why was the Grinch so grumpy? Heart doctor Michelle Kittleson has a playful guess: maybe he didn’t exercise enough, and that made him tired."
+  ],
+  "learn": {
+   "title": "How hard does your heart work?",
+   "paragraphs": [
+    "Most kids’ hearts beat about 70 to 110 times a minute when they’re resting.",
+    "When you run, your muscles need more oxygen, so your heart speeds up.",
+    "Being active for an hour a day helps your heart stay strong."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Cardiologist",
+    "definition": "A doctor who takes care of hearts."
+   },
+   {
+    "term": "Chamber",
+    "definition": "A closed space, like one of the four rooms in your heart."
+   },
+   {
+    "term": "Digest",
+    "definition": "To break down food so the body can use it."
+   }
+  ],
+  "location": {
+   "name": "Boulder, Colorado",
+   "lat": 40.01,
+   "lng": -105.27
+  },
+  "talkAboutIt": [
+   "What does it mean when people say someone has a “big heart”?",
+   "What kind of exercise do you enjoy most?",
+   "Why might scientists study snakes to help people?"
+  ],
+  "tryThisAtHome": {
+   "title": "Test your heartbeat",
+   "steps": [
+    "Find your pulse on your wrist or neck and count the beats for 30 seconds.",
+    "Do jumping jacks for one minute.",
+    "Count again. How much did it change?"
+   ]
+  },
+  "whyGoodNews": "Studying something as surprising as a python could one day help human hearts.",
+  "sources": [
+   {
+    "name": "Science News Explores",
+    "url": "https://www.snexplores.org/article/grinch-heart-size-grow-strong"
+   }
+  ],
+  "heroImage": {
+   "src": "img/grinch-heart-science.jpg",
+   "alt": "Three people jogging away on a sunny sidewalk lined with trees",
+   "caption": "Regular exercise helps keep hearts strong.",
+   "credit": "Nathan Nuyda on Unsplash",
+   "page": "https://unsplash.com/photos/three-people-jogging-on-a-sunny-sidewalk-Lu98ARdCHAs?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
+  "slug": "india-worlds-largest-museum",
+  "title": "India is building the world’s largest museum",
+  "topic": "world",
+  "date": "2026-12-18",
+  "dek": "Two grand government buildings in New Delhi will become a 900-room museum about 5,000 years of history.",
+  "quickVersion": [
+   "Two government buildings in New Delhi are being turned into a giant museum.",
+   "It will have 900 rooms and 12 themes, from mathematics to medicine.",
+   "The first gallery is expected to open in late 2027, and the whole museum in 2031."
+  ],
+  "body": [
+   "Imagine a museum so big you couldn’t see it all in one visit. India is building one.",
+   "Two huge buildings in New Delhi, called North Block and South Block, were built by the British about a century ago, when Britain ruled India. After India became independent, its own government worked there. Now the offices have moved out, and the buildings will belong to everyone who wants to visit.",
+   "The Yuge Yugeen Bharat National Museum will cover about a million square feet. India’s government says that’s bigger than the Louvre in Paris.",
+   "Instead of walking through history in order, visitors will explore 12 themes, such as languages, mathematics, medicine and architecture. The first gallery, called “Adornment,” will show more than 1,000 objects related to beauty, including a famous 4,500-year-old statue known as the Dancing Girl.",
+   "Seven open courtyards will get glass roofs, and old horse stables will become a vault for treasures. Architect Kulapat Yantrasast is asking craftspeople from all over India to help with the furniture, wood, stone and metal. “We want the voices of artisans around India to be in the building,” he said."
+  ],
+  "learn": {
+   "title": "Who were the Harappans?",
+   "paragraphs": [
+    "The Harappan, or Indus, civilization was one of the world’s first city-building cultures.",
+    "Its cities had straight streets, brick houses and drains more than 4,000 years ago.",
+    "The Dancing Girl statue comes from one of those cities, Mohenjo-daro."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Artisan",
+    "definition": "A person skilled at making things by hand."
+   },
+   {
+    "term": "Artifact",
+    "definition": "An object made by people long ago."
+   },
+   {
+    "term": "Colony",
+    "definition": "A place ruled by another country."
+   }
+  ],
+  "location": {
+   "name": "New Delhi, India",
+   "lat": 28.615,
+   "lng": 77.2
+  },
+  "talkAboutIt": [
+   "Would you rather explore a museum by time or by theme?",
+   "Why might it matter who uses these buildings now?",
+   "What object from today belongs in a museum 5,000 years from now?"
+  ],
+  "tryThisAtHome": {
+   "title": "Make a family museum",
+   "steps": [
+    "Choose five objects from around your home.",
+    "Give your collection a theme and write a label for each object.",
+    "Lead a tour for your family."
+   ]
+  },
+  "whyGoodNews": "Buildings that were once closed offices will soon share treasures with millions of people.",
+  "sources": [
+   {
+    "name": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/smart-news/india-is-turning-new-delhis-colonial-era-government-complex-into-the-worlds-largest-museum-telling-5000-years-of-history-180990087/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/india-worlds-largest-museum.jpg",
+   "alt": "A long red and cream stone government building with a dome and columns",
+   "caption": "North Block in New Delhi, one of two buildings that will become the museum.",
+   "credit": "Kuldeep Maruvada via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:North_Block,_Secretariat_Building,_New_Delhi,_India,_2018.jpg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
+  "slug": "naked-mole-rat-skin-breathing",
+  "title": "Naked mole-rats can breathe a little through their skin",
+  "topic": "science",
+  "date": "2026-12-18",
+  "dek": "These wrinkly underground animals just got even stranger, and scientists are delighted.",
+  "quickVersion": [
+   "Scientists found that naked mole-rats take in some oxygen through their skin.",
+   "Newborns do it the most: about 6.5% of their oxygen comes in that way.",
+   "Frogs and salamanders breathe this way too, but it’s rare in mammals."
+  ],
+  "body": [
+   "Naked mole-rats are pink, wrinkly and almost blind. They live underground in big groups with a queen, and they never drink water because they get all they need from food. They can even survive up to 18 minutes without oxygen.",
+   "Now scientists have added something new to the list: naked mole-rats can breathe partly through their skin.",
+   "Frogs, salamanders and earthworms do this all the time. In most adult mammals, including people, skin does almost none of the work of breathing. Lungs do nearly all of it.",
+   "Researchers studied 72 naked mole-rats, from newborns to adults. A special chamber kept the air around each animal’s head separate from the air around its body, so the team could measure each one.",
+   "Newborns took in about 6.5% of their oxygen through their skin. Adults took in much less, only 0.7%, but about 2.7% of the carbon dioxide they got rid of left through their skin.",
+   "“I love studying animals that break the biological rules,” said Yvonne Dzal, the biologist who led the study."
+  ],
+  "learn": {
+   "title": "What happens when you breathe?",
+   "paragraphs": [
+    "Your body needs oxygen from the air to make energy.",
+    "It makes a waste gas called carbon dioxide, which you breathe out.",
+    "In people, this swap happens in millions of tiny air sacs in the lungs."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Mammal",
+    "definition": "An animal that has hair or fur and feeds its babies milk."
+   },
+   {
+    "term": "Oxygen",
+    "definition": "A gas in the air that animals need to live."
+   },
+   {
+    "term": "Carbon dioxide",
+    "definition": "A gas our bodies make and breathe out."
+   }
+  ],
+  "location": {
+   "name": "University of the Fraser Valley, Canada",
+   "lat": 49.03,
+   "lng": -122.28
+  },
+  "talkAboutIt": [
+   "Why might newborns use their skin more than adults?",
+   "What other animals “break the rules”?",
+   "Which naked mole-rat fact surprised you most?"
+  ],
+  "tryThisAtHome": {
+   "title": "Create a rule-breaking animal",
+   "steps": [
+    "Think of something most mammals can’t do.",
+    "Draw an animal that can, and show the body part that makes it possible.",
+    "Explain where it lives and how the skill helps."
+   ]
+  },
+  "whyGoodNews": "Even animals scientists know well can still surprise us.",
+  "sources": [
+   {
+    "name": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/smart-news/naked-mole-rats-just-got-weirder-the-wrinkly-hairless-critters-can-breathe-partly-through-their-skin-throughout-their-lives-180990075/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/naked-mole-rat-skin-breathing.jpg",
+   "alt": "A pink, wrinkly, nearly hairless rodent with long front teeth",
+   "caption": "A naked mole-rat at a zoo.",
+   "credit": "Roman Klementschitz, Wien via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Nacktmull.jpg",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
+  "slug": "euro-birds-rivers-notes",
+  "title": "Birds are landing on Europe’s new money",
+  "topic": "creativity",
+  "date": "2026-12-17",
+  "dek": "After a years-long contest, new euro bills will show birds and water, all drawn by human artists.",
+  "quickVersion": [
+   "Europe chose birds and rivers for its new paper money.",
+   "From the smallest bill to the biggest, the water grows from a mountain spring to the ocean.",
+   "The artists sketched and painted the designs without any help from AI."
+  ],
+  "body": [
+   "What should money look like? In Europe, people gave about 10 million responses, and the favorite was clear: birds!",
+   "The European Central Bank announced this week that its new euro bills will show birds and rivers. The other main choice was a set of famous people, including Leonardo da Vinci, Marie Curie and Beethoven.",
+   "The bills tell a story. The €5 note shows a wallcreeper high in the mountains. On the €10, a kingfisher perches above a creek. The water gets bigger with each bill: bee-eaters by a river, storks above a wide bend, avocets on a mudflat. On the €200 note, gannets dive into the open ocean.",
+   "The artists, Gisela Goppel and Florian Toperngpong, work together in a studio in Germany. They started with sketches, painted them in watercolor, then scanned them and built digital collages. Some bills have as many as 80 layers.",
+   "They chose not to use AI. They said a banknote “must convey trust,” and that means being able to explain even its smallest detail.",
+   "People will have to wait a while to spend them. The new bills should arrive by the early 2030s."
+  ],
+  "learn": {
+   "title": "What is the euro?",
+   "paragraphs": [
+    "The euro is money shared by 21 countries in Europe.",
+    "That means you can buy a snack in France, Spain or Germany with the same bills and coins.",
+    "Before the euro, each country had its own money."
+   ]
+  },
+  "wordsToKnow": [
+   {
+    "term": "Banknote",
+    "definition": "Another word for paper money."
+   },
+   {
+    "term": "Collage",
+    "definition": "Art made by layering different pieces together."
+   },
+   {
+    "term": "Currency",
+    "definition": "The kind of money used in a place."
+   }
+  ],
+  "location": {
+   "name": "Frankfurt, Germany",
+   "lat": 50.11,
+   "lng": 8.7
+  },
+  "talkAboutIt": [
+   "Why do you think so many people picked nature?",
+   "Should artists say whether they used AI? Why?",
+   "What would you put on your country’s money?"
+  ],
+  "tryThisAtHome": {
+   "title": "Design your own money",
+   "steps": [
+    "Choose a theme you care about, like animals, sports or inventions.",
+    "Design three bills that tell a story from smallest to biggest.",
+    "Add one tiny detail that would be hard to copy."
+   ]
+  },
+  "whyGoodNews": "Millions of people helped choose art that celebrates nature.",
+  "sources": [
+   {
+    "name": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/smart-news/the-euro-is-getting-a-makeover-soaring-birds-and-winding-waterways-will-grace-europes-redesigned-banknotes-after-a-years-long-contest-180990071/"
+   }
+  ],
+  "heroImage": {
+   "src": "img/euro-birds-rivers-notes.jpg",
+   "alt": "A blue and orange kingfisher with a long beak perched on a branch",
+   "caption": "A kingfisher. One will appear on the new €10 note.",
+   "credit": "Boris  Smokrovic on Unsplash",
+   "page": "https://unsplash.com/photos/closeup-photo-of-teal-and-orange-bird-Ori_JWlqVpc?utm_source=daily_acorn&utm_medium=referral",
+   "license": "Unsplash License",
+   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral"
+  },
+  "added": "2026-12-19",
+  "ageRange": "8+",
+  "readMinutes": 3
+ },
+ {
   "slug": "pantanal-jaguar-refuge",
   "title": "A new refuge links up a jaguar highway bigger than Belgium",
   "topic": "planet",
@@ -174,7 +1045,7 @@
    "Now that dream is coming true. Both seniors are linemen, the big players who block at the line of scrimmage.",
    "Costello, who goes to St. Paul’s School in New Hampshire, picked Dartmouth College. “I felt welcomed by the coaching staff and the players on the team,” he told the Plymouth Independent.",
    "Eliason is 6-foot-5 and goes to Milton Academy. He will play for the University of Rhode Island and study finance. Being close to the water reminded him of home. “It felt like a place that I could call home,” he said.",
-   "Both say balancing sports and schoolwork is hard, but you find a way and accept help when you need it."
+   "Costello said balancing sports and schoolwork has been a challenge, “but you find a way to do it and take advantage of the help that you can get.”"
   ],
   "learn": {
    "title": "What do linemen do?",
@@ -238,21 +1109,21 @@
  },
  {
   "slug": "bark-act-pet-shelters",
-  "title": "A new law will help pet food reach shelters instead of the trash",
+  "title": "Pet food could soon reach shelters instead of the trash",
   "topic": "community",
   "date": "2026-12-17",
-  "dek": "Congress passed the BARK Act so businesses can donate safe, unused pet food and supplies without worrying about being sued.",
+  "dek": "Congress passed the BARK Act so businesses can donate safe pet food and supplies with less worry about legal trouble.",
   "quickVersion": [
-   "Congress passed the BARK Act. The Senate approved it on Dec. 9.",
-   "It protects people and businesses who donate pet food and supplies in good faith.",
-   "More food and blankets can go to shelters and struggling families instead of landfills."
+   "Congress passed the BARK Act. The Senate approved it on Dec. 9, and it needs the president’s signature to become law.",
+   "It would protect people and businesses who donate pet food and supplies in good faith.",
+   "More food and blankets could go to shelters and struggling families instead of landfills."
   ],
   "body": [
    "Stores sometimes have pet food that is past its sell-by date but still perfectly safe. Too often, it gets thrown away.",
-   "Why? Businesses worried they could get in legal trouble if they gave it away. A new law called the BARK Act fixes that.",
-   "The law protects people and businesses who donate pet food, beds, blankets, crates and other supplies in good faith to shelters and nonprofits. It passed the Senate on Dec. 9 and now goes to the president to sign.",
+   "Why? Businesses worried they could get in legal trouble if they gave it away. A bill called the BARK Act would fix that.",
+   "The bill protects people and businesses who donate pet food, beds, blankets, crates and other supplies in good faith to shelters and nonprofits. It passed the Senate on Dec. 9 and is now waiting for the president’s signature.",
    "The group Humane World for Animals says about 20 million pets live in homes that are struggling to pay bills. A donated bag of dog food can help a family keep their pet instead of giving it up.",
-   "“No one should have to choose between feeding themselves and feeding their animal companion,” said Kitty Block, the group’s president."
+   "Kitty Block, the group’s president, said no one should have to choose between feeding themselves and feeding their pet."
   ],
   "learn": {
    "title": "How does a bill become a law?",
@@ -294,7 +1165,7 @@
     "With a grown-up, collect items and drop them off."
    ]
   },
-  "whyGoodNews": "Safe food and supplies will now help pets and families instead of filling landfills.",
+  "whyGoodNews": "Safe food and supplies could soon help pets and families instead of filling landfills.",
   "sources": [
    {
     "name": "Good News Network",
@@ -450,7 +1321,7 @@
     "Talk about why labels are important for people with allergies."
    ]
   },
-  "whyGoodNews": "A simple change in advice means thousands fewer kids are living with nut allergies.",
+  "whyGoodNews": "A simple change in advice is linked to far fewer kids having nut allergies when they start school.",
   "sources": [
    {
     "name": "Good News Network",
