@@ -12,6 +12,8 @@
   nav{display:flex;gap:6px;padding:6px;justify-content:center;flex-wrap:wrap}
   button,nav a{font:700 16px ui-rounded,system-ui,sans-serif;min-height:48px;padding:6px 12px;border-radius:14px;border:3px solid #fff;background:#fff;color:#1f3347;text-decoration:none;display:flex;align-items:center;gap:6px;cursor:pointer}
   nav button[aria-current="true"]{border-color:#111;box-shadow:0 0 0 3px #fff;text-decoration:underline;text-underline-offset:4px}
+  nav i{font-style:normal}
+  @media (max-width:1250px){ nav i{display:none} }
   @media (max-width:1100px){ nav{gap:3px;padding:5px 3px} button,nav a{font-size:13px;padding:6px 4px;gap:3px;border-width:2px} }
   #stage{flex:1;min-height:0;width:100%;touch-action:none;display:block}
   .thing{cursor:grab}
@@ -64,7 +66,7 @@
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const BAG_Y = 660, KEY = "pebbleHarbor5";
-const SIZES = {"alert":[187,143],"arcade":[159,152],"armchair":[200,178],"backpack":[199,173],"bag":[163,145],"bandaid":[205,132],"bathtub":[221,155],"beanie":[173,176],"bed":[210,179],"bird":[183,155],"bolt":[160,137],"bookshelf":[172,185],"boots":[193,161],"bow":[163,134],"bunnytoy":[181,165],"cactus":[174,221],"camera":[189,119],"can":[186,129],"cap":[197,134],"cat":[187,170],"chat":[170,126],"check":[180,131],"clip":[186,123],"clock":[151,143],"confetti":[176,134],"cushion":[179,145],"desk":[238,164],"desklamp":[140,169],"dog":[188,166],"dollhouse":[180,157],"drops":[109,117],"duck":[137,127],"earphones":[156,134],"fireworks":[200,148],"fishbowl":[193,153],"flower":[145,150],"flowers":[175,177],"fridge":[142,184],"frog":[128,115],"gift":[181,153],"guitar":[175,158],"hamster":[161,158],"headphones":[183,177],"hearts":[165,115],"keys":[172,134],"ladybug":[163,119],"laptop":[169,129],"laundry":[199,146],"monstera":[174,146],"moon":[173,146],"nightstand":[144,156],"notes":[187,114],"overalls":[178,172],"painting":[163,144],"purse":[179,178],"rabbit":[162,169],"radio":[171,133],"rainbow":[230,130],"raincloud":[182,141],"rug":[221,120],"scarf":[197,175],"shine":[176,127],"shoes":[205,148],"shopbag":[165,143],"sink":[163,177],"skateboard":[217,117],"slippers":[189,123],"socks":[175,166],"sofa":[207,158],"sparkles":[148,125],"splash":[169,126],"starglasses":[207,109],"strawhat":[243,134],"sunglasses":[187,94],"swing":[145,194],"teddy":[160,170],"toaster":[190,127],"towels":[189,137],"train":[222,129],"turtle":[222,141],"tv":[170,175],"umbrella":[99,151],"vanity":[157,195],"washer":[148,147],"sugarpot":[140,177],"sprinkles":[125,160],"flourjar":[124,157],"cakebox":[163,156],"tin":[172,158],"bowl":[176,116],"rollingpin":[186,55],"whisk":[73,162],"spatula":[69,162],"spoon":[77,158],"jug":[160,125],"scale":[135,160],"muffintin":[175,115],"tray":[180,104],"mitts":[157,154],"apron":[177,174],"cloth":[140,138],"eggs":[160,135],"milk":[89,158],"butter":[168,89],"dough":[343,254],"flour":[144,155],"bread":[382,234],"cookies":[189,121],"cupcake":[262,329],"croissant":[167,108],"piping":[121,167],"plate":[167,142],"pitcher":[149,141],"geranium":[156,168],"oven":[275,321],"ovenopen":[279,338],"fridge2":[206,352],"worktable":[363,242],"shelf":[345,100],"cabinet":[302,234],"sinkunit":[292,308],"mixer":[262,272],"microwave":[292,210],"case":[329,289],"cart":[276,253],"sidetable":[354,234],"gull":[331,313],"fish":[403,197],"apple":[269,292],"crown":[318,238],"chest":[355,267],"chestopen":[343,317],"rod":[262,283],"net":[253,292],"bucket":[248,257],"shell":[257,223],"starfish":[254,242],"crab":[270,225],"octopus":[273,260],"anchor":[234,275],"lifering":[264,260],"rowboat":[315,238],"bottle":[238,268],"telescope":[344,195],"map":[350,266],"piratehat":[351,260],"parasol":[282,259],"deckchair":[238,252],"beachtowel":[268,179],"beachball":[218,216],"basket":[232,236],"cooler":[227,230],"sandcastle":[282,241],"mold":[187,164],"pail":[196,199],"shovel":[144,218],"truck":[281,177],"kite":[263,265],"surfboard":[134,265],"bodyboard":[184,235],"snorkel":[259,244],"flippers":[239,209],"duckring":[260,214],"flipflops":[220,211],"beachbag":[243,213],"sunhat":[288,182],"shades":[247,103],"sunscreen":[124,221],"popsicle":[126,225],"coconut":[244,216],"stripechair":[363,421],"foldchair":[305,403],"lowchair":[339,360],"lounger":[411,408],"yellowchair":[360,433],"cushionlounger":[402,408],"greenchair":[339,399],"directorchair":[334,413],"brickoven":[182,210],"brickovenshut":[169,208],"pzfridge":[101,192],"pzsink":[158,167],"glasscase":[173,153],"pzshelf":[169,136],"pzcounter":[210,127],"whitecounter":[184,112],"menuboard":[141,170],"pzchair":[110,186],"checktable":[206,169],"register":[155,174],"stool":[114,175],"booth":[201,169],"roundtable":[161,159],"pzbench":[216,139],"peel":[173,175],"pzbowl":[161,121],"bellpepper":[165,136],"basil":[171,128],"saucejar":[123,134],"tomato":[139,126],"mushrooms":[170,121],"olives":[157,114],"mozzarella":[179,119],"pepperoni":[160,115],"pizzaveg":[178,129],"pizzacheese":[175,129],"pizzapep":[175,126],"slicepep":[145,130],"slicecheese":[144,125],"salad":[172,133],"garlicbread":[169,114],"spaghetti":[198,116],"soda":[91,171],"openbox":[154,146],"napkins":[114,143],"cutter":[149,135],"shakers":[152,122],"pizzabox":[178,109],"pzplate":[187,115],"pztray":[219,106],"pineapple":[362,162],"wetcat":[260,203],"octoanchor":[252,260],"wetteddy":[260,258],"sandpile":[260,219],"chairraft":[236,260],"giantcake":[260,229],"puddle":[260,191],"dishsink":[240,203],"sodafountain":[219,240],"drinkfridge":[141,240],"trashopen":[143,240],"icemachine":[163,240],"trash":[163,225],"delivbagopen":[204,224],"highchair":[188,224],"redlamp":[173,212],"creamlamp":[172,212],"delivbag":[221,193],"booster":[205,164],"kitchendoor":[163,223],"dooropen":[202,232],"till":[228,203],"redbooth":[240,181],"parkbench":[240,158],"coathooks":[235,68],"mopbucket":[240,229],"extinguisher":[137,229],"rack":[231,218],"tickets":[204,195],"cardreader":[181,192],"bell":[187,166],"grater":[190,223],"sauceladle":[195,204],"ladle":[195,204],"sauceclosed":[180,207],"openjar":[171,200],"cheesebowl":[228,173],"burntpizza":[240,201],"boxempty":[233,218],"boxfull":[233,218],"steam":[218,190],"cheesyslice":[195,193],"boxclosed":[223,158],"flourpile":[214,132],"sidechair":[145,240],"filmcama":[159,240],"filmcamb":[165,240],"tvcam":[240,169],"camcorder":[220,139],"dirchair":[186,240],"softbox":[182,240],"spotlight":[150,240],"ledpanel":[176,240],"reflector":[157,240],"boommic":[240,198],"clapper":[215,212],"cans":[195,210],"recorder":[150,233],"walkie":[123,234],"megaphone":[240,213],"monitor":[213,240],"dolly":[240,158],"flightcase":[228,220],"opencase":[240,238],"gearcart":[227,240],"wagonwheel":[226,224],"barrel":[181,208],"fakerock":[240,186],"tumbleweed":[230,188],"robot":[228,220],"cutmoon":[193,201],"ufo":[240,178],"spacehelmet":[221,196],"cutstar":[201,196],"throne":[198,231],"wand":[161,228],"swordshield":[240,203],"goldcrown":[227,161],"treasurebox":[240,168],"streetlamp":[91,228],"bouquet":[219,212],"skyline":[240,163],"suitcase":[238,194],"oldphone":[222,182],"pottree":[222,232],"doorframe":[228,208],"fakefire":[240,210],"brickflat":[240,172],"flatbush":[240,168]};
+const SIZES = {"alert":[187,143],"arcade":[159,152],"armchair":[200,178],"backpack":[199,173],"bag":[163,145],"bandaid":[205,132],"bathtub":[221,155],"beanie":[173,176],"bed":[210,179],"bird":[183,155],"bolt":[160,137],"bookshelf":[172,185],"boots":[193,161],"bow":[163,134],"bunnytoy":[181,165],"cactus":[174,221],"camera":[189,119],"can":[186,129],"cap":[197,134],"cat":[187,170],"chat":[170,126],"check":[180,131],"clip":[186,123],"clock":[151,143],"confetti":[176,134],"cushion":[179,145],"desk":[238,164],"desklamp":[140,169],"dog":[188,166],"dollhouse":[180,157],"drops":[109,117],"duck":[137,127],"earphones":[156,134],"fireworks":[200,148],"fishbowl":[193,153],"flower":[145,150],"flowers":[175,177],"fridge":[142,184],"frog":[128,115],"gift":[181,153],"guitar":[175,158],"hamster":[161,158],"headphones":[183,177],"hearts":[165,115],"keys":[172,134],"ladybug":[163,119],"laptop":[169,129],"laundry":[199,146],"monstera":[174,146],"moon":[173,146],"nightstand":[144,156],"notes":[187,114],"overalls":[178,172],"painting":[163,144],"purse":[179,178],"rabbit":[162,169],"radio":[171,133],"rainbow":[230,130],"raincloud":[182,141],"rug":[221,120],"scarf":[197,175],"shine":[176,127],"shoes":[205,148],"shopbag":[165,143],"sink":[163,177],"skateboard":[217,117],"slippers":[189,123],"socks":[175,166],"sofa":[207,158],"sparkles":[148,125],"splash":[169,126],"starglasses":[207,109],"strawhat":[243,134],"sunglasses":[187,94],"swing":[145,194],"teddy":[160,170],"toaster":[190,127],"towels":[189,137],"train":[222,129],"turtle":[222,141],"tv":[170,175],"umbrella":[99,151],"vanity":[157,195],"washer":[148,147],"sugarpot":[140,177],"sprinkles":[125,160],"flourjar":[124,157],"cakebox":[163,156],"tin":[172,158],"bowl":[176,116],"rollingpin":[186,55],"whisk":[73,162],"spatula":[69,162],"spoon":[77,158],"jug":[160,125],"scale":[135,160],"muffintin":[175,115],"tray":[180,104],"mitts":[157,154],"apron":[177,174],"cloth":[140,138],"eggs":[160,135],"milk":[89,158],"butter":[168,89],"dough":[343,254],"flour":[144,155],"bread":[382,234],"cookies":[189,121],"cupcake":[262,329],"croissant":[167,108],"piping":[121,167],"plate":[167,142],"pitcher":[149,141],"geranium":[156,168],"oven":[275,321],"ovenopen":[279,338],"fridge2":[206,352],"worktable":[363,242],"shelf":[345,100],"cabinet":[302,234],"sinkunit":[292,308],"mixer":[262,272],"microwave":[292,210],"case":[329,289],"cart":[276,253],"sidetable":[354,234],"gull":[331,313],"fish":[403,197],"apple":[269,292],"crown":[318,238],"chest":[355,267],"chestopen":[343,317],"rod":[262,283],"net":[253,292],"bucket":[248,257],"shell":[257,223],"starfish":[254,242],"crab":[270,225],"octopus":[273,260],"anchor":[234,275],"lifering":[264,260],"rowboat":[315,238],"bottle":[238,268],"telescope":[344,195],"map":[350,266],"piratehat":[351,260],"parasol":[282,259],"deckchair":[238,252],"beachtowel":[268,179],"beachball":[218,216],"basket":[232,236],"cooler":[227,230],"sandcastle":[282,241],"mold":[187,164],"pail":[196,199],"shovel":[144,218],"truck":[281,177],"kite":[263,265],"surfboard":[134,265],"bodyboard":[184,235],"snorkel":[259,244],"flippers":[239,209],"duckring":[260,214],"flipflops":[220,211],"beachbag":[243,213],"sunhat":[288,182],"shades":[247,103],"sunscreen":[124,221],"popsicle":[126,225],"coconut":[244,216],"stripechair":[363,421],"foldchair":[305,403],"lowchair":[339,360],"lounger":[411,408],"yellowchair":[360,433],"cushionlounger":[402,408],"greenchair":[339,399],"directorchair":[334,413],"brickoven":[182,210],"brickovenshut":[169,208],"pzfridge":[101,192],"pzsink":[158,167],"glasscase":[173,153],"pzshelf":[169,136],"pzcounter":[210,127],"whitecounter":[184,112],"menuboard":[141,170],"pzchair":[110,186],"checktable":[206,169],"register":[155,174],"stool":[114,175],"booth":[201,169],"roundtable":[161,159],"pzbench":[216,139],"peel":[173,175],"pzbowl":[161,121],"bellpepper":[165,136],"basil":[171,128],"saucejar":[123,134],"tomato":[139,126],"mushrooms":[170,121],"olives":[157,114],"mozzarella":[179,119],"pepperoni":[160,115],"pizzaveg":[178,129],"pizzacheese":[175,129],"pizzapep":[175,126],"slicepep":[145,130],"slicecheese":[144,125],"salad":[172,133],"garlicbread":[169,114],"spaghetti":[198,116],"soda":[91,171],"openbox":[154,146],"napkins":[114,143],"cutter":[149,135],"shakers":[152,122],"pizzabox":[178,109],"pzplate":[187,115],"pztray":[219,106],"pineapple":[362,162],"wetcat":[260,203],"octoanchor":[252,260],"wetteddy":[260,258],"sandpile":[260,219],"chairraft":[236,260],"giantcake":[260,229],"puddle":[260,191],"dishsink":[240,203],"sodafountain":[219,240],"drinkfridge":[141,240],"trashopen":[143,240],"icemachine":[163,240],"trash":[163,225],"delivbagopen":[204,224],"highchair":[188,224],"redlamp":[173,212],"creamlamp":[172,212],"delivbag":[221,193],"booster":[205,164],"kitchendoor":[163,223],"dooropen":[202,232],"till":[228,203],"redbooth":[240,181],"parkbench":[240,158],"coathooks":[235,68],"mopbucket":[240,229],"extinguisher":[137,229],"rack":[231,218],"tickets":[204,195],"cardreader":[181,192],"bell":[187,166],"grater":[190,223],"sauceladle":[195,204],"ladle":[195,204],"sauceclosed":[180,207],"openjar":[171,200],"cheesebowl":[228,173],"burntpizza":[240,201],"boxempty":[233,218],"boxfull":[233,218],"steam":[218,190],"cheesyslice":[195,193],"boxclosed":[223,158],"flourpile":[214,132],"sidechair":[145,240],"filmcama":[159,240],"filmcamb":[165,240],"tvcam":[240,169],"camcorder":[220,139],"dirchair":[186,240],"softbox":[182,240],"spotlight":[150,240],"ledpanel":[176,240],"reflector":[157,240],"boommic":[240,198],"clapper":[215,212],"cans":[195,210],"recorder":[150,233],"walkie":[123,234],"megaphone":[240,213],"monitor":[213,240],"dolly":[240,158],"flightcase":[228,220],"opencase":[240,238],"gearcart":[227,240],"wagonwheel":[226,224],"barrel":[181,208],"fakerock":[240,186],"tumbleweed":[230,188],"robot":[228,220],"cutmoon":[193,201],"ufo":[240,178],"spacehelmet":[221,196],"cutstar":[201,196],"throne":[198,231],"wand":[161,228],"swordshield":[240,203],"goldcrown":[227,161],"treasurebox":[240,168],"streetlamp":[91,228],"bouquet":[219,212],"skyline":[240,163],"suitcase":[238,194],"oldphone":[222,182],"pottree":[222,232],"doorframe":[228,208],"fakefire":[240,210],"brickflat":[240,172],"flatbush":[240,168],"pear":[143,189],"redapple":[160,186],"bananas":[189,188],"greenapple":[155,181],"orange":[163,177],"peach":[171,179],"wholepineapple":[142,202],"grapes":[163,178],"strawberries":[182,164],"watermelon":[193,178],"lemon":[157,167],"blueberries":[171,148],"carrots":[161,189],"broccoli":[180,170],"yellowpepper":[155,170],"gtomato":[165,159],"cauliflower":[181,156],"cucumber":[181,149],"avocado":[186,171],"lettuce":[195,164],"onion":[154,167],"corn":[181,168],"gmushrooms":[175,149],"potatoes":[175,147],"loaf":[166,172],"baguette":[191,161],"muffin":[165,145],"gcroissant":[185,139],"bagel":[175,142],"sourdough":[184,140],"fullbag":[197,240],"cartleft":[240,231],"cartright":[239,240],"paperbag":[226,234],"shopbasket":[240,210],"shoptill":[240,225],"dialscale":[216,240],"scanner":[173,220],"payterminal":[212,218],"receiptroll":[206,202],"trolley":[240,235],"orangecrate":[235,226],"cartonopen":[240,199],"crate":[240,177],"digiscale":[240,155],"mopblue":[209,240],"tulips":[220,240],"tote":[200,240],"pricesign":[170,221],"parcel":[229,203],"juice":[158,231],"milkcarton":[166,226],"eggbox":[237,208],"yogurt":[187,185],"cheese":[184,152],"butterpack":[213,135],"pasta":[122,240],"cereal":[195,234],"ricebag":[191,224],"flourbag":[187,223],"oats":[162,220],"sugarbag":[185,216],"honey":[187,214],"sauceglass":[166,210],"peanutbutter":[159,211],"jam":[192,211],"beans":[164,210],"soup":[162,207],"chips":[189,188],"popcorn":[203,188],"pretzels":[183,177],"chocolate":[187,188],"crackers":[204,177],"cookiepack":[205,160],"icecream":[182,187],"frozenpizza":[199,182],"peas":[212,179],"salmon":[213,170],"chicken":[222,164],"tofu":[210,165]};
 
 /* ---------- art (all drawn here; origin = bottom centre) ---------- */
 const O = 'stroke="#4a2030" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
@@ -172,7 +174,7 @@ const ART = {
 for (const k in FRIENDS) ART[k] = friendArt;
 
 /* ---------- stickers: height on screen, by kind ---------- */
-const BIG = {fakerock:110,cactus:140,barrel:100,wagonwheel:110,cutmoon:150,cutstar:140,ufo:110,robot:150,throne:180,treasurebox:95,streetlamp:200,pottree:160,flatbush:100,doorframe:230,brickflat:140,fakefire:100,skyline:150,filmcama:160,filmcamb:160,dirchair:145,softbox:180,spotlight:180,ledpanel:165,reflector:165,monitor:140,dolly:120,flightcase:105,opencase:120,gearcart:155,sidechair:140,drinkfridge:210,dishsink:150,trash:110,trashopen:128,highchair:140,redbooth:150,parkbench:120,kitchendoor:230,dooropen:230,rack:140,mopbucket:140,brickoven:220,pzfridge:200,pzsink:140,pzshelf:150,pzcounter:125,whitecounter:125,glasscase:165,menuboard:120,pzchair:140,checktable:125,booth:160,roundtable:115,pzbench:125,stool:115,stripechair:145,foldchair:135,lowchair:120,lounger:125,yellowchair:145,cushionlounger:135,greenchair:145,directorchair:145,parasol:230,deckchair:135,sandcastle:125,surfboard:170,fridge2:200,worktable:180,sidetable:125,cabinet:150,sinkunit:175,mixer:110,microwave:95,case:185,cart:140,oven:280,bed:150,sofa:130,armchair:140,swing:190,fridge:190,desk:135,bookshelf:180,bathtub:125,vanity:165,sink:125,washer:120,dollhouse:135,arcade:145,tv:110,nightstand:105};
+const BIG = {cartleft:150,cartright:150,shopbasket:100,crate:85,orangecrate:110,trolley:130,cartonopen:100,parcel:95,pricesign:120,mopblue:150,fakerock:110,cactus:140,barrel:100,wagonwheel:110,cutmoon:150,cutstar:140,ufo:110,robot:150,throne:180,treasurebox:95,streetlamp:200,pottree:160,flatbush:100,doorframe:230,brickflat:140,fakefire:100,skyline:150,filmcama:160,filmcamb:160,dirchair:145,softbox:180,spotlight:180,ledpanel:165,reflector:165,monitor:140,dolly:120,flightcase:105,opencase:120,gearcart:155,sidechair:140,drinkfridge:210,dishsink:150,trash:110,trashopen:128,highchair:140,redbooth:150,parkbench:120,kitchendoor:230,dooropen:230,rack:140,mopbucket:140,brickoven:220,pzfridge:200,pzsink:140,pzshelf:150,pzcounter:125,whitecounter:125,glasscase:165,menuboard:120,pzchair:140,checktable:125,booth:160,roundtable:115,pzbench:125,stool:115,stripechair:145,foldchair:135,lowchair:120,lounger:125,yellowchair:145,cushionlounger:135,greenchair:145,directorchair:145,parasol:230,deckchair:135,sandcastle:125,surfboard:170,fridge2:200,worktable:180,sidetable:125,cabinet:150,sinkunit:175,mixer:110,microwave:95,case:185,cart:140,oven:280,bed:150,sofa:130,armchair:140,swing:190,fridge:190,desk:135,bookshelf:180,bathtub:125,vanity:165,sink:125,washer:120,dollhouse:135,arcade:145,tv:110,nightstand:105};
 const PETS = {crab:55,octopus:80,cat:85,dog:90,hamster:60,turtle:60,frog:48,bird:65,rabbit:80,ladybug:36,duck:55};
 const WALL = ["redlamp","creamlamp","coathooks","kite","clock","painting","rainbow","moon","raincloud"];
 const HEIGHT = Object.assign({beachtowel:60,beachball:65,basket:85,cooler:90,mold:60,pail:65,shovel:75,truck:80,kite:120,bodyboard:110,snorkel:60,flippers:65,duckring:85,flipflops:40,beachbag:80,sunhat:55,shades:40,sunscreen:62,popsicle:68,coconut:65,rod:120,net:110,bucket:65,shell:45,starfish:50,anchor:100,lifering:80,rowboat:85,bottle:65,telescope:55,map:75,fish:42,apple:46,crown:48,shelf:70,dough:45,bread:48,cupcake:58,croissant:48,cookies:55,sugarpot:70,sprinkles:68,flourjar:68,cakebox:65,tin:75,bowl:48,rollingpin:32,whisk:75,spatula:75,spoon:75,jug:60,scale:80,muffintin:45,tray:40,eggs:55,milk:68,butter:40,flour:68,piping:70,plate:55,pitcher:65,geranium:80,apron:90,rug:80,clock:80,painting:95,rainbow:90,moon:90,raincloud:80,guitar:95,umbrella:100,monstera:105,teddy:90,bunnytoy:90,train:70,skateboard:45,desklamp:85,flowers:85,cactus:75,laundry:80,fishbowl:65,backpack:75,bag:80}, BIG, PETS);
@@ -186,6 +188,7 @@ Object.assign(HEIGHT,{sodafountain:140,icemachine:140,drinkfridge:210,dishsink:1
 HEIGHT.sidechair = 140;
 Object.assign(HEIGHT,{filmcama:160,filmcamb:160,dirchair:145,softbox:180,spotlight:180,ledpanel:165,reflector:165,monitor:140,dolly:120,flightcase:105,opencase:120,gearcart:155,tvcam:80,camcorder:60,boommic:130,clapper:70,cans:60,recorder:75,walkie:80,megaphone:70});
 Object.assign(HEIGHT,{fakerock:110,cactus:140,barrel:100,wagonwheel:110,cutmoon:150,cutstar:140,ufo:110,robot:150,throne:180,treasurebox:95,streetlamp:200,pottree:160,flatbush:100,doorframe:230,brickflat:140,fakefire:100,skyline:150,tumbleweed:80,spacehelmet:90,goldcrown:55,swordshield:95,wand:90,oldphone:70,suitcase:70,bouquet:85});
+Object.assign(HEIGHT,{cartleft:150,cartright:150,shopbasket:100,crate:85,orangecrate:110,trolley:130,cartonopen:100,parcel:95,pricesign:120,mopblue:150,paperbag:100,fullbag:120,shoptill:110,scanner:70,payterminal:65,dialscale:100,receiptroll:55,digiscale:65,tote:100,tulips:95,watermelon:70,wholepineapple:80});
 const NAMES = Object.keys(SIZES);
 for (const n of NAMES){
   const h = HEIGHT[n] || 55, w = h*SIZES[n][0]/SIZES[n][1];
@@ -213,7 +216,8 @@ for (const n of ["softbox","spotlight","ledpanel"]){
   const plain = ART[n];  // a glow and the word ON when switched on
   ART[n] = t => plain(t) + (t?.lit ? `<circle cx="0" cy="${-heightOf(t)*.75}" r="62" fill="#fff3a8" opacity=".45"/>` + text(0,-heightOf(t)-8,"ON ☀",22,'#fff" stroke="#4a2030" stroke-width="5" paint-order="stroke') : "");
 }
-const FOOD = ["cheesyslice","giantcake","pizzaveg","pizzacheese","pizzapep","slicepep","slicecheese","salad","garlicbread","spaghetti","soda","popsicle","coconut","bread","cupcake","apple","fish","croissant","cookies"], HATS = Object.keys(HEAD).concat(Object.keys(FACE));
+const GROCERY = {"redapple":"red apple","greenapple":"green apple","bananas":"bananas","orange":"orange","pear":"pear","peach":"peach","strawberries":"strawberries","blueberries":"blueberries","grapes":"grapes","watermelon":"watermelon","wholepineapple":"pineapple","lemon":"lemon","carrots":"carrots","broccoli":"broccoli","cauliflower":"cauliflower","gtomato":"tomato","cucumber":"cucumber","yellowpepper":"pepper","corn":"corn","potatoes":"potatoes","onion":"onion","lettuce":"lettuce","gmushrooms":"mushrooms","avocado":"avocado","baguette":"baguette","sourdough":"sourdough","loaf":"bread","gcroissant":"croissant","bagel":"bagel","muffin":"muffin","milkcarton":"milk","juice":"juice","yogurt":"yogurt","butterpack":"butter","cheese":"cheese","eggbox":"eggs","cereal":"cereal","pasta":"pasta","ricebag":"rice","flourbag":"flour","sugarbag":"sugar","oats":"oats","sauceglass":"tomato sauce","peanutbutter":"peanut butter","jam":"jam","honey":"honey","beans":"beans","soup":"soup","chips":"chips","pretzels":"pretzels","cookiepack":"cookies","chocolate":"chocolate","crackers":"crackers","popcorn":"popcorn","peas":"peas","frozenpizza":"frozen pizza","icecream":"ice cream","salmon":"fish","chicken":"chicken","tofu":"tofu"};  // sticker -> the word for it
+const FOOD = [...Object.keys(GROCERY),"cheesyslice","giantcake","pizzaveg","pizzacheese","pizzapep","slicepep","slicecheese","salad","garlicbread","spaghetti","soda","popsicle","coconut","bread","cupcake","apple","fish","croissant","cookies"], HATS = Object.keys(HEAD).concat(Object.keys(FACE));
 const isFriend = t => t.type in FRIENDS;
 const wearsHats = t => isFriend(t) || t.type === "gull" || t.type in PETS;
 const heightOf = t => t.type === "pizza" ? 60 : isFriend(t) ? (PEOPLE[t.type]?.[0] || 165) : t.type === "gull" ? 90 : SIZES[t.type] ? (HEIGHT[t.type] || 55) : 45;
@@ -273,7 +277,50 @@ function setSigns(i){
 }
 // drag something onto one of these signs to carry it through
 const DOORS = {pizza0:[[885,"pizza3"]], pizza3:[[115,"pizza0"],[885,"pizza1"]], pizza1:[[115,"pizza3"],[885,"pizza2"]], pizza2:[[115,"pizza1"]],
+  market0:[[885,"market1"]], market1:[[115,"market0"],[885,"market2"]], market2:[[115,"market1"],[885,"market3"]], market3:[[115,"market2"],[885,"market4"]],
+  market4:[[115,"market3"],[885,"market5"]], market5:[[115,"market4"],[885,"market6"]], market6:[[115,"market5"]],
   ...Object.fromEntries(SETS.map((n,i)=>["studio"+i, [...(i>0?[[120,"studio"+(i-1)]]:[]), ...(i<5?[[880,"studio"+(i+1)]]:[])]]))};
+/* ---------- grocery store: a shopping list and a checkout ---------- */
+const AISLES = ["Fruit and veg","Pantry","Fridge","Checkout","Loading dock","Stock room","Wash-up"], AISLE_BG = ["market0","pantry","fridge","market2","dockroom","stockroom","washroom"];
+const BACK = {4:[[545,995,191],[545,995,278],[545,995,358],[545,995,431],[545,995,504]], 5:[[0,410,191],[0,410,278],[0,410,358],[0,410,431],[0,410,504],[405,825,388]], 6:[[240,720,214],[240,720,287],[235,750,396]]};  // back-room shelves and benches
+function newList(){
+  const all = Object.keys(GROCERY).sort(()=>Math.random()-.5);
+  S.list = all.slice(0,3).map(n=>({n,got:false}));
+}
+function listCard(){
+  if (!S.list) newList();
+  const step = 118, x0 = 500-(S.list.length-1)*step/2;
+  return rect(x0-66,48,S.list.length*step+14,104,"#fff6e6",20) + S.list.map((o,i)=>{
+    const h = 52*Math.min(1,SIZES[o.n][1]/SIZES[o.n][0]*1.1), w = h*SIZES[o.n][0]/SIZES[o.n][1], x = x0+i*step;
+    return pic(o.n,x-w/2,62+(52-h)/2,w,h) + text(x,136,(o.got?"✓ ":"☐ ")+GROCERY[o.n],17,"#4a2030");
+  }).join("");
+}
+function aisleSigns(i){
+  const to = (j,x,label) => `<g class="tap" data-act="aisle${j}">${tag(x,185,label,200)}</g>`;
+  return (i<4 ? listCard() : tag(500,95,AISLES[i],200)) + (i>0 ? to(i-1,115,"◀ "+AISLES[i-1]) : "") + (i<6 ? to(i+1,885,AISLES[i+1]+" ▶") : "");
+}
+/* anything put on the belt is scanned, along with whatever it was carrying */
+function scan(t){
+  const goods = [t, ...ridersOf(t.id)].filter(o=>o.type in GROCERY);
+  if (!goods.length) return false;
+  for (const o of goods){
+    const want = S.list.find(l=>l.n===o.type && !l.got);
+    if (want){ want.got = true; tone(1320,.1); pop(o.x,o.y-90,"Beep! ✓ "+GROCERY[o.type],28); remove(o); }
+    else { tone(200,.3); pop(o.x,o.y-90,GROCERY[o.type]+" is not on the list",24); }
+  }
+  if (S.list.every(l=>l.got)){
+    S.coins = (S.coins||0)+1; pop(500,260,"All paid! ★ +1 coin",36); fx("confetti",500,300,110); fx("receiptroll",760,300,80); jingle([523,659,784,1047]);
+    setTimeout(()=>{ newList(); jingle([784,988]); render(); },2500);
+  }
+  return true;
+}
+/* shelves never run out: taking one leaves another behind */
+function restock(t){
+  delete t.stock;
+  const more = make(t.type,t.place,t.x,t.y); more.stock = true; S.things.push(more);
+  const loose = S.things.filter(o=>o.type===t.type && o.place===t.place && !o.stock && o!==t && !held(o.id));
+  if (loose.length > 3) remove(loose[0]);
+}
 /* ---------- places ---------- */
 // a fixed sticker: centre x, bottom y, width
 const prop = (n,x,y,w) => `<image href="img/s/${n}.webp" x="${x-w/2}" y="${y-w*SIZES[n][1]/SIZES[n][0]}" width="${w}" height="${w*SIZES[n][1]/SIZES[n][0]}"/>`;
@@ -308,6 +355,12 @@ const PLACES = {
     draw: () => bg("pizza2") + `<g class="tap" data-act="pz1">${tag(115,95,"◀ Counter",190)}</g>`},
   ...Object.fromEntries(SETS.map((n,i)=>["studio"+i, {name:i?n:"Movie Set", icon:"🎬", hide:i>0, floors:[[0,1000,645]],
     draw: () => bg("studio"+i) + (GREEN["studio"+i] ? screen("studio"+i) : "") + setSigns(i)}])),
+  market0: {name:"Grocery", icon:"🛒", floors:[[0,1000,645]], draw: () => bg("market0") + aisleSigns(0)},
+  ...Object.fromEntries([1,2].map(i=>["market"+i, {name:AISLES[i], hide:true, floors:[[0,1000,645]], draw: () => bg(AISLE_BG[i]) + aisleSigns(i)}])),
+  market3: {name:AISLES[3], hide:true, floors:[[0,1000,645],[420,790,450]],
+    draw: s => bg("market2") + aisleSigns(3) + prop("shoptill",815,398,120) + tag(600,500,"Scan here",150) + tag(885,250,"Coins: "+(s.coins||0),130)},
+  ...Object.fromEntries([4,5,6].map(i=>["market"+i, {name:AISLES[i], hide:true, floors:[...BACK[i],[0,1000,645]],
+    draw: () => bg(AISLE_BG[i]) + aisleSigns(i) + (i===4 ? `<g class="tap" data-act="delivery">${tag(240,520,"🚚 Delivery",170)}</g>` : "")}])),
   light: {name:"Lighthouse", icon:"🗼", water:{top:445,bottom:575,right:660},
     floors:[[0,1000,645],[660,915,238]],
     draw: s => bg("light")
@@ -364,6 +417,21 @@ function dressIn(add){
   at(4,[["fakerock",220],["fakefire",560],["flatbush",800],["pottree",940]]);
   at(5,[["streetlamp",70],["brickflat",680],["skyline",850],["suitcase",350]]);
 }
+const STOCK = [["redapple",0,88,398],["greenapple",0,148,398],["bananas",0,251,398],["orange",0,311,398],["pear",0,386,398],["peach",0,446,398],["strawberries",0,116,505],["blueberries",0,176,505],["grapes",0,274,505],["watermelon",0,334,505],["wholepineapple",0,440,505],["lemon",0,500,505],["carrots",0,640,345],["broccoli",0,750,345],["cauliflower",0,860,345],["gtomato",0,640,415],["cucumber",0,750,415],["yellowpepper",0,860,415],["corn",0,640,490],["potatoes",0,750,490],["onion",0,860,490],["lettuce",0,640,560],["gmushrooms",0,750,560],["avocado",0,860,560],["cereal",1,265,276],["pasta",1,345,276],["ricebag",1,425,276],["flourbag",1,540,276],["sugarbag",1,620,276],["oats",1,700,276],["sauceglass",1,265,345],["peanutbutter",1,345,345],["jam",1,425,345],["honey",1,540,345],["beans",1,620,345],["soup",1,700,345],["chips",1,265,418],["pretzels",1,345,418],["cookiepack",1,425,418],["chocolate",1,540,418],["crackers",1,620,418],["popcorn",1,700,418],["baguette",1,265,492],["sourdough",1,345,492],["loaf",1,425,492],["gcroissant",1,540,492],["bagel",1,620,492],["muffin",1,700,492],["milkcarton",2,291,321],["juice",2,361,321],["yogurt",2,469,321],["butterpack",2,539,321],["cheese",2,646,321],["eggbox",2,716,321],["peas",2,291,382],["frozenpizza",2,361,382],["icecream",2,469,382],["salmon",2,539,382],["chicken",2,646,382],["tofu",2,716,382],["strawberries",2,291,439],["blueberries",2,361,439],["grapes",2,469,439],["watermelon",2,539,439],["lemon",2,646,439],["lettuce",2,716,439]];  // sticker, aisle, x, y
+function marketIn(add){
+  for (const [type,i,x,y] of STOCK) add(type,"market"+i,x,y,{stock:true});
+  const at = (i,list,y=645) => list.forEach(([type,x])=>add(type,"market"+i,x,y));
+  at(0,[["cartright",420],["shopbasket",620],["dialscale",760],["orangecrate",910]]);
+  at(1,[["tote",90],["trolley",870]]);
+  at(2,[["cartonopen",110],["mopblue",900]]);
+  at(3,[["cartleft",150],["paperbag",300],["scanner",370],["digiscale",870],["payterminal",950],["tulips",60]]);
+}
+function backIn(add){
+  const put = (i,type,x,y=645) => add(type,"market"+i,x,y);
+  put(4,"parcel",250); put(4,"parcel",420); put(4,"trolley",640,645);
+  put(5,"crate",90,504); put(5,"orangecrate",250,645); put(5,"crate",620,388); put(5,"cartonopen",900);
+  put(6,"mopblue",850); put(6,"digiscale",600,396); put(6,"trash",110);
+}
 function pizzaIn(add){
   const k = (type,x,y) => add(type,"pizza0",x,y), c = (type,x,y) => add(type,"pizza1",x,y), d = (type,x,y) => add(type,"pizza2",x,y);
   prepIn(add);
@@ -401,8 +469,8 @@ function fresh(){
   add("cat","cottage",470,645); add("monstera","cottage",740,645);
   add("cap","cottage",95,300); add("strawhat","cottage",190,300); add("beanie","cottage",285,300);
   add("dog","light",470,645);
-  beachThings(add); peopleIn(add); pizzaIn(add); dinerIn(add); folksIn(add); studioIn(add); dressIn(add);
-  return {people:true, studio:true, dressed:true, diner:true, folks:true, prep:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
+  beachThings(add); peopleIn(add); pizzaIn(add); dinerIn(add); folksIn(add); studioIn(add); dressIn(add); marketIn((type,place,x,y,more)=>add(type,place,x,y,more)); backIn(add);
+  return {people:true, market:true, backroom:true, studio:true, dressed:true, diner:true, folks:true, prep:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
@@ -481,7 +549,7 @@ $("bag").innerHTML = rect(6,662,988,82,"#fbe3b8",24) + pic("bag",884,668,70,62) 
 for (const [k,p] of Object.entries(PLACES)){
   if (p.hide) continue;
   const b = document.createElement("button");
-  b.dataset.p = k; b.textContent = `${p.icon} ${p.name}`;
+  b.dataset.p = k; b.innerHTML = `<i>${p.icon}</i> ${p.name}`;
   b.onclick = () => { wake(); drags.clear(); S.place = k; tone(523); render(); };
   $("places").append(b);
 }
@@ -511,6 +579,11 @@ function spawn(type,x,y,place=S.place){
 /* ---------- taps on the scenery ---------- */
 let fishing = false;
 const ACTS = {
+  delivery(){
+    if (S.things.filter(o=>o.place==="market4" && o.type==="parcel").length >= 4){ pop(240,460,"Open these first!",26); return; }
+    spawn("parcel",150+Math.random()*250,645,"market4"); tone(150,.3); jingle([392,523]); pop(240,460,"Beep beep! Delivery!",30);
+  },
+  ...Object.fromEntries(AISLES.map((n,i)=>["aisle"+i, ()=>{ drags.clear(); S.place = "market"+i; tone(523+i*60); }])),
   screen(){ S.screen = ((S.screen||0)+1) % SCREENS.length; jingle([523,784]); },
   ...Object.fromEntries(SETS.map((n,i)=>["set"+i, ()=>{ drags.clear(); S.place = "studio"+i; tone(523+i*40); }])),
   pz0(){ drags.clear(); S.place = "pizza0"; tone(523); },
@@ -553,6 +626,7 @@ svg.addEventListener("pointerdown", e => {
   if (slot && t.place !== "bag" && p.y < t.y - (isFriend(t)?heightOf(t)*.87:heightOf(t)*.75)){
     const item = spawn(t[slot],p.x,p.y+25); delete t[slot]; node(t); t = item;
   }
+  if (t.stock) restock(t);
   t.from = {x:t.x, y:t.y, place:t.place, on:t.hand?undefined:t.on};
   delete t.swim; delete t.float; delete t.sunk; delete t.sleep; delete t.on; delete t.hand; t.place = S.place; along(t);
   e.preventDefault();
@@ -577,7 +651,7 @@ function drop(e){
   if (e.clientX>b.left && e.clientX<b.right && e.clientY<b.bottom && !isFriend(t) && t.type!=="gull" && t.type!=="keys"){
     letGo(t.id); remove(t); tone(200,.3); render(); return;
   }
-  const at = point(e), door = DOORS[S.place]?.find(d=>Math.abs(at.x-d[0])<110 && at.y<150);
+  const at = point(e), door = DOORS[S.place]?.find(d=>Math.abs(at.x-d[0])<110 && (S.place.startsWith("market") ? at.y>150 && at.y<215 : at.y<150));
   if (door){
     drags.clear(); S.place = door[1]; t.place = door[1]; t.x = door[0]<500 ? 800 : 200; t.y = 645;
     carry(t.id, 0, 0); for (const r of ridersOf(t.id)){ r.place = t.place; if (!r.hand){ r.x = t.x; r.y = t.y-30; } } along(t);
@@ -591,7 +665,7 @@ svg.addEventListener("pointercancel", drop);
 /* tapping a thing makes it do something */
 function poke(t){
   const x = t.x, y = t.y-heightOf(t)-10, n = t.type;
-  const SWAP = {trash:"trashopen", trashopen:"trash", delivbag:"delivbagopen", delivbagopen:"delivbag", kitchendoor:"dooropen", dooropen:"kitchendoor", boxfull:"boxclosed", boxclosed:"boxfull", flightcase:"opencase", opencase:"flightcase", sauceclosed:"openjar", openjar:"sauceclosed", ladle:"sauceladle", sauceladle:"ladle"};
+  const SWAP = {trash:"trashopen", trashopen:"trash", delivbag:"delivbagopen", delivbagopen:"delivbag", kitchendoor:"dooropen", dooropen:"kitchendoor", boxfull:"boxclosed", boxclosed:"boxfull", cartonopen:"parcel", fullbag:"paperbag", flightcase:"opencase", opencase:"flightcase", sauceclosed:"openjar", openjar:"sauceclosed", ladle:"sauceladle", sauceladle:"ladle"};
   if (n === "clapper"){ S.take = (S.take||0)+1; tone(180,.08); tone(900,.06,.1); pop(x,y,"Take "+S.take+"… Action!",30); for (const o of S.things) if (o.place===t.place && ACT[o.type]) o.act = 1 + S.take % ACT[o.type].length; render(); return; }
   if (n === "megaphone"){ t.cut = !t.cut; jingle(t.cut?[440,660]:[660,440]); pop(x,y,t.cut?"ACTION!":"CUT!",40); for (const o of S.things) if (o.place===t.place && ACT[o.type]) o.act = t.cut ? 1 : 0; render(); return; }
   if (["filmcama","filmcamb","tvcam","camcorder"].includes(n)){ tone(1200,.08); pop(x,y,"● Rolling",26); fx("shine",t.x,t.y-heightOf(t)/2,90); return; }
@@ -602,6 +676,15 @@ function poke(t){
   if (n === "oldphone"){ [1200,1200].forEach((f,i)=>tone(f,.15,i*.25)); pop(x,y,"Ring ring!"); return; }
   if (n === "fakefire"){ tone(200,.2); pop(x,y,"Just felt!",26); return; }
   if (n === "tumbleweed"){ t.x = t.x>500 ? 120 : 880; tone(260,.3); pop(t.x,y,"Whoosh!"); render(); return; }
+  if (n === "parcel"){
+    t.type = "cartonopen"; jingle([523,659,784]); pop(x,y-20,"Unpacked!",30);
+    const all = Object.keys(GROCERY).sort(()=>Math.random()-.5);
+    for (let i=0;i<3;i++) S.things.push(make(all[i],t.place,Math.max(40,Math.min(960,t.x-70+i*70)),645));
+    render(); return; }
+  if (n === "scanner"){ tone(1320,.1); pop(x,y,"Beep!"); return; }
+  if (n === "payterminal" || n === "shoptill"){ jingle([988,1319]); pop(x,y,"Ka-ching!",28); return; }
+  if (n === "dialscale" || n === "digiscale"){
+    const on = ridersOf(t.id).length; jingle([660,880]); pop(x,y-20,on ? on+" on the scale: "+(on*3)+" pebbles heavy" : "Nothing to weigh",24); return; }
   if (n === "walkie"){ tone(300,.1,0,.08,"sawtooth"); pop(x,y,"Kssh… over!",26); return; }
   if (n === "cans" || n === "recorder" || n === "boommic"){ jingle([392,494,587,494]); fx("notes",x,y); return; }
   if (SWAP[n]){ t.type = SWAP[n]; tone(440,.12); render(); return; }
@@ -626,7 +709,7 @@ function poke(t){
 }
 const near = (t,x,y,r) => Math.hypot(t.x-x,t.y-y) < r;
 /* things that hold other things: how far up (0 = feet, 1 = top) their surface is */
-const SURFACE = {throne:.33, barrel:.97, dirchair:.47, flightcase:.97, gearcart:.95, sidechair:.47, highchair:.55, booster:.45, redbooth:.36, parkbench:.4, rack:.95, pzcounter:.95, whitecounter:.95, checktable:.8, roundtable:.92, booth:.34, pzbench:.4, stool:.95, pzchair:.42, pzshelf:.9, glasscase:.97, stripechair:.33, foldchair:.45, lowchair:.33, lounger:.34, yellowchair:.34, cushionlounger:.48, greenchair:.35, directorchair:.47, deckchair:.34, beachtowel:.7, cooler:.9, bed:.42, sofa:.3, armchair:.3, swing:.3, cushion:.55, rowboat:.45, laundry:.6,
+const SURFACE = {dialscale:.92, digiscale:.9, cartleft:.55, cartright:.55, shopbasket:.3, trolley:.78, crate:.55, cartonopen:.45, throne:.33, barrel:.97, dirchair:.47, flightcase:.97, gearcart:.95, sidechair:.47, highchair:.55, booster:.45, redbooth:.36, parkbench:.4, rack:.95, pzcounter:.95, whitecounter:.95, checktable:.8, roundtable:.92, booth:.34, pzbench:.4, stool:.95, pzchair:.42, pzshelf:.9, glasscase:.97, stripechair:.33, foldchair:.45, lowchair:.33, lounger:.34, yellowchair:.34, cushionlounger:.48, greenchair:.35, directorchair:.47, deckchair:.34, beachtowel:.7, cooler:.9, bed:.42, sofa:.3, armchair:.3, swing:.3, cushion:.55, rowboat:.45, laundry:.6,
   worktable:.95, sidetable:.94, cabinet:.94, desk:.56, nightstand:.56, vanity:.43, sinkunit:.62, cart:.82,
   shelf:.92, bookshelf:.95, fridge:.97, fridge2:.97, washer:.95, microwave:.93, case:.93, toaster:.9};
 const SEATED = ["throne","dirchair","sidechair","highchair","booster","redbooth","parkbench","booth","pzbench","stool","pzchair","stripechair","foldchair","lowchair","lounger","yellowchair","cushionlounger","greenchair","directorchair","deckchair","bed","sofa","armchair","swing"];  // friends and pets get comfy on these
@@ -706,6 +789,11 @@ function settle(t){
       if (w[slot]) spawn(w[slot],w.x+70,w.y,w.place);
       w[slot] = t.type; remove(t); jingle([587,880]); if (w.type==="gull" && slot==="hat") found("gull"); return;
     }
+  }
+  if (S.place==="market3" && t.x>400 && t.x<800 && t.y>330 && scan(t) && !S.things.includes(t)) return;
+  if (GROCERY[t.type]){
+    const bag = others.find(o=>(o.type==="paperbag" || o.type==="tote") && near(t,o.x,o.y-50,70));
+    if (bag){ remove(t); if (bag.type==="paperbag") bag.type = "fullbag"; pop(bag.x,bag.y-130,"In the bag!",26); jingle([440,554]); return; }
   }
   if (TOPPING[t.type]){
     const pz = others.find(o=>(o.type==="pizza" && !o.baked || o.type==="flatdough") && near(t,o.x,o.y,75));
@@ -845,7 +933,7 @@ $("stars").onclick = () => {
   $("panel").classList.add("open");
 };
 /* ---------- toy box ---------- */
-for (const n of NAMES.filter(n=>!["keys","gull","chest","chestopen","oven","ovenopen","brickovenshut","trashopen","opencase","delivbagopen","dooropen","steam","flourpile","burntpizza","sparkles","alert","chat","check","drops","splash","shine"].includes(n))){
+for (const n of NAMES.filter(n=>!["keys","gull","chest","chestopen","oven","ovenopen","brickovenshut","trashopen","opencase","fullbag","delivbagopen","dooropen","steam","flourpile","burntpizza","sparkles","alert","chat","check","drops","splash","shine"].includes(n))){
   const b = document.createElement("button");
   b.setAttribute("aria-label",n); b.innerHTML = `<img src="img/s/${n}.webp" alt="" loading="lazy">`;
   b.onclick = () => {
@@ -942,6 +1030,8 @@ if (!S.prep){
 }
 if (!S.studio){ S.studio = true; studioIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); render(); }
 if (!S.dressed){ S.dressed = true; dressIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); render(); }
+if (!S.market){ S.market = true; marketIn((type,place,x,y,more)=>S.things.push(Object.assign(make(type,place,x,y),more))); render(); }
+if (!S.backroom){ S.backroom = true; backIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); render(); }
 if (!S.folks){ S.folks = true; folksIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
 if (!S.diner){ S.diner = true; dinerIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
 
