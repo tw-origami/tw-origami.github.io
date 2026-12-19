@@ -75,8 +75,8 @@ const text = (x,y,t,size=22,fill="#23303d") => `<text x="${x}" y="${y}" font-siz
 
 const FRIENDS = {pip:100.5, juno:100.5, bo:86.0, mia:92.1};  // width at 165 tall
 function friendArt(t){
-  const w = FRIENDS[t.type];
-  return `<image href="img/${t.type}${t.sleep?"_sleep":""}.webp" x="${-w/2}" y="-165" width="${w}" height="165" preserveAspectRatio="xMidYMax meet"/>` + worn(t);
+  const busy = S.things.some(r=>r.hand && r.on===t.id);  // fists up while holding something
+  return `<image href="img/${t.type}${busy?"_hold":""}${t.sleep?"_sleep":""}.webp" x="-60" y="-165" width="120" height="165" preserveAspectRatio="xMidYMax meet"/>` + worn(t);
 }
 /* things that can be worn: [width, bottom edge on a friend, sideways shift] */
 const HEAD = {cap:[80,-122,4], strawhat:[108,-118,0], beanie:[78,-116,0], bow:[44,-124,22], clip:[40,-122,-22], headphones:[92,-80,0], earphones:[96,-80,0], crown:[58,-132,0], piratehat:[96,-120,0]};
@@ -215,12 +215,13 @@ function node(t){
   return g;
 }
 function place(t,g=nodes.get(t.id)){
-  const k = t.place === "bag" && !held(t.id) ? Math.min(1,80/heightOf(t),140/widthOf(t)) : 1;  // small in the backpack
-  g.setAttribute("transform",`translate(${t.x},${t.y}) scale(${k})`);
+  const holder = t.hand && S.things.find(o=>o.id===t.on), base = holder || t;
+  const k = base.place === "bag" && !held(base.id) ? Math.min(1,80/heightOf(base),140/widthOf(base)) : 1;  // small in the backpack
+  g.setAttribute("transform",`translate(${base.x+(t.x-base.x)*k},${base.y+(t.y-base.y)*k}) scale(${k})`);
 }
 /* what is in front: rugs, then the wall, then by how low it stands */
 function depth(t){
-  if (t.place === "bag") return 5000;
+  if (t.place === "bag") return t.hand ? 5001 : 5000;
   if (t.type === "rug") return -2000;
   if (WALL.includes(t.type)) return -1000;
   const seat = t.on && S.things.find(o=>o.id===t.on);
@@ -305,7 +306,7 @@ svg.addEventListener("pointerdown", e => {
   if (slot && t.place !== "bag" && p.y < t.y - (isFriend(t)?143:heightOf(t)*.75)){
     const item = spawn(t[slot],p.x,p.y+25); delete t[slot]; node(t); t = item;
   }
-  delete t.sleep; delete t.on; t.place = S.place;
+  delete t.sleep; delete t.on; delete t.hand; t.place = S.place; along(t);
   e.preventDefault();
   try { svg.setPointerCapture(e.pointerId); } catch(err) {}
   drags.set(e.pointerId,{t, dx:t.x-p.x, dy:t.y-p.y, sx:p.x, sy:p.y, moved:false});
@@ -358,8 +359,23 @@ const canStack = t => !WALL.includes(t.type) && t.type!=="rug" && t.type!=="shel
 const ridersOf = id => S.things.filter(r=>r.on===id);
 const carry = (id,dx,dy) => { for (const r of ridersOf(id)){ r.x += dx; r.y += dy; if (nodes.has(r.id)) place(r); carry(r.id,dx,dy); } };
 const isAbove = (o,id) => !!o && (o.id===id || isAbove(S.things.find(p=>p.id===o.on),id));  // never stack in a circle
-function letGo(id){  // whatever was on it goes to the floor
-  for (const r of ridersOf(id)){ const y = 645; delete r.on; delete r.sleep; carry(r.id,0,y-r.y); r.y = y; }
+/* friends can hold one thing in each hand */
+const handOf = (f,side) => ({x:f.x+side*37, y:f.y-77});
+const canHold = t => !isFriend(t) && t.type!=="gull" && !(t.type in BIG) && !WALL.includes(t.type) && t.type!=="rug";
+function hold(t,others){
+  if (!canHold(t)) return false;
+  const mid = t.y - Math.min(heightOf(t)*.35,22);
+  for (const f of others.filter(isFriend)) for (const side of [-1,1]){
+    const h = handOf(f,side);
+    if (Math.hypot(t.x-h.x,mid-(h.y+9)) < 36 && !S.things.some(o=>o!==t && o.on===f.id && o.hand===side)){
+      t.on = f.id; t.hand = side; t.x = h.x; t.y = h.y + Math.min(heightOf(t)*.35,22); tone(440,.12); return true;
+    }
+  }
+  return false;
+}
+const along = t => { for (const r of ridersOf(t.id)) if (r.hand){ r.place = t.place; if (nodes.has(r.id)) place(r); } };  // held things go where the holder goes
+function letGo(id,keepHeld){  // whatever was on it goes to the floor
+  for (const r of ridersOf(id)){ if (keepHeld && r.hand) continue; const y = 645; delete r.hand; delete r.on; delete r.sleep; carry(r.id,0,y-r.y); r.y = y; }
 }
 function surfaceUnder(t,others){
   const tops = others.filter(o=>o.type in SURFACE && !isAbove(o,t.id))
@@ -370,12 +386,13 @@ function surfaceUnder(t,others){
 function land(t){
   const x = t.x, y = t.y;
   settle(t);
-  if (t.place==="bag" || !S.things.includes(t)) letGo(t.id);
-  else carry(t.id, t.x-x, t.y-y);
+  if (!S.things.includes(t)) return letGo(t.id);
+  if (t.place==="bag") letGo(t.id,true);
+  carry(t.id, t.x-x, t.y-y); along(t);
 }
 function settle(t){
   if (t.y > BAG_Y){ t.place = "bag"; t.y = 735; t.x = Math.max(60,Math.min(t.x,820));
-    const taken = S.things.filter(o=>o!==t && o.place==="bag").map(o=>o.x);   // slide into the nearest free spot
+    const taken = S.things.filter(o=>o!==t && o.place==="bag" && !o.hand).map(o=>o.x);   // slide into the nearest free spot
     const spots = Array.from({length:10},(_,i)=>70+i*82).filter(x=>taken.every(o=>Math.abs(o-x)>60));
     if (spots.length) t.x = spots.sort((p,q)=>Math.abs(p-t.x)-Math.abs(q-t.x))[0];
     tone(262); return; }
@@ -390,6 +407,7 @@ function settle(t){
       w[slot] = t.type; remove(t); jingle([587,880]); if (w.type==="gull" && slot==="hat") found("gull"); return;
     }
   }
+  if (hold(t,others)) return;
   if (FOOD.includes(t.type)){
     const eater = others.find(o=>(isFriend(o) || o.type in PETS || (o.type==="gull" && t.type==="fish")) && near({x:t.x,y:mid},o.x,o.y-heightOf(o)*.6,60));
     if (eater){
