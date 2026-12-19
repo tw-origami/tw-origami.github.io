@@ -284,6 +284,14 @@ const DOORS = {pizza0:[[885,"pizza3"]], pizza3:[[115,"pizza0"],[885,"pizza1"]], 
 /* ---------- grocery store: a shopping list and a checkout ---------- */
 const AISLES = ["Fruit and veg","Pantry","Fridge","Checkout","Loading dock","Stock room","Wash-up","Deli"], AISLE_BG = ["market0","pantry","fridge","market2","dockroom","stockroom","washroom","fridge"], WALK = [0,1,2,7,3,4,5,6];  // the order the arrow signs go
 const BACK = {4:[[545,995,191],[545,995,278],[545,995,358],[545,995,431],[545,995,504]], 5:[[0,410,191],[0,410,278],[0,410,358],[0,410,431],[0,410,504],[405,825,388]], 6:[[240,720,214],[240,720,287],[235,750,396]]};  // back-room shelves and benches
+/* shop shelves catch small things only: people and carts stay on the floor. [left, right, height] */
+const rows = (x0,x1,ys) => ys.map(y=>[x0,x1,y]);
+const SHOP_SHELVES = {
+  market0:[...rows(70,520,[398,505]), ...rows(575,1000,[345,415,490,560])],
+  market1:rows(225,745,[276,345,418,492]),
+  market2:rows(255,755,[321,382,439,492]),
+  market7:rows(255,755,[265,321,382,439,492]),
+};
 function newList(){
   const all = Object.keys(GROCERY).sort(()=>Math.random()-.5);
   S.list = all.slice(0,3).map(n=>({n,got:false}));
@@ -927,7 +935,9 @@ function settle(t){
   if (!WALL.includes(t.type) && inWater(t)){ dunk(t); return; }
   if (WALL.includes(t.type)){ tone(330,.08); return; }
   // fall to the first floor at or below; big furniture only stands on the ground
-  const all = PLACES[S.place].floors, ground = Math.max(...all.map(f=>f[2]));
+  let all = PLACES[S.place].floors;
+  const ground = Math.max(...all.map(f=>f[2])), small = !isFriend(t) && !(t.type in BIG) && !(t.type in PETS) && heightOf(t)<=110;
+  if (small && SHOP_SHELVES[S.place]) all = [...all, ...SHOP_SHELVES[S.place]];
   const floors = all.filter(f=>t.x>=f[0] && t.x<=f[1] && f[2]>=t.y-25 && (!(t.type in BIG || t.type==="rug") || f[2]===ground)).map(f=>f[2]);
   const sand = PLACES[S.place].sand, y0 = t.y;
   t.y = sand && t.y>=sand ? Math.min(t.y,655) : floors.length ? Math.min(...floors) : ground;
@@ -935,6 +945,12 @@ function settle(t){
   if (back && t.y===ground && y0>=back) t.y = Math.min(y0,FRONT);  // stay at the depth it was put
   if (t.type==="rug" && !back) t.y = 655;
   if (inWater(t)){ if (SWIM[t.type]) t.swim = true; else dunk(t); return; }
+  if (SHOP_SHELVES[S.place] && t.y<ground){
+    const twin = others.find(o=>o.stock && o.type===t.type && o.y===t.y && Math.abs(o.x-t.x)<45);
+    if (twin){ letGo(t.id); remove(t); pop(twin.x,twin.y-70,"Put back ✓",24); }
+    else pop(t.x,t.y-80,"On the shelf!",22);
+    tone(330,.08); return;
+  }
   if (t.type==="sandpile"){ t.type = "sandcastle"; pop(t.x,t.y-140,"Rebuilt!",28); jingle([523,784]); }
   tone(330,.08);
 }
