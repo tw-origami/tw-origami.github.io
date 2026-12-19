@@ -112,8 +112,11 @@ Object.assign(window.DEEP, {
   lit_ody:[{ title:'The Odyssey: would you tell the giant your name?', href:'lessons/odyssey.html' }],
   force:[{ title:'Newton\'s laws: who pushed you forward?', href:'lessons/newtons-laws.html' }] });
 Object.assign(window.DEEP, {
-  gen:[{ title:'Heredity: where did those blue eyes come from?', href:'lessons/heredity.html' }],
-  lin:[{ title:'Linear equations: which phone plan is cheaper?', href:'lessons/linear-equations.html' }] });
-Object.assign(window.DEEP, {
-  evo:[{ title:'Evolution: why did the medicine stop working?', href:'lessons/evolution.html' }],
-  slope:[{ title:'Slope: how steep is too steep?', href:'lessons/slope.html' }] });
+  gen:[{ title:'DNA and heredity: Can two brown-eyed parents have a blue-eyed child?', href:'lessons/heredity.html' }],
+  lin:[{ title:'Linear equations: Which phone plan is cheaper?', href:'lessons/linear-equations.html' }],
+  evo:[{ title:'Evolution: Why do some germs stop responding to medicine?', href:'lessons/evolution.html' }],
+  slope:[{ title:'Slope: How steep is too steep for a wheelchair ramp?', href:'lessons/slope.html' }],
+  eco:[{ title:'Ecology: What happens if the hawks disappear?', href:'lessons/ecology.html' }],
+  energy:[{ title:'Energy and power: Where does a roller coaster get its speed?', href:'lessons/energy.html' }],
+  cell:[{ title:'Cells and body systems: Why do you breathe harder when you run?', href:'lessons/cells.html' }],
+  exp:[{ title:'Exponents: Would you take $1 million or a penny that doubles?', href:'lessons/exponents.html' }] });

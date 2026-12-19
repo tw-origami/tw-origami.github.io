@@ -108,8 +108,11 @@ lit_drama:[
 window.DEEP = Object.assign(window.DEEP || {}, { rp:[{ title:'Ratios: whose lemonade is more lemony?', href:'lessons/ratios.html' }] });
 window.DEEP.evid = [{ title:'Evidence: who ate the last muffin?', href:'lessons/evidence.html' }];
 Object.assign(window.DEEP, {
-  idea:[{ title:'Theme: what is this story really about?', href:'lessons/theme.html' }],
-  ns:[{ title:'Fractions: how many scoops are in the bag?', href:'lessons/fractions.html' }] });
-Object.assign(window.DEEP, {
-  neg:[{ title:'Negative numbers: how can you be below zero?', href:'lessons/negative-numbers.html' }],
-  gram:[{ title:'Commas: can a comma save Grandma?', href:'lessons/grammar.html' }] });
+  idea:[{ title:'Central idea and theme: What’s this story really about?', href:'lessons/theme.html' }],
+  ns:[{ title:'Fractions and division: How many ¾-cup scoops are in a bag?', href:'lessons/fractions.html' }],
+  neg:[{ title:'Negative numbers: How can a place be below zero?', href:'lessons/negative-numbers.html' }],
+  gram:[{ title:'Grammar and punctuation: Can a comma save Grandma?', href:'lessons/grammar.html' }],
+  eq:[{ title:'Equations and inequalities: What’s the mystery number in the bag?', href:'lessons/equations.html' }],
+  purp:[{ title:'Author’s purpose: What does this ad want from you?', href:'lessons/authors-purpose.html' }],
+  geo:[{ title:'Area and volume: How much paint does a bedroom need?', href:'lessons/area-volume.html' }],
+  lit_myth:[{ title:'Greek myths: Why does the hero always say no at first?', href:'lessons/greek-myths.html' }] });
