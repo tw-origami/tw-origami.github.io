@@ -120,3 +120,8 @@ Object.assign(window.DEEP, {
   energy:[{ title:'Energy and power: Where does a roller coaster get its speed?', href:'lessons/energy.html' }],
   cell:[{ title:'Cells and body systems: Why do you breathe harder when you run?', href:'lessons/cells.html' }],
   exp:[{ title:'Exponents: Would you take $1 million or a penny that doubles?', href:'lessons/exponents.html' }] });
+Object.assign(window.DEEP, {
+  func:[{ title:'Functions: can one snack button give two different snacks?', href:'lessons/functions.html' }],
+  mot:[{ title:'Motion graphs: who stopped on the way to school?', href:'lessons/motion-graphs.html' }],
+  idea:[{ title:'Theme: can two readers both be right?', href:'lessons/theme.html' }],
+  arg:[{ title:'Argument: why does this speech make you want to agree?', href:'lessons/argument.html' }] });
