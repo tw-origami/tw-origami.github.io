@@ -114,3 +114,6 @@ Object.assign(window.DEEP, {
 Object.assign(window.DEEP, {
   gen:[{ title:'Heredity: where did those blue eyes come from?', href:'lessons/heredity.html' }],
   lin:[{ title:'Linear equations: which phone plan is cheaper?', href:'lessons/linear-equations.html' }] });
+Object.assign(window.DEEP, {
+  evo:[{ title:'Evolution: why did the medicine stop working?', href:'lessons/evolution.html' }],
+  slope:[{ title:'Slope: how steep is too steep?', href:'lessons/slope.html' }] });

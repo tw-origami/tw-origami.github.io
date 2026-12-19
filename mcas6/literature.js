@@ -110,3 +110,6 @@ window.DEEP.evid = [{ title:'Evidence: who ate the last muffin?', href:'lessons/
 Object.assign(window.DEEP, {
   idea:[{ title:'Theme: what is this story really about?', href:'lessons/theme.html' }],
   ns:[{ title:'Fractions: how many scoops are in the bag?', href:'lessons/fractions.html' }] });
+Object.assign(window.DEEP, {
+  neg:[{ title:'Negative numbers: how can you be below zero?', href:'lessons/negative-numbers.html' }],
+  gram:[{ title:'Commas: can a comma save Grandma?', href:'lessons/grammar.html' }] });
