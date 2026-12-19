@@ -279,15 +279,14 @@ function learnSection(S){
   const I = (window.INTRO || {})[S.id], RL = (window.REAL || {})[S.id], i = B.sections.indexOf(S);
   const P = B.sections[i - 1], N = B.sections[i + 1];
   let about = '';
-  if (I) about += `<details class="fold"><summary>Why we learn it</summary><div class="fold-b"><p>${fmt(I.why)}</p></div></details>
-    <details class="fold"><summary>What to expect, and what you'll walk away with</summary><div class="fold-b"><p>${fmt(I.expect)}</p><ul>${I.walk.map(w => `<li>${fmt(w)}</li>`).join('')}</ul></div></details>`;
+  if (I) about += `<details class="fold"><summary>What to expect, and what you'll walk away with</summary><div class="fold-b"><p>${fmt(I.expect)}</p><ul>${I.walk.map(w => `<li>${fmt(w)}</li>`).join('')}</ul></div></details>`;
   if (RL) about += `<details class="fold"><summary>🌎 Real Life: where this shows up</summary><div class="fold-b"><p>${fmt(RL.plain)}</p><ul>${RL.uses.map(([who, how]) => `<li><b>${esc(who)}</b> ${fmt(how)}</li>`).join('')}</ul></div></details>`;
   app.innerHTML = nav('learn') + `<main class="wrap narrow">${crumbs([['All topics', '#'], [shortName(S), null]])}
     <div class="pagehead"><h1><span class="stk" style="background:${pal(S)[0]}">${esc(shortName(S))}</span></h1></div>
+    ${I ? `<section class="about" style="--band:${pal(S)[0]}"><h2>About: why we learn it</h2>${I.why.split('\n\n').map(t => `<p>${fmt(t).replace(/\*([^*<]+)\*/g, '<i>$1</i>')}</p>`).join('')}${I.cc ? `<a class="intro-v" href="${I.cc[1]}" target="_blank" rel="noopener">▶ Video: ${esc(I.cc[0])} (Crash Course) ↗</a>` : ''}</section>` : ''}
+    ${about}
     <h2 class="ov-h">Pick a skill</h2>
     <ol class="sk-list">${Object.entries(S.skills).map(([id, n], k) => { const w = plainText((L[id] || {}).what).split(/(?<=[.!?])\s/)[0]; return `<li><a href="#${id}"><span class="num-badge" style="background:${pal(S)[0]}">${k + 1}</span><span class="sk-t"><b>${esc(n)}</b>${w ? `<span>${esc(w)}</span>` : ''}</span><small>${prog(id)}</small></a></li>`; }).join('')}</ol>
-    ${about ? `<h2 class="ov-h">About this section</h2>${about}` : ''}
-    ${I && I.cc ? `<a class="intro-v" href="${I.cc[1]}" target="_blank" rel="noopener">▶ Video: ${esc(I.cc[0])} (Crash Course) ↗</a>` : ''}
     <div class="pager">${P ? `<a class="revbtn" href="#sec-${P.id}">← ${esc(shortName(P))}</a>` : ''}${N ? `<a class="revbtn" href="#sec-${N.id}">${esc(shortName(N))} →</a>` : ''}</div></main>`;
 }
 function learnSkill(id){

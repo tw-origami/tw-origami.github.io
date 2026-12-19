@@ -153,6 +153,8 @@ textarea.open{height:auto;min-height:120px;font-size:18px;font-weight:400;paddin
 .ov-list a{display:flex;justify-content:space-between;gap:10px;padding:8px 18px;text-decoration:none;font-size:16px;line-height:1.35}
 .ov-list a:hover,.sk-list a:hover{background:#FFFBEA}
 .ov-list small,.sk-list small{flex-shrink:0;font-size:14px;font-weight:700}
+.about{background:#fff;border:3px solid var(--ink);border-top:14px solid var(--band);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:20px 24px;margin-bottom:18px}
+.about h2{margin:0 0 8px;font-size:24px}.about p{margin:0 0 12px;font-size:19px;line-height:1.6}.about .intro-v{margin-top:4px}
 .sk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .sk-list a{display:flex;gap:14px;align-items:center;padding:14px 18px;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);text-decoration:none}
 .sk-t{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.4}.sk-t b{font-size:19px}.sk-t span{font-size:15.5px;color:var(--muted)}
