@@ -174,3 +174,6 @@ Object.assign(window.DEEP, {
   r_cells_heredity_and_evolu:[{ title:"Cells, heredity and evolution: How did one cell become all of you?", href:"lessons/cells-heredity.html" }],
   r_heredity_and_probability:[{ title:"Heredity and probability: If you flip four heads, is tails due?", href:"lessons/probability-heredity.html" }],
   r_ecosystems_and_energy_tr:[{ title:"Ecosystems and energy transfer: Why are there so few lions and so much grass?", href:"lessons/ecosystems.html" }] });
+Object.assign(window.DEEP, {
+  r_adv_algebra_i_exte:[{ title:"Algebra I extension: Can one area puzzle have two algebra answers?", href:"lessons/adv-algebra.html" }],
+  r_adv_high_school_sc:[{ title:"High school science extension: Can a shadow reveal a planet you can\u2019t see?", href:"lessons/adv-science.html" }] });

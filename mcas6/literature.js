@@ -156,3 +156,7 @@ Object.assign(window.DEEP, {
   r_adv_percentages_an:[{ title:"Percentages and ratios: Is 30% off then 20% off the same as half price?", href:"lessons/adv-percentages.html" }],
   r_adv_expressions_an:[{ title:"Expressions and equations: What\u2019s my number?", href:"lessons/adv-expressions.html" }],
   r_adv_integers:[{ title:"Integers: Can you owe more than nothing?", href:"lessons/adv-integers.html" }] });
+Object.assign(window.DEEP, {
+  r_adv_statistics:[{ title:"Statistics: Can one slow bus change what \u201cusually\u201d means?", href:"lessons/adv-statistics.html" }],
+  r_adv_geometry:[{ title:"Geometry: Can the same fence give you a bigger garden?", href:"lessons/adv-geometry.html" }],
+  r_adv_rates_fraction:[{ title:"Rates, fraction division and applications: How many drinks can you pour from one pitcher?", href:"lessons/adv-rates.html" }] });
