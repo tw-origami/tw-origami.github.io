@@ -125,3 +125,16 @@ Object.assign(window.DEEP, {
   mot:[{ title:'Motion graphs: who stopped on the way to school?', href:'lessons/motion-graphs.html' }],
   idea:[{ title:'Theme: can two readers both be right?', href:'lessons/theme.html' }],
   arg:[{ title:'Argument: why does this speech make you want to agree?', href:'lessons/argument.html' }] });
+Object.assign(window.DEEP, {
+  sys:[{ title:"Systems of equations: When does the slower saver catch up?", href:"lessons/systems.html" }],
+  stat:[{ title:"Data and statistics: Can an average lie?", href:"lessons/statistics.html" }],
+  mom:[{ title:"Momentum and collisions: Why do cars crumple on purpose?", href:"lessons/momentum.html" }],
+  waves:[{ title:"Waves and light: Why is the sky blue?", href:"lessons/waves.html" }],
+  quad:[{ title:"Polynomials and quadratics: Where will the basketball land?", href:"lessons/quadratics.html" }],
+  elec:[{ title:"Electricity and magnetism: Why can one dead bulb darken a whole string?", href:"lessons/electricity.html" }],
+  evid:[{ title:"Evidence and inference: What can a messy room tell you?", href:"lessons/evidence.html" }],
+  voc:[{ title:"Word meaning and tone: Is \u201ccheap\u201d the same as \u201cinexpensive\u201d?", href:"lessons/word-meaning.html" }],
+  craft:[{ title:"Structure and author\u2019s craft: Why would a story start at the end?", href:"lessons/authors-craft.html" }],
+  gram:[{ title:"Grammar and usage: Who was wearing the pajamas, you or the bear?", href:"lessons/grammar.html" }],
+  lit_short:[{ title:"Short stories: How can a few pages surprise you so much?", href:"lessons/short-stories.html" }],
+  lit_novel:[{ title:"Classic novels: Why are people still reading this?", href:"lessons/classic-novels.html" }] });

@@ -116,3 +116,13 @@ Object.assign(window.DEEP, {
   purp:[{ title:'Author’s purpose: What does this ad want from you?', href:'lessons/authors-purpose.html' }],
   geo:[{ title:'Area and volume: How much paint does a bedroom need?', href:'lessons/area-volume.html' }],
   lit_myth:[{ title:'Greek myths: Why does the hero always say no at first?', href:'lessons/greek-myths.html' }] });
+Object.assign(window.DEEP, {
+  ee:[{ title:"Expressions: Can one rule price any pizza order?", href:"lessons/expressions.html" }],
+  sp:[{ title:"Statistics: How tall is a \u201ctypical\u201d sixth grader?", href:"lessons/statistics.html" }],
+  voc:[{ title:"Word meaning in context: Can you crack a word you have never seen?", href:"lessons/word-meaning.html" }],
+  char:[{ title:"Characters and events: What does a choice tell you about someone?", href:"lessons/characters.html" }],
+  craft:[{ title:"Structure and word choice: Why did the author pick that word?", href:"lessons/word-choice.html" }],
+  lit_folk:[{ title:"Fables, folktales and legends: Why do animals do the teaching?", href:"lessons/fables.html" }],
+  lit_poem:[{ title:"Poetry: Can a poem paint a picture of something invisible?", href:"lessons/poetry.html" }],
+  lit_novel:[{ title:"Reading a novel: Who is telling the story, and can you trust them?", href:"lessons/novels.html" }],
+  lit_drama:[{ title:"Plays and drama: How do you know a feeling with no narrator?", href:"lessons/drama.html" }] });
