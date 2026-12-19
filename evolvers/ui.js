@@ -48,7 +48,7 @@
     <li>Attack: tap your defender, choose Attack, then tap a rival defender. Higher power wins; a tie voids both.</li>
     <li>No rival defenders? Pick one or more attackers and attack their evolver. Higher total voids it; a tie voids everything; lower does nothing.</li>
     <li>Lose your stage 5 evolver and you lose.</li></ol>
-    <p><b>Card abilities:</b> read the card, then do it yourself with the card buttons and the Tools button (draw, roll, search). Juice cards and Rollfruit Tree happen automatically. The computer does not use abilities.</p>`;
+    <p><b>Card abilities:</b> read the card, then do it yourself with the card buttons and the Tools button (draw, roll, search). Juice cards and Rollfruit Tree happen automatically. The computer uses its own cards\u2019 abilities by itself.</p>`;
 
   function renderSetup() {
     const player = i => `<fieldset><legend>${i && setup.cpu ? 'Computer' : 'Player ' + (i + 1)}</legend>
@@ -264,7 +264,7 @@
       Game.move(g, c.uid, 'pile'); return out(`${c.name} was voided from the hand.`);
     }
     if (act === 'search') return list('Your deck (shuffle afterwards)', g.players[val].deck.slice().sort((a, b) => a.name.localeCompare(b.name)));
-    if (act === 'roll') { const n = Game.d6(g); out(`Die roll: ${n}`); return rollDie('Die roll', n, slot => { slot.innerHTML = ok; }); }
+    if (act === 'roll') { const n = Game.d6(g); Game.rolled(g, viewer(), n); out(`Die roll: ${n}`); return rollDie('Die roll', n, slot => { slot.innerHTML = ok; }); }
     if (act === 'reroll') { g.roll = Game.d6(g); out(`Turn roll is now ${g.roll}.`); return rollDie('New turn roll', g.roll, slot => { slot.innerHTML = ok; }); }
     if (act === 'bonus') { g.bonus++; return out('Turn total +1.'); }
     if (act === 'extra') { g.maxPlays++; return out('One extra play this turn.'); }
@@ -289,7 +289,9 @@
       if (act === 'control' && !Game.move(g, val, 'field', 1 - at.i)) note = 'No free defender zone there.';
       if (act.startsWith('to:')) {
         const zone = act.slice(3);
-        if (!Game.move(g, val, zone)) note = 'No free zone for that.';
+        // Voiding a computer card by hand counts as your ability, so its VOID ability still happens.
+        if (zone === 'pile' && at && (at.zone === 'field' || at.zone === 'effects') && g.players[at.i].cpu) Game.voidCard(g, val, 1 - at.i);
+        else if (!Game.move(g, val, zone)) note = 'No free zone for that.';
         else g.log.unshift(`${c.name} moved to ${{ pile: 'the void', hand: 'hand', deck: 'the deck', field: 'the field' }[zone]}.`);
       }
     }
