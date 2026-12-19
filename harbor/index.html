@@ -107,6 +107,7 @@ for (const n of NAMES){
   const h = HEIGHT[n] || 55, w = h*SIZES[n][0]/SIZES[n][1];
   if (!ART[n]) ART[n] = t => pic(n,-w/2,-h,w,h) + (t && PETS[n] ? worn(t) : "");
 }
+ART.flatdough = () => `<image href="img/s/dough.webp" x="-58" y="-24" width="116" height="24" preserveAspectRatio="none"/>`;
 const FOOD = ["bread","cupcake","apple","fish","croissant","cookies"], HATS = Object.keys(HEAD).concat(Object.keys(FACE));
 const isFriend = t => t.type in FRIENDS;
 const wearsHats = t => isFriend(t) || t.type === "gull" || t.type in PETS;
@@ -318,7 +319,7 @@ svg.addEventListener("pointermove", e => {
   if (Math.hypot(p.x-d.sx,p.y-d.sy) > 8) d.moved = true;
   const x = Math.max(30,Math.min(970,p.x+d.dx)), y = Math.max(50,Math.min(742,p.y+d.dy));
   carry(d.t.id, x-d.t.x, y-d.t.y);  // whatever is on it comes along
-  d.t.x = x; d.t.y = y; place(d.t);
+  d.t.x = x; d.t.y = y; place(d.t); roll(d.t);
 });
 function drop(e){
   const d = drags.get(e.pointerId); if (!d) return;
@@ -383,7 +384,15 @@ function surfaceUnder(t,others){
     .filter(({o,y})=>Math.abs(t.x-o.x)<Math.max(widthOf(o)*.48,40) && t.y>=y-80 && t.y<=Math.min(o.y-8,y+55));
   return tops.sort((a,b)=>Math.abs(t.y-a.y)-Math.abs(t.y-b.y))[0];
 }
+/* rolling the pin over dough flattens it */
+function roll(pin){
+  if (pin.type!=="rollingpin") return;
+  for (const d of S.things) if (d.type==="dough" && visible(d) && Math.abs(d.x-pin.x)<55 && Math.abs(d.y-pin.y)<45){
+    d.type = "flatdough"; if (nodes.has(d.id)) node(d); pop(d.x,d.y-45,"Rolled flat!",26); tone(220,.25); save();
+  }
+}
 function land(t){
+  roll(t);
   const x = t.x, y = t.y;
   settle(t);
   if (!S.things.includes(t)) return letGo(t.id);
@@ -415,8 +424,8 @@ function settle(t){
       setTimeout(()=>bounce(eater.id),0); return;
     }
   }
-  if (S.place==="bakery" && t.type==="dough" && !S.baking && t.x>700 && t.y>330){
-    remove(t); S.baking = true; jingle([262,330]);
+  if (S.place==="bakery" && (t.type==="dough" || t.type==="flatdough") && !S.baking && t.x>700 && t.y>330){
+    remove(t); S.baking = t.type; jingle([262,330]);
     setTimeout(bakeDone,4000); return;
   }
   if (S.place==="cottage" && t.type==="keys" && !S.chest && t.x>780 && t.y>450){
@@ -442,7 +451,8 @@ function settle(t){
   tone(330,.08);
 }
 function bakeDone(){
-  S.baking = false; spawn("bread",680,645,"bakery"); found("bake"); jingle([784,988,1175]); render();
+  const flat = S.baking==="flatdough";  // flat dough comes out as cookies
+  S.baking = false; spawn(flat?"cookies":"bread",680,645,"bakery"); if (!flat) found("bake"); jingle([784,988,1175]); render();
 }
 
 /* ---------- secrets panel ---------- */
