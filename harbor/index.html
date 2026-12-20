@@ -646,7 +646,7 @@ function newScoopOrder(){
 function orderCard(){
   if (!S.scoopOrder) newScoopOrder();
   const o = S.scoopOrder;
-  if (o.served) return tag(500,80,"Yummy! ★",240);
+  if (o.served) return rect(330,40,340,110,"#fff6e6",20) + text(500,88,MOODS[o.served].words,32,"#4a2030") + text(500,128,o.served===3 ? "+1 coin" : "Next time: "+o.missed.join(", "),20,"#4a2030");
   const fake = {type:o.dish, scoops:o.scoops, drizzle:o.drizzle, tops:o.top ? [o.top] : []};
   const lines = [o.dish==="cone" ? "In a cone" : "In a cup", o.scoops.map(i=>FLAVORS[i]).join(" + "),
     o.drizzle ? SAUCES[o.drizzle][1] : "No sauce", o.top ? TOPS[o.top][2]+" on top" : "No topping"];
@@ -657,20 +657,30 @@ const spotArt = () => `<g pointer-events="none"><ellipse cx="${SPOT.x}" cy="${SP
 function buyerArt(){
   if (!S.scoopOrder) newScoopOrder();
   const o = S.scoopOrder, [h,w] = PEOPLE[o.who];
-  return `<image href="img/p/${o.who}.webp" x="${BUYER.x-w/2}" y="${BUYER.y-h}" width="${w}" height="${h}"/>` + tag(BUYER.x,BUYER.y-h-30,o.served?"Thank you!":"My order!",150);
+  return `<image href="img/p/${o.who}.webp" x="${BUYER.x-w/2}" y="${BUYER.y-h}" width="${w}" height="${h}"/>` + (o.served ? face(o.served,BUYER.x,BUYER.y-h-52) : tag(BUYER.x,BUYER.y-h-30,"My order!",150));
+}
+/* how the customer feels: told apart by the mouth and eyes, and by the words, not by colour */
+const MOODS = {3:{words:"Yummy! ★", notes:[523,659,784,1047]}, 2:{words:"Pretty good!", notes:[523,659]}, 1:{words:"Hmm, okay.", notes:[392,330]}};
+function face(level,x,y){
+  const ink = 'stroke="#4a2030" stroke-width="6" stroke-linecap="round" fill="none"';
+  const eyes = level===3 ? `<path d="M-24,-10 q9,-14 18,0 M6,-10 q9,-14 18,0" ${ink}/>` : `<circle cx="-15" cy="-12" r="6" fill="#4a2030"/><circle cx="15" cy="-12" r="6" fill="#4a2030"/>`;
+  const mouth = level===3 ? `<path d="M-24,8 Q0,44 24,8 Z" fill="#4a2030"/>` : level===2 ? `<path d="M-22,12 Q0,30 22,12" ${ink}/>` : `<path d="M-19,18 L19,18" ${ink}/>`;
+  return `<g transform="translate(${x},${y})"><circle r="46" fill="#ffe27a" stroke="#4a2030" stroke-width="5"/>${eyes}${mouth}</g>`;
 }
 function serveScoops(t){
-  const o = S.scoopOrder, head = BUYER.y-PEOPLE[o.who][0]-60;
+  const o = S.scoopOrder;
   if (!o || o.served) return false;
   const tops = [...new Set((t.tops||[]).map(k=>TOPS[k][0]))];
-  const wrong = CONES.includes(t.type) !== (o.dish==="cone") ? (o.dish==="cone" ? "In a cone, please" : "In a cup, please")
-    : String([...(t.scoops||[])].sort()) !== String([...o.scoops].sort()) ? "Check the flavors"
-    : (t.drizzle||null) !== o.drizzle ? "Check the sauce"
-    : String(tops) !== String(o.top ? [TOPS[o.top][0]] : []) ? "Check the topping" : "";
-  if (wrong){ pop(BUYER.x-60,head,wrong,28); tone(220,.3); t.x = 690; t.y = 336; return true; }
-  letGo(t.id); remove(t); o.served = true; S.coins = (S.coins||0)+1;
-  pop(BUYER.x-60,head,"Yummy! ★ +1 coin",30); fx("hearts",BUYER.x,head+60); fx("confetti",500,260,100); jingle([523,659,784,1047]);
-  setTimeout(()=>{ newScoopOrder(); jingle([784,988]); render(); },2500);
+  const checks = [[CONES.includes(t.type) === (o.dish==="cone"), o.dish==="cone" ? "cone" : "cup"],
+    [String([...(t.scoops||[])].sort()) === String([...o.scoops].sort()), "flavors"],
+    [(t.drizzle||null) === o.drizzle, "sauce"], [String(tops) === String(o.top ? [TOPS[o.top][0]] : []), "topping"]];
+  const missed = checks.filter(c=>!c[0]).map(c=>c[1]), right = checks.length-missed.length;
+  // everything right is happy, most of it is a smile, otherwise a so-so face; an empty one is never better than so-so
+  o.served = !t.scoops?.length ? 1 : !missed.length ? 3 : right>=2 && checks[1][0] ? 2 : 1;
+  o.missed = missed;
+  letGo(t.id); remove(t); MOODS[o.served].notes.forEach((f,i)=>tone(f,.14,i*.11));
+  if (o.served===3){ S.coins = (S.coins||0)+1; fx("hearts",BUYER.x,BUYER.y-200); fx("confetti",500,260,100); }
+  setTimeout(()=>{ newScoopOrder(); tone(784,.1); tone(988,.1,.08); render(); },3500);
   return true;
 }
 /* ---------- the build spot: one cone or cup at a time, made where everyone can see it ---------- */
@@ -1391,6 +1401,7 @@ if (!S.diner){ S.diner = true; dinerIn((type,place,x,y)=>S.things.push(make(type
 
 if (S.baking) setTimeout(bakeDone,1000);
 if (S.oven) setTimeout(pizzaDone,1000);
+if (S.scoopOrder?.served) delete S.scoopOrder;
 S.place = "map";
 render();
 </script>
