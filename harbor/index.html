@@ -798,12 +798,12 @@ function glowArt(t){
 }
 function darkness(){
   $("dark")?.remove();
-  if (!S.dark || !/^(lab|bunker)/.test(S.place)) return;
+  if (!(S.dark || TDARK.includes(S.place)) || !/^(lab|bunker|tun)/.test(S.place)) return;
   const g = document.createElementNS(NS,"g"); g.id = "dark"; g.setAttribute("pointer-events","none");
   g.innerHTML = rect(0,0,1000,660,"#0b1238",0,'style="stroke:none;opacity:.74"') + S.things.filter(t=>t.place===S.place && glows(t)).map(t=>
     `<g transform="translate(${t.x},${t.y})">${glowArt(t)}</g>`).join("")
     + S.things.filter(t=>t.place===S.place && LIT.includes(t.type)).map(t=>`<g transform="translate(${t.x},${t.y})">${[120,85,55].map(r=>`<circle cy="${-heightOf(t)*.45}" r="${r}" fill="#ffd978" opacity=".16"/>`).join("")}${ART[t.type](t)}</g>`).join("")
-    + lightSwitch();
+    + (S.place.startsWith("tun") ? "" : lightSwitch());
   $("fx").before(g);
 }
 /* a tap that does something */
@@ -1311,12 +1311,61 @@ function openAid(k,n=0,hint=""){
   });
 }
 /* ---------- the hideout under the street ---------- */
+const TUN = ["Canal steps","Arch hall","Crossing","Brick passage","Cache room","Gate hall","Grate shaft","Dark tunnel","Black pipe","Harbor drain","Long tunnel","Vault","Garden drain"];
+Object.assign(DOORS, {bunker0:[[885,"bunker1"],[115,"tun0"]], tun0:[[885,"bunker0"],[115,"tun1"]], tun1:[[885,"tun0"],[115,"tun2"]], tun2:[[885,"tun1"],[115,"tun3"]], tun3:[[885,"tun2"],[115,"tun4"]], tun4:[[885,"tun3"],[115,"tun5"]], tun5:[[885,"tun4"],[115,"tun6"]], tun6:[[885,"tun5"],[115,"tun10"]], tun10:[[885,"tun6"],[115,"tun11"]], tun11:[[885,"tun10"],[115,"tun12"]], tun12:[[885,"tun11"]], tun7:[[885,"tun2"],[115,"tun8"]], tun8:[[885,"tun7"],[115,"tun9"]], tun9:[[885,"tun8"]]});
+const TEXIT = {tun0:["cottage","Cottage",280], tun6:["bakery","Bakery",480], tun9:["dock","Dock",190], tun12:["beach","Beach",330]};
+const HATCH = {cottage:["tun0","h_trap",275,640,80,"xquilt"], bakery:["tun6","h_green",540,640,90,"xsack"], dock:["tun9","h_grate",410,520,90,"barrel"], beach:["tun12","h_manhole",470,630,100,"beachtowel"]};
+const TDARK = ["tun7","tun8"];
+const haveKey = () => S.things.some(o=>o.type==="xkey" && (o.place==="bag" || o.place===S.place));
+const isLocked = (a,b) => a==="tun5" && b==="tun6" && !(S.gate && S.gate.g1);
+function unlock(){ S.gate = S.gate||{}; S.gate.g1 = 1; jingle([784,1047,1319]); pop(500,330,"Click! The gate opens!",30); }
+function tunDraw(i){
+  S.seen = S.seen||{}; S.seen["tun"+i] = 1;
+  const id = "tun"+i, d = DOORS[id], to = (j,x,label) => `<g class="tap" data-act="${j}">${tag(x,95,label,230)}</g>`, nm = j => j==="bunker0" ? "Hideout tunnel" : TUN[+j.slice(3)];
+  const right = d.find(e=>e[0]>500), left = d.find(e=>e[0]<500), ex = TEXIT[id];
+  let o = bg(id) + (left ? to(left[1],130,"◀ "+nm(left[1])) : "") + (right ? to(right[1],870,nm(right[1])+" ▶") : "")
+    + `<g class="tap" data-act="tmap">${tag(500,150,"🗺 Tunnel map",190)}</g>`;
+  if (id==="tun2") o += `<g class="tap" data-act="tun7">${tag(500,205,"▼ Side tunnel",190)}</g>`;
+  if (id==="tun7") o += `<g class="tap" data-act="tun2">${tag(500,205,"▲ Back to the Crossing",250)}</g>`;
+  if (ex) o += `<g class="tap" data-act="exit">${hot("exit",ex[2]-55,120,110,380)}${tag(ex[2],255,"▲ Up to "+ex[1],190)}</g>`;
+  if (id==="tun1" && !S.tk) o += `<g class="tap" data-act="brick">${hot("brick",560,230,150,150)}${tag(635,300,"Wiggly brick",160)}</g>`;
+  if (id==="tun5"){ const op = S.gate && S.gate.g1; o += `<g class="tap" data-act="gate">${pic(op?"h_vault_o":"h_vault",40,300,op?250:180,op?176:171)}${tag(130,495,op?"🔓 Open":"🔒 Locked",140)}</g>`; }
+  if (TDARK.includes(id) && !S.things.some(t=>t.place===id && LIT.includes(t.type))) o += tag(500,300,"It's dark! Tap a lantern or torch",380);
+  return o;
+}
+function tunMap(){
+  const T = 76, X0 = 82, Y0 = 215;
+  // [col,row,tile,mirror]  tiles are the top-down pieces: 0/1 straight, 2 upright, 4 bend, 9 T, 10 alcove, 11 dead end
+  const P = {bunker0:[10,0,11,0], tun0:[9,0,0,0], tun1:[8,0,1,0], tun2:[7,0,9,0], tun3:[6,0,0,0], tun4:[5,0,10,0], tun5:[4,0,1,0], tun6:[3,0,0,0], tun10:[2,0,1,0], tun11:[1,0,10,0], tun12:[0,0,11,1], tun7:[7,1,2,0], tun8:[7,2,4,0], tun9:[6,2,11,1]};
+  const seen = id => id==="bunker0" || (S.seen && S.seen[id]);
+  const cx = id => X0 + P[id][0]*T + T/2, cy = id => Y0 + P[id][1]*T + T/2;
+  let a = text(500,120,"Tunnels you have walked show up here. The star is you!",22,"#6a4a3a") + rect(X0-8,Y0-8,11*T+16,3*T+16,"#2a1a14",14);
+  for (const [id,[c,r,t,m]] of Object.entries(P)){
+    const x = X0+c*T, y = Y0+r*T;
+    if (seen(id)){
+      a += `<g ${m?`transform="translate(${2*x+T},0) scale(-1,1)"`:""}><image href="img/tl${t}.jpg" x="${x}" y="${y}" width="${T}" height="${T}"/></g>`;
+      const here = id===S.place;
+      if (here) a += `<circle cx="${x+T/2}" cy="${y+T/2}" r="17" fill="#fff6e6" stroke="#4a2030" stroke-width="4"/>${text(x+T/2,y+T/2+9,"★",24,"#4a2030")}`;
+      const ex = TEXIT[id]; if (ex) a += `<g>${rect(x-2,y-34,T+4,28,"#fff6e6",10)}${text(x+T/2,y-14,"⬆ "+ex[1],15,"#4a2030")}</g>`;
+    } else a += `<rect x="${x}" y="${y}" width="${T}" height="${T}" fill="#3a2a22" stroke="#8a6a4a" stroke-width="2" stroke-dasharray="6 5"/>${text(x+T/2,y+T/2+9,"?",26,"#c9a98a")}`;
+  }
+  a += text(X0+4*T,Y0+T+26,S.gate && S.gate.g1 ? "🔓 Gate open" : "🔒 Locked gate",20,"#4a2030");
+  a += text(500,Y0+3*T+60,`Rooms found: ${Object.keys(P).filter(seen).length} of ${Object.keys(P).length}`,26,"#4a2030");
+  peek("Tunnel map",a);
+}
+function tunIn(add){
+  const at = (i,list) => list.forEach(([type,x,y=545])=>add(type,"tun"+i,x,y));
+  at(0,[["xfrog",420],["xtincan",640]]); at(1,[["xlantern",300],["barrel",760]]); at(2,[["xturtle",500],["xlantern",230]]);
+  at(3,[["xtrunk",420]]); at(4,[["xtrunk",600],["xcoins",300]]); at(5,[["xmushroom",300]]); at(6,[["xtoolbox",520]]);
+  at(7,[["xtorch",650]]); at(8,[["xtrunk",520]]); at(9,[["xmousew",300],["xrat",640]]); at(10,[["xlantern",500]]); at(11,[["xtrunk",300],["xtrunk",560]]); at(12,[["xtrunk",450]]);
+}
 const BUNKER = ["Sewer tunnel","Bunk room","Hideout kitchen","Clubhouse","Workshop","Mouse den"];
 const manhole = (x,y) => `<g ${stroke}><ellipse cx="${x}" cy="${y}" rx="46" ry="24" fill="#8b8f9c"/><ellipse cx="${x}" cy="${y}" rx="34" ry="17" fill="#6d7280"/>`
   + `<path d="M${x-22},${y-6} h44 M${x-28},${y+1} h56 M${x-22},${y+8} h44" fill="none"/></g>`;
 function bunkerDraw(i){
   const to = (j,x,label) => `<g class="tap" data-act="bunker${j}">${tag(x,95,label,220)}</g>`;
   return bg("bunker"+i) + `<g class="tap" data-act="lights">${lightSwitch()}</g>`
+    + (i===0 ? `<g class="tap" data-act="tun0">${tag(130,95,"◀ Deep tunnels",230)}</g><g class="tap" data-act="tmap">${tag(640,150,"🗺 Tunnel map",190)}</g>` : "")
     + (i===0 ? `<g class="tap" data-act="climbup">${hot("climbup",385,180,85,390)}${tag(420,215,"▲ Up to town",170)}</g>`
         + `<g class="tap" data-act="sewerfish">${tag(110,480,"Tap to fish",150)}</g>` : "")
     + (i>0 ? to(i-1,130,"◀ "+BUNKER[i-1]) : "") + (i<5 ? to(i+1,870,BUNKER[i+1]+" ▶") : "");
@@ -1339,6 +1388,7 @@ const SPOTS = [
   ["bakery","Bakery",790,272,180,215], ["market0","Grocery",945,355,255,205], ["studio0","Movie Set",1232,182,430,380], ["dock","Dock",5,478,345,380], ["arcade0","Arcade",549,40,227,198], ["beach","Beach",1020,645,630,285], ["lab0","Science lab",1470,45,175,115]];
 const ARCADE = ["Claw corner","Game hall","Prize counter"];
 const PLACES = {
+  ...Object.fromEntries(TUN.map((n,i)=>["tun"+i, {name:n, icon:"🕳️", hide:true, floors:[[0,1000,545]], draw: () => tunDraw(i)}])),
   ...Object.fromEntries(BUNKER.map((n,i)=>["bunker"+i, {name:i?n:"Underground", icon:"🕳️", hide:i>0, floors:[[0,1000,645]],
     ...(i===0 ? {water:{top:520,bottom:700,right:215}} : {}), draw: () => bunkerDraw(i)}])),
   ...Object.fromEntries(HOSP.map((n,i)=>["hosp"+i, {name:i?n:"Hospital", icon:"🏥", hide:i>0, floors:[[0,1000,645]], draw: () => hospDraw(i)}])),
@@ -1747,7 +1797,18 @@ function drawScene(){
   const onMap = S.place === "map";
   $("stage").setAttribute("viewBox", onMap ? "0 0 1672 941" : "0 0 1000 750");
   $("bag").style.display = $("box").style.display = onMap ? "none" : "";
-  $("scene").innerHTML = PLACES[S.place].draw(S); }
+  $("scene").innerHTML = PLACES[S.place].draw(S) + hatchArt(S.place); }
+function checkHatch(){
+  const h = HATCH[S.place]; if (!h || !S.cov || S.hatch[S.place]) return;
+  if (S.things.some(t=>t.place===S.place && !isFriend(t) && !(t.type in PEOPLE) && !(t.type in PETS) && !["gull","crab","starfish"].includes(t.type) && Math.abs(t.x-h[2])<h[4]*.7 && Math.abs(t.y-h[3])<h[4]*.6)) return;
+  S.hatch[S.place] = 1; jingle([392,523,659,784]); pop(h[2],h[3]-70,"A secret hatch!",32); $("scene").innerHTML = PLACES[S.place].draw(S) + hatchArt(S.place);
+}
+function hatchArt(p){
+  const h = HATCH[p]; if (!h) return "";
+  S.hatch = S.hatch||{};
+  if (!S.hatch[p]) return "";
+  return `<g class="tap" data-act="hatch"><image href="img/${h[1]}_o.webp" x="${h[2]-h[4]*.8}" y="${h[3]-h[4]*.5}" width="${h[4]*1.6}" height="${h[4]}" preserveAspectRatio="xMidYMid meet"/></g>`;
+}
 function drawThings(){
   const shown = S.things.filter(visible).sort((a,b)=>depth(a)-depth(b)), els = shown.map(node), front = PLACES[S.place].front;
   if (front){
@@ -1762,6 +1823,7 @@ function render(){
   $("count").textContent = `${S.found.length}/${Object.keys(SECRETS).length}`;
   save();
   darkness();
+  checkHatch();
 }
 $("bag").innerHTML = rect(6,662,988,82,"#fbe3b8",24) + pic("bag",884,668,70,62) + text(919,739,"Backpack",18);
 for (const [k,p] of Object.entries(PLACES)){
@@ -1799,6 +1861,12 @@ let fishing = false;
 let climbed = false;  // the tap that climbs the ladder must not also pick a place on the map
 const ACTS = {
   ...Object.fromEntries([0,1,2,3,4,5].map(i=>["bunker"+i, ()=>{ drags.clear(); S.place = "bunker"+i; tone(440+i*60); }])),
+  ...Object.fromEntries([...Array(13).keys()].map(i=>["tun"+i, ()=>{ const id = "tun"+i; if (isLocked(S.place,id)){ if (haveKey()) unlock(); else { pop(500,330,"Locked! Find a key",30); tone(150,.2); return; } } drags.clear(); S.place = id; tone(330+i*25); }])),
+  tmap(){ tunMap(); },
+  gate(){ if (S.gate && S.gate.g1) return; if (haveKey()) unlock(); else { pop(500,330,"Locked! A key is hidden somewhere",28); tone(150,.2); } },
+  brick(){ S.tk = 1; spawn("xkey",600,545); jingle([523,659]); pop(500,300,"A key was hiding!",30); },
+  exit(){ const ex = TEXIT[S.place]; S.hatch = S.hatch||{}; S.hatch[ex[0]] = 1; drags.clear(); S.place = ex[0]; tone(523); tone(784,.15,.1); },
+  hatch(){ S.hatch = S.hatch||{}; const h = HATCH[S.place]; if (!S.hatch[S.place]){ S.hatch[S.place] = 1; jingle([392,523,659,784]); pop(h[2],h[3]-70,"A secret hatch!",32); return; } drags.clear(); S.place = h[0]; tone(330); tone(247,.15,.1); },
   climbup(){ drags.clear(); climbed = true; S.place = "map"; tone(523); tone(784,.15,.1); },
   sewerfish(){
     const n = pickOne(CANAL);
@@ -1943,7 +2011,7 @@ function drop(e){
   }
   const at = point(e), door = !d.edged && DOORS[S.place]?.find(d=>Math.abs(at.x-d[0])<110 && (S.place.startsWith("market") ? at.y>150 && at.y<215 : at.y<150));
   if (door){
-    drags.clear(); S.place = door[1]; t.place = door[1]; t.x = door[0]<500 ? 800 : 200; t.y = 645;
+    drags.clear(); S.place = door[1]; t.place = door[1]; t.x = door[0]<500 ? 800 : 200; t.y = door[1].startsWith("tun") ? 545 : 645;
     carry(t.id, 0, 0); for (const r of ridersOf(t.id)){ r.place = t.place; if (!r.hand){ r.x = t.x; r.y = t.y-30; } } along(t);
     tone(523); tone(784,.15,.1); render(); bounce(t.id); return;
   }
@@ -2440,6 +2508,8 @@ if (!S.counter2){ S.counter2 = true;  // restock the counter the new way, leavin
   iceIn((type,place,x,y,more)=>{ if (place==="ice1" && !(type in PEOPLE)) S.things.push(Object.assign(make(type,place,x,y),more)); }); render(); }
 // reactions run on timers, which a reload loses: settle anything left mid-way
 for (const t of S.things){ if (t.burn && t.type!=="lspill") t.char = true; for (const k of ["burn","boil","foam","goo","soot","inside","erupt","lava","gush","mood"]) delete t[k]; }
+if (!S.cov){ S.cov = true; S.hatch = S.hatch||{}; for (const [p,h] of Object.entries(HATCH)) if (p!=="beach") S.things.push(make(h[5],p,h[2],h[3])); }
+if (!S.tun){ S.tun = true; S.hatch = S.hatch||{}; S.seen = S.seen||{}; S.gate = S.gate||{}; tunIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); render(); }
 if (!S.bunker){ S.bunker = true; bunkerIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); render(); }
 if (!S.hosp){ S.hosp = true; hospIn((type,place,x,y,m)=>S.things.push(Object.assign(make(type,place,x,y),m))); render(); }
 if (!S.more){ S.more = true; labMore((type,place,x,y,m)=>S.things.push(Object.assign(make(type,place,x,y),m))); render(); }
