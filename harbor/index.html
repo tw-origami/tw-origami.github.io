@@ -316,7 +316,7 @@ const BACK = {4:[[545,995,191],[545,995,278],[545,995,358],[545,995,431],[545,99
 /* shop shelves catch small things only: people and carts stay on the floor. [left, right, height] */
 const rows = (x0,x1,ys) => ys.map(y=>[x0,x1,y]);
 const SHOP_SHELVES = {
-  lab0:[...rows(315,640,[233,292]), ...rows(60,650,[392])], lab1:[...rows(60,940,[500]), ...rows(240,540,[366])], lab2:[...rows(70,450,[362])],
+  lab0:[...rows(315,640,[233,292]), ...rows(60,650,[392]), ...rows(560,960,[500])], lab1:[...rows(60,940,[500]), ...rows(240,540,[366])], lab2:[...rows(70,450,[362])],
   market0:[...rows(70,520,[398,505]), ...rows(575,1000,[345,415,490,560])],
   market1:rows(225,745,[276,345,418,492]),
   market2:rows(255,755,[321,382,439,492]),
@@ -582,12 +582,20 @@ const VESSEL = {lbeaker:[70,.3,.3,.6,.08], lflask:[82,.17,.4,.42,.08], lcyl:[92,
 /* what can go in: [short name, colour, marking] */
 const STUFF = {ldrop:["water","#8fd0f2"], lwater:["water","#8fd0f2"], lbottle:["vinegar","#e8f1c8"], llemon:["lemon","#f7e96a"], lsoda:["soda","#f4f4f4"],
   lsalt:["salt","#e6ecf5"], lsugar:["sugar","#fbf6ea"], ldyeblue:["blue","#3f8fe0"], ldyeyellow:["yellow","#f5cc2e"], ldyepink:["pink","#f0609a"], ldyepurple:["cabbage","#8a5ccf"],
-  lsoap:["soap","#9fe6d0"], lperox:["peroxide","#dfeaf7"], lyeast:["yeast","#d8b880"], loil:["oil","#e8b93a"]};
+  lsoap:["soap","#9fe6d0"], lperox:["peroxide","#dfeaf7"], lyeast:["yeast","#d8b880"], loil:["oil","#e8b93a"], lglue:["glue","#f4f4f4"], lglow:["glow","#c8ff6a"]};
 /* shelf bottles that are drawn here: [label, cap colour, body colour] */
 const BOTTLES = {lwater:["WATER","#3f8fe0","#cfeafa"], lsoap:["SOAP","#2fae8c","#c6f1e4"], lperox:["PEROX","#8a5a3a","#b98a5e"], lyeast:["YEAST","#c98a2a","#f0dcb0"], loil:["OIL","#8a8a2a","#f2cf55"]};
-const DISCOVER = ["Fizzy volcano","Cabbage turns pink","Cabbage turns green","New colour","Oil floats","It dissolved","Foam tower","Boiling","Salt crystals","Caramel","Oil fire","Creature","Frozen","Kaboom","Rinsed","Under the microscope","It grew","Volcano erupts","Light on","Magnet pull","Lava lamp","Mutation chamber"];
+const DISCOVER = ["Fizzy volcano","Cabbage turns pink","Cabbage turns green","New colour","Oil floats","It dissolved","Foam tower","Boiling","Salt crystals","Caramel","Oil fire","Creature","Frozen","Kaboom","Rinsed","Under the microscope","It grew","Volcano erupts","Light on","Magnet pull","Lava lamp","Mutation chamber","Balloon","Geyser","Slime","Giant bubbles","Glow in the dark"];
 const MORPHS = ["monster","giant","tiny","float","dizzy","stripes"];
+/* the grown-up scientists pull a face at what happens: [face middle, face height] as parts of their figure */
+const SCIFACE = {sci0:[.53,.285], sci1:[.49,.27], sci2:[.5,.265], sci3:[.53,.262]};
+const MOOD_OF = {wow:["Oil fire","Geyser","Creature","Mutation chamber","Frozen","Light on","Boiling","Cabbage turns pink","Cabbage turns green","Caramel","Salt crystals","Glow in the dark","Magnet pull"],
+  laugh:["Fizzy volcano","Foam tower","Balloon","Giant bubbles","Slime","Lava lamp","Volcano erupts","It grew","New colour","It dissolved","Rinsed"]};
+function react(mood){
+  for (const o of S.things) if (SCIFACE[o.type] && o.place===S.place && !o.soot){ o.mood = mood; later(5000,o.id,q=>delete q.mood); }
+}
 function discover(k){
+  const mood = Object.keys(MOOD_OF).find(m=>MOOD_OF[m].includes(k)); if (mood) react(mood);
   S.disc = S.disc||[];
   if (S.disc.includes(k)) return;
   S.disc.push(k); setTimeout(()=>{ pop(500,180,"★ Discovery: "+k+"!",30); jingle([523,659,784,1047]); },700);
@@ -603,6 +611,7 @@ function liquidLook(L){
   if (dyes.length){ colour = dyes.length===3 ? "#8a5a3a" : dyes.length===2 ? (!has(L,"pink")?"#4caf50":!has(L,"blue")?"#f5892e":"#8a4fd0") : {blue:"#3f8fe0",yellow:"#f5cc2e",pink:"#f0609a"}[dyes[0]]; }
   else if (has(L,"oil") && L.parts.length===1) colour = "#e8b93a";
   else if (has(L,"sugar") && L.caramel) colour = "#a5601c";
+  if (has(L,"glow")) colour = "#c8ff6a";
   if (has(L,"cabbage")) colour = acid(L) ? "#f0508c" : has(L,"soda") ? "#2fae8c" : "#8a5ccf";
   if (L.parts.length>=3 && !has(L,"cabbage")) mark = "goo";
   return {colour,mark};
@@ -612,6 +621,7 @@ function liquidName(L){
   if (L.frozen) return "frozen "+liquidName({parts:L.parts});
   if (L.caramel) return "caramel";
   if (!L.parts.length) return "";
+  if (has(L,"glow")) return "glow juice";
   if (has(L,"cabbage") && acid(L)) return "PINK (acid)";
   if (has(L,"cabbage") && has(L,"soda")) return "GREEN (base)";
   const dyes = DYES.filter(d=>has(L,d));
@@ -635,7 +645,7 @@ function vesselArt(t){
   return art;
 }
 /* little drawn things: the burner, lighter, extinguisher and hamster */
-const DRAWN = {lburner:52, lmatch:60, lfire:100, lhamster:66, lspill:14, lpaper:50, lshards:34, lwater:70, lplant:95, lvolcano:100, lcircuit:80, lclips:34, llava:80};
+const DRAWN = {lburner:52, lmatch:60, lfire:100, lhamster:66, lspill:14, lpaper:50, lshards:34, lwater:70, lplant:95, lvolcano:100, lcircuit:80, lclips:34, llava:80, lpop:92, lmint:32, lglue:66, lglow:58, lballoon:60, lwandb:72, lslime:42};
 /* a picture from the lab art, standing on its bottom edge */
 const gi = (n,h,cx=0,bottom=0,w=h*1.8) => `<image href="img/g/${n}.webp" x="${cx-w/2}" y="${bottom-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;
 function fxg(n,x,y,h,ms=900){ const g = document.createElementNS(NS,"g"); g.innerHTML = `<g class="float">${gi(n,h,x,y)}</g>`; $("fx").append(g); setTimeout(()=>g.remove(),ms); }
@@ -683,7 +693,7 @@ function thaw(t){
 }
 const inFreezer = t => S.place==="lab2" && t.x>670 && t.x<825 && t.y<470 && t.y>200;
 /* slime colour that matches a liquid */
-const GOO = {"#4caf50":"green","#f0609a":"pink","#f0508c":"pink","#8a4fd0":"purple","#8a5ccf":"purple","#3f8fe0":"blue","#a9dcf5":"blue","#f5892e":"orange","#f5cc2e":"yellow","#e8b93a":"yellow","#2fae8c":"teal","#8a5a3a":"black"};
+const GOO = {"#4caf50":"green","#f0609a":"pink","#f0508c":"pink","#8a4fd0":"purple","#8a5ccf":"purple","#3f8fe0":"blue","#a9dcf5":"blue","#f5892e":"orange","#f5cc2e":"yellow","#e8b93a":"yellow","#2fae8c":"teal","#8a5a3a":"black","#c8ff6a":"green"};
 /* play a row of pictures as one little animation */
 function anim(frames,x,y,h,step=170,hold=500){
   const g = document.createElementNS(NS,"g"); $("fx").append(g);
@@ -693,13 +703,67 @@ function anim(frames,x,y,h,step=170,hold=500){
 const steps = (n,k) => Array.from({length:k},(_,i)=>n+i);
 /* things with a burnt picture of their own */
 const BURNT = [[/^(red|green)?apple$/,"charapple"], [/bread$|^loaf$/,"chartoast"], [/crate$/,"charwood"], [/^lpaper$/,"charpaper"]];
+const label = (str,y=16) => text(0,y,str,12,'#fff" stroke="#4a2030" stroke-width="4" paint-order="stroke');
+ART.lpop = t => gi("pop"+(t.gush|0),[96,108,140,172][t.gush|0]);
+ART.lmint = () => `<g ${stroke}>${[[-12,-9],[12,-9],[0,-22]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="12" ry="9" fill="#fff"/>`).join("")}</g>` + label("mints",12);
+ART.lglue = () => `<g ${stroke}><path d="M-6,-66 h12 l4,16 h-20z" fill="#f5892e"/><rect x="-20" y="-50" width="40" height="50" rx="9" fill="#fff"/></g>` + text(0,-20,"GLUE",13,"#4a2030");
+ART.lglow = () => `<g ${stroke}><rect x="-10" y="-58" width="20" height="10" fill="#4a2030"/><rect x="-20" y="-48" width="40" height="48" rx="12" fill="#c8ff6a"/></g>` + text(0,-20,"GLOW",12,"#4a2030");
+/* the balloon on a flask: 0 floppy, then three sizes; its neck sits on the rim */
+const balloon = (top,k) => k ? gi("bal"+k,[0,48,76,116][k],0,top+8) : gi("bal0",46,-14,top+30);
+ART.lballoon = () => `<g ${stroke}><path d="M-8,0 h16 l-2,-20 q22,-10 14,-28 q-8,-18 -28,-8 q-14,12 4,26 q10,6 -2,14z" fill="#e4695e"/></g>` + label("balloon",12);
+ART.lwandb = () => `<g fill="none" stroke="#8a4fd0" stroke-width="7" stroke-linecap="round"><path d="M0,-4 v-38"/><circle cx="0" cy="-57" r="15"/></g>` + label("bubble wand",12);
+/* each tap pulls the slime into its next shape: [picture, width, height] */
+const PULL = {round:[["sg0",82,60],["sg1",132,46],["sg2",172,26],["sg3",150,36]], tall:[["sp0",104,60],["sp1",104,98],["sp2",104,108],["sp3",134,46]]};
+const HUE = {blue:110, purple:180, yellow:-45, orange:-75, teal:65, black:0};
+ART.lslime = t => { const c = t.colour||"green", set = c==="pink" ? "tall" : "round", [n,w,h] = PULL[set][t.stretch|0];
+  const tint = c==="black" ? "grayscale(1) brightness(.6)" : HUE[c] ? `hue-rotate(${HUE[c]}deg)` : "";
+  return `<g style="filter:${tint}">${gi(n,h,0,0,w)}</g>` + label("slime ("+c+")"); };
+/* soap bubbles drifting up from the wand */
+function bubbles(x,y){
+  for (let i=0;i<14;i++) setTimeout(()=>{ const g = document.createElementNS(NS,"g"), r = 16+Math.random()*30, bx = x+(Math.random()-.5)*260;
+    const pic = ["bub_small","bub_small","bub_big","bub_drop"][i%4];
+    g.innerHTML = `<g style="transition:transform 3s ease-out">${gi(pic,r*2.2,x,y+r)}</g>`;
+    $("fx").append(g); const inner = g.firstChild;
+    const dx = bx-x, dy = -140-Math.random()*260;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>inner.style.transform = `translate(${dx}px,${dy}px)`));
+    setTimeout(()=>{ tone(900+Math.random()*600,.04); g.innerHTML = gi("bub_pop",r*2.6,x+dx,y+dy+r); },3000);
+    setTimeout(()=>g.remove(),3300); }, i*130);
+
+}
+const lightSwitch = () => rect(462,50,76,128,"transparent",6,'style="stroke:none"') + gi(S.dark?"gl_sw_off":"gl_sw_on",96,500,148) + label(S.dark?"Lights: off":"Lights: on",168).replace('x="0"','x="500"');
+/* lights out: the room goes dark and anything with glow juice in it shines */
+const glows = t => t.liq?.parts.includes("glow") || t.type==="lslime" && t.glow;
+function glowArt(t){
+  const L = t.liq, tone_ = L && (has(L,"cabbage") || has(L,"pink")) ? "purple" : L && has(L,"blue") ? "teal" : "green";
+  const halo = [70,52,36].map(r=>`<circle cx="0" cy="${-heightOf(t)*.45}" r="${r}" fill="${{purple:"#d58aff",teal:"#4fe8ee",green:"#c8ff6a"}[tone_]}" opacity=".2"/>`).join("");
+  // a flask has its own glowing picture; the rest keep their shape inside a halo
+  return halo + (t.type==="lflask" ? gi("gl_flask_"+tone_,heightOf(t)*1.3,0,heightOf(t)*.1) : labWrap(t,ART[t.type](t))) + gi("gl_sparks",50,28,-heightOf(t)*.7);
+}
+function darkness(){
+  $("dark")?.remove();
+  if (!S.dark || !/^lab/.test(S.place)) return;
+  const g = document.createElementNS(NS,"g"); g.id = "dark"; g.setAttribute("pointer-events","none");
+  g.innerHTML = rect(0,0,1000,660,"#0b1238",0,'style="stroke:none;opacity:.74"') + S.things.filter(t=>t.place===S.place && glows(t)).map(t=>
+    `<g transform="translate(${t.x},${t.y})">${glowArt(t)}</g>`).join("")
+    + lightSwitch();
+  $("fx").before(g);
+}
+/* a tap that does something */
+function labPoke(t){
+  if (t.type==="lslime"){ t.stretch = ((t.stretch|0)+1)%4; tone([330,260,200,420][t.stretch],.18); render(); pop(t.x,t.y-130,["Squish!","Stretch!","Streeeetch!","Snap!"][t.stretch],24); }
+  if (SCIFACE[t.type]){ t.mood = "laugh"; later(3000,t.id,q=>delete q.mood); render(); }
+}
+/* the second lot of lab gear (also for games saved before it) */
+function labMore(add){
+  for (const [n,x] of [["lballoon",600],["lpop",668],["lmint",735],["lglue",800],["lwandb",872],["lglow",940]]) add(n,"lab0",x,500,STUFF[n]?{stock:true}:{});
+}
 /* everything that can happen to a thing also shows on it */
 function labWrap(t,art){
   const n = NOTES.findIndex(n=>n[1]===t.type && "lab"+n[0]===t.place);
   if (n>=0 && !(S.notes||[]).includes(n)) art += paper(t.type==="lburner"?30:22,-10,.4,"");
-  if (!t.liq && !t.morph && !t.burn && !t.char && !t.soot && !t.boil && !t.foam && !t.frozen && !t.goo) return art;
+  if (!t.liq && !t.morph && !t.burn && !t.char && !t.soot && !t.boil && !t.foam && !t.frozen && !t.goo && !t.balloon && !t.mood) return art;
   const h = heightOf(t);
-  let ownBurn = false; // it has its own burnt picture, so no smudges over it
+  let ownBurn = !!SCIFACE[t.type] && !t.char; // it has its own burnt picture or face, so no smudges over it
   if (t.char || t.soot){
     const swap = t.char ? (BURNT.find(([re])=>re.test(t.type))||[])[1] : t.type==="lbeaker" && !t.liq ? "charbeaker" : null;
     if (swap){ art = gi(swap,Math.max(40,h)); ownBurn = true; }
@@ -722,6 +786,14 @@ function labWrap(t,art){
   if (t.boil) art += `<g class="bob">${gi("steam",70,0,-h*.85)}</g>`;
   if (t.foam) art += `<g class="bob">${gi("foam3",t.foam===2?110:60,0,-h*.7,t.foam===2?170:100)}</g>`;
   if (t.char) art = gi("scorch",30,0,12,Math.max(90,widthOf(t)*1.5)) + art + gi("ashpile",22,24,8) + `<g class="bob" opacity=".85">${gi("sootsmoke",52,8,-h*.85)}</g>` + text(0,-h-8,"burned",14,'#fff" stroke="#4a2030" stroke-width="4" paint-order="stroke');
+  const mood = SCIFACE[t.type] && (t.soot ? "sooty" : t.mood);
+  if (mood){
+    const [fw,fh] = PEOPLE[t.type].slice(1,2).concat(PEOPLE[t.type][0]), [mx,k] = SCIFACE[t.type], size = fh*k;
+    const face = (x,y,z) => `<image href="img/p/${t.type}_${mood}.webp" x="${x-z/2}" y="${y}" width="${z}" height="${z}" preserveAspectRatio="xMidYMax meet"/>`;
+    // standing: the new face goes on; in any other pose it pops up beside them
+    art += art.includes(t.type+".webp") ? face(fw*(mx-.5),-fh-1,size) : `<g class="float"></g>` + circ(fw*.55,-h-6,30,"#fff6e6") + face(fw*.55,-h-32,52);
+  }
+  if (t.balloon) art += balloon(-h, t.balloon-1);
   if (t.goo) art += gi("drip_"+t.goo,h*.34,0,-h*.66);
   if (VESSEL[t.type] && t.liq && liquidLook(t.liq).mark==="goo" && !t.liq.frozen) art += gi("drip_"+(has(t.liq,"cabbage")?"purple":"rainbow"),h*.5,0,-h*.45);
   if (t.frozen) art += iceOver(t);
@@ -746,6 +818,12 @@ function addStuff(v,k){
   L.parts.push(k); tone(520,.08); tone(660,.08,.07);
   const top = v.y-heightOf(v);
   if (L.parts.length>=7) return kaboom(v);
+  if (has(L,"glue") && has(L,"soap")){
+    const p = spawn("lslime",Math.max(40,v.x-72),v.y,v.place); p.colour = DYES.some(d=>has(L,d)) || has(L,"glow") || has(L,"cabbage") ? GOO[liquidLook(L).colour]||"green" : "green"; p.glow = has(L,"glow");
+    delete v.liq; discover("Slime"); anim(steps("rise",3),p.x,p.y,70); pop(p.x,p.y-80,"Slime! Tap it",28); return;
+  }
+  if (k==="glow"){ discover("Glow in the dark"); pop(v.x,top-20,"Turn off the lights!",24); }
+  if (v.balloon && has(L,"soda") && acid(L)){ v.balloon = 2; [3,4].forEach((n,i)=>later(600*(i+1),v.id,q=>{ if (q.balloon) q.balloon = n; })); discover("Balloon"); anim(steps("gbubbles",4),v.x,v.y-20,60); jingle([330,440,554,659]); pop(v.x,top-120,"It blew up the balloon!",26); return; }
   if (k==="water" && v.burn) return;
   if ((k==="soda" && hadAcid) || ((k==="vinegar"||k==="lemon") && hadSoda)){
     discover("Fizzy volcano"); anim(steps(liquidLook(L).colour==="#f0508c"?"erupt_pink":"erupt_green",4),v.x,v.y-heightOf(v)*.6,130); anim(["fizz"],v.x,v.y-heightOf(v)*.6,110,0,900); v.foam = 1; pop(v.x,top-40,"FIZZ!",34); tone(1500,.5,0,.05,"sawtooth");
@@ -866,7 +944,30 @@ function readNote(i){
   game = {box, svg:box.firstElementChild, timer:0};
   box.querySelector(".shut").onpointerdown = closeGame;
 }
+/* a trash can in each lab room: [middle, floor] */
+const BINS = {lab0:[50,645], lab1:[72,430], lab2:[905,430]};
+const binArt = place => { const [x,y] = BINS[place];
+  return `<g ${stroke}><path d="M${x-32},${y-78} h64 l-7,78 h-50z" fill="#b9c0cc"/><rect x="${x-40}" y="${y-90}" width="80" height="13" rx="6" fill="#8b93a8"/><path d="M${x-10},${y-90} v-8 h20 v8" fill="none"/></g>` + text(x,y-34,"TRASH",15,"#4a2030"); };
+/* throw it away; a piece of lab gear is swapped for a clean one, so nothing needed is ever lost */
+function trash(t){
+  const stock = []; const add = (type,place,x,y,more) => stock.push({type,place,x,y,more}); labStock(add); labMore(add);
+  letGo(t.id); remove(t); tone(200,.25); tone(140,.2,.1); pop(BINS[S.place][0],BINS[S.place][1]-120,"Thrown away",24);
+  const home = stock.find(o=>o.type===t.type);
+  if (home && !SCIFACE[t.type] && !S.things.some(o=>o.type===t.type && /^lab/.test(o.place))) S.things.push(Object.assign(make(home.type,home.place,home.x,home.y),home.more));
+}
 function labLand(t,others){
+  const bin = BINS[S.place];
+  if (bin && !isFriend(t) && t.type!=="lhamster" && Math.abs(t.x-bin[0])<60 && Math.abs(t.y-Math.min(heightOf(t)/2,30)-(bin[1]-45))<70){ trash(t); return true; }
+  { const gap = o => Math.hypot(t.x-o.x,t.y-o.y-(heightOf(t)-heightOf(o))/2), hit = (type,r) => others.filter(o=>o.type===type && near({x:t.x,y:t.y-heightOf(t)/2},o.x,o.y-heightOf(o)*.5,r)).sort((a,b)=>gap(a)-gap(b))[0];
+    const back = () => { if (t.from) Object.assign(t,{x:t.from.x,y:t.from.y,place:t.from.place}); };
+    if (t.type==="lballoon"){ const f = hit("lflask",80); if (f){ const L = f.liq, fizzing = L && has(L,"soda") && acid(L); f.balloon = fizzing?2:1; if (fizzing){ [3,4].forEach((n,i)=>later(600*(i+1),f.id,q=>{ if (q.balloon) q.balloon = n; })); discover("Balloon"); } pop(f.x,f.y-150,fizzing?"It blew up!":"Now add soda and vinegar",22); tone(500,.2); back(); return true; } }
+    if (t.type==="lmint"){ const b = hit("lpop",90); if (b){ discover("Geyser"); b.gush = 1; [2,3].forEach((n,i)=>later(350*(i+1),b.id,q=>q.gush = n)); anim(["fizz"],b.x,b.y-150,180,0,1500); tone(1400,1,0,.08,"sawtooth"); pop(b.x,b.y-300,"WHOOSH!",40);
+        later(2600,b.id,q=>{ delete q.gush; const p = spawn("lspill",Math.min(950,q.x+60),q.y,q.place); p.colour = "#8a5a3a"; p.splat = true; }); back(); return true; } }
+    if (t.type==="lwandb"){ const v = others.filter(o=>VESSEL[o.type] && o.liq && has(o.liq,"soap")).find(o=>near({x:t.x,y:t.y-40},o.x,o.y-40,90));
+      if (v){ if (has(v.liq,"water")){ discover("Giant bubbles"); bubbles(v.x,v.y-heightOf(v)); } else pop(v.x,v.y-110,"Add some water too",22); back(); return true; } }
+    if (STUFF[t.type]){ const k = STUFF[t.type][0], slime = hit("lslime",60); if (slime && (DYES.includes(k) || k==="glow")){ slime.colour = k==="glow" ? "green" : {blue:"blue",yellow:"yellow",pink:"pink"}[k]; slime.glow = k==="glow"; tone(520,.1); pop(slime.x,slime.y-80,k==="glow"?"Glowing slime!":"New colour!",22);
+        if (S.things.some(o=>o!==t && o.stock && o.type===t.type)) remove(t); else back(); return true; } }
+  }
   if (inFreezer(t)){ t.y = Math.min(445,Math.max(t.y,330)); freeze(t); return true; }
   if (t.frozen) later(10000,t.id,q=>{ if (!(q.place==="lab2" && q.x>670 && q.x<825 && q.y<470)) thaw(q); });
   const n = t.type, lab = S.place.startsWith("lab"), over = (o,r=60) => near({x:t.x,y:t.y-Math.min(heightOf(t)/2,30)},o.x,o.y-heightOf(o)*.5,r);
@@ -905,7 +1006,7 @@ function labLand(t,others){
       const v = best(o=>VESSEL[o.type],50);
       if (v){ const pour = [...t.liq.parts]; delete t.liq; delete t.foam; for (const k of pour) if (v.liq || !v.soot) addStuff(v,k); return true; }
     }
-    if (S.place==="lab0" && t.x<215 && t.y>330 && t.y<470){ if (t.liq || t.soot || t.char){ discover("Rinsed"); pop(t.x,t.y-110,"Splish, clean!",24); anim(steps("splash",3),t.x,t.y-20,70); } delete t.liq; delete t.foam; delete t.burn; delete t.soot; delete t.char; return false; }
+    if (S.place==="lab0" && t.x<215 && t.y>330 && t.y<470){ if (t.liq || t.soot || t.char){ discover("Rinsed"); pop(t.x,t.y-110,"Splish, clean!",24); anim(steps("splash",3),t.x,t.y-20,70); } delete t.liq; delete t.foam; delete t.burn; delete t.soot; delete t.char; delete t.balloon; return false; }
     if (n==="lbeaker" && t.liq?.parts.length && t.y>620){ fxg("tipped",t.x,t.y,50,700); }
   }
   if (lab && n==="lbowl") return false;
@@ -1062,7 +1163,7 @@ const ARCADE = ["Claw corner","Game hall","Prize counter"];
 const PLACES = {
   ...Object.fromEntries([0,1,2].map(i=>["lab"+i, {name:i?["","Experiment table","Microscope room"][i]:"Science lab", icon:"🧪", hide:i>0, floors:[[0,1000,645]],
     ...(i===1 ? {front:{depth:688, art:()=>`<image href="img/labisland.webp" x="48" y="440" width="904" height="252"/>`}} : {}),
-    draw: () => bg("lab"+i) + NOTES.map((n,k)=>n[0]===i?noteArt(n,k):"").join("") + (i===0 ? tag(110,300,"Sink: rinse",140) : "") + (i===2 ? `<g class="tap" data-act="scope">${rect(100,250,300,130,"transparent",6,'style="stroke:none"')}${tag(245,240,"Look closer",150)}</g>` + tag(745,205,"Freezer",110) + gi(S.things.some(o=>o.inside)?"chamberon":"chamber",215,330,648) + tag(330,420,"Mutation chamber",200) : "")
+    draw: () => bg("lab"+i) + binArt("lab"+i) + `<g class="tap" data-act="lights">${lightSwitch()}</g>` + NOTES.map((n,k)=>n[0]===i?noteArt(n,k):"").join("") + (i===0 ? tag(110,300,"Sink: rinse",140) : "") + (i===2 ? `<g class="tap" data-act="scope">${rect(100,250,300,130,"transparent",6,'style="stroke:none"')}${tag(245,240,"Look closer",150)}</g>` + tag(745,205,"Freezer",110) + gi(S.things.some(o=>o.inside)?"chamberon":"chamber",215,330,648) + tag(330,420,"Mutation chamber",200) : "")
       + (i===1 ? `<rect x="534" y="185" width="178" height="112" fill="#23324a"/>` + text(623,230,"Discoveries",22,"#fff") + text(623,268,(S.disc||[]).length+" of "+DISCOVER.length,28,"#ffe27a") + text(623,292,"Notes "+(S.notes||[]).length+" of "+NOTES.length,17,"#fff") : "")
       + (i>0 ? `<g class="tap" data-act="lab${i-1}">${tag(130,95,"◀ "+["Sink bench","Experiment table"][i-1],210)}</g>` : "") + (i<2 ? `<g class="tap" data-act="lab${i+1}">${tag(870,95,["Experiment table","Microscope room"][i]+" ▶",220)}</g>` : "")}])),
   ...Object.fromEntries(ARCADE.map((n,i)=>["arcade"+i, {name:i?n:"Arcade", icon:"🎟", hide:i>0, floors:[[0,1000,645]],
@@ -1250,7 +1351,8 @@ function fresh(){
   add("dog","light",470,645);
   beachThings(add); peopleIn(add); pizzaIn(add); dinerIn(add); folksIn(add); studioIn(add); dressIn(add); marketIn((type,place,x,y,more)=>add(type,place,x,y,more)); backIn(add); kitIn(add); deliIn(add); iceIn((type,place,x,y,more)=>add(type,place,x,y,more));
   labStock((type,place,x,y,more)=>add(type,place,x,y,more));
-  return {lab:true, counter2:true, seats:true, ice:true, deli:true, people:true, market:true, backroom:true, kit:true, studio:true, dressed:true, diner:true, folks:true, prep:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
+  labMore((type,place,x,y,more)=>add(type,place,x,y,more));
+  return {lab:true, more:true, counter2:true, seats:true, ice:true, deli:true, people:true, market:true, backroom:true, kit:true, studio:true, dressed:true, diner:true, folks:true, prep:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
@@ -1471,6 +1573,7 @@ function render(){
   $("places").querySelectorAll("button").forEach(b=>b.setAttribute("aria-current", S.place.startsWith(b.dataset.p.replace("0",""))));
   $("count").textContent = `${S.found.length}/${Object.keys(SECRETS).length}`;
   save();
+  darkness();
 }
 $("bag").innerHTML = rect(6,662,988,82,"#fbe3b8",24) + pic("bag",884,668,70,62) + text(919,739,"Backpack",18);
 for (const [k,p] of Object.entries(PLACES)){
@@ -1508,6 +1611,7 @@ let fishing = false;
 const ACTS = {
   ...Object.fromEntries([0,1,2].map(i=>["lab"+i, ()=>{ drags.clear(); S.place = "lab"+i; tone(587+i*60); }])),
   scope(){ microscope(); },
+  lights(){ S.dark = !S.dark; tone(S.dark?200:700,.08); save(); },
   ...Object.fromEntries(Array.from({length:12},(_,i)=>["note"+i,()=>openNote(i)])),
   ...Object.fromEntries([0,1,2].map(i=>["arcade"+i, ()=>{ drags.clear(); S.place = "arcade"+i; tone(587+i*60); }])),
   ...Object.fromEntries(Object.keys(GAMES).map(k=>["game-"+k, ()=>openGame(k)])),
@@ -1627,7 +1731,7 @@ function drop(e){
     // a scoop let go in mid-air goes back in its tub
     if (/^ball/.test(t.type) && t.y<560 && !S.things.some(o=>o!==t && o.place===S.place && holder(o) && near(t,o.x,o.y-heightOf(o),95))){ remove(t); pop(t.x,t.y-50,"Back in the tub",22); tone(200,.15); render(); return; }
   }
-  if (!d.moved){ land(t); render(); poke(t); bounce(t.id); notePoke(t); return; }
+  if (!d.moved){ land(t); render(); poke(t); bounce(t.id); notePoke(t); labPoke(t); return; }
   const b = $("box").getBoundingClientRect();
   if (e.clientX>b.left && e.clientX<b.right && e.clientY<b.bottom && !isFriend(t) && t.type!=="gull" && t.type!=="keys"){
     letGo(t.id); remove(t); tone(200,.3); render(); return;
@@ -2122,7 +2226,8 @@ if (!S.counter2){ S.counter2 = true;  // restock the counter the new way, leavin
   S.things = S.things.filter(o=>o.place!=="ice1" || isFriend(o));
   iceIn((type,place,x,y,more)=>{ if (place==="ice1" && !(type in PEOPLE)) S.things.push(Object.assign(make(type,place,x,y),more)); }); render(); }
 // reactions run on timers, which a reload loses: settle anything left mid-way
-for (const t of S.things){ if (t.burn && t.type!=="lspill") t.char = true; for (const k of ["burn","boil","foam","goo","soot","inside","erupt","lava"]) delete t[k]; }
+for (const t of S.things){ if (t.burn && t.type!=="lspill") t.char = true; for (const k of ["burn","boil","foam","goo","soot","inside","erupt","lava","gush","mood"]) delete t[k]; }
+if (!S.more){ S.more = true; labMore((type,place,x,y,m)=>S.things.push(Object.assign(make(type,place,x,y),m))); render(); }
 if (!S.lab){ S.lab = true; labStock((type,place,x,y,more)=>S.things.push(Object.assign(make(type,place,x,y),more))); render(); }
 if (!S.seats){ S.seats = true; seatsIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); render(); }
 if (!S.folks){ S.folks = true; folksIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
