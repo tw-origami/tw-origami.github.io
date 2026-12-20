@@ -695,6 +695,8 @@ const steps = (n,k) => Array.from({length:k},(_,i)=>n+i);
 const BURNT = [[/^(red|green)?apple$/,"charapple"], [/bread$|^loaf$/,"chartoast"], [/crate$/,"charwood"], [/^lpaper$/,"charpaper"]];
 /* everything that can happen to a thing also shows on it */
 function labWrap(t,art){
+  const n = NOTES.findIndex(n=>n[1]===t.type && "lab"+n[0]===t.place);
+  if (n>=0 && !(S.notes||[]).includes(n)) art += paper(t.type==="lburner"?30:22,-10,.4,"");
   if (!t.liq && !t.morph && !t.burn && !t.char && !t.soot && !t.boil && !t.foam && !t.frozen && !t.goo) return art;
   const h = heightOf(t);
   let ownBurn = false; // it has its own burnt picture, so no smudges over it
@@ -813,6 +815,56 @@ function chamber(t){
     if (q.morph){ delete q.morph; pop(q.x,q.y-150,"Back to normal",26); }
     else { q.morph = MORPHS[Math.floor(Math.random()*MORPHS.length)]; q.form = ["hamdragon","hamtwo","hamjelly","hamalien"][Math.floor(Math.random()*4)]; discover("Creature"); pop(q.x,q.y-170,"ZAP!",36); }
     fxg("rainbowburst",q.x,q.y+20,190); jingle([330,440,587,880]); });
+}
+/* secret notes hidden round the lab: [room, x, y, discovery, title, pictures, three short lines] */
+const NOTES = [
+  [0,[290,408,110,34],"Fizzy volcano","Fizz it!",["lsoda","lbottle","lbeaker"],["Put SODA in a glass.","Then add VINEGAR.","Stand back!"]],
+  [0,[215,470,80,105],"Cabbage turns pink","Magic pink",["ldyepurple","llemon","lflask"],["Put CABBAGE juice in a glass.","Then add LEMON.","What colour is it now?"]],
+  [0,"lplant","It grew","Grow a flower",["ldrop","lplant"],["Give the seed WATER.","Do it again and again.","Four drinks!"]],
+  [0,"lvolcano","Volcano erupts","Wake the volcano",["lsoda","lbottle","lvolcano"],["SODA goes in the volcano.","Then pour in VINEGAR.","ERUPTION!"]],
+  [1,[35,400,110,36],"Foam tower","Giant foam",["lperox","lsoap","lyeast"],["One glass: PEROX,","then SOAP,","then YEAST."]],
+  [1,[612,400,118,36],"Salt crystals","Grow crystals",["lwater","lsalt","lburner"],["WATER and SALT in a glass.","Set it on the HOT PLATE.","Wait and watch."]],
+  [1,[18,150,110,66],"Creature","Monster potion",["ldyeblue","lsalt","lhamster"],["Mix THREE different things.","Splash the hamster!","Plain water changes it back."]],
+  [1,"lburner","Caramel","Sweet and sticky",["lwater","lsugar","lburner"],["WATER and SUGAR in a glass.","Set it on the HOT PLATE.","Mmm, caramel."]],
+  [2,[58,374,104,34],"Cabbage turns green","Secret green",["ldyepurple","lsoda","lbeaker"],["CABBAGE juice in a glass.","Then add SODA.","Not pink this time!"]],
+  [2,[222,374,104,34],"New colour","Mix a colour",["ldyeblue","ldyeyellow","lcyl"],["BLUE dye in a glass.","Then YELLOW dye.","What do you get?"]],
+  [2,"globe","Light on","Light it up",["battery","lcircuit"],["Find the BATTERY.","Drag it to the circuit.","The bulb turns ON."]],
+  [2,[478,290,84,140],"Frozen","Deep freeze",["apple"],["Take anything you like.","Put it in the FREEZER.","Brrr!"]],
+];
+const paper = (x,y,k,mark) => `<g transform="translate(${x},${y}) scale(${k}) rotate(8)"><path d="M-22,-28 h32 l12,12 v42 h-44z" fill="#ffe9a8" ${stroke}/><path d="M10,-28 v12 h12" fill="none" ${stroke}/>${mark?text(0,12,mark,30,"#4a2030"):""}</g>`;
+const noteMark = n => (S.disc||[]).includes(n[2]) ? "✓" : "?";
+/* a drawer or cupboard: a paper corner peeks out until it is tapped open */
+function noteArt(n,i){
+  const at = n[1]; if (typeof at==="string") return "";
+  const [x,y,w,h] = at, open = (S.open||[]).includes(i), tall = h>50;
+  const inside = !open ? `<path d="M${x+w/2-9},${y+4} l18,-9 l3,13z" fill="#ffe9a8" ${stroke}/>`
+    : tall ? rect(x,y,w,h,"#5b6478",4) + `<path d="M${x},${y} l-24,12 v${h-4} l24,-8z" fill="#e8ecf2" ${stroke}/>` + paper(x+w/2,y+h*.55,.95,noteMark(n))
+    : rect(x+6,y-10,w-12,24,"#5b6478",3) + paper(x+w/2,y-8,.8,noteMark(n)) + rect(x-4,y+8,w+8,h,"#eef1f6",4) + rect(x+w/2-20,y+h/2+4,40,7,"#8b93a8",3);
+  return `<g class="tap" data-act="note${i}">${rect(x-8,y-22,w+16,h+32,"transparent",4,'style="stroke:none"')}${inside}</g>`;
+}
+function openNote(i){
+  S.open = S.open||[];
+  if (S.open.includes(i)) return readNote(i);
+  S.open.push(i); tone(220,.12); tone(660,.08,.12); save();
+}
+/* tapping a thing with a note tucked in it */
+function notePoke(t){
+  const i = NOTES.findIndex(n=>n[1]===t.type && "lab"+n[0]===t.place);
+  if (i>=0) readNote(i);
+}
+function readNote(i){
+  const [,,key,title,pics,lines] = NOTES[i], done = (S.disc||[]).includes(key);
+  S.notes = S.notes||[]; if (!S.notes.includes(i)) S.notes.push(i);
+  drags.clear(); closeGame(); tone(880,.08); tone(1175,.08,.08); save();
+  const box = document.createElement("div"); box.id = "arcade";
+  const gap = 210, x0 = 500-(pics.length-1)*gap/2;
+  const row = pics.map((p,k)=>`<g transform="translate(${x0+k*gap},360) scale(1.5)">${ART[p]({id:-1,type:p,place:S.place,x:0,y:0})}</g>` + (k?text(x0+k*gap-gap/2,330,"+",54,"#4a2030"):"")).join("");
+  box.innerHTML = `<svg viewBox="0 0 1000 750">${rect(120,40,760,670,"#fff3c4",26)}${text(500,105,"Secret note "+(i+1)+" of "+NOTES.length,26,"#8a6a2a")}${text(500,165,title,52,"#4a2030")}${row}
+    ${lines.map((l,k)=>text(500,450+k*58,(k+1)+".  "+l,34,"#4a2030")).join("")}${text(500,650,done?"✓ You did it!":"Try it!",34,"#4a2030")}
+    <g class="shut">${rect(740,60,120,54,"#fff",27)}${text(800,96,"✕",30,"#4a2030")}</g></svg>`;
+  document.body.append(box);
+  game = {box, svg:box.firstElementChild, timer:0};
+  box.querySelector(".shut").onpointerdown = closeGame;
 }
 function labLand(t,others){
   if (inFreezer(t)){ t.y = Math.min(445,Math.max(t.y,330)); freeze(t); return true; }
@@ -1010,8 +1062,8 @@ const ARCADE = ["Claw corner","Game hall","Prize counter"];
 const PLACES = {
   ...Object.fromEntries([0,1,2].map(i=>["lab"+i, {name:i?["","Experiment table","Microscope room"][i]:"Science lab", icon:"🧪", hide:i>0, floors:[[0,1000,645]],
     ...(i===1 ? {front:{depth:688, art:()=>`<image href="img/labisland.webp" x="48" y="440" width="904" height="252"/>`}} : {}),
-    draw: () => bg("lab"+i) + (i===0 ? tag(110,300,"Sink: rinse",140) : "") + (i===2 ? `<g class="tap" data-act="scope">${rect(100,250,300,130,"transparent",6,'style="stroke:none"')}${tag(245,240,"Look closer",150)}</g>` + tag(745,205,"Freezer",110) + gi(S.things.some(o=>o.inside)?"chamberon":"chamber",215,330,648) + tag(330,420,"Mutation chamber",200) : "")
-      + (i===1 ? `<rect x="534" y="185" width="178" height="112" fill="#23324a"/>` + text(623,230,"Discoveries",22,"#fff") + text(623,268,(S.disc||[]).length+" of 16",28,"#ffe27a") : "")
+    draw: () => bg("lab"+i) + NOTES.map((n,k)=>n[0]===i?noteArt(n,k):"").join("") + (i===0 ? tag(110,300,"Sink: rinse",140) : "") + (i===2 ? `<g class="tap" data-act="scope">${rect(100,250,300,130,"transparent",6,'style="stroke:none"')}${tag(245,240,"Look closer",150)}</g>` + tag(745,205,"Freezer",110) + gi(S.things.some(o=>o.inside)?"chamberon":"chamber",215,330,648) + tag(330,420,"Mutation chamber",200) : "")
+      + (i===1 ? `<rect x="534" y="185" width="178" height="112" fill="#23324a"/>` + text(623,230,"Discoveries",22,"#fff") + text(623,268,(S.disc||[]).length+" of "+DISCOVER.length,28,"#ffe27a") + text(623,292,"Notes "+(S.notes||[]).length+" of "+NOTES.length,17,"#fff") : "")
       + (i>0 ? `<g class="tap" data-act="lab${i-1}">${tag(130,95,"◀ "+["Sink bench","Experiment table"][i-1],210)}</g>` : "") + (i<2 ? `<g class="tap" data-act="lab${i+1}">${tag(870,95,["Experiment table","Microscope room"][i]+" ▶",220)}</g>` : "")}])),
   ...Object.fromEntries(ARCADE.map((n,i)=>["arcade"+i, {name:i?n:"Arcade", icon:"🎟", hide:i>0, floors:[[0,1000,645]],
     draw: () => bg("arcade"+i) + machines("arcade"+i) + (i===2 ? prizeShelf() : "")
@@ -1456,6 +1508,7 @@ let fishing = false;
 const ACTS = {
   ...Object.fromEntries([0,1,2].map(i=>["lab"+i, ()=>{ drags.clear(); S.place = "lab"+i; tone(587+i*60); }])),
   scope(){ microscope(); },
+  ...Object.fromEntries(Array.from({length:12},(_,i)=>["note"+i,()=>openNote(i)])),
   ...Object.fromEntries([0,1,2].map(i=>["arcade"+i, ()=>{ drags.clear(); S.place = "arcade"+i; tone(587+i*60); }])),
   ...Object.fromEntries(Object.keys(GAMES).map(k=>["game-"+k, ()=>openGame(k)])),
   ...Object.fromEntries(PRIZES.map(p=>p[0]).map(n=>["prize-"+n, ()=>buyPrize(n)])),
@@ -1574,7 +1627,7 @@ function drop(e){
     // a scoop let go in mid-air goes back in its tub
     if (/^ball/.test(t.type) && t.y<560 && !S.things.some(o=>o!==t && o.place===S.place && holder(o) && near(t,o.x,o.y-heightOf(o),95))){ remove(t); pop(t.x,t.y-50,"Back in the tub",22); tone(200,.15); render(); return; }
   }
-  if (!d.moved){ land(t); render(); poke(t); bounce(t.id); return; }
+  if (!d.moved){ land(t); render(); poke(t); bounce(t.id); notePoke(t); return; }
   const b = $("box").getBoundingClientRect();
   if (e.clientX>b.left && e.clientX<b.right && e.clientY<b.bottom && !isFriend(t) && t.type!=="gull" && t.type!=="keys"){
     letGo(t.id); remove(t); tone(200,.3); render(); return;
