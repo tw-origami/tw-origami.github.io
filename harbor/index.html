@@ -1409,7 +1409,12 @@ const PLACES = {
     floors:[[0,1000,645],[50,330,300]],
     draw: s => bg("cottage")
       + prop("shelf",190,378,300)
-      + `<g class="tap" data-act="chest">${prop(s.chest?"chestopen":"chest",885,652,170)}${tag(885,622,s.chest?"OPEN":"LOCKED",116)}</g>`}
+      + `<g class="tap" data-act="chest">${prop(s.chest?"chestopen":"chest",885,652,170)}${tag(885,622,s.chest?"OPEN":"LOCKED",116)}</g>`
+      + `<g class="tap" data-act="play"><image href="marble/img/m_door.webp" x="800" y="205" width="150" height="154"/>${tag(875,190,"Playroom ▶",150)}</g>`},
+  play: {name:"Playroom", icon:"🧩", hide:true, floors:[[0,1000,645]],
+    draw: () => bg("play")
+      + `<g class="tap" data-act="marble"><image href="marble/img/g_heap.webp" x="415" y="468" width="150" height="126"/><image href="marble/img/k8.webp" x="378" y="552" width="44" height="45"/><image href="marble/img/k3.webp" x="566" y="560" width="38" height="39"/>${tag(490,450,"Marble workshop ▶",230)}</g>`
+      + `<g class="tap" data-act="cottage">${tag(120,80,"◀ Cottage",150)}</g>`}
 };
 
 /* ---------- state ---------- */
@@ -1808,6 +1813,9 @@ const ACTS = {
   },
   ...Object.fromEntries([0,1,2].map(i=>["lab"+i, ()=>{ drags.clear(); S.place = "lab"+i; tone(587+i*60); }])),
   scope(){ microscope(); },
+  play(){ drags.clear(); S.place = "play"; tone(523); tone(659,.12,.1); },
+  cottage(){ drags.clear(); S.place = "cottage"; tone(659); tone(523,.12,.1); },
+  marble(){ save(); jingle([523,659,784,1047]); setTimeout(()=>{ location.href = "marble/index.html"; },250); },
   lights(){ S.dark = !S.dark; tone(S.dark?200:700,.08); save(); },
   ...Object.fromEntries(Array.from({length:12},(_,i)=>["note"+i,()=>openNote(i)])),
   ...Object.fromEntries([0,1,2].map(i=>["arcade"+i, ()=>{ drags.clear(); S.place = "arcade"+i; tone(587+i*60); }])),
@@ -2443,7 +2451,7 @@ if (!S.diner){ S.diner = true; dinerIn((type,place,x,y)=>S.things.push(make(type
 if (S.baking) setTimeout(bakeDone,1000);
 if (S.oven) setTimeout(pizzaDone,1000);
 if (S.scoopOrder?.served) delete S.scoopOrder;
-S.place = "map";
+S.place = location.hash === "#play" ? "play" : "map";
 render();
 </script>
 </body>
