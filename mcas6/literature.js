@@ -105,7 +105,11 @@ lit_drama:[
 })();
 
 // Full-length lessons, shown as buttons on the skill page.
-window.DEEP = Object.assign(window.DEEP || {}, { rp:[{ title:'Ratios: whose lemonade is more lemony?', href:'lessons/ratios.html' }] });
+window.DEEP = Object.assign(window.DEEP || {}, { rp:[{ title:'Ratios: whose lemonade is more lemony?', href:'lessons/ratios.html', ideas:[0] },
+  { title:'Part-to-part or part-to-whole: can a team win 3/2 of its games?', href:'lessons/part-to-whole.html', ideas:[1] },
+  { title:'Unit rates: is the bigger box really the better deal?', href:'lessons/unit-rates.html', ideas:[2] },
+  { title:'Percent of a number: how much do you really save at 30% off?', href:'lessons/percent-of-a-number.html', ideas:[3] },
+  { title:'Finding the whole: you have read 45 pages. How long is the book?', href:'lessons/percent-find-the-whole.html', ideas:[4] }] });
 window.DEEP.evid = [{ title:'Evidence: who ate the last muffin?', href:'lessons/evidence.html' }];
 Object.assign(window.DEEP, {
   idea:[{ title:'Central idea and theme: What’s this story really about?', href:'lessons/theme.html' }],
