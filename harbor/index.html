@@ -401,7 +401,7 @@ const PLACES = {
   ...Object.fromEntries([4,5,6].map(i=>["market"+i, {name:AISLES[i], hide:true, floors:[...BACK[i],[0,1000,645]],
     draw: () => bg(AISLE_BG[i]) + aisleSigns(i) + (i===4 ? `<g class="tap" data-act="delivery">${tag(240,520,"🚚 Delivery",170)}</g>` : "")}])),
   ...Object.fromEntries(ICE.map((n,i)=>["ice"+i, {name:i?n:"Ice cream", icon:"🍦", hide:i>0, floors:[[0,1000,645]],
-    front: {depth:560, art:()=>`<image href="img/icecounter${i}.webp" width="1000" height="750"/>` + (i===1 ? buyerArt() : "")},
+    front: {depth:560, art:()=>`<image href="img/icecounter${i}.webp" width="1000" height="750"/>` + (i===1 ? spotArt() + buyerArt() : "")},
     draw: () => bg("ice"+i) + (i===0 ? `<g class="tap" data-act="softserve">${rect(394,112,142,192,"transparent")}${tag(465,340,"Soft serve",150)}</g>` : "") + (i===1 ? rect(175,245,650,12,"#c98a4b",6) + orderCard() + tag(940,250,"Coins: "+(S.coins||0),110) : "") + (i>0 ? `<g class="tap" data-act="ice${i-1}">${tag(115,95,"◀ "+ICE[i-1],200)}</g>` : tag(150,95,ICE[0],200))
       + (i<2 ? `<g class="tap" data-act="ice${i+1}">${tag(885,95,ICE[i+1]+" ▶",200)}</g>` : tag(850,95,ICE[2],200))}])),
   light: {name:"Lighthouse", icon:"🗼", water:{top:445,bottom:575,right:660},
@@ -490,9 +490,9 @@ function seatsIn(add){
 function iceIn(add){
   const put = (i,type,x,y=645) => add(type,"ice"+i,x,y), shelf = (i,type,x,y) => add(type,"ice"+i,x,y,{stock:true});
   for (let i=0;i<12;i++) shelf(1,"pan"+i,143+i*59.5,515);
-  put(1,"conerack",130,336); put(1,"cupholder",225,336); put(1,"conestack",300,336); shelf(1,"sundaeglass",370,336); shelf(1,"splitboat",450,336);
-  put(1,"icescoop",580,336); put(1,"pinkscoop",660,336); put(1,"sweetregister",760,336); put(1,"payterm2",845,336);
-  put(1,"baker",420,450); put(1,"toppingbar",90,640); put(1,"cupstack",200,645);
+  put(1,"conerack",150,336); put(1,"cupholder",280,336);
+  put(1,"sweetregister",760,336); put(1,"payterm2",845,336);
+  put(1,"baker",350,450);
   ["chocsauce","strawsauce","caramelsauce","whipcan","sprinklejar","chocchips","cookiebits","nutbits","cherryjar"].forEach((n,i)=>shelf(1,n,215+i*71,245));
   ["chocsauce","strawsauce","caramelsauce","whipcan","sprinklejar","cherryjar"].forEach((n,i)=>shelf(0,n,75+i*57,210));
   ["sprinklepile","chocchips","cookiebits","nutbits","cherrytop","whiptop"].forEach((n,i)=>shelf(0,n,75+i*57,146));
@@ -542,7 +542,7 @@ function fresh(){
   add("cap","cottage",95,300); add("strawhat","cottage",190,300); add("beanie","cottage",285,300);
   add("dog","light",470,645);
   beachThings(add); peopleIn(add); pizzaIn(add); dinerIn(add); folksIn(add); studioIn(add); dressIn(add); marketIn((type,place,x,y,more)=>add(type,place,x,y,more)); backIn(add); kitIn(add); deliIn(add); iceIn((type,place,x,y,more)=>add(type,place,x,y,more));
-  return {seats:true, ice:true, deli:true, people:true, market:true, backroom:true, kit:true, studio:true, dressed:true, diner:true, folks:true, prep:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
+  return {counter2:true, seats:true, ice:true, deli:true, people:true, market:true, backroom:true, kit:true, studio:true, dressed:true, diner:true, folks:true, prep:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
@@ -611,7 +611,7 @@ function heaped(t){
 for (const n in HOLDS) ART[n] = heaped;
 FLAVORS.forEach((f,i)=>{
   ART["pan"+i] = () => stick("pan"+i,0,0,56) + `<text y="-6" font-size="11" font-weight="800" text-anchor="middle" fill="#4a2030" stroke="#fff" stroke-width="3" paint-order="stroke">${f}</text>`;
-  ART["ball"+i] = t => t.splat ? `<g transform="scale(1.7,.35)">${stick("ball"+i,0,0,40)}</g>` + text(0,-20,f+" splat",13,'#4a2030" stroke="#fff" stroke-width="3" paint-order="stroke') : stick("ball"+i,0,0,40);
+  ART["ball"+i] = t => t.splat ? `<g transform="scale(1.7,.35)">${stick("ball"+i,0,0,40)}</g>` + text(0,-20,f+" splat",13,'#4a2030" stroke="#fff" stroke-width="3" paint-order="stroke') : (t.carry ? stick("pinkscoop",16,8,40) : "") + stick("ball"+i,0,0,40);
 });
 ART.pinkscoop = t => stick("pinkscoop",0,0,44) + (t.flavor!=null ? stick("ball"+t.flavor,-sized("pinkscoop",44)[0]*.24,-2,34) : "");
 ART.blender = t => stick("blender",0,0,110) + (t.mix!=null ? stick("ball"+t.mix,0,-62,32) : "");
@@ -653,6 +653,7 @@ function orderCard(){
   return rect(260,30,480,140,"#fff6e6",20) + `<g transform="translate(330,160) scale(.82)">${heaped(fake)}</g>`
     + lines.map((l,i)=>text(560,62+i*30,l,20,"#4a2030")).join("");
 }
+const spotArt = () => `<g pointer-events="none"><ellipse cx="${SPOT.x}" cy="${SPOT.y-2}" rx="62" ry="13" fill="#fff6e6" stroke="#4a2030" stroke-width="3" stroke-dasharray="9 6"/></g>` + tag(SPOT.x,SPOT.y+40,"Build here",130);
 function buyerArt(){
   if (!S.scoopOrder) newScoopOrder();
   const o = S.scoopOrder, [h,w] = PEOPLE[o.who];
@@ -671,6 +672,29 @@ function serveScoops(t){
   pop(BUYER.x-60,head,"Yummy! ★ +1 coin",30); fx("hearts",BUYER.x,head+60); fx("confetti",500,260,100); jingle([523,659,784,1047]);
   setTimeout(()=>{ newScoopOrder(); jingle([784,988]); render(); },2500);
   return true;
+}
+/* ---------- the build spot: one cone or cup at a time, made where everyone can see it ---------- */
+const SPOT = {x:470, y:336};
+const GIVERS = {conerack:"cone", cupholder:"icecup"};  // you take one out, the stack stays put
+const onSpot = () => S.things.find(o=>o.place==="ice1" && holder(o) && Math.abs(o.x-SPOT.x)<40 && Math.abs(o.y-SPOT.y)<20);
+function dress(treat,type){
+  const [,y] = peak(treat);
+  if (type in SAUCES){ treat.drizzle = type; pop(treat.x,treat.y+y-10,SAUCES[type][1]+"!",26); tone(330,.2,0,.12); return; }
+  const n = TOPS[type][0]; treat.tops = [...(treat.tops||[]).filter(k=>TOPS[k][0]!==n), type].slice(-3);
+  pop(treat.x,treat.y+y-10,TOPS[type][2]+"!",26); jingle([988,1175,1319]); if (n==="sprinklepile") fx("confetti",treat.x,treat.y+y,45);
+}
+/* a tap at the counter works the thing for you: no dragging needed */
+function counterTap(src){
+  const treat = onSpot();
+  if (src.type in GIVERS){
+    if (treat?.scoops?.length){ pop(SPOT.x,SPOT.y-130,"Finish this one first!",24); return; }
+    if (treat) remove(treat);
+    spawn(GIVERS[src.type],SPOT.x,SPOT.y,"ice1"); jingle([523,784]); return;
+  }
+  if (!treat){ pop(SPOT.x,SPOT.y-60,"Get a cone or cup first",24); tone(220,.2); return; }
+  if (/^pan\d/.test(src.type)) addScoop(treat,+src.type.slice(3));
+  else if (treat.scoops?.length) dress(treat,src.type);
+  else pop(SPOT.x,SPOT.y-90,"Scoop first!",24);
 }
 /* a scoop that lands on the floor goes splat */
 function dropScoop(f,x,y,place){ const b = spawn("ball"+f,Math.max(40,Math.min(960,x)),Math.min(650,Math.max(y,600)),place); b.splat = true; tone(140,.25); render(); pop(b.x,b.y-50,"Splat!",30); }
@@ -799,6 +823,13 @@ svg.addEventListener("pointerdown", e => {
   }
   let t = S.things.find(o=>o.id === +g.dataset.id);
   if (!t || held(t.id)) return;
+  // at the counter: tubs hand you a scoop and the holders hand you one cone or cup
+  let src = null;
+  if (S.place==="ice1" && (t.type in GIVERS || /^pan\d/.test(t.type) || (t.type in SAUCES || t.type in TOPS) && t.stock)){
+    src = t;
+    const kind = t.type in GIVERS ? GIVERS[t.type] : /^pan/.test(t.type) ? "ball"+t.type.slice(3) : t.type;
+    t = make(kind,"ice1",p.x,p.y+22); if (kind.startsWith("ball")) t.carry = true; S.things.push(t);
+  }
   // grabbing the top of a hat takes it off
   const slot = t.hat ? "hat" : t.face ? "face" : null;
   if (slot && t.place !== "bag" && p.y < t.y - (isFriend(t)?heightOf(t)*.87:heightOf(t)*.75)){
@@ -809,7 +840,7 @@ svg.addEventListener("pointerdown", e => {
   delete t.splat; delete t.swim; delete t.float; delete t.sunk; delete t.sleep; delete t.on; delete t.hand; t.place = S.place; along(t);
   e.preventDefault();
   try { svg.setPointerCapture(e.pointerId); } catch(err) {}
-  drags.set(e.pointerId,{t, dx:t.x-p.x, dy:t.y-p.y, sx:p.x, sy:p.y, moved:false, home:edgeSide(p,0)});
+  drags.set(e.pointerId,{t, src, dx:t.x-p.x, dy:t.y-p.y, sx:p.x, sy:p.y, moved:false, home:edgeSide(p,0)});
   drawThings(); place(t); $("things").append(nodes.get(t.id));
 });
 /* hold something at the side of the screen to carry it to the next area */
@@ -855,6 +886,12 @@ function drop(e){
   const d = drags.get(e.pointerId); if (!d) return;
   drags.delete(e.pointerId); clearTimeout(d.timer); edgeGlow(0);
   const t = d.t;
+  delete t.carry;
+  if (d.src){
+    if (!d.moved){ remove(t); counterTap(d.src); render(); return; }
+    // a scoop let go in mid-air goes back in its tub
+    if (/^ball/.test(t.type) && t.y<560 && !S.things.some(o=>o!==t && o.place===S.place && holder(o) && near(t,o.x,o.y-heightOf(o),95))){ remove(t); pop(t.x,t.y-50,"Back in the tub",22); tone(200,.15); render(); return; }
+  }
   if (!d.moved){ land(t); render(); poke(t); bounce(t.id); return; }
   const b = $("box").getBoundingClientRect();
   if (e.clientX>b.left && e.clientX<b.right && e.clientY<b.bottom && !isFriend(t) && t.type!=="gull" && t.type!=="keys"){
@@ -1055,8 +1092,8 @@ function settle(t){
     }
   }
   if (/^ball\d/.test(t.type)){
-    const into = others.find(o=>holder(o) && near(t,o.x,o.y-heightOf(o),65));
-    if (into && addScoop(into,+t.type.slice(4))){ letGo(t.id); remove(t); return; }
+    const into = others.find(o=>holder(o) && near(t,o.x,o.y-heightOf(o),95));
+    if (into){ addScoop(into,+t.type.slice(4)); letGo(t.id); remove(t); return; }
   }
   if (t.type==="blender"){ /* just moving the blender */ }
   if (/^ball\d/.test(t.type)){
@@ -1076,6 +1113,7 @@ function settle(t){
     }
   }
   if (S.place==="ice1" && holder(t) && Math.abs(t.x-BUYER.x)<80 && t.y>400 && serveScoops(t)) return;
+  if (S.place==="ice1" && holder(t) && Math.abs(t.x-SPOT.x)<80 && t.y>230 && t.y<450 && !others.some(o=>holder(o) && o.x===SPOT.x && o.y===SPOT.y)){ t.x = SPOT.x; t.y = SPOT.y; tone(294,.12); return; }
   if (t.type==="mopblue"){
     const mess = others.filter(o=>o.splat && near(t,o.x,o.y,100));
     if (mess.length){ mess.forEach(remove); jingle([784,988,1175]); fx("sparkles",t.x,t.y-30,90); pop(t.x,t.y-160,"All clean!",28); }
@@ -1344,6 +1382,9 @@ if (!S.backroom){ S.backroom = true; backIn((type,place,x,y)=>S.things.push(make
 if (!S.kit){ S.kit = true; kitIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); render(); }
 if (!S.deli){ S.deli = true; deliIn((type,place,x,y,more)=>S.things.push(Object.assign(make(type,place,x,y),more))); render(); }
 if (!S.ice){ S.ice = true; iceIn((type,place,x,y,more)=>S.things.push(Object.assign(make(type,place,x,y),more))); render(); }
+if (!S.counter2){ S.counter2 = true;  // restock the counter the new way, leaving people where they are
+  S.things = S.things.filter(o=>o.place!=="ice1" || isFriend(o));
+  iceIn((type,place,x,y,more)=>{ if (place==="ice1" && !(type in PEOPLE)) S.things.push(Object.assign(make(type,place,x,y),more)); }); render(); }
 if (!S.seats){ S.seats = true; seatsIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); render(); }
 if (!S.folks){ S.folks = true; folksIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
 if (!S.diner){ S.diner = true; dinerIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
