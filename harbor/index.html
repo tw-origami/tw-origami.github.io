@@ -13,6 +13,10 @@
   button,nav a{font:700 16px ui-rounded,system-ui,sans-serif;min-height:48px;padding:6px 12px;border-radius:14px;border:3px solid #fff;background:#fff;color:#1f3347;text-decoration:none;display:flex;align-items:center;gap:6px;cursor:pointer}
   nav button[aria-current="true"]{border-color:#111;box-shadow:0 0 0 3px #fff;text-decoration:underline;text-underline-offset:4px}
   nav i{font-style:normal}
+  #arcade{position:fixed;inset:0;z-index:40;background:rgba(20,28,45,.92);display:flex}
+  #arcade svg{width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+  #arcade .go,#arcade .shut,#arcade .crab{cursor:pointer}
+  #arcade text{pointer-events:none}
   .spot{cursor:pointer}
   .spot .glow{fill:#fff;fill-opacity:.1;stroke:#fff;stroke-width:10;filter:drop-shadow(0 0 6px #23303d) drop-shadow(0 0 14px #fff6a8);opacity:0}
   .spot:hover .glow,.spot.lit .glow{opacity:1}
@@ -199,6 +203,12 @@ Object.assign(HEIGHT,{truckside:240,truckback:270,palletjack:150,pallet:65,palle
 Object.assign(HEIGHT,{"icescoop":42,"cone":72,"icecup":48,"cupsauce":68,"cupsundae":90,"dirtycup":48,"rainbowsprinkles":26,"pan0":56,"ball0":40,"pan1":56,"ball1":40,"pan2":56,"ball2":40,"pan3":56,"ball3":40,"pan4":56,"ball4":40,"pan5":56,"ball5":40,"pan6":56,"ball6":40,"pan7":56,"ball7":40,"pan8":56,"ball8":40,"pan9":56,"ball9":40,"pan10":56,"ball10":40,"pan11":56,"ball11":40});
 Object.assign(HEIGHT,{"cafetable":115,"chairpink":130,"chairgreen":130,"chairfront":135,"pinkstool":90,"sweetregister":95,"payterm2":60,"pinkscoop":44,"sundaespoon":40,"napkin":40,"conerack":85,"cupholder":95,"blender":110,"whipper":90,"toppingbar":75,"cupstack":80,"conestack":90,"servetray":45,"waterglass":55,"pinkbin":100,"sugarcone":72,"cakecone":66,"stripecup":48,"sundaeglass":66,"splitboat":36,"chocsauce":62,"strawsauce":62,"caramelsauce":62,"whipcan":68,"sprinklejar":55,"cherryjar":55,"sprinklepile":22,"chocchips":26,"cookiebits":26,"nutbits":26,"cherrytop":34,"whiptop":36,"vanillacone":85,"doublecone":100,"dippedcone":95,"rainbowcone":105,"softvanilla":88,"softswirl":88,"bananaboat":70,"sundaecup":90,"chocshake":90,"strawshake":90,"choccwich":45,"fruitpop":80,"spilledshake":55});
 Object.assign(HEIGHT,{"pinkchairback":135,"pinkchairfront":135,"pinkchairr":135,"pinkchairl":135,"mintchairback":135,"mintchairfront":135,"mintchairl":135,"mintchairr":135,"tallstool":120,"scalloptable":110,"squaretable":105,"lowstool":75,"babychair":145,"sidebooth":140,"loveseat":140,"woodbench":125});
+Object.assign(SIZES,{"acoin": [195, 196], "acoins": [187, 180], "aticket": [200, 135], "ticketroll": [200, 200], "playcard": [200, 151], "coincup": [190, 192], "plbear": [173, 200], "plbunny": [197, 200], "ploctopus": [199, 200], "pldolphin": [200, 154], "plduck": [168, 200], "pldino": [195, 200], "toycar": [200, 149], "toyball": [176, 176], "toybot": [176, 200], "toyplane": [200, 132], "yoyo": [193, 186], "springy": [200, 125], "starshades": [200, 99], "toycrown": [170, 137], "pinwheel": [176, 193], "bubbles": [161, 183], "toyboat": [200, 169], "wristband": [200, 114], "popbox": [172, 200], "sodacup": [133, 200], "candybag": [196, 200], "giftbag": [184, 200], "prizebox": [197, 200], "giftbox": [200, 198]});
+Object.assign(HEIGHT,{"acoin": 34, "acoins": 40, "aticket": 30, "ticketroll": 55, "playcard": 38, "coincup": 62, "plbear": 90, "plbunny": 90, "ploctopus": 75, "pldolphin": 65, "plduck": 80, "pldino": 85, "toycar": 55, "toyball": 60, "toybot": 80, "toyplane": 60, "yoyo": 48, "springy": 48, "starshades": 34, "toycrown": 40, "pinwheel": 80, "bubbles": 60, "toyboat": 60, "wristband": 30, "popbox": 75, "sodacup": 70, "candybag": 70, "giftbag": 72, "prizebox": 60, "giftbox": 72});
+Object.assign(SIZES,{"plwhale":[185, 140],"plfrog":[140, 143]});
+Object.assign(HEIGHT,{"plwhale":65,"plfrog":75});
+Object.assign(SIZES,{"seal":[169,108],"lobster":[135,129],"poctopus":[158,129],"unicorn":[155,130],"toyturtle":[143,104],"shark":[159,116],"dinoplush":[147,129],"penguin":[139,148],"kitten":[136,150],"puppy":[144,139],"starbot":[127,152],"toyastro":[119,157],"pirate":[143,163],"toydolly":[165,161],"racecar":[151,90],"toytrain":[141,109],"sailboat":[115,134],"jetplane":[163,104],"windfish":[130,108],"spintop":[111,110],"marbles":[131,118],"jacks":[132,89],"rainball":[99,113],"rubberduck":[110,105],"kaleido":[164,94],"skiprope":[150,116],"toyboard":[170,94],"staryoyo":[167,84],"tambourine":[122,98],"starwand":[90,131],"heartglasses":[149,77],"beadband":[115,79],"flowerclip":[124,76],"starpencil":[83,112],"notebook":[101,101],"stickerroll":[200,83],"keyring":[118,128],"puzzlebox":[184,128],"bigteddy":[278,241],"prizecounter":[340,140],"prizeshelves":[340,217],"prizecase":[340,186],"prizebins":[340,141],"brasstill":[253,260],"ticketeater":[252,253],"ticketprinter":[251,302],"opendrawer":[258,126],"shutdrawer":[236,112],"emptytray":[274,108],"cointray":[273,108],"deskbell":[116,109],"pinkroll":[147,116],"bluroll":[146,114],"prizebag":[173,162],"brasssign":[139,102],"clipcard":[126,99]});
+Object.assign(HEIGHT,{"seal":70,"lobster":70,"poctopus":75,"unicorn":80,"toyturtle":60,"shark":70,"dinoplush":80,"penguin":85,"kitten":85,"puppy":85,"starbot":85,"toyastro":90,"pirate":90,"toydolly":90,"racecar":55,"toytrain":65,"sailboat":75,"jetplane":60,"windfish":60,"spintop":60,"marbles":60,"jacks":40,"rainball":55,"rubberduck":55,"kaleido":40,"skiprope":50,"toyboard":45,"staryoyo":45,"tambourine":50,"starwand":70,"heartglasses":34,"beadband":34,"flowerclip":34,"starpencil":55,"notebook":55,"stickerroll":45,"keyring":55,"puzzlebox":60,"bigteddy":150,"prizecounter":170,"prizeshelves":220,"prizecase":110,"prizebins":90,"brasstill":100,"ticketeater":110,"ticketprinter":110,"opendrawer":50,"shutdrawer":50,"emptytray":35,"cointray":40,"deskbell":45,"pinkroll":45,"bluroll":45,"prizebag":75,"brasssign":50,"clipcard":50});
 const NAMES = Object.keys(SIZES);
 for (const n of NAMES){
   const h = HEIGHT[n] || 55, w = h*SIZES[n][0]/SIZES[n][1];
@@ -287,7 +297,8 @@ function setSigns(i){
   return tag(500,95,SETS[i],190) + (i>0 ? to(i-1,120,"◀ "+SETS[i-1]) : "") + (i<5 ? to(i+1,880,SETS[i+1]+" ▶") : "");
 }
 // drag something onto one of these signs to carry it through
-const DOORS = {pizza0:[[885,"pizza3"]], pizza3:[[115,"pizza0"],[885,"pizza1"]], pizza1:[[115,"pizza3"],[885,"pizza2"]], pizza2:[[115,"pizza1"]],
+const DOORS = {arcade0:[[885,"arcade1"]], arcade1:[[115,"arcade0"],[885,"arcade2"]], arcade2:[[115,"arcade1"]],
+  pizza0:[[885,"pizza3"]], pizza3:[[115,"pizza0"],[885,"pizza1"]], pizza1:[[115,"pizza3"],[885,"pizza2"]], pizza2:[[115,"pizza1"]],
   ice0:[[885,"ice1"]], ice1:[[115,"ice0"],[885,"ice2"]], ice2:[[115,"ice1"]],
   market0:[[885,"market1"]], market1:[[115,"market0"],[885,"market2"]], market2:[[115,"market1"],[885,"market7"]], market7:[[115,"market2"],[885,"market3"]], market3:[[115,"market7"],[885,"market4"]],
   market4:[[115,"market3"],[885,"market5"]], market5:[[115,"market4"],[885,"market6"]], market6:[[115,"market5"]],
@@ -357,11 +368,337 @@ const ICE = ["Soda station","Scoop counter","Sweet seats"];
 const prop = (n,x,y,w) => `<image href="img/s/${n}.webp" x="${x-w/2}" y="${y-w*SIZES[n][1]/SIZES[n][0]}" width="${w}" height="${w*SIZES[n][1]/SIZES[n][0]}"/>`;
 const bg = n => `<image href="img/${n}.jpg" width="1000" height="750"/>`;
 const hot = (act,x,y,w,h) => `<rect class="tap" data-act="${act}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>`;
+/* ---------- the arcade: three games that pay tickets, and a prize counter ---------- */
+/* id: [screen, middle, floor line, height, art w, art h, name, how to play, game] */
+const GAMES = {
+  mclaw:["arcade0",644,500,215,247,340,"Claw grab","Tap Drop when the claw is over a toy",p=>claw(p)],
+  mrocket:["arcade0",870,500,205,268,340,"Space blaster","Fire at the asteroids",p=>rocketGame(p)],
+  mrace:["arcade0",470,645,180,301,340,"Race car","Steer round the rocks",p=>raceGame(p)],
+  mride:["arcade0",775,645,165,319,325,"Rocket ride"],
+  mpinball:["arcade1",180,490,195,278,340,"Pinball","Tap Flip when the ball is low",p=>pinball(p)],
+  mwhack:["arcade1",500,490,205,325,340,"Mole pop","Tap the moles before they hide",p=>crabs(p)],
+  mhoops:["arcade1",815,490,225,248,340,"Hoops","Shoot when the hoop is in the middle",p=>hoops(p)],
+  mhockey:["arcade1",300,645,155,340,276,"Air hockey","Get the puck in the top goal",p=>hockey(p)],
+  mfoos:["arcade1",700,645,155,340,287,"Table football","Kick past the goalie",p=>foos(p)],
+  mskee:["arcade2",155,500,225,312,340,"Ball toss","Tap Throw when the ball is under a hole",p=>toss(p)],
+  mdance:["arcade2",335,645,160,305,340,"Dance floor","Tap each arrow as it reaches its ring",p=>dance(p)],
+  mpong:["arcade2",600,645,160,340,339,"Paddle ball","Send the ball past the blue bat",p=>pong(p)],
+  mbooth:["arcade2",905,510,250,290,340,"Photo booth"]};
+const PRIZES = ["starpencil:3","rubberduck:5","staryoyo:6","starwand:8","kaleido:10","heartglasses:10","racecar:12","jetplane:12","unicorn:15","shark:15","toyastro:20","bigteddy:30"].map((p,i)=>[p.split(":")[0], +p.split(":")[1], 347+(i%6)*81, i<6?287:393]);
+const machines = place => Object.entries(GAMES).filter(([,g])=>g[0]===place).map(([id,[,x,y,h,aw,ah,name]])=>{ const w = h*aw/ah;
+  return `<g class="tap" data-act="game-${id}"><image class="machine-${id}" href="img/${id}.webp" x="${x-w/2}" y="${y-h}" width="${w}" height="${h}"/>${tag(x,y,name,name.length*10+40)}</g>`; }).join("");
+const prizeShelf = () => PRIZES.map(([n,cost,x,y])=>{ const h = 48, w = Math.min(70,h*SIZES[n][0]/SIZES[n][1]);
+  return `<g class="tap" data-act="prize-${n}">` + rect(x-39,y-52,78,56,"transparent",6,'style="stroke:none"') + pic(n,x-w/2,y-h,w,h) + tag(x,y+16,cost+" 🎟",70) + `</g>`; }).join("");
+/* game art: [width, height, left, top] as cut from each sheet */
+const G = {"htable":[734,963,32,23],"puck":[124,104,794,642],"padred":[225,226,860,197],"padblue":[224,226,1173,197],"skee":[576,1011,3,2],"sball":[104,104,604,551],"wcab":[715,1004,7,6],"m0":[171,80,733,321],"m1":[168,105,929,293],"m2":[168,137,1123,262],"mhit":[185,148,1316,252],"f0":[170,91,739,488],"f1":[168,120,933,456],"f2":[169,157,1127,419],"fhit":[186,149,1321,428],"hammer":[143,186,775,603],"pboard":[996,638,16,10],"padl":[71,273,1048,88],"padr":[71,273,1145,88],"pball":[66,65,1048,413],"pcab":[362,361,774,647],"bcab":[636,1005,11,6],"ball":[149,157,1007,76],"net":[242,189,732,264],"swish":[268,186,1078,264],"sbg":[574,782,11,24],"ship":[181,249,1164,39],"rock0":[74,64,946,349],"rock1":[139,122,1083,312],"rock2":[185,165,1277,286],"laser":[69,30,695,756],"saucer":[190,140,1166,688],"boom1":[98,84,51,885],"boom2":[141,119,220,864],"boom3":[228,185,415,826],"ccab":[636,1000,11,11],"copen":[135,159,993,222],"chalf":[98,159,1151,222],"cshut":[69,160,1284,222],"tbunny":[176,156,658,452],"tbear":[144,156,848,452],"tduck":[132,142,1013,461],"twhale":[185,140,1166,466],"tfrog":[140,143,1357,465]};
+const art = (n,x,y,s,extra="") => `<image href="img/g/${n}.webp" x="${x-G[n][0]*s/2}" y="${y-G[n][1]*s/2}" width="${G[n][0]*s}" height="${G[n][1]*s}" ${extra}/>`;
+/* a whole cabinet: centres the sheet point ix on the screen, and says where other sheet points land */
+function cabinet(n,s,ix,top,cx=500){
+  const [w,h,x0,y0] = G[n], left = cx-(ix-x0)*s;
+  return {img:`<image href="img/g/${n}.webp" x="${left}" y="${top}" width="${w*s}" height="${h*s}"/>`, x:v=>left+(v-x0)*s, y:v=>top+(v-y0)*s};
+}
+const side = (play,label,fn) => { const g = btn(play,500,label,fn); g.setAttribute("transform","translate(370,-50)"); return g; };
+const follow = fn => { const move = e => { const m = game?.svg.getScreenCTM(); if (m){ const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()); fn(p.x,p.y); } };
+  game.svg.addEventListener("pointermove",move); game.svg.addEventListener("pointerdown",move); };
+
+/* claw: slides to and fro, then drops, closes and lifts */
+function claw(play){
+  const cab = cabinet("ccab",.9,333,110), toys = ["tbunny","tbear","tduck","twhale","tfrog"], TX = i => 328+i*86;
+  play.innerHTML = cab.img + said + toys.map((n,i)=>`<g class="toy">${art(n,TX(i),630,.52)}</g>`).join("") + `<g class="live"></g>`;
+  const live = play.querySelector(".live"), els = [...play.querySelectorAll(".toy")];
+  let x = 328, dir = 1, y = 0, state = "slide", got = -1, wait = 0;
+  const g = game;
+  g.drop = () => { if (state!=="slide") return; state = "down"; say(play,""); tone(330,.2); };
+  g.step = () => {
+    if (state==="slide"){ x += dir*5; if (x>672 || x<328) dir = -dir; }
+    else if (state==="down"){ y += 10; if (y>=190){ state = "grab"; wait = 10; got = toys.findIndex((n,i)=>Math.abs(TX(i)-x)<30); if (got>=0){ els[got].style.display = "none"; tone(784,.15); } else tone(200,.2); } }
+    else if (state==="grab"){ if (--wait<=0) state = "up"; }
+    else { y -= 8; if (y<=0){ y = 0; state = "slide";
+        if (got>=0){ win(5); say(play,"Got it! +5 tickets"); jingle([523,659,784,1047]); const back = els[got]; setTimeout(()=>back.style.display = "",900); got = -1; }
+        else say(play,"So close! Try again"); } }
+    const frame = state==="slide" || state==="down" ? "copen" : state==="grab" && wait>5 ? "chalf" : got>=0 ? "chalf" : "cshut";
+    live.innerHTML = `<line x1="276" y1="366" x2="730" y2="366" stroke="#8b93a8" stroke-width="9"/><line x1="${x}" y1="366" x2="${x}" y2="${372+y}" stroke="#8b93a8" stroke-width="7"/>`
+      + (got>=0 ? art(toys[got],x,455+y,.52) : "") + art(frame,x,372+y+55,.7);
+  };
+  side(play,"Drop",()=>g.drop());
+  g.timer = setInterval(g.step,40);
+}
+/* moles peek, pop up and get bopped, for twenty seconds */
+function crabs(play){
+  const cab = cabinet("wcab",.74,363,112);
+  const holes = [[221,497],[508,497],[363,548],[221,620],[508,620]].map(([x,y])=>[cab.x(x),cab.y(y)]);
+  play.innerHTML = cab.img + said + holes.map(()=>`<g class="hole"></g>`).join("") + `<g class="bop" style="pointer-events:none"></g>`;
+  const spots = [...play.querySelectorAll(".hole")], bop = play.querySelector(".bop");
+  let left = 0, up = -1, age = 0, hit = 0, bow = false, hits = 0;
+  const g = game;
+  const show = n => { const [x,y] = holes[up], h = G[n][1]*.76;
+    spots[up].innerHTML = `<g class="crab">${rect(x-75,y-115,150,145,"transparent",6,'style="stroke:none"')}${art(n,x,y+30-h/2,.76)}</g>`;
+    spots[up].firstChild.onpointerdown = () => { if (hit) return; hit = 9; hits++; win(1); show(bow?"fhit":"mhit"); bop.innerHTML = art("hammer",x+55,y-85,.6); tone(660+hits*20,.1); say(play,"Bop! "+hits); }; };
+  const hide = () => { if (up>=0) spots[up].innerHTML = ""; bop.innerHTML = ""; };
+  g.start = () => { if (left>0) return; left = 500; hits = 0; age = 99; hit = 0; play.querySelector(".go").style.display = "none"; };
+  g.step = () => {
+    if (left<=0) return;
+    left--;
+    if (hit){ if (--hit===0){ hide(); age = 99; } }
+    else if (++age>34){ const last = up; hide(); do up = Math.floor(Math.random()*5); while (up===last); age = 0; bow = Math.random()<.4; show(bow?"f0":"m0"); }
+    else if (age===4) show(bow?"f1":"m1");
+    else if (age===9) show(bow?"f2":"m2");
+    if (left%25===0 && !hit) say(play,"Time "+left/25+"  ·  Moles "+hits);
+    if (left===0){ hide(); say(play,"You bopped "+hits+"! +"+hits+" tickets"); jingle([523,659,784]); play.querySelector(".go").style.display = ""; }
+  };
+  side(play,"Go",()=>g.start());
+  g.timer = setInterval(g.step,40);
+}
+/* ball toss: throw when the arrow is under the hole you want */
+function toss(play){
+  const cab = cabinet("skee",.66,290,108), H = (x,y) => [cab.x(x),cab.y(y)];
+  const num = (x,y,t) => `<g>${circ(x,y,13,"#fff6e6")}${text(x,y+7,t,20,"#4a2030")}</g>`;
+  play.innerHTML = cab.img + said + num(...H(340,196),"5") + num(...H(168,250),"3") + num(...H(412,250),"3") + num(...H(350,372),"1") + `<g class="live"></g>`;
+  const live = play.querySelector(".live");
+  let x = 390, dir = 1, fly = 0, at = 0, n = 0;
+  const g = game;
+  g.throw = () => { if (fly) return; fly = 1; at = x; const d = Math.abs(at-500); n = d<14 ? 5 : d>34 && d<68 ? 3 : d<95 ? 1 : 0; say(play,""); tone(440,.15); };
+  g.step = () => {
+    if (!fly){ x += dir*5; if (x>610 || x<390) dir = -dir; live.innerHTML = art("sball",x,640,.62) + path(`M${x-18},700 L${x},668 L${x+18},700 Z`,"#fff6e6"); return; }
+    fly++;
+    const k = Math.min(1,(fly-1)/18);
+    const [tx,ty] = n===5 ? H(290,215) : n===3 ? H(at<500?212:366,258) : n===1 ? H(290,362) : [at,cab.y(440)];
+    live.innerHTML = k<1 || !n ? art("sball",at+(tx-at)*k, 640+(ty-640)*k-60*Math.sin(Math.PI*k), .62-.3*k) : "";
+    if (fly===19){ if (n){ win(n); jingle([523,784]); say(play,"+"+n+" ticket"+(n>1?"s":"")); } else { tone(200,.25); say(play,"Missed! Try again"); } }
+    if (fly>36) fly = 0;
+  };
+  side(play,"Throw",()=>g.throw());
+  g.timer = setInterval(g.step,40);
+}
+/* hoops: the net slides; shoot when it is in the middle */
+function hoops(play){
+  const cab = cabinet("bcab",.66,330,108), top = cab.y(345);
+  play.innerHTML = cab.img + said + `<g class="live"></g>`;
+  const live = play.querySelector(".live");
+  let x = 420, dir = 1, fly = 0, made = false;
+  const g = game;
+  g.shoot = () => { if (fly) return; fly = 1; say(play,""); tone(440,.12); };
+  g.step = () => {
+    if (!fly){ x += dir*5; if (x>580 || x<420) dir = -dir; } else fly++;
+    if (fly===16){ made = Math.abs(x-500)<38; if (made){ win(3); jingle([523,659,784]); say(play,"Swish! +3"); } else { tone(200,.2); say(play,"Off the rim!"); } }
+    const k = Math.min(1,fly/16), after = Math.max(0,fly-16);
+    const by = 640+(top-40-640)*k + after*(made?9:14), bx = 500 + (made ? (x-500)*Math.min(1,after/3) : after*(x>500?-8:8));
+    const ball = art("ball",bx,by,.45-.1*k);
+    const net = art(made && fly>=18 && fly<28 ? "swish" : "net",x,top+56,.6);
+    live.innerHTML = after && made ? ball+net : net+ball;
+    if (fly>36) fly = 0;
+  };
+  side(play,"Shoot",()=>g.shoot());
+  g.timer = setInterval(g.step,40);
+}
+/* air hockey: your red paddle follows your finger in the bottom half */
+function hockey(play){
+  const cab = cabinet("htable",.62,399,118), L = cab.x(105), R = cab.x(695), T = cab.y(100), B = cab.y(900), M = (T+B)/2;
+  play.innerHTML = cab.img + `<g class="live"></g>` + said;
+  const live = play.querySelector(".live");
+  let px = 500, py = B-70, cx = 500, p;
+  const serve = v => p = {x:500,y:M,vx:between(-5,5),vy:v};
+  serve(7);
+  const g = game;
+  g.to = (x,y) => { px = Math.max(L+36,Math.min(R-36,x)); if (y!=null) py = Math.max(M+36,Math.min(B-30,y)); };
+  g.step = () => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x<L+26 || p.x>R-26){ p.vx = -p.vx; p.x = Math.max(L+26,Math.min(R-26,p.x)); tone(500,.03); }
+    cx += Math.max(-3.8,Math.min(3.8,p.x-cx));
+    for (const [x,y] of [[px,py],[cx,T+50]]){ const dx = p.x-x, dy = p.y-y, d = Math.hypot(dx,dy)||1;
+      if (d<62){ const v = between(9,12); p.vx = dx/d*v; p.vy = dy/d*v; p.x = x+dx/d*63; p.y = y+dy/d*63; tone(620,.05); } }
+    const goal = Math.abs(p.x-500)<76;
+    if (p.y<T+20){ if (goal){ win(3); jingle([523,659,784]); say(play,"Goal! +3"); serve(7); } else { p.y = T+20; p.vy = Math.abs(p.vy); } }
+    if (p.y>B-20){ if (goal){ tone(180,.3); say(play,"They scored!"); serve(-7); } else { p.y = B-20; p.vy = -Math.abs(p.vy); } }
+    live.innerHTML = art("puck",p.x,p.y,.45) + art("padred",px,py,.33) + art("padblue",cx,T+50,.33);
+  };
+  follow(g.to);
+  say(play,"Slide your finger");
+  g.timer = setInterval(g.step,40);
+}
+/* paddle ball: slide your red bat up and down to send the ball back */
+function pong(play){
+  const cab = cabinet("pboard",.95,514,135), L = cab.x(75), R = cab.x(955), T = cab.y(135), B = cab.y(575), M = (T+B)/2;
+  play.innerHTML = cab.img + `<g class="live"></g>` + said;
+  const live = play.querySelector(".live");
+  let py = M, cy = M, p, rally = 0;
+  const serve = d => { p = {x:500,y:M,vx:7*d,vy:between(-4,4)}; rally = 0; };
+  serve(-1);
+  const g = game;
+  g.to = (x,y) => py = Math.max(T+58,Math.min(B-58,y));
+  g.step = () => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.y<T+18 || p.y>B-18){ p.vy = -p.vy; p.y = Math.max(T+18,Math.min(B-18,p.y)); tone(500,.03); }
+    cy = Math.max(T+58,Math.min(B-58,cy+Math.max(-3.6,Math.min(3.6,p.y-cy))));
+    for (const [x,y,way] of [[L+40,py,1],[R-40,cy,-1]]) if (p.vx*way<0 && Math.abs(p.x-x)<22 && Math.abs(p.y-y)<76){ p.vx = way*Math.min(12,Math.abs(p.vx)+.4); p.vy = (p.y-y)/9; tone(620,.05); if (way===1) say(play,"Rally: "+(++rally)); }
+    if (p.x>R){ win(2); jingle([523,659,784]); say(play,"Point! +2"); serve(-1); }
+    if (p.x<L){ tone(180,.3); say(play,"Missed! Here it comes again"); serve(-1); }
+    live.innerHTML = art("padl",L+40,py,.42) + art("padr",R-40,cy,.42) + art("pball",p.x,p.y,.55);
+  };
+  follow(g.to);
+  say(play,"Slide your finger up and down");
+  g.timer = setInterval(g.step,40);
+}
+/* space blaster: move the rocket and fire at the asteroids */
+function rocketGame(play){
+  play.innerHTML = `<image href="img/g/sbg.webp" x="90" y="128" width="820" height="496" preserveAspectRatio="xMidYMid slice"/><g class="live"></g>` + said;
+  const live = play.querySelector(".live");
+  let x = 500, rocks = [], shots = [], booms = [], saucer = null, n = 0, hits = 0, cool = 0;
+  const g = game;
+  g.move = d => x = Math.max(140,Math.min(860,x+d));
+  g.fire = () => { if (cool>0) return; cool = 6; shots.push({x,y:510}); tone(900,.06); };
+  g.step = () => {
+    cool--;
+    if (n++%40===0) rocks.push({x:between(150,850), y:170, k:Math.floor(Math.random()*3), v:between(1.6,3)});
+    if (n%260===130) saucer = {x:130,y:185};
+    if (saucer && (saucer.x += 4)>870) saucer = null;
+    for (const r of rocks) r.y += r.v;
+    for (const s of shots){ s.y -= 16;
+      const i = rocks.findIndex(r=>Math.hypot(r.x-s.x,r.y-s.y)<30+r.k*14);
+      if (i>=0){ booms.push({x:rocks[i].x,y:rocks[i].y,t:0}); rocks.splice(i,1); s.y = -99; hits++; win(1); tone(160,.2); say(play,"Zapped "+hits); }
+      else if (saucer && Math.hypot(saucer.x-s.x,saucer.y-s.y)<55){ booms.push({...saucer,t:0}); saucer = null; s.y = -99; win(3); jingle([784,988,1175]); say(play,"Saucer! +3"); } }
+    for (const r of rocks) if (r.y>520 && Math.abs(r.x-x)<60){ booms.push({x:r.x,y:r.y,t:0}); r.y = 999; tone(120,.3); say(play,"Bump!"); }
+    rocks = rocks.filter(r=>r.y<600); shots = shots.filter(s=>s.y>140); booms = booms.filter(b=>++b.t<15);
+    live.innerHTML = rocks.map(r=>art("rock"+r.k,r.x,r.y,.55)).join("") + (saucer ? art("saucer",saucer.x,saucer.y,.5) : "")
+      + shots.map(s=>art("laser",s.x,s.y,.7,`transform="rotate(90 ${s.x} ${s.y})"`)).join("") + art("ship",x,560,.48) + booms.map(b=>art("boom"+(1+Math.floor(b.t/5)),b.x,b.y,.55)).join("");
+  };
+  btn(play,370,"◀",()=>g.move(-70)); btn(play,500,"Fire",()=>g.fire()); btn(play,630,"▶",()=>g.move(70));
+  follow((px,py)=>{ if (py<625) x = Math.max(140,Math.min(860,px)); });
+  g.timer = setInterval(g.step,40);
+}
+function buyPrize(n){
+  const [,cost,x] = PRIZES.find(p=>p[0]===n), have = S.tickets||0;
+  if (have < cost){ pop(x,225,"Need "+(cost-have)+" more tickets",26); tone(220,.25); return; }
+  S.tickets = have-cost; const t = spawn(n,x,600,"arcade2"); render(); bounce(t.id); jingle([523,659,784,1047]); pop(x,225,"You won it!",28); fx("confetti",x,420,90);
+}
+let game = null;
+function openGame(i){
+  const [,,,,,,name,how,run] = GAMES[i];
+  drags.clear(); closeGame();
+  if (!run) return treat(i);
+  const box = document.createElement("div"); box.id = "arcade";
+  box.innerHTML = `<svg viewBox="0 0 1000 750" aria-label="${name}">${rect(8,8,984,734,"#2d3a5c",30)}<g class="play"></g>
+    <text class="count" x="40" y="62" font-size="28" font-weight="800" fill="#fff"></text>
+    <g class="shut">${rect(790,30,170,56,"#fff6e6",28)}${text(875,68,"✕ Done",26,"#4a2030")}</g>
+    ${text(500,60,name,36,"#fff")}${text(500,100,how,22,"#fff")}</svg>`;
+  document.body.append(box);
+  const svg = box.firstElementChild, play = svg.querySelector(".play");
+  game = {i, box, svg, play, timer:0};
+  svg.querySelector(".shut").onpointerdown = closeGame;
+  run(play);
+  count();
+}
+/* the two that are not games: a ride and a photo */
+function treat(id){
+  if (id==="mbooth"){ const g = document.createElementNS(NS,"g"); g.innerHTML = `<rect width="1000" height="750" fill="#fff"><animate attributeName="opacity" from="1" to="0" dur=".45s" fill="freeze"/></rect>`;
+    $("fx").append(g); g.firstChild.firstChild.beginElement?.(); setTimeout(()=>g.remove(),450); tone(1200,.08); pop(850,240,"Click! Say cheese!",30); return; }
+  const art = document.querySelector(".machine-mride");
+  art.animate([0,-28,6,-22,4,-14,0].map(y=>({transform:`translateY(${y}px)`})),{duration:1800});
+  jingle([392,523,659,784,659,880]); pop(775,450,"Wheee!",34);
+}
+function closeGame(){ if (!game) return; clearInterval(game.timer); game.box.remove(); game = null; if (S.place.startsWith("arcade")) render(); }
+const count = () => { if (game) game.svg.querySelector(".count").textContent = "Tickets: "+(S.tickets||0); };
+function win(n){ S.tickets = (S.tickets||0)+n; save(); count(); }
+const say = (play,t) => { const e = play.querySelector(".said"); if (e) e.textContent = t; };
+const bigButton = label => `<g class="go">${circ(500,672,58,"#e4695e")}${text(500,682,label,30,"#fff")}</g>`;
+const said = `<text class="said" x="500" y="166" font-size="32" font-weight="800" text-anchor="middle" fill="#4a2030" stroke="#fff" stroke-width="6" paint-order="stroke"></text>`;
+const pick = (n,cx,bottom,h) => { const w = h*SIZES[n][0]/SIZES[n][1]; return pic(n,cx-w/2,bottom-h,w,h); };
+
+/* crabs pop out of the sand one at a time for twenty seconds */
+const btn = (play,x,label,fn) => { const g = document.createElementNS(NS,"g"); g.setAttribute("class","go"); g.innerHTML = circ(x,682,48,"#e4695e")+text(x,693,label,label.length>2?24:36,"#fff"); g.onpointerdown = fn; play.append(g); return g; };
+const stage2 = (play,fill) => { play.innerHTML = rect(90,130,820,495,fill,20) + said + `<g class="live"></g>`; return play.querySelector(".live"); };
+const between = (a,b) => a + Math.random()*(b-a);
+
+/* three lanes: catch the good things, or steer round the bad ones */
+function lanes(play,fill,me,thing,good){
+  const live = stage2(play,fill), X = [260,500,740];
+  let lane = 1, items = [], n = 0, got = 0;
+  const g = game;
+  g.move = d => { lane = Math.max(0,Math.min(2,lane+d)); tone(300,.05); };
+  g.step = () => {
+    if (n++%28===0) items.push({lane:Math.floor(Math.random()*3), y:175});
+    for (const t of items){ t.y += 9; if (!t.done && t.y>515){ t.done = true;
+        if (good && t.lane===lane){ win(1); got++; t.y = 999; tone(784,.1); say(play,"Stars: "+got); }
+        else if (!good && t.lane===lane){ tone(150,.25); say(play,"Bump!"); }
+        else if (!good){ got++; if (got%3===0){ win(1); jingle([523,784]); say(play,"Great driving! +1"); } } } }
+    items = items.filter(t=>t.y<580);
+    live.innerHTML = [380,620].map(x=>`<line x1="${x}" y1="185" x2="${x}" y2="615" stroke="#fff" stroke-width="6" stroke-dasharray="26 22"/>`).join("")
+      + items.map(t=>thing(X[t.lane],t.y)).join("") + me(X[lane],560);
+  };
+  btn(play,400,"◀",()=>g.move(-1)); btn(play,600,"▶",()=>g.move(1));
+  g.timer = setInterval(g.step,40);
+}
+const rock = (x,y) => path(`M${x-34},${y+18} l8,-30 l24,-14 l28,10 l10,28 l-22,10 h-34 z`,"#8a7a6a");
+const raceGame = play => lanes(play,"#6f7787",(x,y)=>pic("toycar",x-55,y-40,110,110*SIZES.toycar[1]/SIZES.toycar[0]),rock,false);
+
+/* pinball: flip when the ball is low, bumpers pay */
+function pinball(play){
+  const live = stage2(play,"#8ecfc4"), bumps = [[350,290],[500,230],[650,290]];
+  let b = null, flip = 0;
+  const g = game;
+  g.flip = () => { flip = 6; tone(260,.06);
+    if (!b){ b = {x:500,y:540,vx:between(-7,7),vy:-22}; say(play,""); }
+    else if (b.y>470 && b.vy>0){ b.vy = -between(18,23); b.vx = between(-9,9); } };
+  g.step = () => {
+    if (flip) flip--;
+    if (b){ b.vy += .7; b.x += b.vx; b.y += b.vy;
+      if (b.x<125){ b.x = 125; b.vx = Math.abs(b.vx); } if (b.x>875){ b.x = 875; b.vx = -Math.abs(b.vx); }
+      if (b.y<160){ b.y = 160; b.vy = Math.abs(b.vy); }
+      for (const [x,y] of bumps){ const d = Math.hypot(b.x-x,b.y-y); if (d<62){ b.vx = (b.x-x)/d*12; b.vy = (b.y-y)/d*12; b.x = x+(b.x-x)/d*63; b.y = y+(b.y-y)/d*63; win(1); tone(880,.06); } }
+      if (b.y>600){ b = null; tone(180,.2); say(play,"Tap Flip for a new ball"); } }
+    const up = flip ? -38 : 18;
+    live.innerHTML = bumps.map(([x,y])=>circ(x,y,40,"#e4695e")+circ(x,y,18,"#fff6e6")).join("")
+      + `<path d="M330,545 l130,${up} M670,545 l-130,${up}" stroke="#e4695e" stroke-width="24" stroke-linecap="round"/>` + (b ? circ(b.x,b.y,22,"#c9ced8") : "");
+  };
+  btn(play,500,"Flip",()=>g.flip());
+  g.timer = setInterval(g.step,40);
+}
+/* dance: tap the arrow that has reached the ring */
+function dance(play){
+  const live = stage2(play,"#4a3a78"), DIRS = ["◀","▲","▼","▶"], X = [230,410,590,770];
+  let items = [], n = 0, hits = 0;
+  const g = game;
+  g.tap = i => { const t = items.find(t=>t.i===i && Math.abs(t.y-530)<65); tone([392,440,494,523][i],.15);
+    if (!t){ say(play,"Wait for it…"); return; }
+    items.splice(items.indexOf(t),1); hits++; if (hits%2===0) win(1); say(play,"Nice move! "+hits); };
+  g.step = () => {
+    if (n++%30===0) items.push({i:Math.floor(Math.random()*4), y:190});
+    for (const t of items) t.y += 7;
+    items = items.filter(t=>t.y<600);
+    live.innerHTML = X.map(x=>`<circle cx="${x}" cy="530" r="55" fill="none" stroke="#fff" stroke-width="6"/>`).join("")
+      + items.map(t=>circ(X[t.i],t.y,44,"#ffe27a")+text(X[t.i],t.y+16,DIRS[t.i],44,"#4a2030")).join("");
+  };
+  DIRS.forEach((d,i)=>btn(play,X[i],d,()=>g.tap(i)));
+  g.timer = setInterval(g.step,40);
+}
+/* table football: kick when the ball has a clear way past the goalie */
+function foos(play){
+  const live = stage2(play,"#7cb87a");
+  let k = 350, kd = 1, x = 650, d = -1, fly = 0, goal = false;
+  const g = game;
+  g.kick = () => { if (fly) return; fly = 1; say(play,""); tone(330,.1); };
+  g.step = () => {
+    if (!fly){ x += d*8; if (x>640 || x<360) d = -d; }
+    if (!fly || fly<12){ k += kd*7; if (k>610 || k<390) kd = -kd; }
+    if (fly) fly++;
+    if (fly===12){ goal = Math.abs(x-k)>65; if (goal){ win(2); jingle([523,659,784]); say(play,"Goal! +2"); } else { tone(200,.2); say(play,"Saved!"); } }
+    if (fly>32) fly = 0;
+    const y = fly ? 540 - Math.min(fly,12)*(goal||fly<12 ? 28 : 25) : 540;
+    live.innerHTML = rect(320,180,360,70,"#fff6e6",8) + rect(k-42,220,84,70,"#3f88c5",14) + circ(k,205,24,"#f2c9a0") + circ(x,y,28,"#fff");
+  };
+  btn(play,500,"Kick",()=>g.kick());
+  g.timer = setInterval(g.step,40);
+}
 /* the town map: [place, name, x, y, width, height] on the painting, 1672 by 941 */
 const SPOTS = [
   ["light","Lighthouse",55,15,260,215], ["cottage","Cottage",985,85,205,250], ["pizza0","Pizza",308,238,275,250], ["ice1","Ice cream",590,228,182,218],
-  ["bakery","Bakery",790,272,180,215], ["market0","Grocery",945,355,255,205], ["studio0","Movie Set",1232,182,430,380], ["dock","Dock",5,478,345,380], ["beach","Beach",1020,645,630,285]];
+  ["bakery","Bakery",790,272,180,215], ["market0","Grocery",945,355,255,205], ["studio0","Movie Set",1232,182,430,380], ["dock","Dock",5,478,345,380], ["arcade0","Arcade",549,40,227,198], ["beach","Beach",1020,645,630,285]];
+const ARCADE = ["Claw corner","Game hall","Prize counter"];
 const PLACES = {
+  ...Object.fromEntries(ARCADE.map((n,i)=>["arcade"+i, {name:i?n:"Arcade", icon:"🎟", hide:i>0, floors:[[0,1000,645]],
+    draw: () => bg("arcade"+i) + machines("arcade"+i) + (i===2 ? prizeShelf() : "")
+      + tag(500,190,"Tickets: "+(S.tickets||0),170)
+      + (i>0 ? `<g class="tap" data-act="arcade${i-1}">${tag(130,95,"◀ "+ARCADE[i-1],200)}</g>` : "") + (i<2 ? `<g class="tap" data-act="arcade${i+1}">${tag(870,95,ARCADE[i+1]+" ▶",200)}</g>` : "")}])),
   map: {name:"Town map", icon:"🗺️", floors:[[0,1000,645]],
     draw: () => `<image href="img/map.jpg" width="1672" height="941"/>` + SPOTS.map(([k,name,x,y,w,h]) =>
       `<g class="spot" data-go="${k}" role="button" aria-label="${name}"><rect class="glow" x="${x}" y="${y}" width="${w}" height="${h}" rx="34"/>`
@@ -583,7 +920,7 @@ $("music").onclick = () => {
 };
 
 /* how far back the floor goes in each room (smaller = deeper): things stand anywhere between there and the front */
-const BACK_WALL = place => /^studio[0-2]$/.test(place) ? 515 : /^studio/.test(place) ? 510 : /^market/.test(place) ? 560 : /^ice/.test(place) ? {ice0:455,ice1:340,ice2:390}[place] : /^(pizza|cottage|bakery)/.test(place) ? 610 : null;
+const BACK_WALL = place => /^arcade/.test(place) ? 480 : /^studio[0-2]$/.test(place) ? 515 : /^studio/.test(place) ? 510 : /^market/.test(place) ? 560 : /^ice/.test(place) ? {ice0:455,ice1:340,ice2:390}[place] : /^(pizza|cottage|bakery)/.test(place) ? 610 : null;
 const FRONT = 658;
 /* ---------- scooping: tubs, scooper, cones and cups ---------- */
 const FLAVORS = ["vanilla", "chocolate", "strawberry", "mint chip", "cookies", "pistachio", "blueberry", "mango", "lemon", "raspberry", "coffee", "rainbow"];
@@ -797,6 +1134,9 @@ function spawn(type,x,y,place=S.place){
 /* ---------- taps on the scenery ---------- */
 let fishing = false;
 const ACTS = {
+  ...Object.fromEntries([0,1,2].map(i=>["arcade"+i, ()=>{ drags.clear(); S.place = "arcade"+i; tone(587+i*60); }])),
+  ...Object.fromEntries(Object.keys(GAMES).map(k=>["game-"+k, ()=>openGame(k)])),
+  ...Object.fromEntries(PRIZES.map(p=>p[0]).map(n=>["prize-"+n, ()=>buyPrize(n)])),
   softserve(){ S.soft = !S.soft; serveUp(S.soft?"softvanilla":"softswirl", {x:400,y:299,place:"ice0",type:"register"}, S.soft?"Vanilla swirl!":"Choc swirl!"); },
   ...Object.fromEntries(ICE.map((n,i)=>["ice"+i, ()=>{ drags.clear(); S.place = "ice"+i; tone(587+i*60); }])),
   delivery(){
@@ -864,7 +1204,7 @@ svg.addEventListener("pointerdown", e => {
   drawThings(); place(t); $("things").append(nodes.get(t.id));
 });
 /* hold something at the side of the screen to carry it to the next area */
-const TOUR = ["dock","bakery","pizza0","pizza3","pizza1","pizza2",...SETS.map((n,i)=>"studio"+i),...WALK.map(i=>"market"+i),"ice0","ice1","ice2","light","beach","cottage"];
+const TOUR = ["dock","arcade0","arcade1","arcade2","bakery","pizza0","pizza3","pizza1","pizza2",...SETS.map((n,i)=>"studio"+i),...WALK.map(i=>"market"+i),"ice0","ice1","ice2","light","beach","cottage"];
 /* a wide zone to get in, a wider one to get out, so a wobbly finger doesn't keep restarting the wait */
 const edgeSide = (p,was) => p.y >= BAG_Y ? 0 : p.x <= (was<0 ? 150 : 90) ? -1 : p.x >= (was>0 ? 850 : 910) ? 1 : 0;
 const edgeGlow = side => {
