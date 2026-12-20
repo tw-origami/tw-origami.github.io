@@ -76,14 +76,17 @@
 
   function panel(i) {
     const p = g.players[i], active = i === g.turn;
-    return `<section class="zone champ ${active ? 'active' : ''}">${card(p.evolver, [], 'sm')}
+    const strike = active && Game.evolverCanAttack(g), on = picked.includes(p.evolver.uid);
+    return `<section class="zone champ ${active ? 'active' : ''}">${card(p.evolver, on ? ['✓ PICKED'] : strike ? ['⚔ CAN ATTACK'] : [], 'sm' + (strike ? ' can' : ''))}
       <div class="info">${active ? '<span class="turn">▶ YOUR TURN</span>'.replace('YOUR', p.cpu ? 'ITS' : 'YOUR') : `<span class="zl">${i === viewer() ? 'You' : p.cpu ? 'The boss' : 'Opponent'}</span>`}
       <span class="who">${esc(p.name)}</span>
       <span class="hex"><b>${Game.power(p.evolver)}</b><small>POWER</small></span>
       <span>${esc(p.evolver.name)}</span>
       <span>Stage ${p.evolver.stage} of 5</span><span class="pips" aria-hidden="true">${pips(5, p.evolver.stage, 'stage')}</span>
       <span>Hand ${p.hand.length} · Deck ${p.deck.length}</span>
-      ${btn('pile', i, `Discard pile (${p.pile.length})`, 'small')}</div></section>`;
+      ${strike ? btn('attack', p.evolver.uid, on ? 'Cancel attack' : '⚔ Evolver attack', 'small big') : ''}
+      ${btn('pile', i, `Discard pile (${p.pile.length})`, 'small')}
+      ${p.beaten.length ? btn('evopile', i, `Voided evolvers (${p.beaten.length})`, 'small') : ''}</div></section>`;
   }
   function zones(i, mineRow) {
     const p = g.players[i], v = viewer();
@@ -149,7 +152,7 @@
     if (!sel) return none;
     const uid = sel, v = viewer();
     let at = Game.find(g, uid), evo = null;
-    g.players.forEach((p, i) => { if (p.evolver.uid === uid) evo = { c: p.evolver, i, zone: 'evolver' }; });
+    g.players.forEach((p, i) => { if (p.evolver.uid === uid) evo = { c: p.evolver, i, zone: 'evolver' }; const old = p.beaten.find(c => c.uid === uid); if (old) evo = { c: old, i, zone: 'beaten' }; });
     at = at || evo;
     if (!at) return none;
     const { c, i, zone } = at;
@@ -174,7 +177,8 @@
         acts.push(b('ready', 'Can attack again'), b('to:pile', 'Void'), b('to:hand', 'Back to hand'), b('to:deck', 'To bottom of deck'), b('control', 'Switch sides'));
       }
       if (zone === 'effects') acts.push(b('flip', c.down ? 'Flip up (use it)' : 'Turn face down', 'big'), b('to:pile', 'Void'), b('to:hand', 'Back to hand'));
-      if (zone === 'evolver') { nudge(); acts.push(b('evolve', 'Void this evolver')); }
+      if (zone === 'evolver') { if (own && Game.evolverCanAttack(g)) acts.push(b('attack', picked.includes(uid) ? 'Cancel attack' : 'Attack', 'big')); nudge(); acts.push(b('evolve', 'Void this evolver')); }
+      if (zone === 'beaten') acts.push(b('revive', 'Bring back as defender', 'big'));
       if (zone === 'pile') acts.push(b('to:hand', 'To hand'), ...(c.type === 'defender' ? [b('to:field', 'Free play')] : []), b('to:deck', 'To bottom of deck'));
       if (zone === 'deck') acts.push(b('to:hand', 'To hand'), ...(c.type === 'defender' ? [b('to:field', 'Free play')] : []), b('to:pile', 'Void'));
     }
@@ -194,9 +198,14 @@
       (c.type === 'defender' ? btn('to:field', c.uid, 'Free play') : '') + btn('to:deck', c.uid, 'Bottom of deck'));
     open(`<h2>${esc(p.name)}: discard pile (void)</h2><div class="row">${p.pile.slice().reverse().map(c => `<div class="discard">${card(c)}${takes(c)}</div>`).join('') || '<p>Empty.</p>'}</div>`);
   }
+  // Voided evolvers. A card such as Defendolution can bring one back as a defender.
+  function evoList(i) {
+    const p = g.players[i];
+    open(`<h2>${esc(p.name)}: voided evolvers</h2><div class="row">${p.beaten.slice().reverse().map(c => `<div class="discard">${card(c)}${g.winner === null ? btn('revive', c.uid, 'Bring back as defender', 'big') : ''}</div>`).join('') || '<p>None yet.</p>'}</div>`);
+  }
   function tools() {
     open(`<h2>Tools for card abilities</h2>
-      ${g.players.map((p, i) => `<p><b>${esc(p.name)}</b></p><div class="row">${btn('draw', i, 'Draw 1')}${btn('pile', i, `Discard pile (${p.pile.length})`)}${i === viewer() ? btn('search', i, 'Search deck') : ''}${btn('shuffle', i, 'Shuffle deck')}${i !== viewer() ? btn('random', i, 'Void a random hand card') : ''}</div>`).join('')}
+      ${g.players.map((p, i) => `<p><b>${esc(p.name)}</b></p><div class="row">${btn('draw', i, 'Draw 1')}${btn('pile', i, `Discard pile (${p.pile.length})`)}${btn('evopile', i, `Voided evolvers (${p.beaten.length})`)}${i === viewer() ? btn('search', i, 'Search deck') : ''}${btn('shuffle', i, 'Shuffle deck')}${i !== viewer() ? btn('random', i, 'Void a random hand card') : ''}</div>`).join('')}
       <div class="row">${btn('roll', '', 'Roll a die')}${btn('reroll', '', 'Re-roll turn roll')}${btn('bonus', '', 'Turn total +1')}${btn('extra', '', 'Extra play')}</div>
       <p id="out" role="status"></p><details><summary>What happened</summary>${g.log.slice(0, 30).map(esc).join('<br>')}</details>
       <div class="row">${btn('rules', '', 'How to play')}${btn('quit', '', 'New game')}</div>`);
@@ -246,13 +255,20 @@
       // Second tap of an attack: a rival defender while one attacker is picked.
       const at = Game.find(g, val);
       if (!box.open && picked.length === 1 && at && at.zone === 'field' && at.i !== g.turn) {
-        Game.attackDefender(g, picked[0], val); picked = []; return render();
+        if (picked[0] === Game.me(g).evolver.uid) Game.evolverAttack(g, val); else Game.attackDefender(g, picked[0], val);
+        picked = []; return render();
       }
       sel = val; box.close();
       return render();
     }
     if (act === 'unsel') { sel = null; return render(); }
     if (act === 'pile') return pileList(+val);
+    if (act === 'evopile') return evoList(+val);
+    if (act === 'revive') {
+      const i = g.players.findIndex(p => p.beaten.some(c => c.uid === val));
+      if (i >= 0 && !Game.reviveEvolver(g, i, val)) note = 'No free defender zone.';
+      sel = null; box.close(); return render();
+    }
     if (act === 'tools') return tools();
     const out = m => { g.log.unshift(m); render(); tools(); document.getElementById('out').textContent = m; };
     if (act === 'draw') { Game.draw(g, +val, false); return out(`${g.players[val].name} drew a card.`); }

@@ -205,22 +205,19 @@
       if (saver && p.field.length < 5) {
         say(g, 'Defendolution reacts!');
         spend(g, saver);
-        p.beaten.splice(p.beaten.indexOf(old), 1);
-        Object.assign(old, { type: 'defender', level: old.stage, name: old.name, mod: 0 });
-        p.field.push(old);
-        say(g, `${old.name} joins the field as a defender.`);
+        G.reviveEvolver(g, i, old.uid);
       }
     }
     // A new evolver has come into play.
     function evolverIn(g, i) {
       const p = g.players[i];
+      if (p.evolver.name === 'Badomba') p.badomba = g.turnCount + (g.turn === i ? 2 : 1);
       if (!p.cpu) return;
       if (p.evolver.name === 'Bomba') {
         const dead = p.hand.filter(c => def(c) && c.level > 9);
         dead.forEach(c => G.move(g, c.uid, 'deck'));
         if (dead.length) { G.shuffle(p.deck, g.rng); dead.forEach(() => G.draw(g, i, false)); say(g, `Bomba swaps ${dead.length} card(s).`); }
       }
-      if (p.evolver.name === 'Badomba') p.badomba = g.turnCount + (g.turn === i ? 2 : 1);
     }
 
     function turnStart(g) {
@@ -360,7 +357,7 @@
     function useOat(g) {
       const i = g.turn, p = g.players[i], f = g.players[1 - i];
       for (const c of [p.evolver, ...p.field, ...p.effects.filter(c => !c.down)]) {
-        const run = OAT[c.name];
+        const run = !c.blank && OAT[c.name];
         if (!run) continue;
         const times = g.oats.filter(u => u === c.uid).length;
         const bag = times === 1 && !g.bagged && p.effects.some(e => e.name === 'Big Bag of Oats' && !e.down);

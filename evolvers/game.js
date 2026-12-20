@@ -91,6 +91,14 @@
     const p = g.players[i];
     if (ZONES[zone] && p[zone].length >= ZONES[zone] && !(at.i === i && at.zone === zone)) return false;
     g.players[at.i][at.zone].splice(g.players[at.i][at.zone].indexOf(c), 1);
+    // An evolver that came back as a defender returns to the voided evolvers when it leaves play.
+    if (c.wasEvolver && zone !== 'field') {
+      Object.assign(c, { type: 'evolver', mod: 0, turnMod: 0, attacked: false });
+      delete c.wasEvolver; delete c.blank; delete c.level; delete c.owner;
+      g.players[owner].beaten.push(c);
+      AB.moved(g, c, 'beaten');
+      return true;
+    }
     if (zone === 'field' && i !== owner) c.owner = owner; else delete c.owner;
     if (!(zone === 'field' && at.zone === 'field')) Object.assign(c, { mod: 0, turnMod: 0, attacked: false, down: false });
     if (zone === 'deck') p.deck.unshift(c); else p[zone].push(c);
@@ -134,6 +142,12 @@
       g.players[i].field.filter(d => d.realm === c.juice).forEach(d => { d.turnMod += 100; });
       move(g, c.uid, 'pile');
       say(g, `${c.juice} defenders get +100 this turn.`);
+    } else if (!g.players[i].cpu && c.name === 'Evolance' && i === g.turn) {
+      g.players[i].evolance = g.turnCount;
+      move(g, c.uid, 'pile');
+      say(g, `${g.players[i].evolver.name} may attack a defender once this turn.`);
+    } else if (!g.players[i].cpu && c.name === 'Defendolution' && g.players[i].beaten.length) {
+      if (reviveEvolver(g, i, g.players[i].beaten[g.players[i].beaten.length - 1].uid)) move(g, c.uid, 'pile');
     } else if (c.rollfruit) {
       g.bonus += 3; g.maxPlays++;
       move(g, c.uid, 'pile');
@@ -148,6 +162,28 @@
     return true;
   }
 
+  // A voided evolver returns to the field as a defender: its stage is its level and it has no abilities.
+  function reviveEvolver(g, i, uid) {
+    const p = g.players[i], c = p.beaten.find(c => c.uid === uid);
+    if (!c || g.winner !== null || p.field.length >= ZONES.field) return false;
+    p.beaten.splice(p.beaten.indexOf(c), 1);
+    Object.assign(c, { type: 'defender', level: c.stage, mod: 0, turnMod: 0, attacked: false, wasEvolver: true, blank: true });
+    delete c.set;
+    p.field.push(c);
+    say(g, `${c.name} returns to the field as a defender.`);
+    return true;
+  }
+  const evolverCanAttack = g => canAttack(g) && !me(g).cpu && (me(g).evolance === g.turnCount || me(g).badomba === g.turnCount) && foe(g).field.length > 0;
+  function evolverAttack(g, did) {
+    const d = foe(g).field.find(c => c.uid === did), i = g.turn, a = me(g).evolver;
+    if (!evolverCanAttack(g) || !d) return false;
+    me(g).evolance = me(g).badomba = 0;
+    const x = power(a), y = power(d);
+    say(g, `${a.name} (${x}) attacks ${d.name} (${y}).`);
+    if (x >= y) AB.destroy(g, d.uid, 'attack', i, a);
+    if (y >= x) voidEvolver(g, i, [d]);
+    return true;
+  }
   const canAttack = g => g.winner === null && g.turnCount > 1;
   // An attack uses up one extra attack first, if the card has one.
   const attacked = c => { if (c.extra > 0) c.extra--; else c.attacked = true; };
@@ -212,7 +248,7 @@
     return false;
   }
 
-  const api = { abilityNames: () => AB.names, rolled: (g, i, n) => AB.rolled(g, i, n), voidCard: (g, uid, by) => AB.destroy(g, uid, 'ability', by), newGame, me, foe, power, total, energyLeft, d6, draw, find, move, shuffle, whyNot, play, flip, canAttack, attackDefender, attackEvolver, voidEvolver, endTurn, cpuStep };
+  const api = { reviveEvolver, evolverCanAttack, evolverAttack, abilityNames: () => AB.names, rolled: (g, i, n) => AB.rolled(g, i, n), voidCard: (g, uid, by) => AB.destroy(g, uid, 'ability', by), newGame, me, foe, power, total, energyLeft, d6, draw, find, move, shuffle, whyNot, play, flip, canAttack, attackDefender, attackEvolver, voidEvolver, endTurn, cpuStep };
   const AB = (typeof module !== 'undefined' ? require('./abilities.js') : root.Abilities)(api);
   if (typeof module !== 'undefined') module.exports = api; else root.Game = api;
 })(this);
