@@ -598,6 +598,19 @@ const SAUCES = {chocsauce:["#6b3720","Chocolate sauce"], strawsauce:["#d92b55","
 const TOPS = {sprinklepile:["sprinklepile",20,"Sprinkles"], sprinklejar:["sprinklepile",20,"Sprinkles"], chocchips:["chocchips",22,"Choc chips"], cookiebits:["cookiebits",22,"Cookie bits"],
   nutbits:["nutbits",22,"Nuts"], cherrytop:["cherrytop",30,"Cherry"], cherryjar:["cherrytop",30,"Cherry"], whiptop:["whiptop",32,"Whipped cream"], whipcan:["whiptop",32,"Whipped cream"], whipper:["whiptop",32,"Whipped cream"]};
 /* the middle top of the highest scoop */
+/* sauce over the top scoop: each flavour has its own markings too, not just its colour */
+function saucePour(k,x,y){
+  const marks = k==="strawsauce" ? [[-10,6],[2,2],[12,8],[-2,12]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="1.6" ry="2.4" fill="#ffe8a0"/>`).join("")
+    : k==="caramelsauce" ? `<path d="M-15,9 L-8,2 L-1,10 L6,2 L13,9" fill="none" stroke="#ffe8a0" stroke-width="2.5" stroke-linejoin="round"/>`
+    : `<path d="M-13,6 C-9,-1 -2,-2 3,0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`;
+  return `<g transform="translate(${x},${y-2}) scale(1.05)"><path d="M-19,13 C-17,-5 17,-5 19,13 C19,21 13,21 13,15 C12,11 9,11 9,19 C9,32 1,32 1,19 C1,13 -3,13 -4,18 C-5,27 -12,27 -12,16 C-13,11 -19,21 -19,13z" fill="${SAUCES[k][0]}" stroke="#fff6e6" stroke-width="2.6"/>${marks}</g>`;
+}
+/* a squirt falling from above as it goes on */
+function squirt(x,y,color){
+  const g = document.createElementNS(NS,"g");
+  g.innerHTML = [0,1,2,3,4,5].map(i=>`<circle cx="${x+(i%3-1)*9}" cy="${y-95+i*13}" r="${4+i%2*3}" fill="${color}" stroke="#4a2030" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" from="0 -20" to="0 40" dur=".5s" fill="freeze"/></circle>`).join("");
+  $("fx").append(g); g.querySelectorAll("animateTransform").forEach(a=>a.beginElement?.()); setTimeout(()=>g.remove(),550);
+}
 function peak(t){ const q = HOLDS[t.type], n = (t.scoops||[]).length; return [q.side ? (n-1)*q.side/2-q.side/2*(n>1?1:0) : 0, q.at-(n-1)*q.step-(q.step?36:30)]; }
 function heaped(t){
   const q = HOLDS[t.type], s = t.scoops||[];
@@ -605,8 +618,12 @@ function heaped(t){
   let art = stick(t.type,0,0,q.h) + s.map((f,i)=>stick("ball"+f, q.side ? (i-(s.length-1)/2)*q.side : 0, q.at-i*q.step, 40)).join("");
   if (!s.length) return art;
   const [x,y] = peak(t);
-  if (t.drizzle) art += `<path transform="translate(${x},${y})" d="M-17,11 C-14,-3 14,-3 17,11 C17,18 12,18 12,13 C11,9 8,9 8,15 C8,24 2,24 2,15 C2,10 -3,10 -4,14 C-5,20 -10,20 -10,13 C-11,9 -17,19 -17,11z" fill="${SAUCES[t.drizzle][0]}" stroke="#4a2030" stroke-width="1.5"/>`;
-  return art + (t.tops||[]).map((n,i)=>stick(TOPS[n][0],x,y+(n==="cherrytop"?6:n==="whiptop"?14:14+i), TOPS[n][1])).join("");
+  if (t.drizzle) art += saucePour(t.drizzle,x,y);
+  // cream goes on first so the other toppings sit on it, and stops high enough to leave the sauce showing
+  const tops = [...(t.tops||[])].sort((a,b)=>(TOPS[b][0]==="whiptop")-(TOPS[a][0]==="whiptop"));
+  const creamy = tops.some(n=>TOPS[n][0]==="whiptop");
+  return art + tops.map((n,i)=>{ const k = TOPS[n][0];
+    return stick(k,x, y+(k==="whiptop" ? 6 : (k==="cherrytop"?6:14+i)-(creamy?24:0)), k==="whiptop" ? 46 : TOPS[n][1]); }).join("");
 }
 for (const n in HOLDS) ART[n] = heaped;
 FLAVORS.forEach((f,i)=>{
@@ -616,13 +633,6 @@ FLAVORS.forEach((f,i)=>{
 ART.pinkscoop = t => stick("pinkscoop",0,0,44) + (t.flavor!=null ? stick("ball"+t.flavor,-sized("pinkscoop",44)[0]*.24,-2,34) : "");
 ART.blender = t => stick("blender",0,0,110) + (t.mix!=null ? stick("ball"+t.mix,0,-62,32) : "");
 ART.icescoop = t => stick("icescoop",0,0,42) + (t.flavor!=null ? stick("ball"+t.flavor,-sized("icescoop",42)[0]*.22,-22,34) : "");
-const topping = (t,y) => t.sprinkles ? stick("rainbowsprinkles",0,y,20) : "";
-ART.cone = t => stick("cone",0,0,72) + (t.scoops||[]).map((f,i)=>stick("ball"+f,0,-52-i*26,42)).join("") + topping(t,-62-((t.scoops||[]).length-1)*26-12);
-ART.icecup = t => {
-  const s = t.scoops||[];
-  if (t.sauce && s.length===1 && s[0]===0) return stick(t.sauce===1?"cupsauce":"cupsundae",0,0,t.sauce===1?68:90) + topping(t,-55);
-  return stick("icecup",0,0,48) + s.map((f,i)=>stick("ball"+f,0,-34-i*24,40)).join("") + topping(t,-44-(s.length-1)*24-12);
-};
 function addScoop(o,f){
   o.scoops = o.scoops||[];
   if (o.scoops.length>=3){ pop(o.x,o.y-160,"Too tall!",26); return false; }
@@ -689,8 +699,8 @@ const GIVERS = {conerack:"cone", cupholder:"icecup"};  // you take one out, the 
 const onSpot = () => S.things.find(o=>o.place==="ice1" && holder(o) && Math.abs(o.x-SPOT.x)<40 && Math.abs(o.y-SPOT.y)<20);
 function dress(treat,type){
   const [,y] = peak(treat);
-  if (type in SAUCES){ treat.drizzle = type; pop(treat.x,treat.y+y-10,SAUCES[type][1]+"!",26); tone(330,.2,0,.12); return; }
-  const n = TOPS[type][0]; treat.tops = [...(treat.tops||[]).filter(k=>TOPS[k][0]!==n), type].slice(-3);
+  if (type in SAUCES){ squirt(treat.x,treat.y+y,SAUCES[type][0]); treat.drizzle = type; pop(treat.x,treat.y+y-10,SAUCES[type][1]+"!",26); tone(330,.2,0,.12); return; }
+  const n = TOPS[type][0]; if (n==="whiptop") squirt(treat.x,treat.y+y,"#fff"); treat.tops = [...(treat.tops||[]).filter(k=>TOPS[k][0]!==n), type].slice(-3);
   pop(treat.x,treat.y+y-10,TOPS[type][2]+"!",26); jingle([988,1175,1319]); if (n==="sprinklepile") fx("confetti",treat.x,treat.y+y,45);
 }
 /* a tap at the counter works the thing for you: no dragging needed */
@@ -1114,7 +1124,7 @@ function settle(t){
     const treat = others.find(o=>holder(o) && o.scoops?.length && near(t,o.x,o.y+peak(o)[1]+25,70));
     if (treat){
       const [x,y] = peak(treat);
-      if (t.type in SAUCES){ treat.drizzle = t.type; pop(treat.x,treat.y+y-10,SAUCES[t.type][1]+"!",26); tone(330,.2,0,.12); }
+      if (t.type in SAUCES){ squirt(treat.x,treat.y+y,SAUCES[t.type][0]); treat.drizzle = t.type; pop(treat.x,treat.y+y-10,SAUCES[t.type][1]+"!",26); tone(330,.2,0,.12); }
       else { const n = TOPS[t.type][0]; treat.tops = [...(treat.tops||[]).filter(k=>TOPS[k][0]!==n), t.type].slice(-3); pop(treat.x,treat.y+y-10,TOPS[t.type][2]+"!",26); jingle([988,1175,1319]); if (n==="sprinklepile") fx("confetti",treat.x,treat.y+y,45); }
       // the bottle or topping goes back where it came from
       if (S.things.some(o=>o!==t && o.stock && o.type===t.type)) remove(t);
