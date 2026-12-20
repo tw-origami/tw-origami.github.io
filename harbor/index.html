@@ -88,9 +88,9 @@ const tag = (x,y,t,w=150) => rect(x-w/2,y-22,w,34,"#fff6e6",17)+text(x,y+3,t,21,
 const text = (x,y,t,size=22,fill="#23303d") => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${fill}">${t}</text>`;
 
 const FRIENDS = {pip:100.5, juno:100.5, bo:86.0, mia:92.1};  // width at 165 tall
-const PEOPLE = {"lifeguard":[205,106.5,180,1],"sunboy":[165,88.6,125,0],"pigtails":[160,93.6,118,0],"stripeboy":[165,78.5,133,0],"dad":[200,108.2,177,1],"mum":[195,102.5,159,1],"surfer":[195,96.0,173,1],"grandpa":[195,101.7,168,1],"fisher":[195,102.4,172,1],"baker":[190,93.6,155,1],"grandma":[180,99.3,145,1],"swimmer":[190,100.9,154,1],"overalls":[160,73.4,124,0],"afroboy":[165,67.3,122,0],"glassesman":[195,78.5,155,1],"curlywoman":[195,94.5,154,1],"mustache":[185,79.9,147,1],"braidgirl":[170,75.8,139,0],"curlyboy":[165,84.7,124,0],"ponytail":[165,95.5,118,0],"beardman":[200,113.3,169,1],"waveswoman":[195,105.8,156,1],"nana":[180,102.3,144,1],"hoodieboy":[170,86.8,131,0],"director":[185,89.0,148,1],"cameraman":[190,85.6,152,1],"soundgirl":[180,82.4,144,1],"grip":[190,84.7,152,1],"actress":[185,89.4,148,1],"astronaut":[190,82.9,152,1],"cowboy":[195,89.6,156,1],"royal":[190,114.4,152,1],"makeup":[170,73.9,136,0],"costumer":[190,91.8,152,1],"childactor":[155,64.9,124,0],"producer":[200,93.8,160,1]};  // height, width, eye height, grown-up
+const PEOPLE = {"sci0":[195,74.1,168,1],"sci1":[195,83.4,168,1],"sci2":[195,73.1,168,1],"sci3":[195,106.9,168,1],"sci4":[150,59.5,120,0],"sci5":[150,84.6,120,0],"sci6":[150,59.9,120,0],"sci7":[150,84.2,120,0],"lifeguard":[205,106.5,180,1],"sunboy":[165,88.6,125,0],"pigtails":[160,93.6,118,0],"stripeboy":[165,78.5,133,0],"dad":[200,108.2,177,1],"mum":[195,102.5,159,1],"surfer":[195,96.0,173,1],"grandpa":[195,101.7,168,1],"fisher":[195,102.4,172,1],"baker":[190,93.6,155,1],"grandma":[180,99.3,145,1],"swimmer":[190,100.9,154,1],"overalls":[160,73.4,124,0],"afroboy":[165,67.3,122,0],"glassesman":[195,78.5,155,1],"curlywoman":[195,94.5,154,1],"mustache":[185,79.9,147,1],"braidgirl":[170,75.8,139,0],"curlyboy":[165,84.7,124,0],"ponytail":[165,95.5,118,0],"beardman":[200,113.3,169,1],"waveswoman":[195,105.8,156,1],"nana":[180,102.3,144,1],"hoodieboy":[170,86.8,131,0],"director":[185,89.0,148,1],"cameraman":[190,85.6,152,1],"soundgirl":[180,82.4,144,1],"grip":[190,84.7,152,1],"actress":[185,89.4,148,1],"astronaut":[190,82.9,152,1],"cowboy":[195,89.6,156,1],"royal":[190,114.4,152,1],"makeup":[170,73.9,136,0],"costumer":[190,91.8,152,1],"childactor":[155,64.9,124,0],"producer":[200,93.8,160,1]};  // height, width, eye height, grown-up
 for (const k in PEOPLE) FRIENDS[k] = PEOPLE[k][1];
-const SIT = {"lifeguard":[190,96.1,106,53],"sunboy":[160,90.7,75,45],"pigtails":[158,91.9,73,44],"stripeboy":[161,77.3,80,45],"dad":[185,100.5,109,52],"mum":[180,104.7,91,50],"surfer":[177,91.4,104,49],"grandpa":[180,97.8,103,50],"fisher":[180,101.8,101,50],"baker":[174,94.4,85,49],"grandma":[168,99.0,83,47],"swimmer":[173,101.2,87,49],"overalls":[155,92.0,76,41],"afroboy":[161,86.0,81,40],"glassesman":[192,106.0,105,43],"curlywoman":[190,117.9,109,40],"mustache":[181,102.6,104,41],"braidgirl":[164,97.2,95,39],"curlyboy":[159,70.2,77,42],"ponytail":[161,85.2,76,41],"beardman":[198,95.8,106,51],"waveswoman":[192,100.3,95,49],"nana":[176,82.9,89,51],"hoodieboy":[166,76.0,92,44],"director":[178,101.2,87,56],"cowboy":[188,106.3,94,66],"producer":[196,103.3,93,71],"childactor":[153,67.7,69,56]};  // height, width, eyes above the seat, hip height
+const SIT = {"sci0":[176,83.2,100,48],"sci1":[176,92.9,100,48],"sci4":[135,68.4,77,36],"sci5":[135,73.1,77,36],"lifeguard":[190,96.1,106,53],"sunboy":[160,90.7,75,45],"pigtails":[158,91.9,73,44],"stripeboy":[161,77.3,80,45],"dad":[185,100.5,109,52],"mum":[180,104.7,91,50],"surfer":[177,91.4,104,49],"grandpa":[180,97.8,103,50],"fisher":[180,101.8,101,50],"baker":[174,94.4,85,49],"grandma":[168,99.0,83,47],"swimmer":[173,101.2,87,49],"overalls":[155,92.0,76,41],"afroboy":[161,86.0,81,40],"glassesman":[192,106.0,105,43],"curlywoman":[190,117.9,109,40],"mustache":[181,102.6,104,41],"braidgirl":[164,97.2,95,39],"curlyboy":[159,70.2,77,42],"ponytail":[161,85.2,76,41],"beardman":[198,95.8,106,51],"waveswoman":[192,100.3,95,49],"nana":[176,82.9,89,51],"hoodieboy":[166,76.0,92,44],"director":[178,101.2,87,56],"cowboy":[188,106.3,94,66],"producer":[196,103.3,93,71],"childactor":[153,67.7,69,56]};  // height, width, eyes above the seat, hip height
 const SWIM = {"lifeguard":[184,115,22,85,1],"sunboy":[147,96,16,59,0],"pigtails":[150,93,24,55,0],"stripeboy":[158,91,27,59,0],"dad":[181,108,25,80,1],"mum":[173,109,24,77,1],"surfer":[171,102,24,72,1],"grandpa":[177,106,29,77,1],"fisher":[176,111,24,82,1],"baker":[163,109,16,69,1],"grandma":[158,103,14,65,1],"swimmer":[167,111,21,71,1]};  // width, height, eyes across, eyes up, grown-up
 // people with an eating pose: hat shift standing, hat shift sitting, seen from the side
 const LOOK = {"overalls":[7,-2,1],"afroboy":[1,-5,1],"glassesman":[6,-5,1],"curlywoman":[11,0,1],"mustache":[4,-7,1],"braidgirl":[4,-1,1],"curlyboy":[-2,-1,0],"ponytail":[9,13,0],"beardman":[1,0,0],"waveswoman":[0,2,0],"nana":[3,5,0],"hoodieboy":[1,0,0]};
@@ -105,7 +105,7 @@ function facing(t){
   return (tables.length ? tables[0].x<t.x : t.x>500) ? -1 : 1;
 }
 // action poses: picture, width, height. t.act counts through them (0 = standing)
-const ACT = {"grip":[["act",85.6,188],["act2",135.8,150]],"cameraman":[["act",82.0,187],["act2",118.3,147]],"soundgirl":[["act",108.7,176],["act2",96.4,173]],"astronaut":[["act",88.3,190],["act2",150.6,161]],"actress":[["act",92.9,189],["act2",119.6,185]],"royal":[["act",128.3,190],["act2",147.2,175]],"makeup":[["act",87.2,170],["act2",78.4,163]],"costumer":[["act",106.4,191],["act2",125.1,201]],"director":[["act2",122.5,179]],"cowboy":[["act2",114.1,196]],"producer":[["act2",100.9,210]],"childactor":[["act2",79.7,153]]};
+const ACT = {"sci2":[["act",108.1,176]],"sci3":[["act",117.1,176]],"sci6":[["act",85.0,135]],"sci7":[["act",89.0,135]],"grip":[["act",85.6,188],["act2",135.8,150]],"cameraman":[["act",82.0,187],["act2",118.3,147]],"soundgirl":[["act",108.7,176],["act2",96.4,173]],"astronaut":[["act",88.3,190],["act2",150.6,161]],"actress":[["act",92.9,189],["act2",119.6,185]],"royal":[["act",128.3,190],["act2",147.2,175]],"makeup":[["act",87.2,170],["act2",78.4,163]],"costumer":[["act",106.4,191],["act2",125.1,201]],"director":[["act2",122.5,179]],"cowboy":[["act2",114.1,196]],"producer":[["act2",100.9,210]],"childactor":[["act2",79.7,153]]};
 // the sitting picture, for the new people on a chair or sofa (not a bed)
 const sitting = t => { const seat = SIT[t.type] && !t.hand && t.on && S.things.find(o=>o.id===t.on); return seat && seat.type!=="bed" && SEATED.includes(seat.type) ? SIT[t.type] : null; };
 /* ---------- water: some things float, some sink ---------- */
@@ -149,6 +149,8 @@ function friendArt(t){
       + `<ellipse cx="0" cy="${y+8}" rx="${w*.55}" ry="${h*.13}" fill="#4bb3cf" opacity=".6"/>`
       + `<path d="M${-w*.55},${y} q${w*.14},-9 ${w*.28},0 t${w*.28},0 t${w*.28},0 t${w*.26},0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
   }
+  const BENCH = {"sci0":[93.8,120],"sci1":[79.7,120],"sci2":[77.7,120],"sci3":[88.3,120],"sci4":[66.4,100],"sci5":[73.0,100],"sci6":[75.6,100],"sci7":[80.3,100]};
+  if (BENCH[t.type] && t.place==="lab1" && t.y<575 && !t.hand){ const [w,h] = BENCH[t.type]; return `<image href="img/p/${t.type}_act2.webp" x="${-w/2}" y="${-h-68}" width="${w}" height="${h}"/>`; }
   const turn = art => facing(t)<0 ? `<g transform="scale(-1,1)">${art}</g>` : art;
   if (down) return turn(`<image href="img/p/${t.type}${chewing.has(t.id)?"_eat":"_sit"}.webp" x="${-down[1]/2}" y="${down[3]-down[0]}" width="${down[1]}" height="${down[0]}" preserveAspectRatio="xMidYMax meet"/>` + worn(t));
   const pose = t.act && ACT[t.type]?.[(t.act-1) % ACT[t.type].length];
@@ -209,6 +211,10 @@ Object.assign(SIZES,{"plwhale":[185, 140],"plfrog":[140, 143]});
 Object.assign(HEIGHT,{"plwhale":65,"plfrog":75});
 Object.assign(SIZES,{"seal":[169,108],"lobster":[135,129],"poctopus":[158,129],"unicorn":[155,130],"toyturtle":[143,104],"shark":[159,116],"dinoplush":[147,129],"penguin":[139,148],"kitten":[136,150],"puppy":[144,139],"starbot":[127,152],"toyastro":[119,157],"pirate":[143,163],"toydolly":[165,161],"racecar":[151,90],"toytrain":[141,109],"sailboat":[115,134],"jetplane":[163,104],"windfish":[130,108],"spintop":[111,110],"marbles":[131,118],"jacks":[132,89],"rainball":[99,113],"rubberduck":[110,105],"kaleido":[164,94],"skiprope":[150,116],"toyboard":[170,94],"staryoyo":[167,84],"tambourine":[122,98],"starwand":[90,131],"heartglasses":[149,77],"beadband":[115,79],"flowerclip":[124,76],"starpencil":[83,112],"notebook":[101,101],"stickerroll":[200,83],"keyring":[118,128],"puzzlebox":[184,128],"bigteddy":[278,241],"prizecounter":[340,140],"prizeshelves":[340,217],"prizecase":[340,186],"prizebins":[340,141],"brasstill":[253,260],"ticketeater":[252,253],"ticketprinter":[251,302],"opendrawer":[258,126],"shutdrawer":[236,112],"emptytray":[274,108],"cointray":[273,108],"deskbell":[116,109],"pinkroll":[147,116],"bluroll":[146,114],"prizebag":[173,162],"brasssign":[139,102],"clipcard":[126,99]});
 Object.assign(HEIGHT,{"seal":70,"lobster":70,"poctopus":75,"unicorn":80,"toyturtle":60,"shark":70,"dinoplush":80,"penguin":85,"kitten":85,"puppy":85,"starbot":85,"toyastro":90,"pirate":90,"toydolly":90,"racecar":55,"toytrain":65,"sailboat":75,"jetplane":60,"windfish":60,"spintop":60,"marbles":60,"jacks":40,"rainball":55,"rubberduck":55,"kaleido":40,"skiprope":50,"toyboard":45,"staryoyo":45,"tambourine":50,"starwand":70,"heartglasses":34,"beadband":34,"flowerclip":34,"starpencil":55,"notebook":55,"stickerroll":45,"keyring":55,"puzzlebox":60,"bigteddy":150,"prizecounter":170,"prizeshelves":220,"prizecase":110,"prizebins":90,"brasstill":100,"ticketeater":110,"ticketprinter":110,"opendrawer":50,"shutdrawer":50,"emptytray":35,"cointray":40,"deskbell":45,"pinkroll":45,"bluroll":45,"prizebag":75,"brasssign":50,"clipcard":50});
+Object.assign(SIZES,{"bigscope":[213,260],"slides":[260,152],"weighscale":[260,207],"thermo":[187,260],"labtimer":[214,187],"pipette":[115,260],"tweezers":[197,202],"magnifier":[194,234],"goggles":[260,135],"labgloves":[241,196],"labcoat":[256,260],"labrack":[259,131],"vortex":[177,168],"fuge":[213,174],"fugeopen":[189,230],"petri":[206,134],"specjar":[129,175],"stirrod":[165,169],"funnel":[154,187],"washbottle":[135,212],"labstool":[187,214],"labtray":[260,109],"hamcage":[260,148],"hamwheel":[180,221],"fern":[252,206],"leaf":[189,205],"wildrose":[235,210],"acorn":[153,202],"pinecone":[195,205],"toadstool":[222,206],"butterfly":[260,168],"beetle":[183,192],"labladybug":[165,143],"worm":[246,126],"snail":[249,143],"scallop":[225,176],"orangestar":[213,181],"minnow":[260,105],"seaweed":[225,184],"pebble":[211,135],"granite":[224,144],"quartz":[226,170],"amethyst":[202,168],"ammonite":[206,174],"fossilbone":[204,111],"dishclear":[228,145],"dishgerm":[229,152],"globe":[181,260],"terrarium":[260,199],"scope2":[183,260],"scope3":[144,260],"scopescreen":[164,260],"stereoscope":[200,260],"platescanner":[260,242],"incubator":[215,260],"incubatoropen":[260,232],"labfridge":[194,260],"labfridgeopen":[260,251],"spinner":[200,174],"spinneropen":[196,254],"shaker":[184,183],"finescale":[160,218],"reader":[206,134],"magnilamp":[166,214],"stirplate":[187,133],"probe":[106,198],"tissuebox":[144,138],"slidebox":[140,92],"slidecase":[152,148],"jarrack":[166,145],"labcart":[214,247],"burntpaper":[170,135],"ash":[122,49],"labextinguisher":[138,211],"crystaldish":[212,114],"crystaldish2":[213,117],"magnet":[221,124],"battery":[166,87],"labicecup":[192,207]});
+Object.assign(HEIGHT,{"bigscope":95,"slides":58,"weighscale":60,"thermo":99,"labtimer":71,"pipette":70,"tweezers":77,"magnifier":89,"goggles":51,"labgloves":74,"labcoat":99,"labrack":50,"vortex":64,"fuge":66,"fugeopen":87,"petri":51,"specjar":66,"stirrod":20,"funnel":71,"washbottle":81,"labstool":81,"labtray":41,"hamcage":56,"hamwheel":84,"fern":78,"leaf":45,"wildrose":80,"acorn":77,"pinecone":78,"toadstool":78,"butterfly":64,"beetle":73,"labladybug":34,"worm":48,"snail":40,"scallop":67,"orangestar":69,"minnow":40,"seaweed":70,"pebble":51,"granite":55,"quartz":55,"amethyst":64,"ammonite":66,"fossilbone":42,"dishclear":55,"dishgerm":58,"globe":110,"terrarium":76,"scope2":99,"scope3":99,"scopescreen":99,"stereoscope":99,"platescanner":92,"incubator":99,"incubatoropen":88,"labfridge":99,"labfridgeopen":95,"spinner":66,"spinneropen":97,"shaker":70,"finescale":83,"reader":51,"magnilamp":81,"stirplate":51,"probe":75,"tissuebox":52,"slidebox":35,"slidecase":56,"jarrack":55,"labcart":94,"burntpaper":51,"ash":35,"labextinguisher":80,"crystaldish":43,"crystaldish2":44,"magnet":30,"battery":30,"labicecup":70});
+Object.assign(SIZES,{"lbeaker":[170,199],"lflask":[159,200],"lcyl":[82,200],"ltube":[74,200],"ldropper":[65,200],"lbottle":[114,200],"ldyeblue":[86,200],"ldyeyellow":[86,200],"ldyepink":[85,200],"ldyepurple":[90,200],"ldrop":[106,154],"lsugar":[167,133],"lsalt":[168,129],"lsoda":[178,200],"llemon":[174,153],"lspoon":[200,148],"lbowl":[200,140]});
+Object.assign(HEIGHT,{"lbeaker":70,"lflask":82,"lcyl":92,"ltube":78,"ldropper":60,"lbottle":62,"ldyeblue":58,"ldyeyellow":58,"ldyepink":58,"ldyepurple":58,"ldrop":36,"lsugar":34,"lsalt":34,"lsoda":52,"llemon":36,"lspoon":30,"lbowl":50});
 const NAMES = Object.keys(SIZES);
 for (const n of NAMES){
   const h = HEIGHT[n] || 55, w = h*SIZES[n][0]/SIZES[n][1];
@@ -241,7 +247,7 @@ const GROCERY = {"redapple":"red apple","greenapple":"green apple","bananas":"ba
 const FOOD = ["vanillacone","doublecone","dippedcone","rainbowcone","softvanilla","softswirl","bananaboat","sundaecup","chocshake","strawshake","choccwich","fruitpop","saladbox","sandwichbox",...Object.keys(GROCERY),"cheesyslice","giantcake","pizzaveg","pizzacheese","pizzapep","slicepep","slicecheese","salad","garlicbread","spaghetti","soda","popsicle","coconut","bread","cupcake","apple","fish","croissant","cookies"], HATS = Object.keys(HEAD).concat(Object.keys(FACE));
 const isFriend = t => t.type in FRIENDS;
 const wearsHats = t => isFriend(t) || t.type === "gull" || t.type in PETS;
-const heightOf = t => t.type === "pizza" ? 60 : isFriend(t) ? (PEOPLE[t.type]?.[0] || 165) : t.type === "gull" ? 90 : SIZES[t.type] ? (HEIGHT[t.type] || 55) : 45;
+const heightOf = t => DRAWN[t.type] ? DRAWN[t.type] : BOTTLES[t.type] ? 62 : t.type === "pizza" ? 60 : isFriend(t) ? (PEOPLE[t.type]?.[0] || 165) : t.type === "gull" ? 90 : SIZES[t.type] ? (HEIGHT[t.type] || 55) : 45;
 const widthOf = t => t.type === "pizza" ? 130 : SIZES[t.type] ? heightOf(t)*SIZES[t.type][0]/SIZES[t.type][1] : 90;
 
 /* ---------- customers ask for a pizza ---------- */
@@ -297,7 +303,8 @@ function setSigns(i){
   return tag(500,95,SETS[i],190) + (i>0 ? to(i-1,120,"◀ "+SETS[i-1]) : "") + (i<5 ? to(i+1,880,SETS[i+1]+" ▶") : "");
 }
 // drag something onto one of these signs to carry it through
-const DOORS = {arcade0:[[885,"arcade1"]], arcade1:[[115,"arcade0"],[885,"arcade2"]], arcade2:[[115,"arcade1"]],
+const DOORS = {lab0:[[885,"lab1"]], lab1:[[115,"lab0"],[885,"lab2"]], lab2:[[115,"lab1"]],
+  arcade0:[[885,"arcade1"]], arcade1:[[115,"arcade0"],[885,"arcade2"]], arcade2:[[115,"arcade1"]],
   pizza0:[[885,"pizza3"]], pizza3:[[115,"pizza0"],[885,"pizza1"]], pizza1:[[115,"pizza3"],[885,"pizza2"]], pizza2:[[115,"pizza1"]],
   ice0:[[885,"ice1"]], ice1:[[115,"ice0"],[885,"ice2"]], ice2:[[115,"ice1"]],
   market0:[[885,"market1"]], market1:[[115,"market0"],[885,"market2"]], market2:[[115,"market1"],[885,"market7"]], market7:[[115,"market2"],[885,"market3"]], market3:[[115,"market7"],[885,"market4"]],
@@ -309,6 +316,7 @@ const BACK = {4:[[545,995,191],[545,995,278],[545,995,358],[545,995,431],[545,99
 /* shop shelves catch small things only: people and carts stay on the floor. [left, right, height] */
 const rows = (x0,x1,ys) => ys.map(y=>[x0,x1,y]);
 const SHOP_SHELVES = {
+  lab0:[...rows(315,640,[233,292]), ...rows(60,650,[392])], lab1:[...rows(60,940,[500]), ...rows(240,540,[366])], lab2:[...rows(70,450,[362])],
   market0:[...rows(70,520,[398,505]), ...rows(575,1000,[345,415,490,560])],
   market1:rows(225,745,[276,345,418,492]),
   market2:rows(255,755,[321,382,439,492]),
@@ -506,7 +514,7 @@ function hockey(play){
     if (p.x<L+26 || p.x>R-26){ p.vx = -p.vx; p.x = Math.max(L+26,Math.min(R-26,p.x)); tone(500,.03); }
     cx += Math.max(-3.8,Math.min(3.8,p.x-cx));
     for (const [x,y] of [[px,py],[cx,T+50]]){ const dx = p.x-x, dy = p.y-y, d = Math.hypot(dx,dy)||1;
-      if (d<62){ const v = between(9,12); p.vx = dx/d*v; p.vy = dy/d*v; p.x = x+dx/d*63; p.y = y+dy/d*63; tone(620,.05); } }
+      if (d<62){ const v = p.speed = Math.min(20,(p.speed||9)+1); p.vx = dx/d*v; p.vy = dy/d*v; p.x = x+dx/d*63; p.y = y+dy/d*63; tone(620,.05); } }
     const goal = Math.abs(p.x-500)<76;
     if (p.y<T+20){ if (goal){ win(3); jingle([523,659,784]); say(play,"Goal! +3"); serve(7); } else { p.y = T+20; p.vy = Math.abs(p.vy); } }
     if (p.y>B-20){ if (goal){ tone(180,.3); say(play,"They scored!"); serve(-7); } else { p.y = B-20; p.vy = -Math.abs(p.vy); } }
@@ -565,6 +573,311 @@ function rocketGame(play){
   btn(play,370,"◀",()=>g.move(-70)); btn(play,500,"Fire",()=>g.fire()); btn(play,630,"▶",()=>g.move(70));
   follow((px,py)=>{ if (py<625) x = Math.max(140,Math.min(860,px)); });
   g.timer = setInterval(g.step,40);
+}
+FACE.goggles = [70,-92,0];
+/* ---------- science lab: mix, heat, spill, zap ---------- */
+const LAB_NAMES = ["Sink bench","Experiment table","Microscope room"];
+/* vessel art is an empty glass; the liquid is drawn inside it: [height, top half-width, bottom half-width, depth, lift], as parts of the height */
+const VESSEL = {lbeaker:[70,.3,.3,.6,.08], lflask:[82,.17,.4,.42,.08], lcyl:[92,.09,.09,.76,.11], ltube:[78,.07,.07,.76,.07], lbowl:[50,.56,.36,.5,.14]};
+/* what can go in: [short name, colour, marking] */
+const STUFF = {ldrop:["water","#8fd0f2"], lwater:["water","#8fd0f2"], lbottle:["vinegar","#e8f1c8"], llemon:["lemon","#f7e96a"], lsoda:["soda","#f4f4f4"],
+  lsalt:["salt","#e6ecf5"], lsugar:["sugar","#fbf6ea"], ldyeblue:["blue","#3f8fe0"], ldyeyellow:["yellow","#f5cc2e"], ldyepink:["pink","#f0609a"], ldyepurple:["cabbage","#8a5ccf"],
+  lsoap:["soap","#9fe6d0"], lperox:["peroxide","#dfeaf7"], lyeast:["yeast","#d8b880"], loil:["oil","#e8b93a"]};
+/* shelf bottles that are drawn here: [label, cap colour, body colour] */
+const BOTTLES = {lwater:["WATER","#3f8fe0","#cfeafa"], lsoap:["SOAP","#2fae8c","#c6f1e4"], lperox:["PEROX","#8a5a3a","#b98a5e"], lyeast:["YEAST","#c98a2a","#f0dcb0"], loil:["OIL","#8a8a2a","#f2cf55"]};
+const DISCOVER = ["Fizzy volcano","Cabbage turns pink","Cabbage turns green","New colour","Oil floats","It dissolved","Foam tower","Boiling","Salt crystals","Caramel","Oil fire","Creature","Frozen","Kaboom","Rinsed","Under the microscope","It grew","Volcano erupts","Light on","Magnet pull","Lava lamp","Mutation chamber"];
+const MORPHS = ["monster","giant","tiny","float","dizzy","stripes"];
+function discover(k){
+  S.disc = S.disc||[];
+  if (S.disc.includes(k)) return;
+  S.disc.push(k); setTimeout(()=>{ pop(500,180,"★ Discovery: "+k+"!",30); jingle([523,659,784,1047]); },700);
+}
+const later = (ms,id,fn) => setTimeout(()=>{ const t = S.things.find(o=>o.id===id); if (t){ fn(t); save(); render(); } },ms);
+const liquid = t => t.liq || (t.liq = {parts:[]});
+const has = (L,k) => L.parts.includes(k);
+const acid = L => has(L,"vinegar") || has(L,"lemon");
+const DYES = ["blue","yellow","pink"];
+function liquidLook(L){
+  const dyes = DYES.filter(d=>has(L,d));
+  let colour = "#a9dcf5", mark = "";
+  if (dyes.length){ colour = dyes.length===3 ? "#8a5a3a" : dyes.length===2 ? (!has(L,"pink")?"#4caf50":!has(L,"blue")?"#f5892e":"#8a4fd0") : {blue:"#3f8fe0",yellow:"#f5cc2e",pink:"#f0609a"}[dyes[0]]; }
+  else if (has(L,"oil") && L.parts.length===1) colour = "#e8b93a";
+  else if (has(L,"sugar") && L.caramel) colour = "#a5601c";
+  if (has(L,"cabbage")) colour = acid(L) ? "#f0508c" : has(L,"soda") ? "#2fae8c" : "#8a5ccf";
+  if (L.parts.length>=3 && !has(L,"cabbage")) mark = "goo";
+  return {colour,mark};
+}
+function liquidName(L){
+  if (L.crystal) return "salt crystals";
+  if (L.frozen) return "frozen "+liquidName({parts:L.parts});
+  if (L.caramel) return "caramel";
+  if (!L.parts.length) return "";
+  if (has(L,"cabbage") && acid(L)) return "PINK (acid)";
+  if (has(L,"cabbage") && has(L,"soda")) return "GREEN (base)";
+  const dyes = DYES.filter(d=>has(L,d));
+  if (dyes.length===2 && L.parts.length<=3) return !has(L,"pink")?"green":!has(L,"blue")?"orange":"purple";
+  if (L.parts.length>=3) return "mystery goo";
+  return [...new Set(L.parts)].join(" + ");
+}
+function vesselArt(t){
+  const [h,tw,bw,dep,lift] = VESSEL[t.type], w = h*SIZES[t.type][0]/SIZES[t.type][1], L = t.liq;
+  let art = pic(t.type,-w/2,-h,w,h);
+  if (!L || !L.parts.length && !L.crystal) return art;
+  const {colour,mark} = liquidLook(L), y0 = -h*lift, level = Math.min(1,.45+L.parts.length*.18), y1 = y0-h*dep*level;
+  const half = y => h*(bw+(tw-bw)*((y0-y)/(h*dep)));
+  const shape = `M${-half(y0)},${y0} L${-half(y1)},${y1} Q0,${y1+6} ${half(y1)},${y1} L${half(y0)},${y0} Q0,${y0+7} ${-half(y0)},${y0}Z`;
+  if (L.crystal) art += gi("gem3",h*.55,0,-h*.06);
+  else {
+    art += `<path d="${shape}" fill="${L.frozen?"#dff4ff":colour}" opacity="${L.frozen?.95:.78}" stroke="#4a2030" stroke-width="1.5"/>`;
+    if (has(L,"oil") && L.parts.length>1) art += `<path d="M${-half(y1+9)},${y1+9} L${-half(y1)},${y1} Q0,${y1+6} ${half(y1)},${y1} L${half(y1+9)},${y1+9}Z" fill="#e8b93a" stroke="#4a2030" stroke-width="1.5"/>`;
+    if (mark) art += [[-.08,.3],[.09,.55],[0,.75]].map(([x,k])=>`<circle cx="${x*h}" cy="${y0-(y0-y1)*k}" r="4" fill="none" stroke="#fff" stroke-width="2"/>`).join("");
+  }
+  return art;
+}
+/* little drawn things: the burner, lighter, extinguisher and hamster */
+const DRAWN = {lburner:52, lmatch:60, lfire:100, lhamster:66, lspill:14, lpaper:50, lshards:34, lwater:70, lplant:95, lvolcano:100, lcircuit:80, lclips:34, llava:80};
+/* a picture from the lab art, standing on its bottom edge */
+const gi = (n,h,cx=0,bottom=0,w=h*1.8) => `<image href="img/g/${n}.webp" x="${cx-w/2}" y="${bottom-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;
+function fxg(n,x,y,h,ms=900){ const g = document.createElementNS(NS,"g"); g.innerHTML = `<g class="float">${gi(n,h,x,y)}</g>`; $("fx").append(g); setTimeout(()=>g.remove(),ms); }
+const stroke = 'stroke="#4a2030" stroke-width="3" stroke-linejoin="round"';
+const flame = (x,y,k) => `<g transform="translate(${x},${y})"><g class="bob">${gi("fire",72*k,0,0)}</g></g>`;
+ART.lburner = t => gi(S.things.some(o=>VESSEL[o.type] && o.place===t.place && Math.abs(o.x-t.x)<20 && Math.abs(o.y-(t.y-44))<10) ? "hotplateon" : "hotplate",52) + tag(0,20,"Hot plate",100);
+ART.lmatch = t => `<g ${stroke}><rect x="-9" y="-36" width="18" height="36" rx="6" fill="#e4695e"/><rect x="-6" y="-44" width="12" height="10" fill="#c9ced8"/></g>` + flame(0,-42,.4);
+ART.lfire = t => pic("labextinguisher",-35,-100,70,100);
+ART.lwater = () => pic("washbottle",-30,-70,60,70) + text(0,-12,"WATER",12,'#4a2030" stroke="#fff" stroke-width="3" paint-order="stroke');
+ART.lpaper = t => t.char ? gi("burntpaper",52) : `<g ${stroke}><path d="M-24,-52 h38 l10,10 v42 h-48z" fill="#ffe9a8"/><path d="M-15,-36 h28 M-15,-25 h28 M-15,-14 h20" fill="none" stroke-width="2.5"/></g>`;
+ART.lshards = () => gi("shards",34);
+ART.lspill = t => { const c = t.colour||"#a9dcf5", white = c==="#f6fbff"||c==="#fff", n = GOO[c]||"blue";
+  const art = white ? gi("foam3",38,0,6,130) : t.rainbow ? gi("pool_rainbow",44,0,8,150) : ["green","purple","yellow"].includes(n) ? gi("pool_"+n,42,0,8,150)
+    : `<image href="img/g/splat_${n==="teal"?"blue":n==="black"?"purple":n}.webp" x="-65" y="-30" width="130" height="38" preserveAspectRatio="none"/>`;
+  return art + text(0,16,"spill",12,'#fff" stroke="#4a2030" stroke-width="4" paint-order="stroke'); };
+ART.lhamster = t => { const n = {monster:t.form||"hamdragon", giant:"hamfat", stripes:"hamrainbow", float:"hamastro", dizzy:"hamwow"}[t.morph] || "ham";
+  return gi(n, t.morph==="float"?80:66); };
+ART.lplant = t => gi("plant"+(t.grow||0),[50,62,78,92,100][t.grow||0]) + text(0,16,t.grow>3?"flower!":"water me",12,'#fff" stroke="#4a2030" stroke-width="4" paint-order="stroke');
+ART.lvolcano = t => gi("volcano"+(t.erupt?2:t.soda?1:0), t.erupt?105:90);
+ART.lcircuit = t => gi(t.lit?"circuiton":"circuitoff",80) + text(0,16,t.lit?"ON":"OFF: add battery",12,'#fff" stroke="#4a2030" stroke-width="4" paint-order="stroke');
+ART.lclips = t => gi(t.stuck?"clips":"clipsloose",34);
+ART.llava = t => gi("lava"+(t.lava||3),80) + text(0,16,t.lava&&t.lava<3?"lava lamp!":"oil + water",12,'#fff" stroke="#4a2030" stroke-width="4" paint-order="stroke');
+for (const n in VESSEL) ART[n] = vesselArt;
+delete BOTTLES.lwater;
+for (const [n,[label,cap,body]] of Object.entries(BOTTLES)) ART[n] = () => `<g ${stroke}><rect x="-9" y="-62" width="18" height="12" fill="${cap}"/><rect x="-21" y="-52" width="42" height="52" rx="10" fill="${body}"/></g><rect x="-21" y="-36" width="42" height="18" fill="#fff"/>` + text(0,-23,label,label.length>4?11:13,"#4a2030");
+/* a block of ice round a thing: a frame to fit its shape, icicles on top, crystals at its feet */
+function iceOver(t){
+  const k = {giant:1.6,tiny:.45}[t.morph]||1, h = Math.max(30,heightOf(t)*k), w = Math.max(30,(PEOPLE[t.type] ? PEOPLE[t.type][1] : widthOf(t))*k);
+  const W = w*1.25+12, H = h*1.14+12, y = -H+9, frame = H>W*1.6 ? "iceframetall" : W>H*1.6 ? "iceframewide" : "iceframe";
+  const im = (n,x,top,wd,ht) => `<image href="img/g/${n}.webp" x="${x}" y="${top}" width="${wd}" height="${ht}" preserveAspectRatio="none"/>`;
+  return `<rect x="${-W*.44}" y="${y+H*.08}" width="${W*.88}" height="${H*.84}" rx="10" fill="#cdefff" opacity=".35"/>` + im(frame,-W/2,y,W,H)
+    + im("icicles",-W*.44,y+H*.04,W*.88,Math.min(34,H*.28)) + im("icecrystals",W*.12,-Math.min(34,H*.3),W*.45,Math.min(36,H*.3))
+    + text(0,y-6,"frozen",14,'#1d4f73" stroke="#fff" stroke-width="4" paint-order="stroke');
+}
+function freeze(t){
+  discover("Frozen"); t.frozen = true; delete t.burn; delete t.boil; delete t.foam;
+  if (t.liq?.parts.length) t.liq.frozen = true;
+  fxg("snowflakes",t.x,t.y-20,Math.max(80,heightOf(t))); fxg("coldmist",t.x+20,t.y+10,70,1600); tone(1200,.2); tone(1600,.2,.12);
+  pop(t.x,t.y-heightOf(t)-40,"Brrr! Frozen",26);
+}
+function thaw(t){
+  if (!t.frozen && !t.liq?.frozen) return;
+  delete t.frozen; if (t.liq) delete t.liq.frozen;
+  if (t.place===S.place){ fxg("icepuddle",t.x,t.y+10,34,2200); pop(t.x,t.y-heightOf(t)-20,"Thawed!",24); tone(500,.2); }
+}
+const inFreezer = t => S.place==="lab2" && t.x>670 && t.x<825 && t.y<470 && t.y>200;
+/* slime colour that matches a liquid */
+const GOO = {"#4caf50":"green","#f0609a":"pink","#f0508c":"pink","#8a4fd0":"purple","#8a5ccf":"purple","#3f8fe0":"blue","#a9dcf5":"blue","#f5892e":"orange","#f5cc2e":"yellow","#e8b93a":"yellow","#2fae8c":"teal","#8a5a3a":"black"};
+/* play a row of pictures as one little animation */
+function anim(frames,x,y,h,step=170,hold=500){
+  const g = document.createElementNS(NS,"g"); $("fx").append(g);
+  frames.forEach((n,i)=>setTimeout(()=>g.innerHTML = gi(n,h*(.55+.45*(i+1)/frames.length),x,y),i*step));
+  setTimeout(()=>g.remove(),frames.length*step+hold);
+}
+const steps = (n,k) => Array.from({length:k},(_,i)=>n+i);
+/* things with a burnt picture of their own */
+const BURNT = [[/^(red|green)?apple$/,"charapple"], [/bread$|^loaf$/,"chartoast"], [/crate$/,"charwood"], [/^lpaper$/,"charpaper"]];
+/* everything that can happen to a thing also shows on it */
+function labWrap(t,art){
+  if (!t.liq && !t.morph && !t.burn && !t.char && !t.soot && !t.boil && !t.foam && !t.frozen && !t.goo) return art;
+  const h = heightOf(t);
+  let ownBurn = false; // it has its own burnt picture, so no smudges over it
+  if (t.char || t.soot){
+    const swap = t.char ? (BURNT.find(([re])=>re.test(t.type))||[])[1] : t.type==="lbeaker" && !t.liq ? "charbeaker" : null;
+    if (swap){ art = gi(swap,Math.max(40,h)); ownBurn = true; }
+    else if (t.char) art = `<g style="filter:grayscale(.85) brightness(.5) sepia(.4)">${art}</g>`;
+  }
+  if (t.frozen) art = `<g style="filter:saturate(.45) brightness(1.08) sepia(.5) hue-rotate(165deg)">${art}</g>`;
+  if (t.morph){
+    if (t.morph==="giant") art = `<g transform="scale(1.6)">${art}</g>`;
+    if (t.morph==="tiny") art = `<g transform="scale(.45)">${art}</g>`;
+    if (t.morph==="float") art = `<g transform="translate(0,-60)"><g class="bob">${art}</g></g>`;
+    if (t.morph==="dizzy" && t.type!=="lhamster") art = `<g transform="rotate(180,0,${-h/2})">${art}</g>`;
+    if (t.morph==="stripes" && t.type!=="lhamster") art = `<g style="filter:hue-rotate(140deg) saturate(2)">${art}</g>` + [.25,.5,.75].map(k=>`<path d="M${-22},${-h*k} l11,-8 l11,8 l11,-8 l11,8" fill="none" stroke="#fff" stroke-width="5"/>`).join("");
+    if (t.morph==="monster" && t.type!=="lhamster") art = `<g style="filter:hue-rotate(80deg) saturate(1.6)">${art}</g>` + [-16,16].map(x=>`<path d="M${x*.6},${-h+8} q${x},-18 ${x},-30" fill="none" stroke="#4a2030" stroke-width="4"/><circle cx="${x*1.6}" cy="${-h-24}" r="8" fill="#9fd68a" ${stroke}/>`).join("");
+    art += text(0,18,{monster:"creature!",giant:"GIANT",tiny:"tiny",float:"floating",dizzy:"upside down",stripes:"zigzags"}[t.morph],14,'#fff" stroke="#4a2030" stroke-width="4" paint-order="stroke');
+  }
+  if ((t.soot || t.char) && !ownBurn){ // three smudges, picked by the thing so no two look alike
+    const k = t.id%3, top = [["mark2","mark1","mark5"],["mark3","mark4","mark2"],["mark6","mark3","crackring"]][k];
+    art += `<g opacity=".68">${gi(top[0],h*.36,-12,-h*.45)}${gi(top[1],h*.3,11,-h*.12)}${gi(t.char?"mark1":top[2],h*.24,9,-h*.68)}${gi("mark5",h*.4,0,-h*.3)}</g>`;
+  }
+  if (t.boil) art += `<g class="bob">${gi("steam",70,0,-h*.85)}</g>`;
+  if (t.foam) art += `<g class="bob">${gi("foam3",t.foam===2?110:60,0,-h*.7,t.foam===2?170:100)}</g>`;
+  if (t.char) art = gi("scorch",30,0,12,Math.max(90,widthOf(t)*1.5)) + art + gi("ashpile",22,24,8) + `<g class="bob" opacity=".85">${gi("sootsmoke",52,8,-h*.85)}</g>` + text(0,-h-8,"burned",14,'#fff" stroke="#4a2030" stroke-width="4" paint-order="stroke');
+  if (t.goo) art += gi("drip_"+t.goo,h*.34,0,-h*.66);
+  if (VESSEL[t.type] && t.liq && liquidLook(t.liq).mark==="goo" && !t.liq.frozen) art += gi("drip_"+(has(t.liq,"cabbage")?"purple":"rainbow"),h*.5,0,-h*.45);
+  if (t.frozen) art += iceOver(t);
+  if (t.burn) art += gi("coals",30,0,8) + flame(-12,-h*.55,1) + flame(16,-h*.35,.8) + `<g class="bob">${gi("embers",44,4,-h*.95)}</g>`;
+  if (VESSEL[t.type] && t.liq){ const n = liquidName(t.liq); if (n) art += text(0,18,n,13,'#fff" stroke="#4a2030" stroke-width="4" paint-order="stroke'); }
+  return art;
+}
+function spill(t,x,y,place){
+  if (!t.liq?.parts.length) return;
+  const p = spawn("lspill",x,y,place); p.colour = liquidLook(t.liq).colour; p.splat = true; p.rainbow = liquidLook(t.liq).mark==="goo"; anim(steps("splash",3),x,y,70); delete t.liq; delete t.foam; delete t.boil; tone(140,.25); pop(x,y-60,"Spill!",28);
+}
+function kaboom(v){
+  discover("Kaboom"); spawn("lshards",v.x+70,Math.min(650,v.y+4),v.place); anim(["boom"],v.x,v.y+20,240,0,600); anim(steps("puff",3),v.x,v.y-70,170,260,700); fxg("smoke",v.x,v.y-60,200,1400); tone(70,.6); tone(55,.6,.1); fx("confetti",v.x,v.y-120,160); pop(v.x,v.y-170,"KABOOM!",44);
+  for (const o of S.things) if (o!==v && o.place===v.place && (isFriend(o) || o.type==="lhamster") && Math.abs(o.x-v.x)<330){ o.soot = true; later(9000,o.id,q=>delete q.soot); }
+  delete v.liq; v.soot = true; later(9000,v.id,q=>delete q.soot);
+}
+/* one thing added to a glass */
+function addStuff(v,k){
+  const L = liquid(v);
+  if (L.frozen || L.crystal){ pop(v.x,v.y-100,"Rinse it out first",22); return; }
+  const before = liquidName(L), hadAcid = acid(L), hadSoda = has(L,"soda");
+  L.parts.push(k); tone(520,.08); tone(660,.08,.07);
+  const top = v.y-heightOf(v);
+  if (L.parts.length>=7) return kaboom(v);
+  if (k==="water" && v.burn) return;
+  if ((k==="soda" && hadAcid) || ((k==="vinegar"||k==="lemon") && hadSoda)){
+    discover("Fizzy volcano"); anim(steps(liquidLook(L).colour==="#f0508c"?"erupt_pink":"erupt_green",4),v.x,v.y-heightOf(v)*.6,130); anim(["fizz"],v.x,v.y-heightOf(v)*.6,110,0,900); v.foam = 1; pop(v.x,top-40,"FIZZ!",34); tone(1500,.5,0,.05,"sawtooth");
+    later(2600,v.id,q=>{ delete q.foam; }); if (!has(L,"cabbage")) later(900,v.id,q=>{ const p = spawn("lspill",q.x+62,q.y,q.place); p.colour = "#f6fbff"; p.splat = true; });
+  }
+  if (has(L,"peroxide") && has(L,"soap") && has(L,"yeast")){ discover("Foam tower"); anim([...steps("erupt_pink",4),...steps("erupt_green",4)],v.x,v.y-heightOf(v)*.6,220,240,900); v.foam = 2; pop(v.x,top-90,"WHOOSH!",36); tone(200,.8,0,.1,"sawtooth"); later(6000,v.id,q=>{ delete q.foam; }); }
+  if (has(L,"cabbage") && acid(L)){ discover("Cabbage turns pink"); pop(v.x,top-20,"It turned pink!",24); }
+  if (has(L,"cabbage") && has(L,"soda")){ discover("Cabbage turns green"); pop(v.x,top-20,"It turned green!",24); }
+  if (DYES.filter(d=>has(L,d)).length>1){ discover("New colour"); anim(["swirl"],v.x,v.y-20,70,0,900); }
+  if (has(L,"oil") && L.parts.length>1) discover("Oil floats");
+  if (has(L,"water") && (k==="salt"||k==="sugar"||has(L,"salt")||has(L,"sugar")) && L.parts.length===2){ discover("It dissolved"); pop(v.x,top-20,"It dissolved!",24); }
+}
+function heat(v){
+  const L = v.liq;
+  if (v.frozen || L?.frozen) return thaw(v);
+  if (!L?.parts.length){ v.soot = true; later(5000,v.id,q=>delete q.soot); pop(v.x,v.y-110,"Sooty!",24); return; }
+  if (has(L,"oil") && !has(L,"water")){ v.burn = true; discover("Oil fire"); [0,450,900].forEach(d=>setTimeout(()=>fxg("alarmon",500,260,110,300),d)); pop(v.x,v.y-150,"FIRE! Use the extinguisher",26); tone(120,.6,0,.12,"sawtooth"); return; }
+  v.boil = true; anim([...steps("gbubbles",4),...steps("gbubbles",4)],v.x,v.y-heightOf(v)*.7,110,450); discover("Boiling"); tone(300,.4); pop(v.x,v.y-130,"Bubbling…",24);
+  later(4200,v.id,q=>{ delete q.boil; const M = q.liq; if (!M) return;
+    if (has(M,"salt")){ M.parts = []; M.crystal = true; anim(steps("gem",4),q.x,q.y-10,100,260); discover("Salt crystals"); pop(q.x,q.y-110,"Salt crystals!",26); }
+    else if (has(M,"sugar")){ M.parts = M.parts.filter(p=>p!=="water"); M.caramel = true; discover("Caramel"); pop(q.x,q.y-110,"Caramel!",26); }
+    else { delete q.liq; pop(q.x,q.y-110,"It all turned to steam",22); } });
+}
+function ignite(o){
+  if (o.frozen) return thaw(o);
+  if (isFriend(o) || o.type==="lhamster"){ pop(o.x,o.y-heightOf(o)-20,"Hey! Too hot!",28); jingle([900,1100]); bounce(o.id); return; }
+  if (o.char || o.burn) return;
+  if (VESSEL[o.type]) return heat(o);
+  o.burn = true; fxg("sootsmoke",o.x,o.y-heightOf(o),90,1200); tone(120,.5,0,.1,"sawtooth"); pop(o.x,o.y-heightOf(o)-30,"Fire!",30);
+  if (o.type!=="lspill") later(6000,o.id,q=>{ if (q.burn){ delete q.burn; q.char = true; } });
+}
+function putOut(o){ fxg("spray",o.x-30,o.y-20,110); delete o.burn; tone(600,.3,0,.08,"sawtooth"); pop(o.x,o.y-heightOf(o)-20,"Out!",26); }
+/* a splash of potion changes whoever gets it */
+function potion(o,v){
+  const L = v.liq, kinds = new Set(L.parts);
+  const morph = v.foam===2 || kinds.has("yeast") ? "giant" : kinds.size>=3 ? "monster" : acid(L) && kinds.has("soda") ? "float" : kinds.size===1 && kinds.has("water") ? null
+    : DYES.some(d=>kinds.has(d)) ? "stripes" : acid(L) ? "tiny" : kinds.has("oil") ? "dizzy" : MORPHS[Math.floor(Math.random()*MORPHS.length)];
+  fxg("rainbowburst",o.x,o.y+20,170); if (morph){ o.morph = morph; o.form = ["hamdragon","hamtwo","hamjelly","hamalien"][Math.floor(Math.random()*4)]; if (morph==="monster") discover("Creature"); pop(o.x,o.y-heightOf(o)-40,"ZAP!",34); fx("sparkles",o.x,o.y-60,110); jingle([330,440,587,880]); }
+  else { delete o.morph; delete o.soot; pop(o.x,o.y-heightOf(o)-30,"All normal again",24); jingle([784,523]); }
+  const slime = liquidLook(L);
+  if (morph){ o.goo = slime.mark==="goo" ? "rainbow" : GOO[slime.colour]||"green"; anim(steps("rise",3),o.x,o.y+8,60); later(9000,o.id,q=>delete q.goo); } else delete o.goo;
+  delete v.liq; delete v.foam;
+}
+function microscope(type){
+  discover("Under the microscope"); drags.clear(); closeGame();
+  const box = document.createElement("div"); box.id = "arcade";
+  const R = (a,b) => a+Math.random()*(b-a);
+  const LOOKS = {view0:"Inside a plant cell",view1:"Inside an animal cell",view2:"Leaf skin",view3:"Pond creatures"};
+  const look = /leaf|fern|plant|seaweed|rose|acorn|pine|toad/.test(type||"") ? (Math.random()<.5?"view0":"view2") : /worm|snail|beetle|bug|butterfly|minnow|ham|germ|seal/.test(type||"") ? (Math.random()<.5?"view1":"view3")
+    : /salt|sugar|quartz|amethyst|granite|pebble|crystal/.test(type||"") ? null : ["view0","view1","view2","view3",null][Math.floor(Math.random()*5)];
+  const kind = "crystal";
+  const blob = () => { const x = R(330,670), y = R(230,520), r = R(24,52);
+    return `<g class="bob" style="animation-delay:${R(0,1.5)}s">` + (kind==="crystal" ? `<path d="M${x},${y-r} l${r*.8},${r} l${-r*.8},${r} l${-r*.8},${-r}z" fill="#dff4ff" stroke="#4a2030" stroke-width="3"/>`
+      : `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.75}" fill="${kind==="germ"?"#a6e07a":"#f7b3c8"}" stroke="#4a2030" stroke-width="3" ${kind==="germ"?'stroke-dasharray="3 7" stroke-linecap="round"':""}/>`
+        + (kind==="germ" ? `<circle cx="${x-9}" cy="${y-5}" r="5" fill="#4a2030"/><circle cx="${x+9}" cy="${y-5}" r="5" fill="#4a2030"/><path d="M${x-9},${y+9} q9,9 18,0" fill="none" stroke="#4a2030" stroke-width="3"/>` : `<circle cx="${x+6}" cy="${y}" r="${r*.3}" fill="#8a4fd0"/>`)) + `</g>`; };
+  box.innerHTML = `<svg viewBox="0 0 1000 750">${rect(8,8,984,734,"#222",30)}${circ(500,385,290,"#eef7ff")}${look ? gi(look,540,500,655,540) : Array.from({length:7},blob).join("")}
+    ${text(500,68,look?LOOKS[look]:"Sparkly crystals!",38,"#fff")}<g class="shut">${rect(790,30,170,56,"#fff6e6",28)}${text(875,68,"✕ Done",26,"#4a2030")}</g></svg>`;
+  document.body.append(box);
+  game = {box, svg:box.firstElementChild, timer:0};
+  box.querySelector(".shut").onpointerdown = closeGame;
+}
+/* what a dropped thing does in the lab (and anywhere its potions travel); true when dealt with */
+/* put a hamster or a person in the chamber and see who comes out */
+function chamber(t){
+  discover("Mutation chamber"); t.x = 330; t.y = 640; t.inside = true; tone(220,.9,0,.08,"sawtooth"); fxg("portal",330,600,170,1500);
+  later(1800,t.id,q=>{ delete q.inside; q.x = 470; q.y = 645;
+    if (q.morph){ delete q.morph; pop(q.x,q.y-150,"Back to normal",26); }
+    else { q.morph = MORPHS[Math.floor(Math.random()*MORPHS.length)]; q.form = ["hamdragon","hamtwo","hamjelly","hamalien"][Math.floor(Math.random()*4)]; discover("Creature"); pop(q.x,q.y-170,"ZAP!",36); }
+    fxg("rainbowburst",q.x,q.y+20,190); jingle([330,440,587,880]); });
+}
+function labLand(t,others){
+  if (inFreezer(t)){ t.y = Math.min(445,Math.max(t.y,330)); freeze(t); return true; }
+  if (t.frozen) later(10000,t.id,q=>{ if (!(q.place==="lab2" && q.x>670 && q.x<825 && q.y<470)) thaw(q); });
+  const n = t.type, lab = S.place.startsWith("lab"), over = (o,r=60) => near({x:t.x,y:t.y-Math.min(heightOf(t)/2,30)},o.x,o.y-heightOf(o)*.5,r);
+  // of everything the drop touches, the one it is closest to
+  const gap = o => Math.hypot(t.x-o.x,t.y-Math.min(heightOf(t)/2,30)-(o.y-heightOf(o)*.5));
+  const best = (ok,r) => others.filter(o=>ok(o) && over(o,r)).sort((a,b)=>gap(a)-gap(b))[0];
+  const home = () => { if (S.things.some(o=>o!==t && o.stock && o.type===n)) remove(t); else if (t.from){ Object.assign(t,{x:t.from.x,y:t.from.y,place:t.from.place}); } };
+  if (STUFF[n]){
+    const fire = best(o=>o.burn,80);
+    if (fire && (n==="ldrop"||n==="lwater")){
+      if (fire.liq && has(fire.liq,"oil")){ pop(fire.x,fire.y-160,"Never put water on an oil fire!",26); tone(90,.6,0,.15,"sawtooth"); fx("confetti",fire.x,fire.y-100,120); }
+      else putOut(fire);
+      home(); return true; }
+    const v = best(o=>VESSEL[o.type],75);
+    if (v){ addStuff(v,STUFF[n][0]); home(); return true; }
+  }
+  if (S.place==="lab2" && (isFriend(t)||n==="lhamster") && Math.abs(t.x-330)<95 && t.y>470){ chamber(t); return true; }
+  const onto = (type,r=80) => best(o=>o.type===type,r);
+  if (n==="ldrop"||n==="lwater"){ const p = onto("lplant"); if (p){ if ((p.grow||0)<4){ p.grow = (p.grow||0)+1; anim(steps("splash",3),p.x,p.y-40,60); jingle([523,659]); if (p.grow===4) discover("It grew"); else pop(p.x,p.y-120,"It's growing!",24); } else pop(p.x,p.y-130,"Full grown!",22); home(); return true; } }
+  const v0 = STUFF[n] && onto("lvolcano",90);
+  if (v0){ const k = STUFF[n][0]; if (k==="soda"){ v0.soda = true; pop(v0.x,v0.y-120,"Now add vinegar",22); } else if ((k==="vinegar"||k==="lemon") && v0.soda){ v0.erupt = true; delete v0.soda; discover("Volcano erupts"); tone(90,.9,0,.12,"sawtooth"); pop(v0.x,v0.y-140,"ERUPTION!",34); later(5000,v0.id,q=>delete q.erupt); } else pop(v0.x,v0.y-120,"Soda first",22); home(); return true; }
+  const lamp = STUFF[n] && onto("llava");
+  if (lamp){ discover("Lava lamp"); lamp.lava = lamp.lava===1 ? 2 : 1; fxg("bubbles",lamp.x,lamp.y-50,70); jingle([587,698,880]); later(2500,lamp.id,q=>q.lava = 2); later(5000,lamp.id,q=>q.lava = 1); later(8000,lamp.id,q=>delete q.lava); home(); return true; }
+  if (n==="battery"){ const c = onto("lcircuit",90); if (c){ c.lit = !c.lit; if (c.lit){ discover("Light on"); jingle([659,988]); fxg("zap",c.x,c.y-30,70); } remove(t); spawn("battery",c.x+90,c.y,c.place); return true; } }
+  if (n==="magnet"){ const c = others.find(o=>o.type==="lclips" && Math.abs(o.x-t.x)<140 && Math.abs(o.y-t.y)<140); if (c){ c.stuck = true; c.x = t.x; c.y = Math.min(650,t.y+6); discover("Magnet pull"); tone(900,.08); pop(t.x,t.y-70,"Click! The magnet pulls",22); return false; } others.filter(o=>o.type==="lclips").forEach(o=>delete o.stuck); }
+  if (n==="lmatch"){ const o = best(o=>o.type!=="lburner" && !STUFF[o.type],70); if (o){ ignite(o); home(); return true; } }
+  if (n==="lfire"){ const hot = others.filter(o=>o.burn && Math.abs(o.x-t.x)<150); if (hot.length){ hot.forEach(putOut); discover("Oil fire"); const p = spawn("lspill",hot[0].x,Math.max(hot[0].y,t.y),S.place); p.colour = "#fff"; p.splat = true; return false; } }
+  if (n==="icecup"||n==="labicecup"){ const b = others.find(o=>o.type==="lburner" && Math.abs(o.x-t.x)<60 && Math.abs(o.y-t.y)<120); if (b){ pop(t.x,t.y-110,"The ice melted!",24); fxg("steam",t.x,t.y-50,60); remove(t); spawn("lbeaker",b.x,b.y-44,S.place).liq = {parts:["water"]}; return true; } }
+  if (t.frozen && others.some(o=>o.type==="lburner" && Math.abs(o.x-t.x)<60 && Math.abs(o.y-t.y)<120)){ thaw(t); return false; }
+  if (VESSEL[n]){
+    const b = others.find(o=>o.type==="lburner" && Math.abs(o.x-t.x)<60 && Math.abs(o.y-t.y)<120);
+    if (b){ t.x = b.x; t.y = b.y-44; heat(t); return true; }
+    if (t.liq?.parts.length){
+      const who = best(o=>isFriend(o)||o.type==="lhamster",60);
+      if (who){ potion(who,t); return true; }
+      const v = best(o=>VESSEL[o.type],50);
+      if (v){ const pour = [...t.liq.parts]; delete t.liq; delete t.foam; for (const k of pour) if (v.liq || !v.soot) addStuff(v,k); return true; }
+    }
+    if (S.place==="lab0" && t.x<215 && t.y>330 && t.y<470){ if (t.liq || t.soot || t.char){ discover("Rinsed"); pop(t.x,t.y-110,"Splish, clean!",24); anim(steps("splash",3),t.x,t.y-20,70); } delete t.liq; delete t.foam; delete t.burn; delete t.soot; delete t.char; return false; }
+    if (n==="lbeaker" && t.liq?.parts.length && t.y>620){ fxg("tipped",t.x,t.y,50,700); }
+  }
+  if (lab && n==="lbowl") return false;
+  if (S.place==="lab2" && !isFriend(t) && t.x<420 && t.y>270 && t.y<400 && t.type!=="lhamster"){ microscope(n); }
+  /* the big table: anything let go near its top sits on it */
+  if (S.place==="lab1" && !isFriend(t) && n!=="lspill" && t.y>440 && t.x>55 && t.x<945){ const dropped = VESSEL[n] && t.liq?.parts.length && t.y>600; t.y = 500; if (dropped){ spill(t,t.x+55,515,S.place); return false; } }
+  if (S.place!=="lab1" && VESSEL[n] && t.liq?.parts.length){ const floor = {lab0:480,lab2:480}[S.place]||600; if (t.y>floor && !others.some(o=>SEATED.includes(o.type) && over(o,70))){ spill(t,t.x,t.y,S.place); return false; } }
+  return false;
+}
+/* stock the shelves */
+function labStock(add){
+  const row = (place,y,list) => list.forEach(([n,x])=>add(n,place,x,y,STUFF[n]?{stock:true}:{}));
+  row("lab0",233,[["lwater",350],["ldyeblue",405],["ldyeyellow",455],["ldyepink",505],["ldyepurple",555],["lbottle",610]]);
+  row("lab0",292,[["lsoda",350],["lsalt",420],["lsugar",495],["llemon",560],["ldrop",610]]);
+  row("lab0",392,[["lbeaker",300],["lflask",385],["lcyl",460],["ltube",520],["lbowl",595]]);
+  row("lab0",640,[["lpaper",330],["lvolcano",470],["lplant",610]]); add("mopblue","lab0",900,640);
+  row("lab0",392,[["weighscale",228]]);
+  row("lab1",500,[["lburner",140],["lbeaker",265],["lflask",365],["lwater",455],["lbottle",510],["lsoda",575],["ldyepurple",640],["lbeaker",730],["lmatch",815],["lhamster",890]]);
+  row("lab1",366,[["lsoap",290],["lperox",345],["lyeast",400],["loil",455],["lflask",510]]);
+  row("lab1",500,[["lfire",930]]);
+  row("lab0",645,[["lfire",120],["llava",225]]); row("lab0",392,[["labicecup",650]]);
+  row("lab2",645,[["lcircuit",690],["lclips",775],["magnet",840],["battery",975]]);
+  row("lab2",362,[["leaf",90],["snail",175],["quartz",260],["labladybug",330],["lsalt",420]]); add("globe","lab2",900,645);
+  add("sci0","lab1",190,470); add("sci3","lab1",690,470); add("sci5","lab0",750,645); add("sci1","lab2",560,645); add("sci6","lab2",130,645);
 }
 function buyPrize(n){
   const [,cost,x] = PRIZES.find(p=>p[0]===n), have = S.tickets||0;
@@ -692,9 +1005,14 @@ function foos(play){
 /* the town map: [place, name, x, y, width, height] on the painting, 1672 by 941 */
 const SPOTS = [
   ["light","Lighthouse",55,15,260,215], ["cottage","Cottage",985,85,205,250], ["pizza0","Pizza",308,238,275,250], ["ice1","Ice cream",590,228,182,218],
-  ["bakery","Bakery",790,272,180,215], ["market0","Grocery",945,355,255,205], ["studio0","Movie Set",1232,182,430,380], ["dock","Dock",5,478,345,380], ["arcade0","Arcade",549,40,227,198], ["beach","Beach",1020,645,630,285]];
+  ["bakery","Bakery",790,272,180,215], ["market0","Grocery",945,355,255,205], ["studio0","Movie Set",1232,182,430,380], ["dock","Dock",5,478,345,380], ["arcade0","Arcade",549,40,227,198], ["beach","Beach",1020,645,630,285], ["lab0","Science lab",1470,45,175,115]];
 const ARCADE = ["Claw corner","Game hall","Prize counter"];
 const PLACES = {
+  ...Object.fromEntries([0,1,2].map(i=>["lab"+i, {name:i?["","Experiment table","Microscope room"][i]:"Science lab", icon:"🧪", hide:i>0, floors:[[0,1000,645]],
+    ...(i===1 ? {front:{depth:688, art:()=>`<image href="img/labisland.webp" x="48" y="440" width="904" height="252"/>`}} : {}),
+    draw: () => bg("lab"+i) + (i===0 ? tag(110,300,"Sink: rinse",140) : "") + (i===2 ? `<g class="tap" data-act="scope">${rect(100,250,300,130,"transparent",6,'style="stroke:none"')}${tag(245,240,"Look closer",150)}</g>` + tag(745,205,"Freezer",110) + gi(S.things.some(o=>o.inside)?"chamberon":"chamber",215,330,648) + tag(330,420,"Mutation chamber",200) : "")
+      + (i===1 ? `<rect x="534" y="185" width="178" height="112" fill="#23324a"/>` + text(623,230,"Discoveries",22,"#fff") + text(623,268,(S.disc||[]).length+" of 16",28,"#ffe27a") : "")
+      + (i>0 ? `<g class="tap" data-act="lab${i-1}">${tag(130,95,"◀ "+["Sink bench","Experiment table"][i-1],210)}</g>` : "") + (i<2 ? `<g class="tap" data-act="lab${i+1}">${tag(870,95,["Experiment table","Microscope room"][i]+" ▶",220)}</g>` : "")}])),
   ...Object.fromEntries(ARCADE.map((n,i)=>["arcade"+i, {name:i?n:"Arcade", icon:"🎟", hide:i>0, floors:[[0,1000,645]],
     draw: () => bg("arcade"+i) + machines("arcade"+i) + (i===2 ? prizeShelf() : "")
       + tag(500,190,"Tickets: "+(S.tickets||0),170)
@@ -879,7 +1197,8 @@ function fresh(){
   add("cap","cottage",95,300); add("strawhat","cottage",190,300); add("beanie","cottage",285,300);
   add("dog","light",470,645);
   beachThings(add); peopleIn(add); pizzaIn(add); dinerIn(add); folksIn(add); studioIn(add); dressIn(add); marketIn((type,place,x,y,more)=>add(type,place,x,y,more)); backIn(add); kitIn(add); deliIn(add); iceIn((type,place,x,y,more)=>add(type,place,x,y,more));
-  return {counter2:true, seats:true, ice:true, deli:true, people:true, market:true, backroom:true, kit:true, studio:true, dressed:true, diner:true, folks:true, prep:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
+  labStock((type,place,x,y,more)=>add(type,place,x,y,more));
+  return {lab:true, counter2:true, seats:true, ice:true, deli:true, people:true, market:true, backroom:true, kit:true, studio:true, dressed:true, diner:true, folks:true, prep:true, pizzeria:false, beach:true, place:"dock", lamp:false, chest:false, baking:false, found:[], things};
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
@@ -920,7 +1239,7 @@ $("music").onclick = () => {
 };
 
 /* how far back the floor goes in each room (smaller = deeper): things stand anywhere between there and the front */
-const BACK_WALL = place => /^arcade/.test(place) ? 480 : /^studio[0-2]$/.test(place) ? 515 : /^studio/.test(place) ? 510 : /^market/.test(place) ? 560 : /^ice/.test(place) ? {ice0:455,ice1:340,ice2:390}[place] : /^(pizza|cottage|bakery)/.test(place) ? 610 : null;
+const BACK_WALL = place => /^lab/.test(place) ? (place==="lab2"?495:440) : /^arcade/.test(place) ? 480 : /^studio[0-2]$/.test(place) ? 515 : /^studio/.test(place) ? 510 : /^market/.test(place) ? 560 : /^ice/.test(place) ? {ice0:455,ice1:340,ice2:390}[place] : /^(pizza|cottage|bakery)/.test(place) ? 610 : null;
 const FRONT = 658;
 /* ---------- scooping: tubs, scooper, cones and cups ---------- */
 const FLAVORS = ["vanilla", "chocolate", "strawberry", "mint chip", "cookies", "pistachio", "blueberry", "mango", "lemon", "raspberry", "coffee", "rainbow"];
@@ -1062,7 +1381,7 @@ function node(t){
   if (!g){ g = document.createElementNS(NS,"g"); g.dataset.id = t.id; g.setAttribute("class","thing"); nodes.set(t.id,g); }
   // invisible pad makes small things easy to grab
   const h = Math.max(heightOf(t),60), w = Math.max(Math.min(widthOf(t),170),70);
-  g.innerHTML = `<rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="transparent"/><g>${wetArt(t,ART[t.type](t))}${t.sleep?text(52,5-heightOf(t),"Z z z",28,'#fff" stroke="#4a2030" stroke-width="5" paint-order="stroke'):""}</g>`;
+  g.innerHTML = `<rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" fill="transparent"/><g>${labWrap(t,wetArt(t,ART[t.type](t)))}${t.sleep?text(52,5-heightOf(t),"Z z z",28,'#fff" stroke="#4a2030" stroke-width="5" paint-order="stroke'):""}</g>`;
   place(t,g);
   return g;
 }
@@ -1073,6 +1392,7 @@ function place(t,g=nodes.get(t.id)){
 }
 /* what is in front: rugs, then the wall, then by how low it stands */
 function depth(t){
+  if (t.place==="lab1" && t.y>460 && t.y<520 && !isFriend(t)) return 689 + t.y/1000;
   if (t.place === "bag") return t.hand ? 5001 : 5000;
   if (t.type === "rug") return -2000;
   if (WALL.includes(t.type)) return -1000;
@@ -1134,6 +1454,8 @@ function spawn(type,x,y,place=S.place){
 /* ---------- taps on the scenery ---------- */
 let fishing = false;
 const ACTS = {
+  ...Object.fromEntries([0,1,2].map(i=>["lab"+i, ()=>{ drags.clear(); S.place = "lab"+i; tone(587+i*60); }])),
+  scope(){ microscope(); },
   ...Object.fromEntries([0,1,2].map(i=>["arcade"+i, ()=>{ drags.clear(); S.place = "arcade"+i; tone(587+i*60); }])),
   ...Object.fromEntries(Object.keys(GAMES).map(k=>["game-"+k, ()=>openGame(k)])),
   ...Object.fromEntries(PRIZES.map(p=>p[0]).map(n=>["prize-"+n, ()=>buyPrize(n)])),
@@ -1204,7 +1526,7 @@ svg.addEventListener("pointerdown", e => {
   drawThings(); place(t); $("things").append(nodes.get(t.id));
 });
 /* hold something at the side of the screen to carry it to the next area */
-const TOUR = ["dock","arcade0","arcade1","arcade2","bakery","pizza0","pizza3","pizza1","pizza2",...SETS.map((n,i)=>"studio"+i),...WALK.map(i=>"market"+i),"ice0","ice1","ice2","light","beach","cottage"];
+const TOUR = ["dock","lab0","lab1","lab2","arcade0","arcade1","arcade2","bakery","pizza0","pizza3","pizza1","pizza2",...SETS.map((n,i)=>"studio"+i),...WALK.map(i=>"market"+i),"ice0","ice1","ice2","light","beach","cottage"];
 /* a wide zone to get in, a wider one to get out, so a wobbly finger doesn't keep restarting the wait */
 const edgeSide = (p,was) => p.y >= BAG_Y ? 0 : p.x <= (was<0 ? 150 : 90) ? -1 : p.x >= (was>0 ? 850 : 910) ? 1 : 0;
 const edgeGlow = side => {
@@ -1422,6 +1744,7 @@ function settle(t){
   t.place = S.place;
   const others = S.things.filter(o=>o!==t && o.place===S.place && !held(o.id));
   const mid = t.y - Math.min(heightOf(t)/2,30);
+  if (labLand(t,others)) return;
   if (HATS.includes(t.type)){
     const w = others.find(o=>wearsHats(o) && near({x:t.x,y:mid},o.x,o.y-heightOf(o)*.85,60));
     if (w){
@@ -1745,6 +2068,9 @@ if (!S.ice){ S.ice = true; iceIn((type,place,x,y,more)=>S.things.push(Object.ass
 if (!S.counter2){ S.counter2 = true;  // restock the counter the new way, leaving people where they are
   S.things = S.things.filter(o=>o.place!=="ice1" || isFriend(o));
   iceIn((type,place,x,y,more)=>{ if (place==="ice1" && !(type in PEOPLE)) S.things.push(Object.assign(make(type,place,x,y),more)); }); render(); }
+// reactions run on timers, which a reload loses: settle anything left mid-way
+for (const t of S.things){ if (t.burn && t.type!=="lspill") t.char = true; for (const k of ["burn","boil","foam","goo","soot","inside","erupt","lava"]) delete t[k]; }
+if (!S.lab){ S.lab = true; labStock((type,place,x,y,more)=>S.things.push(Object.assign(make(type,place,x,y),more))); render(); }
 if (!S.seats){ S.seats = true; seatsIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); render(); }
 if (!S.folks){ S.folks = true; folksIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
 if (!S.diner){ S.diner = true; dinerIn((type,place,x,y)=>S.things.push(make(type,place,x,y))); restPizza(); render(); }
