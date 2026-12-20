@@ -1,7 +1,7 @@
 // Grade 9 MCAS-style practice bank. Original items modeled on MA high school standards:
 // Algebra I (Grade 10 MCAS / Algebra I), HS Biology (HS.LS), HS Introductory Physics (HS.PS), Grades 9–10 ELA.
 window.BANK = {
-  key: 'g9', title: 'Grade 9 Test Prep', emoji: '🎓', placementSize: 'About 45',
+  key: 'g9', title: 'Grade 9 Test Prep', emoji: '🎓', placementSize: 'About 35',
   blurb: 'Practice for high school MCAS: Algebra I, Biology, Introductory Physics and grade 9–10 reading. Start with the placement check to see where you stand.',
   sections: [
     { id:'alg', name:'Algebra I', emoji:'📈', skills:{

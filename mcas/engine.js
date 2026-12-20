@@ -53,7 +53,7 @@ function home(){
   <section class="hero">
     <div class="hero-main sticker yellow"><h1>${titleHtml}</h1><p>${esc(B.blurb)}</p>
       <button class="btn dark" data-go="placement">${ICON.compass} Take the placement check</button>
-      <div class="small">${esc(B.placementSize)} mixed questions · find your strengths &amp; weak spots</div></div>
+      <div class="small">${esc(B.placementSize)} mixed questions · skip any you like</div></div>
     <div class="hero-side">
       <div class="sticker how"><div class="h3">How it works</div><ol><li>Take the placement check</li><li>See your weak spots</li><li>Practice them until they're strong</li></ol></div>
       <button class="weakbtn${started ? ' on' : ''}" data-go="weak">${started ? ICON.target : ICON.lock}<span><b>Practice my weak spots</b><small>${started ? 'Focuses on your lowest skills' : 'Take the placement check first'}</small></span></button>
@@ -111,31 +111,78 @@ function pool(list, n){
   return out;
 }
 
+// Which subject a question belongs to, for mixing quizzes.
+function subjectOf(skill){
+  const sec = secOfSkill(skill);
+  if (/^(math|alg|r_math)$/.test(sec)) return 'math';
+  if (sec === 'r_adv') return /_sc$/.test(skill) ? 'sci' : 'math';
+  if (/^(bio|phys|r_sci)$/.test(sec)) return 'sci';
+  return sec === 'r_hist' ? 'hist' : sec === 'lit' ? 'lit' : 'ela';
+}
+// Spread the subjects out: never start with math, and avoid the same subject twice in a row.
+// Questions about one passage stay together, in order.
+function mix(list){
+  const by = {}, seen = {};
+  shuffle(list.filter(x => !x.passage)).forEach(x => (by[subjectOf(x.s)] = by[subjectOf(x.s)] || []).push([x]));
+  list.filter(x => x.passage).forEach(x => {
+    const id = x.passage.id;
+    if (!seen[id]) { seen[id] = []; const g = by.ela = by.ela || []; g.splice(Math.floor(Math.random() * (g.length + 1)), 0, seen[id]); }
+    seen[id].push(x);
+  });
+  const out = [], size = {}; let last = null;
+  Object.keys(by).forEach(k => size[k] = by[k].length);
+  for (;;) {
+    let subs = shuffle(Object.keys(by).filter(k => by[k].length));
+    if (!subs.length) return out;
+    if (!out.length && subs.some(k => k !== 'math')) subs = subs.filter(k => k !== 'math');
+    else if (subs.some(k => k !== last)) subs = subs.filter(k => k !== last);
+    // start anywhere; after that, keep subjects evenly spread, unless one has so many left it would bunch up at the end
+    const left = subs.reduce((n, k) => n + by[k].length, 0), big = subs.find(k => by[k].length * 2 >= left);
+    last = !out.length ? subs[0] : big || subs.sort((a, b) => by[b].length / size[b] - by[a].length / size[a])[0];
+    out.push(...by[last].shift());
+  }
+}
+
 function placement(ready){
-  // main check: 2 per skill; readiness check: 1 per skill, skipping optional sections
-  const qs = [], per = ready ? 1 : 2;
+  // main check: 1 per core skill plus one passage, and a taste of science, history and literature; readiness check: 1 per skill, skipping optional sections
+  const qs = [];
+  const some = (sk, n) => { const l = shuffle(ALL.filter(x => x.s === sk && !x.passage && !x.essay)); return l.filter(x => x.t !== 'open').concat(l.filter(x => x.t === 'open')).slice(0, n); };
   B.sections.filter(S => !!S.readiness === !!ready && !S.optional).forEach(S => {
     const ps = shuffle((B.passages || []).filter(p => p.sec === S.id));
     if (ps.length) { const p = ps[0]; p.qs.forEach(it => qs.push(ALL.find(x => x.passage === p && x.q === it.q))); }
-    const singles = [];
-    Object.keys(S.skills).forEach(sk => {
-      shuffle(ALL.filter(x => x.s === sk && !x.passage && !(ready && x.essay))).slice(0, per).forEach(x => singles.push(x));
-    });
-    qs.push(...shuffle(singles));
+    Object.keys(S.skills).forEach(sk => qs.push(...(ready ? shuffle(ALL.filter(x => x.s === sk && !x.passage && !x.essay)).slice(0, 1) : some(sk, 1))));
   });
-  run(qs, ready ? 'Readiness check' : 'Placement check', true);
+  if (!ready) ['sci', 'hist', 'lit'].forEach(sub => {
+    if (qs.some(x => subjectOf(x.s) === sub)) return;
+    const skills = B.sections.filter(S => S.id !== 'r_adv').flatMap(S => Object.keys(S.skills)).filter(sk => subjectOf(sk) === sub);
+    shuffle(skills).slice(0, 4).forEach(sk => qs.push(...some(sk, 1)));
+  });
+  run(mix(qs), ready ? 'Readiness check' : 'Placement check', true);
 }
 function weak(){
-  const scored = Object.keys(store.skills).map(s => [s, pct(s)]).filter(x => x[1] != null).sort((a,b) => a[1] - b[1]);
+  const scored = Object.keys(store.skills).map(s => [s, pct(s)]).filter(x => x[1] != null && ALL.some(q => q.s === x[0] && !q.essay)).sort((a,b) => a[1] - b[1]).map(x => x[0]);
   if (!scored.length) return placement();
-  const low = scored.slice(0, 4).map(x => x[0]);
-  run(pool(ALL.filter(x => low.includes(x.s)), 12), 'Weak-spot practice');
+  // lowest skills, but at most two from math so the set is always a mix
+  const isMath = s => subjectOf(s) === 'math';
+  const other = scored.filter(s => !isMath(s)).concat(shuffle(B.sections.filter(S => S.id !== 'r_adv').flatMap(S => Object.keys(S.skills))
+    .filter(s => !isMath(s) && !scored.includes(s) && ALL.some(x => x.s === s && !x.essay))));
+  const low = []; let m = 0;
+  scored.forEach(s => { if (low.length < 4 && (!isMath(s) || m++ < 2)) low.push(s); });
+  other.forEach(s => { if (low.length < 4 && !low.includes(s)) low.push(s); });
+  const qs = low.flatMap(s => pool(ALL.filter(x => x.s === s && !x.essay), 3).slice(0, 3));
+  // no more math questions than turns from other subjects (a passage counts as one turn)
+  const turns = new Set(qs.filter(x => !isMath(x.s)).map(x => x.passage || x)).size;
+  const keep = new Set(shuffle(qs.filter(x => isMath(x.s))).slice(0, turns));
+  run(mix(qs.filter(x => !isMath(x.s) || keep.has(x))), 'Weak-spot practice');
 }
 
 // ---------- QUIZ ----------
 function run(qs, title, isPlacement, resume){
-  let i = resume ? resume.i : 0; const results = resume ? resume.results : [];
+  let i = resume ? resume.i : 0; const results = resume ? resume.results : [], skipped = resume && resume.skipped || [];
   const next = () => { if (i >= qs.length) return finish(); show(qs[i], i, qs.length); };
+  // questions left about the same passage, counting this one
+  function storyLeft(k){ const p = qs[k].passage; let n = 0; while (p && qs[k + n] && qs[k + n].passage === p) n++; return n; }
+  function skip(n){ for (; n > 0; n--, i++) skipped.push(qs[i].s); next(); }
   function show(it, idx, total){
     const P = it.passage;
     const dots = total <= 30 ? `<div class="dots" role="img" aria-label="Question ${idx+1} of ${total}" style="grid-template-columns:repeat(${total},minmax(0,1fr))">${Array.from({length: total}, (_, k) => `<i class="${k < idx ? 'd-done' : k === idx ? 'd-now' : ''}"></i>`).join('')}</div>` : `<div class="bar"><i style="width:${100*idx/total}%"></i></div>`;
@@ -148,9 +195,9 @@ function run(qs, title, isPlacement, resume){
     if (it.t === 'ms') h += `<div class="hint">Select <b>all</b> that apply.</div>`;
     h += body(it, 'c', 'a', it.t === 'ms');
     if (it.t === 'ab') h += `<div class="part">Part B</div><div class="q">${fmt(it.q2)}</div>` + body(it, 'c2', 'a2', Array.isArray(it.a2));
-    h += `<button class="check" id="check">Check answer</button><button class="learnbtn" id="learn">${ICON.book} Stuck? Learn this skill first</button><div id="fb"></div></div></div>`;
+    h += `<button class="check" id="check">Check answer</button><div class="skiprow" id="skiprow"><button class="revbtn" id="skip">Skip →</button>${storyLeft(idx) > 1 ? `<button class="revbtn" id="skipstory">Skip this whole reading →</button>` : ''}</div><button class="learnbtn" id="learn">${ICON.book} Learn about this topic</button><div id="fb"></div></div></div>`;
     app.innerHTML = h; scrollTo(0, 0);
-    $('#quit').onclick = () => { if (!results.length || confirm('Quit this set?')) (results.length ? finish() : home()); };
+    $('#quit').onclick = () => { const any = results.length || skipped.length; if (!any || confirm('Quit this set?')) (any ? finish() : home()); };
     app.querySelectorAll('.opt').forEach(o => o.onclick = () => {
       const g = o.dataset.g, multi = o.dataset.m === '1';
       if (!multi) app.querySelectorAll(`.opt[data-g="${g}"]`).forEach(x => x.classList.remove('sel'));
@@ -158,7 +205,9 @@ function run(qs, title, isPlacement, resume){
     });
     const inp = $('#num'); if (inp) { inp.focus(); inp.onkeydown = e => { if (e.key === 'Enter') $('#check').click(); }; }
     $('#check').onclick = () => grade(it);
-    $('#learn').onclick = () => { sessionStorage.setItem(RKEY, JSON.stringify({ title, isPlacement, i, results, ids: qs.map(q => ALL.indexOf(q._src || q)) })); location.href = 'learn.html#' + it.s + '&from=quiz'; };
+    $('#skip').onclick = () => skip(1);
+    if ($('#skipstory')) $('#skipstory').onclick = () => skip(storyLeft(i));
+    $('#learn').onclick = () => { sessionStorage.setItem(RKEY, JSON.stringify({ title, isPlacement, i, results, skipped, ids: qs.map(q => ALL.indexOf(q._src || q)) })); location.href = 'learn.html#' + it.s + '&from=quiz'; };
   }
   function body(it, ck, ak, multi){
     if (it.t === 'num') return `<input id="num" class="num" inputmode="${[].concat(it.a).every(a => /^[-$\d.,\s\/]+$/.test(a)) ? 'decimal' : 'text'}" autocomplete="off" autocapitalize="off" placeholder="Type your answer">`;
@@ -174,7 +223,7 @@ function run(qs, title, isPlacement, resume){
     const v = $('#open').value;
     $('#fb').innerHTML = `<div class="fb ref"><b class="fbh">Compare with the sample answer</b><div>${fmt(it.a)}</div>${it.rubric ? '<div><b>Scoring:</b><ul>' + it.rubric.map(r => '<li>' + fmt(r) + '</li>').join('') + '</ul></div>' : ''}</div>
       <div class="self"><button class="selfb ok" data-r="1">I got it</button><button class="selfb no" data-r="0">I missed it</button><button class="selfb ask" data-r="p">Ask a parent</button></div>`;
-    $('#check').remove(); $('#learn').remove(); $('#open').readOnly = true;
+    $('#check').remove(); $('#learn').remove(); $('#skiprow').remove(); $('#open').readOnly = true;
     app.querySelectorAll('.selfb').forEach(b => b.onclick = () => {
       if (b.dataset.r === 'p') { store.pending.push({ id: ALL.indexOf(it), ans: v, date: new Date().toISOString().slice(0,10) }); save(); }
       else { const ok = b.dataset.r === '1'; rec(it.s, ok); results.push({ s: it.s, ok }); }
@@ -200,16 +249,16 @@ function run(qs, title, isPlacement, resume){
     rec(it.s, ok); results.push({ s: it.s, ok });
     const ansTxt = it.t === 'num' ? `<div>Answer: <b>${esc(Array.isArray(it.a) ? it.a[0] : it.a)}</b></div>` : '';
     $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b class="fbh">${ok ? 'Correct! Nice work.' : 'Not quite! Here\'s how it works.'}</b>${ansTxt}<div class="why">${fmt(it.e || '')}</div></div><div class="nextrow"><button class="check" id="next">${i + 1 < qs.length ? 'Next question →' : 'See results →'}</button>${ok ? '' : `<a class="revbtn" href="learn.html#${it.s}">${ICON.book} Review the lesson</a>`}</div>`;
-    $('#check').remove(); $('#learn').remove();
+    $('#check').remove(); $('#learn').remove(); $('#skiprow').remove();
     const n = $('#next'); n.focus(); n.onclick = () => { i++; next(); };
   }
   function finish(){
     const by = {}; results.forEach(r => { const b = by[r.s] = by[r.s] || { n:0, ok:0 }; b.n++; if (r.ok) b.ok++; });
     const tot = results.filter(r => r.ok).length;
-    if (isPlacement) { store.placement = { date: new Date().toISOString().slice(0,10), score: tot, of: results.length }; save(); }
+    if (isPlacement && results.length) { store.placement = { date: new Date().toISOString().slice(0,10), score: tot, of: results.length }; save(); }
     const frac = tot / Math.max(1, results.length);
-    let h = `<div class="wrap quiz"><div class="card result"><div class="stk ${frac >= .8 ? 'green' : frac >= .5 ? 'blue' : 'yellow'} big">${frac >= .8 ? 'Super strong!' : frac >= .5 ? 'Good work!' : 'Great start!'}</div>
-      <h1>${esc(title)}</h1><div class="score">${tot} / ${results.length} correct</div>`;
+    let h = `<div class="wrap quiz"><div class="card result"><div class="stk ${!results.length ? 'blue' : frac >= .8 ? 'green' : frac >= .5 ? 'blue' : 'yellow'} big">${!results.length ? 'Nice exploring!' : frac >= .8 ? 'Super strong!' : frac >= .5 ? 'Good work!' : 'Great start!'}</div>
+      <h1>${esc(title)}</h1>${results.length ? `<div class="score">${tot} / ${results.length} correct</div>` : ''}`;
     B.sections.forEach(S => {
       const rows = Object.keys(S.skills).filter(sk => by[sk]);
       if (!rows.length) return;
@@ -220,6 +269,8 @@ function run(qs, title, isPlacement, resume){
     });
     const lows = Object.keys(by).filter(sk => by[sk].ok / by[sk].n < .5);
     if (lows.length) h += `<p class="worknext">Work on next: <b>${lows.map(skillName).map(esc).join(', ')}</b></p>`;
+    const sk = [...new Set(skipped)];
+    if (sk.length) h += `<h3>Topics you skipped</h3><p class="worknext">Skips don't count against you. See one that looks new or interesting? Tap it to learn about it.</p><div class="chips skipchips">${sk.map(s => `<a class="chip" href="learn.html#${s}">${esc(skillName(s))} →</a>`).join('')}</div>`;
     h += `<div class="nextrow"><button class="check" id="again">Practice weak spots →</button><button class="revbtn" id="home">Home</button></div></div></div>`;
     app.innerHTML = h; scrollTo(0,0);
     $('#again').onclick = weak; $('#home').onclick = home;
