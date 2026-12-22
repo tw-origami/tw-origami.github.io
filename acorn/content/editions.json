@@ -1,6 +1,36 @@
 {
  "editions": [
   {
+   "date": "2026-12-22",
+   "freshSince": "2026-12-22",
+   "top": "tinkerhaus-toy-adapters",
+   "more": [
+    "plymouth-forefathers-day",
+    "manomet-mobile-home-owners",
+    "barber-hairpieces-brazil",
+    "singing-amazon-driver",
+    "floating-solar-ohio",
+    "prague-kids-drawings-lights",
+    "recycleabilities-canberra",
+    "bee-food-missing-nutrients",
+    "wolbachia-mosquitoes-dengue",
+    "nh-name-a-plow",
+    "nasa-holiday-nebulae",
+    "weather-christmas-eve-warmth",
+    "celtics-jazz-three-pointers",
+    "patjuk-winter-solstice-korea"
+   ],
+   "bigQuestion": "What could you build or fix so that someone else gets to join in?",
+   "didYouKnow": {
+    "fact": "Plymouth has fired a cannon on Dec. 22 for 257 years.",
+    "detail": "The Old Colony Club started the Forefathers’ Day tradition in 1769, seven years before the Declaration of Independence."
+   },
+   "mindsetMoment": {
+    "headline": "Notice who is being left out.",
+    "line": "Ellen Ellsworth remembered how few toys her sister could use. So she learned to rewire them, and has now given away more than 100."
+   }
+  },
+  {
    "date": "2026-12-19",
    "freshSince": "2026-12-19",
    "top": "orinoco-crocodile-release",
@@ -492,7 +522,7 @@
   }
  },
  "scoreboard": {
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "teams": [
    {
     "team": "Celtics",
@@ -513,9 +543,9 @@
    {
     "team": "Patriots",
     "sport": "🏈",
-    "last": "Lost 10–9 vs. Minnesota (Thu., Dec. 10)",
-    "next": "Mon., Dec. 21 · Kansas City, 8:15 p.m.",
-    "record": "7–6",
+    "last": "Won 23–20 at Kansas City (Mon., Dec. 21)",
+    "next": "",
+    "record": "8–6",
     "url": "https://www.patriots.com/news"
    }
   ]
