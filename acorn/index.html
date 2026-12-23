@@ -302,7 +302,8 @@ function today(){
   const featurable = s => visible(s) && !s.noFeature && fresh(s) && !wasFeatured(s);   // death/mortality stories stay in Explore only
   let picks = [ed.top, ...ed.more].map(x => BY[x]).filter(Boolean).filter(featurable);
   if(picks.length < 4) picks = picks.concat(storiesWhere(s => featurable(s) && !picks.includes(s)).sort((a, b) => b.date.localeCompare(a.date))).slice(0, 8);
-  if(!picks.length) return `<p class="empty">You've hidden every story. <a href="#/explore">Show hidden stories</a></p>`;
+  if(!picks.length) picks = storiesWhere(s => !s.noFeature).slice(0, 8);   // nothing new on this computer yet: show the newest stories instead of an empty page
+  if(!picks.length) return `<p class="empty">${hiddenList().length ? "You've hidden every story. <a href=\"#/explore\">Show hidden stories</a>" : "No stories to show yet. Try again in a bit, or <a href=\"#/explore\">browse Explore</a>."}</p>`;
   const top = picks[0];
   /* Featured grid (2 × 2): 1–2 job stories (at least one hands-on/outdoors/arts or scientist/inventor job), the rest a mix.
      If a stand-alone video was added in Admin, the newest one takes a tile (never autoplays). */
