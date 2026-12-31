@@ -463,12 +463,10 @@
   ],
   "heroImage": {
    "src": "img/corker-lobster-board-game-maine.jpg",
-   "alt": "A white lobster boat tied to a dock",
-   "caption": "A lobster boat at a dock. It is not from the game.",
-   "credit": "Thomas Dewey on Unsplash",
-   "license": "Unsplash License",
-   "licenseUrl": "https://unsplash.com/license?utm_source=daily_acorn&utm_medium=referral",
-   "page": "https://unsplash.com/photos/a-boat-in-the-water-a51XWNfZ5Ls?utm_source=daily_acorn&utm_medium=referral"
+   "alt": "A lobster-boat board game on a wooden table with dice and cards",
+   "caption": "An AI-generated image of a lobstering board game. It is not a photo of Corker.",
+   "credit": "AI-generated image",
+   "license": "AI-generated (The Daily Acorn)"
   },
   "added": "2026-12-31",
   "ageRange": "8+",
