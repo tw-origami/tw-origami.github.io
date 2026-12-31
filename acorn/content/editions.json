@@ -1,6 +1,34 @@
 {
  "editions": [
   {
+   "date": "2026-12-31",
+   "freshSince": "2026-12-31",
+   "top": "bear-your-love-plymouth",
+   "more": [
+    "spire-music-academy-plymouth",
+    "plymouth-new-years-eve-family",
+    "sock-kid-kentucky",
+    "tucker-lost-dog-adirondacks",
+    "corker-lobster-board-game-maine",
+    "veronika-cow-uses-tools",
+    "caracal-return-saudi-arabia",
+    "brazil-deforestation-record-low",
+    "incunest-low-cost-incubator",
+    "london-lost-rivers",
+    "seoul-otters-han-river",
+    "jung-hoo-lee-hits-for-kids"
+   ],
+   "bigQuestion": "What small thing could you give someone to make a hard day a little softer?",
+   "didYouKnow": {
+    "fact": "Seoul’s Han River had no otters in 1986. Now it has at least 27.",
+    "detail": "The city removed concrete banks, planted millions of trees and kept parts of the shore quiet for wildlife."
+   },
+   "mindsetMoment": {
+    "headline": "Start with who might need a hand to hold.",
+    "line": "Rebecca Wallace pictured a child in a strange new room and decided to give them something of their own."
+   }
+  },
+  {
    "date": "2026-12-22",
    "freshSince": "2026-12-22",
    "top": "tinkerhaus-toy-adapters",
