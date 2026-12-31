@@ -170,7 +170,7 @@ function habitsCard(kidId){
     const done = isDone(k);
     return `<div class="lesson habit${done?' done':''}" data-k="${k}">
       <div class="box">${done?'✓':''}</div>
-      <div><span class="t">${h}</span></div>
+      <div><span class="t">${(CFG.habitLinks||{})[h] ? `<a href="../${CFG.habitLinks[h]}" style="color:inherit;text-decoration:underline">${h} ↗</a>` : h}</span></div>
     </div>`;
   }).join("");
   return `<div class="card habits-card">
@@ -515,6 +515,7 @@ document.addEventListener("click", e=>{
     est.done = exp.dataset.mode==="collapse" ? 0 : est.done + 5;
     render(); return;
   }
+  if(e.target.closest("a")) return;   // a link inside a row just opens
   const box = e.target.closest("[data-k]");
   if(box){ const k=box.dataset.k; setDone(k, !isDone(k)); render(); return; }
 });

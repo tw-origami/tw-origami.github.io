@@ -901,6 +901,8 @@
     habits: ["Go outside", "Brush teeth", "Read a book", "Draw a picture"],
     // Extra daily habits for one kid only (added after the shared list above).
     habitsByKid: { ryland: ["Topic explore"] },
+    // A habit that opens a page (path from the site root). Tapping its name goes there; the box still checks it off.
+    habitLinks: { "Topic explore": "mcas9/learn.html" },
     // Learn Zone options → the app that option actually opens (relative to /plan/).
     appLinks: {
       "Civic Nation":    "../civics/index.html",
