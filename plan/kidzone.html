@@ -118,8 +118,8 @@
   <div id="body"></div>
 </div>
 
-<script src="curriculum.js?v=9"></script>
-<script src="lz-common.js?v=19"></script>
+<script src="curriculum.js?v=10"></script>
+<script src="lz-common.js?v=20"></script>
 <script src="lz-sync.js?v=18"></script>
 <script>
 const CUR = window.CURRICULUM || {};
@@ -162,7 +162,7 @@ let outingEditing = {};
 // checkbox mechanism as everything else, just its own habitKey prefix, and always reflects
 // TODAY (no history/undo needed — it naturally resets fresh each new day).
 function habitsCard(kidId){
-  const habits = [...(CFG.habits || []), ...((CFG.habitsByKid || {})[kidId] || [])];
+  const habits = CFG.habits || [];
   if(!habits.length) return "";
   const today = todayISO();
   const rows = habits.map(h=>{
@@ -170,7 +170,7 @@ function habitsCard(kidId){
     const done = isDone(k);
     return `<div class="lesson habit${done?' done':''}" data-k="${k}">
       <div class="box">${done?'✓':''}</div>
-      <div><span class="t">${(CFG.habitLinks||{})[h] ? `<a href="../${CFG.habitLinks[h]}" style="color:inherit;text-decoration:underline">${h} ↗</a>` : h}</span></div>
+      <div><span class="t">${h}</span></div>
     </div>`;
   }).join("");
   return `<div class="card habits-card">
@@ -515,7 +515,6 @@ document.addEventListener("click", e=>{
     est.done = exp.dataset.mode==="collapse" ? 0 : est.done + 5;
     render(); return;
   }
-  if(e.target.closest("a")) return;   // a link inside a row just opens
   const box = e.target.closest("[data-k]");
   if(box){ const k=box.dataset.k; setDone(k, !isDone(k)); render(); return; }
 });

@@ -163,8 +163,8 @@
   <div id="viewJournal" class="frame hide"><iframe id="fJournal" data-src="plan/journal.html?kid=ryland"></iframe></div>
 </div>
 
-<script src="plan/curriculum.js?v=9"></script>
-<script src="plan/lz-common.js?v=19"></script>
+<script src="plan/curriculum.js?v=10"></script>
+<script src="plan/lz-common.js?v=20"></script>
 <script src="plan/lz-sync.js?v=18"></script>
 <script>
 const KID = "ryland";
@@ -323,10 +323,10 @@ function renderRoute(){
 let outingEditing = false;
 function renderRail(){
   const today = todayISO();
-  document.getElementById("habitList").innerHTML = [...(CFG.habits||[]), ...((CFG.habitsByKid||{})[KID]||[])].map(h=>{
+  document.getElementById("habitList").innerHTML = (CFG.habits||[]).map(h=>{
     const k = habitKey(KID, h, today);
     const on = isDone(k);
-    return `<div class="rrow${on?' on':''}" data-toggle="${esc(k)}"><div class="rbox">${on?'✓':''}</div><span>${(CFG.habitLinks||{})[h] ? `<a href="${esc(CFG.habitLinks[h])}" style="color:inherit;text-decoration:underline">${esc(h)} ↗</a>` : esc(h)}</span></div>`;
+    return `<div class="rrow${on?' on':''}" data-toggle="${esc(k)}"><div class="rbox">${on?'✓':''}</div><span>${esc(h)}</span></div>`;
   }).join("");
 
   const ok = outingKey(KID, today);
@@ -383,7 +383,6 @@ document.addEventListener("click", e=>{
   const ot = e.target.closest("[data-outingtoggle]");
   if(ot){ const k = ot.dataset.outingtoggle, i = parseInt(ot.dataset.idx,10), arr = getOutings(k);
     if(arr[i]) arr[i].done = !arr[i].done; setOutings(k,arr); refresh(); return; }
-  if(e.target.closest("a")) return;   // a link inside a row just opens
   const tog = e.target.closest("[data-toggle]");
   if(tog){ const k = tog.dataset.toggle; setDone(k, !isDone(k)); refresh(); return; }
 });

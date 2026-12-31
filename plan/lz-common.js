@@ -899,10 +899,6 @@
   window.LZ_CONFIG = {
     paused: ["Grammar / Word Study"],
     habits: ["Go outside", "Brush teeth", "Read a book", "Draw a picture"],
-    // Extra daily habits for one kid only (added after the shared list above).
-    habitsByKid: { ryland: ["Topic explore"] },
-    // A habit that opens a page (path from the site root). Tapping its name goes there; the box still checks it off.
-    habitLinks: { "Topic explore": "mcas9/learn.html" },
     // Learn Zone options → the app that option actually opens (relative to /plan/).
     appLinks: {
       "Civic Nation":    "../civics/index.html",
@@ -926,6 +922,7 @@
       "Reading Lab":      "../readinglab/index.html",
       "Music Lab":        "../music/index.html",
       "The Daily Acorn":  "../acorn/index.html",
+      "Test Prep Lessons": "../mcas9/learn.html",
       "Writing Sprint":   "../writingsprint/index.html",
       "Typing Quest":     "../typing/index.html",
       "Spelling Bee":     "../spellingbee/index.html",

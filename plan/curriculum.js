@@ -1652,6 +1652,18 @@ window.CURRICULUM = {
    "note": "A little each day",
    "kind": "ongoing",
    "lessons": []
+  },
+  {
+   "subject": "Topic Explore",
+   "book": "",
+   "goal": 5,
+   "options": [
+    "Test Prep Lessons"
+   ],
+   "kind": "ongoing",
+   "pick": "daily",
+   "lessons": [],
+   "note": "Pick any topic on the lessons page and explore it."
   }
  ],
  "reid": [
