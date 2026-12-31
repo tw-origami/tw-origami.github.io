@@ -323,7 +323,7 @@ function renderRoute(){
 let outingEditing = false;
 function renderRail(){
   const today = todayISO();
-  document.getElementById("habitList").innerHTML = (CFG.habits||[]).map(h=>{
+  document.getElementById("habitList").innerHTML = [...(CFG.habits||[]), ...((CFG.habitsByKid||{})[KID]||[])].map(h=>{
     const k = habitKey(KID, h, today);
     const on = isDone(k);
     return `<div class="rrow${on?' on':''}" data-toggle="${esc(k)}"><div class="rbox">${on?'✓':''}</div><span>${esc(h)}</span></div>`;

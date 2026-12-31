@@ -211,7 +211,7 @@ function buildActivityIndex(){
   scanKeys("lzHabit|").forEach(k=>{
     const parts = k.split("|"); const kid=parts[1], habitSlug=parts[2], d=parts[3];
     if(!isDone(k)) return;
-    const habitName = (CFG.habits||[]).find(h=>slug(h)===habitSlug) || habitSlug;
+    const habitName = [...(CFG.habits||[]), ...Object.values(CFG.habitsByKid||{}).flat()].find(h=>slug(h)===habitSlug) || habitSlug;
     add(d, {kid, subject:"Daily habit", type:"habit", title:habitName, key:k});
   });
   // A lesson the teacher pinned to a specific day (Master Tracker's 📅 button) but hasn't

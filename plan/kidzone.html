@@ -162,7 +162,7 @@ let outingEditing = {};
 // checkbox mechanism as everything else, just its own habitKey prefix, and always reflects
 // TODAY (no history/undo needed — it naturally resets fresh each new day).
 function habitsCard(kidId){
-  const habits = CFG.habits || [];
+  const habits = [...(CFG.habits || []), ...((CFG.habitsByKid || {})[kidId] || [])];
   if(!habits.length) return "";
   const today = todayISO();
   const rows = habits.map(h=>{

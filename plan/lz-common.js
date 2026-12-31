@@ -899,6 +899,8 @@
   window.LZ_CONFIG = {
     paused: ["Grammar / Word Study"],
     habits: ["Go outside", "Brush teeth", "Read a book", "Draw a picture"],
+    // Extra daily habits for one kid only (added after the shared list above).
+    habitsByKid: { ryland: ["Topic explore"] },
     // Learn Zone options → the app that option actually opens (relative to /plan/).
     appLinks: {
       "Civic Nation":    "../civics/index.html",
