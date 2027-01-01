@@ -336,7 +336,9 @@
     const textEl=el('div','text');
     const chars=[];
     let wordWrap=null;
-    [...target].forEach(ch=>{
+    const plainAt = target.indexOf('In plain words:');   // starts its own paragraph (visual only, nothing extra to type)
+    [...target].forEach((ch,ci)=>{
+      if(ci>0 && ci===plainAt) textEl.appendChild(el('div','para'));
       const s=el('span','ch'+(ch===' '?' sp':''));
       s.textContent = ch===' ' ? ' ' : ch;
       chars.push(s);
